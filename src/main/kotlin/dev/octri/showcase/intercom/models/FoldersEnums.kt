@@ -6,11 +6,12 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ListFoldersResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListFoldersResponseTypeEnum && value == other.value
+class ListFoldersResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListFoldersResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -18,6 +19,7 @@ class ListFoldersResponseTypeEnum private constructor(
         @JvmField val LIST = ListFoldersResponseTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListFoldersResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListFoldersResponseTypeEnum(value)
     }
 }

@@ -15,29 +15,33 @@ import dev.octri.showcase.intercom.models.segments.Segment
 object Segments {
 
     /**
-     * Lists segments in the workspace, which group contacts according to configured rules. Set `include_count` to
-     * include the number of contacts in each segment. Use `page` and `per_page` to paginate the results.
+     * Lists segments in the workspace, which group contacts according to configured rules. Set
+     * `include_count` to include the number of contacts in each segment. Use `page` and `per_page`
+     * to paginate the results.
      *
      * You can fetch a list of all segments.
      *
-     * @param includeCount It includes the count of contacts that belong to each
-     *   segment.
+     * @param includeCount It includes the count of contacts that belong to each segment.
      */
     suspend fun listSegments(
         clientConfig: ClientConfig,
         includeCount: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SegmentList {
-        return listSegmentsWithRawResponse(clientConfig, includeCount, intercomVersion, options).data
+        return listSegmentsWithRawResponse(clientConfig, includeCount, intercomVersion, options)
+            .data
     }
 
-    /** [listSegments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSegments], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listSegmentsWithRawResponse(
         clientConfig: ClientConfig,
         includeCount: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SegmentList> {
         return SdkClient.request<SegmentList>(
             SdkClient.RequestSpec(
@@ -46,16 +50,19 @@ object Segments {
                 config = clientConfig,
                 query = mapOf("include_count" to SdkClient.queryValue(includeCount)),
                 operationId = "listSegments",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single contact segment. Use the `segment_id` path parameter to identify the segment
-     * you want to inspect.
+     * Retrieves the details of a single contact segment. Use the `segment_id` path parameter to
+     * identify the segment you want to inspect.
      *
      * You can fetch the details of a single segment.
      *
@@ -65,17 +72,21 @@ object Segments {
         clientConfig: ClientConfig,
         segmentId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Segment {
-        return retrieveSegmentWithRawResponse(clientConfig, segmentId, intercomVersion, options).data
+        return retrieveSegmentWithRawResponse(clientConfig, segmentId, intercomVersion, options)
+            .data
     }
 
-    /** [retrieveSegment], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveSegment], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveSegmentWithRawResponse(
         clientConfig: ClientConfig,
         segmentId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Segment> {
         return SdkClient.request<Segment>(
             SdkClient.RequestSpec(
@@ -83,11 +94,13 @@ object Segments {
                 "/segments/${SdkClient.encodePathSegment(segmentId, name = "segment_id")}",
                 config = clientConfig,
                 operationId = "retrieveSegment",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

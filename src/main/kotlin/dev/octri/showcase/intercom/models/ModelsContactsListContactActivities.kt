@@ -8,60 +8,37 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * An activity event that occurred for a contact, such as creation, merge, or deletion.
- */
+/** An activity event that occurred for a contact, such as creation, merge, or deletion. */
 data class ContactActivity(
-    /**
-     * Always contact_activity
-     */
+    /** Always contact_activity */
     val type: ContactActivityTypeEnum? = null,
-    /**
-     * The unique identifier for the activity event.
-     */
+    /** The unique identifier for the activity event. */
     val id: String? = null,
-    /**
-     * The type of activity event.
-     */
+    /** The type of activity event. */
     @JsonProperty("event_type") val eventType: ContactActivityEventTypeEnum? = null,
-    /**
-     * The unique identifier for the contact the event relates to.
-     */
+    /** The unique identifier for the contact the event relates to. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * The external identifier of the contact, if one is set.
-     */
+    /** The external identifier of the contact, if one is set. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * The role of the contact at the time of the event, either user, lead, or visitor.
-     */
+    /** The role of the contact at the time of the event, either user, lead, or visitor. */
     val role: String? = null,
-    /**
-     * For merge events, the identifier of the contact that was merged away.
-     */
+    /** For merge events, the identifier of the contact that was merged away. */
     @JsonProperty("merge_source_id") val mergeSourceId: String? = null,
-    /**
-     * For merge events, the identifier of the contact that was merged into.
-     */
+    /** For merge events, the identifier of the contact that was merged into. */
     @JsonProperty("merge_target_id") val mergeTargetId: String? = null,
-    /**
-     * For failed events, the reason the activity did not succeed.
-     */
+    /** For failed events, the reason the activity did not succeed. */
     @JsonProperty("failure_reason") val failureReason: String? = null,
-    /**
-     * The time the activity event occurred, as a Unix timestamp in seconds.
-     */
-    @JsonProperty("created_at") val createdAt: Long? = null
+    /** The time the activity event occurred, as a Unix timestamp in seconds. */
+    @JsonProperty("created_at") val createdAt: Long? = null,
 ) : SdkResource()
 
-/**
- * Always contact_activity
- */
-class ContactActivityTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactActivityTypeEnum && value == other.value
+/** Always contact_activity */
+class ContactActivityTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactActivityTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,18 +46,18 @@ class ContactActivityTypeEnum private constructor(
         @JvmField val CONTACT_ACTIVITY = ContactActivityTypeEnum("contact_activity")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactActivityTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactActivityTypeEnum(value)
     }
 }
 
-/**
- * The type of activity event.
- */
-class ContactActivityEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactActivityEventTypeEnum && value == other.value
+/** The type of activity event. */
+class ContactActivityEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactActivityEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,40 +69,32 @@ class ContactActivityEventTypeEnum private constructor(
         @JvmField val CONTACT_MERGE_FAILED = ContactActivityEventTypeEnum("contact.merge_failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactActivityEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactActivityEventTypeEnum(value)
     }
 }
 
-/**
- * Cursor for the next page of results.
- */
+/** Cursor for the next page of results. */
 data class ContactActivityListPagesNext(
-    /**
-     * The cursor value to use for the next page.
-     */
+    /** The cursor value to use for the next page. */
     @JsonProperty("starting_after") val startingAfter: String? = null
 ) : SdkResource()
 
-/**
- * Pagination information.
- */
+/** Pagination information. */
 data class ContactActivityListPages(
     val type: ContactActivityListPagesTypeEnum? = null,
-    /**
-     * The number of results per page.
-     */
+    /** The number of results per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Cursor for the next page of results.
-     */
-    val next: ContactActivityListPagesNext? = null
+    /** Cursor for the next page of results. */
+    val next: ContactActivityListPagesNext? = null,
 ) : SdkResource()
 
-class ContactActivityListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactActivityListPagesTypeEnum && value == other.value
+class ContactActivityListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactActivityListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,36 +102,28 @@ class ContactActivityListPagesTypeEnum private constructor(
         @JvmField val PAGES = ContactActivityListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactActivityListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactActivityListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of contact activity events.
- */
+/** A paginated list of contact activity events. */
 data class ContactActivityList(
-    /**
-     * Always list
-     */
+    /** Always list */
     val type: ContactActivityListTypeEnum? = null,
-    /**
-     * The list of contact activity objects.
-     */
+    /** The list of contact activity objects. */
     val data: List<ContactActivity>? = null,
-    /**
-     * Pagination information.
-     */
-    val pages: ContactActivityListPages? = null
+    /** Pagination information. */
+    val pages: ContactActivityListPages? = null,
 ) : SdkResource()
 
-/**
- * Always list
- */
-class ContactActivityListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactActivityListTypeEnum && value == other.value
+/** Always list */
+class ContactActivityListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactActivityListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -170,6 +131,7 @@ class ContactActivityListTypeEnum private constructor(
         @JvmField val LIST = ContactActivityListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactActivityListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactActivityListTypeEnum(value)
     }
 }

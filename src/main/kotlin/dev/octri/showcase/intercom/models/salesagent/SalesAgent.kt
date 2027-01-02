@@ -8,32 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Data related to Sales Agent involvement in the conversation.
- */
+/** Data related to Sales Agent involvement in the conversation. */
 data class SalesAgent(
-    /**
-     * The fixed outcome of the sales agent interaction, used for billing and tracking.
-     */
+    /** The fixed outcome of the sales agent interaction, used for billing and tracking. */
     val outcome: SalesAgentOutcomeEnum? = null,
-    /**
-     * The identifier of the user-defined routing outcome selected by the sales agent.
-     */
+    /** The identifier of the user-defined routing outcome selected by the sales agent. */
     @JsonProperty("routing_outcome") val routingOutcome: String? = null,
     /**
      * A flat key-value map of memory fields collected by the sales agent during the conversation.
      */
-    @JsonProperty("collected_data") val collectedData: Map<String, String>? = null
+    @JsonProperty("collected_data") val collectedData: Map<String, String>? = null,
 ) : SdkResource()
 
-/**
- * The fixed outcome of the sales agent interaction, used for billing and tracking.
- */
-class SalesAgentOutcomeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SalesAgentOutcomeEnum && value == other.value
+/** The fixed outcome of the sales agent interaction, used for billing and tracking. */
+class SalesAgentOutcomeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SalesAgentOutcomeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,6 +38,7 @@ class SalesAgentOutcomeEnum private constructor(
         @JvmField val SPAM = SalesAgentOutcomeEnum("spam")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SalesAgentOutcomeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SalesAgentOutcomeEnum(value)
     }
 }

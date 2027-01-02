@@ -14,46 +14,40 @@ import java.time.LocalDate
  * The request payload for updating an office hours exception. Only the provided fields are updated.
  */
 data class UpdateOfficeHoursExceptionRequest(
-    /**
-     * The date the exception applies to, in `YYYY-MM-DD` format.
-     */
+    /** The date the exception applies to, in `YYYY-MM-DD` format. */
     @JsonProperty("exception_date") val exceptionDate: LocalDate? = null,
-    /**
-     * The type of exception.
-     */
-    @JsonProperty("exception_type") val exceptionType: UpdateOfficeHoursExceptionRequestExceptionTypeEnum? = null,
-    /**
-     * An optional name for the exception.
-     */
+    /** The type of exception. */
+    @JsonProperty("exception_type")
+    val exceptionType: UpdateOfficeHoursExceptionRequestExceptionTypeEnum? = null,
+    /** An optional name for the exception. */
     val name: String? = null,
     /**
      * The open intervals for the exception date. Required for `custom_hours`; omit for `closed`.
      */
     @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>? = null,
-    /**
-     * Whether the exception repeats every year on the same date.
-     */
-    @JsonProperty("recurring_annually") val recurringAnnually: Boolean? = null
+    /** Whether the exception repeats every year on the same date. */
+    @JsonProperty("recurring_annually") val recurringAnnually: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of exception.
- */
-class UpdateOfficeHoursExceptionRequestExceptionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of exception. */
+class UpdateOfficeHoursExceptionRequestExceptionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateOfficeHoursExceptionRequestExceptionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CLOSED = UpdateOfficeHoursExceptionRequestExceptionTypeEnum("closed")
-        @JvmField val CUSTOM_HOURS = UpdateOfficeHoursExceptionRequestExceptionTypeEnum("custom_hours")
+        @JvmField
+        val CUSTOM_HOURS = UpdateOfficeHoursExceptionRequestExceptionTypeEnum("custom_hours")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateOfficeHoursExceptionRequestExceptionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateOfficeHoursExceptionRequestExceptionTypeEnum(value)
     }
 }
 
@@ -61,16 +55,13 @@ class UpdateOfficeHoursExceptionRequestExceptionTypeEnum private constructor(
  * The request payload for updating an office hours schedule. Only the provided fields are updated.
  */
 data class UpdateOfficeHoursScheduleRequest(
-    /**
-     * The name of the office hours schedule.
-     */
+    /** The name of the office hours schedule. */
     val name: String? = null,
-    /**
-     * The IANA time zone the schedule's hours are evaluated in.
-     */
+    /** The IANA time zone the schedule's hours are evaluated in. */
     @JsonProperty("time_zone_name") val timeZoneName: String? = null,
     /**
-     * The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute boundary.
+     * The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute
+     * boundary.
      */
-    @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>? = null
+    @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>? = null,
 ) : SdkResource()

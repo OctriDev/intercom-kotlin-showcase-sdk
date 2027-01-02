@@ -8,36 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * archived contact object
- */
+/** archived contact object */
 data class ContactArchived(
-    /**
-     * always contact
-     */
+    /** always contact */
     val type: ContactArchivedTypeEnum? = null,
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The unique identifier for the contact which is provided by the Client.
-     */
+    /** The unique identifier for the contact which is provided by the Client. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * Whether the contact is archived or not.
-     */
-    val archived: Boolean? = null
+    /** Whether the contact is archived or not. */
+    val archived: Boolean? = null,
 ) : SdkResource()
 
-/**
- * always contact
- */
-class ContactArchivedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactArchivedTypeEnum && value == other.value
+/** always contact */
+class ContactArchivedTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactArchivedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,6 +34,7 @@ class ContactArchivedTypeEnum private constructor(
         @JvmField val CONTACT = ContactArchivedTypeEnum("contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactArchivedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactArchivedTypeEnum(value)
     }
 }

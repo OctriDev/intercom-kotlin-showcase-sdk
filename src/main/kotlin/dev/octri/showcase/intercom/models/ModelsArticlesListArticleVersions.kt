@@ -9,38 +9,29 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.articles.ArticleVersionSummary
 
-/**
- * A paginated list of versions of an article.
- */
+/** A paginated list of versions of an article. */
 data class ArticleVersionList(
-    /**
-     * The type of the object - `list`.
-     */
+    /** The type of the object - `list`. */
     val type: ArticleVersionListTypeEnum? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
     val pages: CursorPages? = null,
-    /**
-     * A count of the total number of versions.
-     */
+    /** A count of the total number of versions. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * An array of Article version summary objects.
-     */
-    val data: List<ArticleVersionSummary>? = null
+    /** An array of Article version summary objects. */
+    val data: List<ArticleVersionSummary>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `list`.
- */
-class ArticleVersionListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleVersionListTypeEnum && value == other.value
+/** The type of the object - `list`. */
+class ArticleVersionListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleVersionListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -48,6 +39,7 @@ class ArticleVersionListTypeEnum private constructor(
         @JvmField val LIST = ArticleVersionListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleVersionListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleVersionListTypeEnum(value)
     }
 }

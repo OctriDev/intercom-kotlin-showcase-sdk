@@ -12,61 +12,62 @@ import dev.octri.showcase.intercom.models.tags.TagBasic
 
 class TagsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to identify
-     * the contact. The response contains the tag that was added.
+     * Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use
+     * `contact_id` to identify the contact. The response contains the tag that was added.
      *
-     * You can tag a specific contact. This will return a tag object for the tag that was added to the contact.
+     * You can tag a specific contact. This will return a tag object for the tag that was added to
+     * the contact.
      */
     suspend fun attachToContact(
         contactId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToContact(
             clientConfig,
             contactId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the contact and the tag to
-     * detach. The response contains the tag that was removed.
+     * Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the contact
+     * and the tag to detach. The response contains the tag that was removed.
      *
-     * You can remove tag from a specific contact. This will return a tag object for the tag that was removed from the
-     * contact.
+     * You can remove tag from a specific contact. This will return a tag object for the tag that
+     * was removed from the contact.
      */
     suspend fun detachFromContact(
         contactId: String,
         tagId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromContact(
             clientConfig,
             contactId,
             tagId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Attaches a tag to a conversation and returns the tag that was added. Provide the tag identifier and the
-     * identifier of the admin performing the operation in the request body.
+     * Attaches a tag to a conversation and returns the tag that was added. Provide the tag
+     * identifier and the identifier of the admin performing the operation in the request body.
      *
-     * You can tag a specific conversation. This will return a tag object for the tag that was added to the
-     * conversation.
+     * You can tag a specific conversation. This will return a tag object for the tag that was added
+     * to the conversation.
      */
     suspend fun attachToConversation(
         conversationId: String,
         id: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToConversation(
             clientConfig,
@@ -74,23 +75,24 @@ class TagsNamespace(private val clientConfig: ClientConfig) {
             id,
             adminId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a tag from a specific conversation and returns the tag that was removed. Provide the conversation and tag
-     * identifiers, and include the admin identifier in the request body when sending one.
+     * Removes a tag from a specific conversation and returns the tag that was removed. Provide the
+     * conversation and tag identifiers, and include the admin identifier in the request body when
+     * sending one.
      *
-     * You can remove tag from a specific conversation. This will return a tag object for the tag that was removed from
-     * the conversation.
+     * You can remove tag from a specific conversation. This will return a tag object for the tag
+     * that was removed from the conversation.
      */
     suspend fun detachFromConversation(
         conversationId: String,
         tagId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromConversation(
             clientConfig,
@@ -98,75 +100,104 @@ class TagsNamespace(private val clientConfig: ClientConfig) {
             tagId,
             adminId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling contacts, companies,
-     * and conversations.
+     * Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling
+     * contacts, companies, and conversations.
      *
      * You can fetch a list of all tags for a given workspace.
      */
-    suspend fun list(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): TagList {
-        return dev.octri.showcase.intercom.methods.TagsMethods.listTags(clientConfig, intercomVersion, options)
+    suspend fun list(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): TagList {
+        return dev.octri.showcase.intercom.methods.TagsMethods.listTags(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Creates or updates a tag, or applies or removes tags from companies and users. Supply `name` to create or update
-     * a tag, and include the relevant company details to tag or untag companies. Each operation returns a tag object
-     * with the affected entities when applicable.
+     * Creates or updates a tag, or applies or removes tags from companies and users. Supply `name`
+     * to create or update a tag, and include the relevant company details to tag or untag
+     * companies. Each operation returns a tag object with the affected entities when applicable.
      *
-     * You can use this endpoint to perform the following operations: **1. Create a new tag:** You can create a new tag
-     * by passing in the tag name as specified in "Create or Update Tag Request Payload" described below. **2. Update an
-     * existing tag:** You can update an existing tag by passing the id of the tag as specified in "Create or Update Tag
-     * Request Payload" described below. **3. Tag Companies:** You can tag single company or a list of companies. You
-     * can tag a company by…
+     * You can use this endpoint to perform the following operations: **1. Create a new tag:** You
+     * can create a new tag by passing in the tag name as specified in "Create or Update Tag Request
+     * Payload" described below. **2. Update an existing tag:** You can update an existing tag by
+     * passing the id of the tag as specified in "Create or Update Tag Request Payload" described
+     * below. **3. Tag Companies:** You can tag single company or a list of companies. You can tag a
+     * company by…
      */
     suspend fun create(
         intercomVersion: IntercomVersion? = null,
         body: CreateTagBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TagCreateResponse {
-        return dev.octri.showcase.intercom.methods.TagsMethods.createTag(clientConfig, intercomVersion, body, options)
+        return dev.octri.showcase.intercom.methods.TagsMethods.createTag(
+            clientConfig,
+            intercomVersion,
+            body,
+            options,
+        )
     }
 
     /**
-     * Retrieves a tag from the workspace by its identifier. Use this operation to fetch the tag's details, including
-     * its name and identifier.
+     * Retrieves a tag from the workspace by its identifier. Use this operation to fetch the tag's
+     * details, including its name and identifier.
      *
-     * You can fetch the details of tags that are on the workspace by their id. This will return a tag object.
+     * You can fetch the details of tags that are on the workspace by their id. This will return a
+     * tag object.
      */
     suspend fun find(
         tagId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TagBasic {
-        return dev.octri.showcase.intercom.methods.TagsMethods.findTag(clientConfig, tagId, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.TagsMethods.findTag(
+            clientConfig,
+            tagId,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Deletes a tag from the workspace using its identifier. Use this operation to remove a tag that is no longer
-     * needed; tags with dependent objects cannot be deleted.
+     * Deletes a tag from the workspace using its identifier. Use this operation to remove a tag
+     * that is no longer needed; tags with dependent objects cannot be deleted.
      *
      * You can delete the details of tags that are on the workspace by passing in the id.
      */
-    suspend fun delete(tagId: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.intercom.methods.TagsMethods.deleteTag(clientConfig, tagId, intercomVersion, options)
+    suspend fun delete(
+        tagId: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.intercom.methods.TagsMethods.deleteTag(
+            clientConfig,
+            tagId,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and admin identifiers in the
-     * body, and use the ticket's internal API identifier in the path.
+     * Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and
+     * admin identifiers in the body, and use the ticket's internal API identifier in the path.
      *
-     * You can tag a specific ticket. This will return a tag object for the tag that was added to the ticket.
+     * You can tag a specific ticket. This will return a tag object for the tag that was added to
+     * the ticket.
      */
     suspend fun attachToTicket(
         ticketId: String,
         id: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToTicket(
             clientConfig,
@@ -174,23 +205,23 @@ class TagsNamespace(private val clientConfig: ClientConfig) {
             id,
             adminId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket and tag identifiers
-     * in the path, and identify the admin performing the removal in the body.
+     * Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket
+     * and tag identifiers in the path, and identify the admin performing the removal in the body.
      *
-     * You can remove tag from a specific ticket. This will return a tag object for the tag that was removed from the
-     * ticket.
+     * You can remove tag from a specific ticket. This will return a tag object for the tag that was
+     * removed from the ticket.
      */
     suspend fun detachFromTicket(
         ticketId: String,
         tagId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromTicket(
             clientConfig,
@@ -198,197 +229,212 @@ class TagsNamespace(private val clientConfig: ClientConfig) {
             tagId,
             adminId,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TagsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TagsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use `contact_id` to
-         * identify the contact. The response contains the tag that was added.
+         * Attaches a tag to a specific contact. Provide the tag's `id` in the request body and use
+         * `contact_id` to identify the contact. The response contains the tag that was added.
          *
-         * You can tag a specific contact. This will return a tag object for the tag that was added to the contact.
+         * You can tag a specific contact. This will return a tag object for the tag that was added
+         * to the contact.
          */
         suspend fun attachToContact(
             contactId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToContactWithRawResponse(
-                clientConfig,
-                contactId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TagsMethods
+                .attachTagToContactWithRawResponse(
+                    clientConfig,
+                    contactId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the contact and the tag to
-         * detach. The response contains the tag that was removed.
+         * Removes a tag from a specific contact. Use `contact_id` and `tag_id` to identify the
+         * contact and the tag to detach. The response contains the tag that was removed.
          *
-         * You can remove tag from a specific contact. This will return a tag object for the tag that was removed from
-         * the contact.
+         * You can remove tag from a specific contact. This will return a tag object for the tag
+         * that was removed from the contact.
          */
         suspend fun detachFromContact(
             contactId: String,
             tagId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromContactWithRawResponse(
-                clientConfig,
-                contactId,
-                tagId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TagsMethods
+                .detachTagFromContactWithRawResponse(
+                    clientConfig,
+                    contactId,
+                    tagId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Attaches a tag to a conversation and returns the tag that was added. Provide the tag identifier and the
-         * identifier of the admin performing the operation in the request body.
+         * Attaches a tag to a conversation and returns the tag that was added. Provide the tag
+         * identifier and the identifier of the admin performing the operation in the request body.
          *
-         * You can tag a specific conversation. This will return a tag object for the tag that was added to the
-         * conversation.
+         * You can tag a specific conversation. This will return a tag object for the tag that was
+         * added to the conversation.
          */
         suspend fun attachToConversation(
             conversationId: String,
             id: String,
             adminId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                id,
-                adminId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TagsMethods
+                .attachTagToConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    id,
+                    adminId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Removes a tag from a specific conversation and returns the tag that was removed. Provide the conversation and
-         * tag identifiers, and include the admin identifier in the request body when sending one.
+         * Removes a tag from a specific conversation and returns the tag that was removed. Provide
+         * the conversation and tag identifiers, and include the admin identifier in the request
+         * body when sending one.
          *
-         * You can remove tag from a specific conversation. This will return a tag object for the tag that was removed
-         * from the conversation.
+         * You can remove tag from a specific conversation. This will return a tag object for the
+         * tag that was removed from the conversation.
          */
         suspend fun detachFromConversation(
             conversationId: String,
             tagId: String,
             adminId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                tagId,
-                adminId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TagsMethods
+                .detachTagFromConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    tagId,
+                    adminId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists tags in the workspace. Use this endpoint to retrieve the tags available for labeling contacts,
-         * companies, and conversations.
+         * Lists tags in the workspace. Use this endpoint to retrieve the tags available for
+         * labeling contacts, companies, and conversations.
          *
          * You can fetch a list of all tags for a given workspace.
          */
         suspend fun list(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TagList> {
             return dev.octri.showcase.intercom.methods.TagsMethods.listTagsWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates or updates a tag, or applies or removes tags from companies and users. Supply `name` to create or
-         * update a tag, and include the relevant company details to tag or untag companies. Each operation returns a
-         * tag object with the affected entities when applicable.
+         * Creates or updates a tag, or applies or removes tags from companies and users. Supply
+         * `name` to create or update a tag, and include the relevant company details to tag or
+         * untag companies. Each operation returns a tag object with the affected entities when
+         * applicable.
          *
-         * You can use this endpoint to perform the following operations: **1. Create a new tag:** You can create a new
-         * tag by passing in the tag name as specified in "Create or Update Tag Request Payload" described below. **2.
-         * Update an existing tag:** You can update an existing tag by passing the id of the tag as specified in "Create
-         * or Update Tag Request Payload" described below. **3. Tag Companies:** You can tag single company or a list of
+         * You can use this endpoint to perform the following operations: **1. Create a new tag:**
+         * You can create a new tag by passing in the tag name as specified in "Create or Update Tag
+         * Request Payload" described below. **2. Update an existing tag:** You can update an
+         * existing tag by passing the id of the tag as specified in "Create or Update Tag Request
+         * Payload" described below. **3. Tag Companies:** You can tag single company or a list of
          * companies. You can tag a company by…
          */
         suspend fun create(
             intercomVersion: IntercomVersion? = null,
             body: CreateTagBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TagCreateResponse> {
             return dev.octri.showcase.intercom.methods.TagsMethods.createTagWithRawResponse(
                 clientConfig,
                 intercomVersion,
                 body,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a tag from the workspace by its identifier. Use this operation to fetch the tag's details,
-         * including its name and identifier.
+         * Retrieves a tag from the workspace by its identifier. Use this operation to fetch the
+         * tag's details, including its name and identifier.
          *
-         * You can fetch the details of tags that are on the workspace by their id. This will return a tag object.
+         * You can fetch the details of tags that are on the workspace by their id. This will return
+         * a tag object.
          */
         suspend fun find(
             tagId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TagBasic> {
             return dev.octri.showcase.intercom.methods.TagsMethods.findTagWithRawResponse(
                 clientConfig,
                 tagId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a tag from the workspace using its identifier. Use this operation to remove a tag that is no longer
-         * needed; tags with dependent objects cannot be deleted.
+         * Deletes a tag from the workspace using its identifier. Use this operation to remove a tag
+         * that is no longer needed; tags with dependent objects cannot be deleted.
          *
          * You can delete the details of tags that are on the workspace by passing in the id.
          */
         suspend fun delete(
             tagId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.intercom.methods.TagsMethods.deleteTagWithRawResponse(
                 clientConfig,
                 tagId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and admin identifiers in
-         * the body, and use the ticket's internal API identifier in the path.
+         * Adds a tag to a specific ticket and returns the tag that was applied. Supply the tag and
+         * admin identifiers in the body, and use the ticket's internal API identifier in the path.
          *
-         * You can tag a specific ticket. This will return a tag object for the tag that was added to the ticket.
+         * You can tag a specific ticket. This will return a tag object for the tag that was added
+         * to the ticket.
          */
         suspend fun attachToTicket(
             ticketId: String,
             id: String,
             adminId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
             return dev.octri.showcase.intercom.methods.TagsMethods.attachTagToTicketWithRawResponse(
                 clientConfig,
@@ -396,33 +442,34 @@ class TagsNamespace(private val clientConfig: ClientConfig) {
                 id,
                 adminId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Removes a tag from a specific ticket and returns the tag that was removed. Provide the ticket and tag
-         * identifiers in the path, and identify the admin performing the removal in the body.
+         * Removes a tag from a specific ticket and returns the tag that was removed. Provide the
+         * ticket and tag identifiers in the path, and identify the admin performing the removal in
+         * the body.
          *
-         * You can remove tag from a specific ticket. This will return a tag object for the tag that was removed from
-         * the ticket.
+         * You can remove tag from a specific ticket. This will return a tag object for the tag that
+         * was removed from the ticket.
          */
         suspend fun detachFromTicket(
             ticketId: String,
             tagId: String,
             adminId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.TagsMethods.detachTagFromTicketWithRawResponse(
-                clientConfig,
-                ticketId,
-                tagId,
-                adminId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TagsMethods
+                .detachTagFromTicketWithRawResponse(
+                    clientConfig,
+                    ticketId,
+                    tagId,
+                    adminId,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

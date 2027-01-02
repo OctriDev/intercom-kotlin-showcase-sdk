@@ -12,39 +12,27 @@ import dev.octri.showcase.intercom.models.segments.Segment
 import dev.octri.showcase.intercom.models.tags.TagBasic
 
 data class CompanyPlan(
-    /**
-     * Value is always "plan"
-     */
+    /** Value is always "plan" */
     val type: String? = null,
-    /**
-     * The id of the plan
-     */
+    /** The id of the plan */
     val id: String? = null,
-    /**
-     * The name of the plan
-     */
-    val name: String? = null
+    /** The name of the plan */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * The list of tags associated with the company
- */
+/** The list of tags associated with the company */
 data class CompanyTags(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: CompanyTagsTypeEnum? = null,
-    val tags: List<TagBasic>? = null
+    val tags: List<TagBasic>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class CompanyTagsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class CompanyTagsTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CompanyTagsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,29 +40,25 @@ class CompanyTagsTypeEnum private constructor(
         @JvmField val TAG_LIST = CompanyTagsTypeEnum("tag.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CompanyTagsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CompanyTagsTypeEnum(value)
     }
 }
 
-/**
- * The list of segments associated with the company
- */
+/** The list of segments associated with the company */
 data class CompanySegments(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: CompanySegmentsTypeEnum? = null,
-    val segments: List<Segment>? = null
+    val segments: List<Segment>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class CompanySegmentsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CompanySegmentsTypeEnum && value == other.value
+/** The type of the object */
+class CompanySegmentsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CompanySegmentsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,29 +66,25 @@ class CompanySegmentsTypeEnum private constructor(
         @JvmField val SEGMENT_LIST = CompanySegmentsTypeEnum("segment.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CompanySegmentsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CompanySegmentsTypeEnum(value)
     }
 }
 
-/**
- * The list of notes associated with the company
- */
+/** The list of notes associated with the company */
 data class CompanyNotes(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: CompanyNotesTypeEnum? = null,
-    val notes: List<CompanyNote>? = null
+    val notes: List<CompanyNote>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class CompanyNotesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CompanyNotesTypeEnum && value == other.value
+/** The type of the object */
+class CompanyNotesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CompanyNotesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -112,102 +92,63 @@ class CompanyNotesTypeEnum private constructor(
         @JvmField val NOTE_LIST = CompanyNotesTypeEnum("note.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CompanyNotesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CompanyNotesTypeEnum(value)
     }
 }
 
 /**
- * Companies allow you to represent organizations using your product. Each company will have its own description and be
- * associated with contacts. You can fetch, create, update and list companies.
+ * Companies allow you to represent organizations using your product. Each company will have its own
+ * description and be associated with contacts. You can fetch, create, update and list companies.
  */
 data class Company(
-    /**
-     * Value is `company`
-     */
+    /** Value is `company` */
     val type: CompanyTypeEnum? = null,
-    /**
-     * The Intercom defined id representing the company.
-     */
+    /** The Intercom defined id representing the company. */
     val id: String? = null,
-    /**
-     * The name of the company.
-     */
+    /** The name of the company. */
     val name: String? = null,
-    /**
-     * The Intercom defined code of the workspace the company is associated to.
-     */
+    /** The Intercom defined code of the workspace the company is associated to. */
     @JsonProperty("app_id") val appId: String? = null,
     val plan: CompanyPlan? = null,
-    /**
-     * The company id you have defined for the company.
-     */
+    /** The company id you have defined for the company. */
     @JsonProperty("company_id") val companyId: String? = null,
-    /**
-     * The time the company was created by you.
-     */
+    /** The time the company was created by you. */
     @JsonProperty("remote_created_at") val remoteCreatedAt: Long? = null,
-    /**
-     * The time the company was added in Intercom.
-     */
+    /** The time the company was added in Intercom. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The last time the company was updated.
-     */
+    /** The last time the company was updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The time the company last recorded making a request.
-     */
+    /** The time the company last recorded making a request. */
     @JsonProperty("last_request_at") val lastRequestAt: Long? = null,
-    /**
-     * The number of employees in the company.
-     */
+    /** The number of employees in the company. */
     val size: Long? = null,
-    /**
-     * The URL for the company website.
-     */
+    /** The URL for the company website. */
     val website: String? = null,
-    /**
-     * The industry that the company operates in.
-     */
+    /** The industry that the company operates in. */
     val industry: String? = null,
-    /**
-     * How much revenue the company generates for your business.
-     */
+    /** How much revenue the company generates for your business. */
     @JsonProperty("monthly_spend") val monthlySpend: Long? = null,
-    /**
-     * How many sessions the company has recorded.
-     */
+    /** How many sessions the company has recorded. */
     @JsonProperty("session_count") val sessionCount: Long? = null,
-    /**
-     * The number of users in the company.
-     */
+    /** The number of users in the company. */
     @JsonProperty("user_count") val userCount: Long? = null,
-    /**
-     * The custom attributes you have set on the company.
-     */
+    /** The custom attributes you have set on the company. */
     @JsonProperty("custom_attributes") val customAttributes: Map<String, String>? = null,
-    /**
-     * The list of tags associated with the company
-     */
+    /** The list of tags associated with the company */
     val tags: CompanyTags? = null,
-    /**
-     * The list of segments associated with the company
-     */
+    /** The list of segments associated with the company */
     val segments: CompanySegments? = null,
-    /**
-     * The list of notes associated with the company
-     */
-    val notes: CompanyNotes? = null
+    /** The list of notes associated with the company */
+    val notes: CompanyNotes? = null,
 ) : SdkResource()
 
-/**
- * Value is `company`
- */
-class CompanyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Value is `company` */
+class CompanyTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CompanyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -215,6 +156,7 @@ class CompanyTypeEnum private constructor(
         @JvmField val COMPANY = CompanyTypeEnum("company")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CompanyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CompanyTypeEnum(value)
     }
 }

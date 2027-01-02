@@ -9,57 +9,46 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * Dynamic content is a reusable piece of content that you can insert into Help Center articles. It holds one variation
- * per locale, and optionally per brand.
+ * Dynamic content is a reusable piece of content that you can insert into Help Center articles. It
+ * holds one variation per locale, and optionally per brand.
  */
 data class DynamicContent(
-    /**
-     * String representing the object's type. Always has the value `dynamic_content`.
-     */
+    /** String representing the object's type. Always has the value `dynamic_content`. */
     val type: String? = null,
-    /**
-     * The unique identifier for the dynamic content.
-     */
+    /** The unique identifier for the dynamic content. */
     val id: String? = null,
-    /**
-     * The name of the dynamic content.
-     */
+    /** The name of the dynamic content. */
     val name: String? = null,
     /**
-     * The identifier that articles use to reference the dynamic content. Derived from the name when the dynamic content
-     * is created, and never changes.
+     * The identifier that articles use to reference the dynamic content. Derived from the name when
+     * the dynamic content is created, and never changes.
      */
     val key: String? = null,
     /**
-     * Whether the dynamic content is a short inline value (`inline`) or one or more blocks of content (`block`).
+     * Whether the dynamic content is a short inline value (`inline`) or one or more blocks of
+     * content (`block`).
      */
     @JsonProperty("content_type") val contentType: DynamicContentContentTypeEnum? = null,
-    /**
-     * The locale whose variation is used when there's no variation for the requested locale.
-     */
+    /** The locale whose variation is used when there's no variation for the requested locale. */
     @JsonProperty("default_locale") val defaultLocale: String? = null,
-    /**
-     * The variations of the dynamic content.
-     */
+    /** The variations of the dynamic content. */
     val variations: List<DynamicContentVariation>? = null,
-    /**
-     * The time the dynamic content was created as a Unix timestamp.
-     */
+    /** The time the dynamic content was created as a Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the dynamic content was last updated as a Unix timestamp.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** The time the dynamic content was last updated as a Unix timestamp. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
 /**
- * Whether the dynamic content is a short inline value (`inline`) or one or more blocks of content (`block`).
+ * Whether the dynamic content is a short inline value (`inline`) or one or more blocks of content
+ * (`block`).
  */
-class DynamicContentContentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DynamicContentContentTypeEnum && value == other.value
+class DynamicContentContentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DynamicContentContentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,49 +57,36 @@ class DynamicContentContentTypeEnum private constructor(
         @JvmField val BLOCK = DynamicContentContentTypeEnum("block")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DynamicContentContentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DynamicContentContentTypeEnum(value)
     }
 }
 
-/**
- * The value of a dynamic content for one locale, and optionally one brand.
- */
+/** The value of a dynamic content for one locale, and optionally one brand. */
 data class DynamicContentVariation(
-    /**
-     * String representing the object's type. Always has the value `dynamic_content_variation`.
-     */
+    /** String representing the object's type. Always has the value `dynamic_content_variation`. */
     val type: String? = null,
-    /**
-     * The unique identifier for the variation.
-     */
+    /** The unique identifier for the variation. */
     val id: String? = null,
-    /**
-     * The locale of the variation.
-     */
+    /** The locale of the variation. */
     val locale: String? = null,
     /**
-     * The unique identifier for the brand the variation applies to. `null` for a variation that applies to all brands.
+     * The unique identifier for the brand the variation applies to. `null` for a variation that
+     * applies to all brands.
      */
     @JsonProperty("brand_id") val brandId: String? = null,
-    /**
-     * The value of an inline variation. `null` for block dynamic content.
-     */
+    /** The value of an inline variation. `null` for block dynamic content. */
     @JsonProperty("text_content") val textContent: String? = null,
-    /**
-     * The content blocks of a block variation. `null` for inline dynamic content.
-     */
+    /** The content blocks of a block variation. `null` for inline dynamic content. */
     @JsonProperty("json_blocks") val jsonBlocks: List<Map<String, Any>>? = null,
     /**
-     * Whether the variation is intentionally empty. An intentionally empty variation shows nothing instead of falling
-     * back to the default content, and has an empty `text_content` or `json_blocks`.
+     * Whether the variation is intentionally empty. An intentionally empty variation shows nothing
+     * instead of falling back to the default content, and has an empty `text_content` or
+     * `json_blocks`.
      */
     @JsonProperty("intentionally_empty") val intentionallyEmpty: Boolean? = null,
-    /**
-     * The time the variation was created as a Unix timestamp.
-     */
+    /** The time the variation was created as a Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the variation was last updated as a Unix timestamp.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** The time the variation was last updated as a Unix timestamp. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()

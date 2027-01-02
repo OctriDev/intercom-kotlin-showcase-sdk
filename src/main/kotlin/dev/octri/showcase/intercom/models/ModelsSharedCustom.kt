@@ -20,24 +20,19 @@ import dev.octri.showcase.intercom.models.customobjectinstances.CustomObjectInst
 import java.time.OffsetDateTime
 
 data class AiTopicSubtopicListItem(
-    /**
-     * The name of the topic.
-     */
+    /** The name of the topic. */
     @JsonProperty("topic_name") val topicName: String? = null,
-    /**
-     * The name of the subtopic, where the topic has one.
-     */
+    /** The name of the subtopic, where the topic has one. */
     @JsonProperty("subtopic_name") val subtopicName: String? = null,
-    /**
-     * The unique identifier for the subtopic.
-     */
-    val id: Long? = null
+    /** The unique identifier for the subtopic. */
+    val id: Long? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class AiTopicSubtopicList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<AiTopicSubtopicListItem>
-) : CustomAttributesValue
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class AiTopicSubtopicList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<AiTopicSubtopicListItem>) : CustomAttributesValue
 
 typealias CustomAttributes = Map<String, CustomAttributesValue>
 
@@ -53,55 +48,74 @@ sealed interface CustomAttributesRequestValue {
         ): CustomAttributesRequestValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CustomAttributesRequestValueOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CustomAttributesRequestValue>> = listOf(
-                CustomObjectInstanceList::class.java,
-                Datetime::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CustomAttributesRequestValueOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CustomAttributesRequestValue>> =
+                listOf(
+                    CustomObjectInstanceList::class.java,
+                    Datetime::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CustomAttributesRequestValue::class.java,
-                    "no CustomAttributesRequestValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CustomAttributesRequestValue::class.java,
+                        "no CustomAttributesRequestValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CustomAttributesRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : CustomAttributesRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CustomAttributesRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : CustomAttributesRequestValue
 
     companion object {
         fun of(value: String): CustomAttributesRequestValue = StringValue(value)
+
         fun of(value: Long): CustomAttributesRequestValue = LongValue(value)
+
         fun of(value: Double): CustomAttributesRequestValue = DoubleValue(value)
+
         fun of(value: Boolean): CustomAttributesRequestValue = BooleanValue(value)
     }
 }
 
-internal val CustomAttributesRequestValueOwnedTypes: List<Pair<List<String>, Class<out CustomAttributesRequestValue>>> =
-    listOf(
-    listOf("type", "instances") to CustomObjectInstanceList::class.java,
-)
+internal val CustomAttributesRequestValueOwnedTypes:
+    List<Pair<List<String>, Class<out CustomAttributesRequestValue>>> =
+    listOf(listOf("type", "instances") to CustomObjectInstanceList::class.java)
 
 @JsonDeserialize(using = CustomAttributesValue.Deserializer::class)
 sealed interface CustomAttributesValue {
@@ -113,80 +127,102 @@ sealed interface CustomAttributesValue {
         ): CustomAttributesValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CustomAttributesValueOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CustomAttributesValue>> = listOf(
-                CustomObjectInstanceList::class.java,
-                AiTopicSubtopicList::class.java,
-                CxScoreReasonList::class.java,
-                Datetime::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CustomAttributesValueOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out CustomAttributesValue>> =
+                listOf(
+                    CustomObjectInstanceList::class.java,
+                    AiTopicSubtopicList::class.java,
+                    CxScoreReasonList::class.java,
+                    Datetime::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isNumber -> DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CustomAttributesValue::class.java, "no CustomAttributesValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isNumber ->
+                    DoubleValue(mapper.convertValue(node, object : TypeReference<Double>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CustomAttributesValue::class.java,
+                        "no CustomAttributesValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : CustomAttributesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : CustomAttributesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DoubleValue(@get:JsonValue val value: Double) : CustomAttributesValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : CustomAttributesValue
 
     companion object {
         fun of(value: String): CustomAttributesValue = StringValue(value)
+
         fun of(value: Long): CustomAttributesValue = LongValue(value)
+
         fun of(value: Double): CustomAttributesValue = DoubleValue(value)
+
         fun of(value: Boolean): CustomAttributesValue = BooleanValue(value)
     }
 }
 
-internal val CustomAttributesValueOwnedTypes: List<Pair<List<String>, Class<out CustomAttributesValue>>> = listOf(
-    listOf("type", "instances") to CustomObjectInstanceList::class.java,
-)
+internal val CustomAttributesValueOwnedTypes:
+    List<Pair<List<String>, Class<out CustomAttributesValue>>> =
+    listOf(listOf("type", "instances") to CustomObjectInstanceList::class.java)
 
 /**
- * The list of associated custom object instances for a given reference attribute on the parent object.
+ * The list of associated custom object instances for a given reference attribute on the parent
+ * object.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomObjectInstanceList(
     val type: String? = null,
     /**
-     * The list of associated custom object instances for a given reference attribute on the parent object.
+     * The list of associated custom object instances for a given reference attribute on the parent
+     * object.
      */
-    val instances: List<CustomObjectInstance?>? = null
+    val instances: List<CustomObjectInstance?>? = null,
 ) : SdkResource(), CustomAttributesValue, CustomAttributesRequestValue
 
 data class CxScoreReasonListItem(
-    /**
-     * The name of the reason.
-     */
+    /** The name of the reason. */
     val name: String? = null,
-    /**
-     * The value recorded for the reason.
-     */
-    val value: String? = null
+    /** The value recorded for the reason. */
+    val value: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CxScoreReasonList @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-    @get:JsonValue val value: List<CxScoreReasonListItem>
-) : CustomAttributesValue
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CxScoreReasonList
+@JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+constructor(@get:JsonValue val value: List<CxScoreReasonListItem>) : CustomAttributesValue
 
 @JsonDeserialize(using = Datetime.Deserializer::class)
 sealed interface Datetime : CustomAttributesRequestValue, CustomAttributesValue {
@@ -199,20 +235,27 @@ sealed interface Datetime : CustomAttributesRequestValue, CustomAttributesValue 
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> DateTimeValue(mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    DateTimeValue(
+                        mapper.convertValue(node, object : TypeReference<OffsetDateTime>() {})
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class DateTimeValue(@get:JsonValue val value: OffsetDateTime) : Datetime
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : Datetime
 
     companion object {
         fun of(value: OffsetDateTime): Datetime = DateTimeValue(value)
+
         fun of(value: Long): Datetime = LongValue(value)
     }
 }

@@ -9,42 +9,28 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.teams.Team
 
-/**
- * Admin priority levels for the team
- */
+/** Admin priority levels for the team */
 data class AdminPriorityLevel(
-    /**
-     * The primary admin ids for the team
-     */
+    /** The primary admin ids for the team */
     @JsonProperty("primary_admin_ids") val primaryAdminIds: List<Long>? = null,
-    /**
-     * The secondary admin ids for the team
-     */
-    @JsonProperty("secondary_admin_ids") val secondaryAdminIds: List<Long>? = null
+    /** The secondary admin ids for the team */
+    @JsonProperty("secondary_admin_ids") val secondaryAdminIds: List<Long>? = null,
 ) : SdkResource()
 
-/**
- * This will return a list of team objects for the App.
- */
+/** This will return a list of team objects for the App. */
 data class TeamList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: TeamListTypeEnum? = null,
-    /**
-     * A list of team objects
-     */
-    val teams: List<Team>? = null
+    /** A list of team objects */
+    val teams: List<Team>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class TeamListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class TeamListTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TeamListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,38 +38,29 @@ class TeamListTypeEnum private constructor(
         @JvmField val TEAM_LIST = TeamListTypeEnum("team.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeamListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeamListTypeEnum(value)
     }
 }
 
-/**
- * Per-admin activity metrics within a team.
- */
+/** Per-admin activity metrics within a team. */
 data class TeamMetric(
     val type: String? = null,
-    /**
-     * The unique identifier for the admin.
-     */
+    /** The unique identifier for the admin. */
     @JsonProperty("admin_id") val adminId: String? = null,
-    /**
-     * The number of open conversations assigned to the admin.
-     */
+    /** The number of open conversations assigned to the admin. */
     val open: Long? = null,
     /**
-     * The number of idle conversations assigned to the admin. A conversation is idle when it has been open and waiting
-     * for an admin reply longer than the idle_threshold.
+     * The number of idle conversations assigned to the admin. A conversation is idle when it has
+     * been open and waiting for an admin reply longer than the idle_threshold.
      */
     val idle: Long? = null,
-    /**
-     * The number of snoozed conversations assigned to the admin.
-     */
-    val snoozed: Long? = null
+    /** The number of snoozed conversations assigned to the admin. */
+    val snoozed: Long? = null,
 ) : SdkResource()
 
-/**
- * A list of team metrics.
- */
+/** A list of team metrics. */
 data class TeamMetricList(
     val type: String? = null,
-    val data: List<TeamMetric>? = null
+    val data: List<TeamMetric>? = null,
 ) : SdkResource()

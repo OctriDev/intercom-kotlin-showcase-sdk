@@ -16,29 +16,32 @@ import dev.octri.showcase.intercom.models.notes.Note
 object Notes {
 
     /**
-     * Lists the notes associated with a specific company. Use the company identifier to retrieve its notes; the
-     * response includes cursor-based pagination metadata.
+     * Lists the notes associated with a specific company. Use the company identifier to retrieve
+     * its notes; the response includes cursor-based pagination metadata.
      *
      * You can fetch a list of notes that are associated to a company.
      *
-     * @param companyId The unique identifier for the company which is given by
-     *   Intercom
+     * @param companyId The unique identifier for the company which is given by Intercom
      */
     suspend fun listCompanyNotes(
         clientConfig: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NoteList {
-        return listCompanyNotesWithRawResponse(clientConfig, companyId, intercomVersion, options).data
+        return listCompanyNotesWithRawResponse(clientConfig, companyId, intercomVersion, options)
+            .data
     }
 
-    /** [listCompanyNotes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listCompanyNotes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listCompanyNotesWithRawResponse(
         clientConfig: ClientConfig,
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NoteList> {
         return SdkClient.request<NoteList>(
             SdkClient.RequestSpec(
@@ -46,25 +49,27 @@ object Notes {
                 "/companies/${SdkClient.encodePathSegment(companyId, name = "company_id")}/notes",
                 config = clientConfig,
                 operationId = "listCompanyNotes",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a note attached to a company. Supply the note text in `body`; optionally set `admin_id` to choose the
-     * note's author, otherwise the admin associated with the access token is used. The response includes the created
-     * note and its author and company references.
+     * Creates a note attached to a company. Supply the note text in `body`; optionally set
+     * `admin_id` to choose the note's author, otherwise the admin associated with the access token
+     * is used. The response includes the created note and its author and company references.
      *
      * You can add a note to a single company.
      *
-     * @param companyId The unique identifier for the company which is given by
-     *   Intercom
+     * @param companyId The unique identifier for the company which is given by Intercom
      * @param body The text of the note.
-     * @param adminId The unique identifier of the admin creating the note. If not
-     *   provided, defaults to the admin associated with the access token.
+     * @param adminId The unique identifier of the admin creating the note. If not provided,
+     *   defaults to the admin associated with the access token.
      */
     suspend fun createCompanyNote(
         clientConfig: ClientConfig,
@@ -72,37 +77,52 @@ object Notes {
         body: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Note {
-        return createCompanyNoteWithRawResponse(clientConfig, companyId, body, intercomVersion, adminId, options).data
+        return createCompanyNoteWithRawResponse(
+                clientConfig,
+                companyId,
+                body,
+                intercomVersion,
+                adminId,
+                options,
+            )
+            .data
     }
 
-    /** [createCompanyNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createCompanyNote], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createCompanyNoteWithRawResponse(
         clientConfig: ClientConfig,
         companyId: String,
         body: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Note> {
         return SdkClient.request<Note>(
             SdkClient.RequestSpec(
                 "POST",
                 "/companies/${SdkClient.encodePathSegment(companyId, name = "company_id")}/notes",
                 config = clientConfig,
-                body = SdkClient.bodyMap("body" to body, "admin_id" to SdkClient.omitIfNull(adminId)),
+                body =
+                    SdkClient.bodyMap("body" to body, "admin_id" to SdkClient.omitIfNull(adminId)),
                 operationId = "createCompanyNote",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists notes associated with a contact. Use the `contact_id` path parameter to identify the contact; the response
-     * includes cursor-based pagination metadata and the total note count.
+     * Lists notes associated with a contact. Use the `contact_id` path parameter to identify the
+     * contact; the response includes cursor-based pagination metadata and the total note count.
      *
      * You can fetch a list of notes that are associated to a contact.
      *
@@ -112,17 +132,20 @@ object Notes {
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NoteList {
         return listNotesWithRawResponse(clientConfig, contactId, intercomVersion, options).data
     }
 
-    /** [listNotes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNotes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listNotesWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NoteList> {
         return SdkClient.request<NoteList>(
             SdkClient.RequestSpec(
@@ -130,16 +153,20 @@ object Notes {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/notes",
                 config = clientConfig,
                 operationId = "listNotes",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a note for a contact. Supply the required `body` text and optionally specify the `admin_id` of the admin
-     * associated with the note. The response includes the created note and its contact and author details.
+     * Creates a note for a contact. Supply the required `body` text and optionally specify the
+     * `admin_id` of the admin associated with the note. The response includes the created note and
+     * its contact and author details.
      *
      * You can add a note to a single contact.
      *
@@ -153,38 +180,53 @@ object Notes {
         body: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Note {
-        return createNoteWithRawResponse(clientConfig, contactId, body, intercomVersion, adminId, options).data
+        return createNoteWithRawResponse(
+                clientConfig,
+                contactId,
+                body,
+                intercomVersion,
+                adminId,
+                options,
+            )
+            .data
     }
 
-    /** [createNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createNote], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createNoteWithRawResponse(
         clientConfig: ClientConfig,
         contactId: Long,
         body: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Note> {
         return SdkClient.request<Note>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/notes",
                 config = clientConfig,
-                body = SdkClient.bodyMap("body" to body, "admin_id" to SdkClient.omitIfNull(adminId)),
+                body =
+                    SdkClient.bodyMap("body" to body, "admin_id" to SdkClient.omitIfNull(adminId)),
                 operationId = "createNote",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single note by its unique identifier. Use this operation to inspect the note body, its
-     * author, and whether it is attached to a contact or company. A note is attached to either a contact or a company,
-     * never both.
+     * Retrieves the details of a single note by its unique identifier. Use this operation to
+     * inspect the note body, its author, and whether it is attached to a contact or company. A note
+     * is attached to either a contact or a company, never both.
      *
      * You can fetch the details of a single note.
      *
@@ -194,17 +236,20 @@ object Notes {
         clientConfig: ClientConfig,
         noteId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Note {
         return retrieveNoteWithRawResponse(clientConfig, noteId, intercomVersion, options).data
     }
 
-    /** [retrieveNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveNote], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveNoteWithRawResponse(
         clientConfig: ClientConfig,
         noteId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Note> {
         return SdkClient.request<Note>(
             SdkClient.RequestSpec(
@@ -212,18 +257,22 @@ object Notes {
                 "/notes/${SdkClient.encodePathSegment(noteId, name = "note_id")}",
                 config = clientConfig,
                 operationId = "retrieveNote",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a single note attached to a contact or company. Use this operation to remove a note that is no longer
-     * needed. Notes of other kinds cannot be deleted through the API.
+     * Deletes a single note attached to a contact or company. Use this operation to remove a note
+     * that is no longer needed. Notes of other kinds cannot be deleted through the API.
      *
-     * You can delete a single contact or company note. Notes of other kinds cannot be deleted through the API.
+     * You can delete a single contact or company note. Notes of other kinds cannot be deleted
+     * through the API.
      *
      * @param noteId The unique identifier of a given note
      */
@@ -231,17 +280,20 @@ object Notes {
         clientConfig: ClientConfig,
         noteId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedNoteObject {
         return deleteNoteWithRawResponse(clientConfig, noteId, intercomVersion, options).data
     }
 
-    /** [deleteNote], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteNote], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteNoteWithRawResponse(
         clientConfig: ClientConfig,
         noteId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedNoteObject> {
         return SdkClient.request<DeletedNoteObject>(
             SdkClient.RequestSpec(
@@ -249,15 +301,18 @@ object Notes {
                 "/notes/${SdkClient.encodePathSegment(noteId, name = "note_id")}",
                 config = clientConfig,
                 operationId = "deleteNote",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

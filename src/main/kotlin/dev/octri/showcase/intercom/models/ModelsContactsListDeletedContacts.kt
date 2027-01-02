@@ -8,53 +8,39 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * A contact that is no longer active, returned by the list deleted contacts endpoint.
- */
+/** A contact that is no longer active, returned by the list deleted contacts endpoint. */
 data class DeletedContact(
-    /**
-     * always contact
-     */
+    /** always contact */
     val type: DeletedContactTypeEnum? = null,
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
     /**
-     * The unique identifier for the contact which is provided by the Client. `null` for permanently deleted contacts.
+     * The unique identifier for the contact which is provided by the Client. `null` for permanently
+     * deleted contacts.
      */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * The contact's email address. `null` for permanently deleted contacts.
-     */
+    /** The contact's email address. `null` for permanently deleted contacts. */
     val email: String? = null,
-    /**
-     * The role of the contact.
-     */
+    /** The role of the contact. */
     val role: DeletedContactRoleEnum? = null,
-    /**
-     * Why the contact is no longer active.
-     */
+    /** Why the contact is no longer active. */
     val status: DeletedContactStatusEnum? = null,
-    /**
-     * The id of the contact this one was merged into. Present only when `status` is `merged`.
-     */
+    /** The id of the contact this one was merged into. Present only when `status` is `merged`. */
     @JsonProperty("merged_into_id") val mergedIntoId: String? = null,
     /**
-     * The time the contact record was last updated as a UNIX timestamp. This is a last-modified time, not a deletion
-     * time.
+     * The time the contact record was last updated as a UNIX timestamp. This is a last-modified
+     * time, not a deletion time.
      */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * always contact
- */
-class DeletedContactTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedContactTypeEnum && value == other.value
+/** always contact */
+class DeletedContactTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedContactTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,18 +48,18 @@ class DeletedContactTypeEnum private constructor(
         @JvmField val CONTACT = DeletedContactTypeEnum("contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedContactTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedContactTypeEnum(value)
     }
 }
 
-/**
- * The role of the contact.
- */
-class DeletedContactRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedContactRoleEnum && value == other.value
+/** The role of the contact. */
+class DeletedContactRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedContactRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,18 +68,18 @@ class DeletedContactRoleEnum private constructor(
         @JvmField val LEAD = DeletedContactRoleEnum("lead")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedContactRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedContactRoleEnum(value)
     }
 }
 
-/**
- * Why the contact is no longer active.
- */
-class DeletedContactStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedContactStatusEnum && value == other.value
+/** Why the contact is no longer active. */
+class DeletedContactStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedContactStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -105,25 +91,25 @@ class DeletedContactStatusEnum private constructor(
         @JvmField val PERMANENTLY_DELETED = DeletedContactStatusEnum("permanently_deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedContactStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedContactStatusEnum(value)
     }
 }
 
-/**
- * Offset-based pagination metadata.
- */
+/** Offset-based pagination metadata. */
 data class DeletedContactListPages(
     val type: DeletedContactListPagesTypeEnum? = null,
     val page: Long? = null,
     @JsonProperty("per_page") val perPage: Long? = null,
-    @JsonProperty("total_pages") val totalPages: Long? = null
+    @JsonProperty("total_pages") val totalPages: Long? = null,
 ) : SdkResource()
 
-class DeletedContactListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedContactListPagesTypeEnum && value == other.value
+class DeletedContactListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedContactListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -131,40 +117,30 @@ class DeletedContactListPagesTypeEnum private constructor(
         @JvmField val PAGES = DeletedContactListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedContactListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedContactListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of deleted contacts.
- */
+/** A paginated list of deleted contacts. */
 data class DeletedContactList(
-    /**
-     * Always list
-     */
+    /** Always list */
     val type: DeletedContactListTypeEnum? = null,
-    /**
-     * The list of deleted contact objects.
-     */
+    /** The list of deleted contact objects. */
     val data: List<DeletedContact>? = null,
-    /**
-     * A count of the total number of deleted contacts.
-     */
+    /** A count of the total number of deleted contacts. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * Offset-based pagination metadata.
-     */
-    val pages: DeletedContactListPages? = null
+    /** Offset-based pagination metadata. */
+    val pages: DeletedContactListPages? = null,
 ) : SdkResource()
 
-/**
- * Always list
- */
-class DeletedContactListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedContactListTypeEnum && value == other.value
+/** Always list */
+class DeletedContactListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedContactListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -172,6 +148,7 @@ class DeletedContactListTypeEnum private constructor(
         @JvmField val LIST = DeletedContactListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedContactListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedContactListTypeEnum(value)
     }
 }

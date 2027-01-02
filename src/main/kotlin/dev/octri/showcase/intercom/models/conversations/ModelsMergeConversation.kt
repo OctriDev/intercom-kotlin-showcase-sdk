@@ -6,12 +6,8 @@ package dev.octri.showcase.intercom.models.conversations
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Payload to merge a secondary conversation into a primary conversation.
- */
+/** Payload to merge a secondary conversation into a primary conversation. */
 data class MergeConversationsRequest(
-    /**
-     * The ID of the primary (target) conversation to merge into.
-     */
+    /** The ID of the primary (target) conversation to merge into. */
     @JsonProperty("merge_into_conversation_id") val mergeIntoConversationId: Long
 ) : SdkResource()

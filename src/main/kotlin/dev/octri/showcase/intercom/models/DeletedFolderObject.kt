@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Response returned when a folder is deleted
- */
+/** Response returned when a folder is deleted */
 data class DeletedFolderObject(
-    /**
-     * The unique identifier for the deleted folder
-     */
+    /** The unique identifier for the deleted folder */
     val id: String? = null,
-    /**
-     * The type of object - `folder`.
-     */
+    /** The type of object - `folder`. */
     @JsonProperty("object") val `object`: DeletedFolderObjectObjectEnum? = null,
-    /**
-     * Whether the folder was successfully deleted.
-     */
-    val deleted: Boolean? = null
+    /** Whether the folder was successfully deleted. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `folder`.
- */
-class DeletedFolderObjectObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedFolderObjectObjectEnum && value == other.value
+/** The type of object - `folder`. */
+class DeletedFolderObjectObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedFolderObjectObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +32,7 @@ class DeletedFolderObjectObjectEnum private constructor(
         @JvmField val FOLDER = DeletedFolderObjectObjectEnum("folder")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedFolderObjectObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedFolderObjectObjectEnum(value)
     }
 }

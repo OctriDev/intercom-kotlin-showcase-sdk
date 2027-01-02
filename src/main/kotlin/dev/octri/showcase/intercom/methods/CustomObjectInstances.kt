@@ -21,22 +21,21 @@ import kotlinx.coroutines.flow.Flow
 object CustomObjectInstances {
 
     /**
-     * Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
-     * instance's external identifier and external-system timestamps. The response contains the instance's
-     * Intercom-defined identifier and its custom attributes.
+     * Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when
+     * available, the instance's external identifier and external-system timestamps. The response
+     * contains the instance's Intercom-defined identifier and its custom attributes.
      *
      * Create or update a custom object instance
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
-     * @param externalId A unique identifier for the Custom Object instance in the
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
+     * @param externalId A unique identifier for the Custom Object instance in the external system
+     *   it originated from.
+     * @param externalCreatedAt The time when the Custom Object instance was created in the external
+     *   system it originated from.
+     * @param externalUpdatedAt The time when the Custom Object instance was last updated in the
      *   external system it originated from.
-     * @param externalCreatedAt The time when the Custom Object instance was created
-     *   in the external system it originated from.
-     * @param externalUpdatedAt The time when the Custom Object instance was last
-     *   updated in the external system it originated from.
-     * @param customAttributes The custom attributes which are set for the Custom
-     *   Object instance.
+     * @param customAttributes The custom attributes which are set for the Custom Object instance.
      */
     suspend fun createCustomObjectInstances(
         clientConfig: ClientConfig,
@@ -46,23 +45,24 @@ object CustomObjectInstances {
         externalCreatedAt: Long? = null,
         externalUpdatedAt: Long? = null,
         customAttributes: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstance {
         return createCustomObjectInstancesWithRawResponse(
-            clientConfig,
-            customObjectTypeIdentifier,
-            intercomVersion,
-            externalId,
-            externalCreatedAt,
-            externalUpdatedAt,
-            customAttributes,
-            options
-        ).data
+                clientConfig,
+                customObjectTypeIdentifier,
+                intercomVersion,
+                externalId,
+                externalCreatedAt,
+                externalUpdatedAt,
+                customAttributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createCustomObjectInstances], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createCustomObjectInstances], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createCustomObjectInstancesWithRawResponse(
         clientConfig: ClientConfig,
@@ -72,7 +72,7 @@ object CustomObjectInstances {
         externalCreatedAt: Long? = null,
         externalUpdatedAt: Long? = null,
         customAttributes: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomObjectInstance> {
         return SdkClient.request<CustomObjectInstance>(
             SdkClient.RequestSpec(
@@ -80,36 +80,42 @@ object CustomObjectInstances {
                 "/custom_object_instances" +
                     "/${SdkClient.encodePathSegment(customObjectTypeIdentifier, name = "custom_object_type_identifier")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap("external_id" to SdkClient.omitIfNull(externalId), "external_created_at" to
-                        SdkClient.omitIfNull(externalCreatedAt), "external_updated_at" to
-                        SdkClient.omitIfNull(externalUpdatedAt), "custom_attributes" to
-                        SdkClient.omitIfNull(customAttributes)),
+                body =
+                    SdkClient.bodyMap(
+                        "external_id" to SdkClient.omitIfNull(externalId),
+                        "external_created_at" to SdkClient.omitIfNull(externalCreatedAt),
+                        "external_updated_at" to SdkClient.omitIfNull(externalUpdatedAt),
+                        "custom_attributes" to SdkClient.omitIfNull(customAttributes),
+                    ),
                 operationId = "createCustomObjectInstances",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-     * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-     * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+     * Lists instances of a custom object type, with optional filtering by contact or conversation.
+     * Supply `references_contact_id` or `references_conversation_id` to return associated
+     * instances, or `external_id` to retrieve one matching instance instead of a list. Use `page`
+     * and `per_page` to paginate the results.
      *
-     * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
-     * the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-     * **`references_conversation_id`** — returns instances associated with the given conversation. When
-     * **`external_id`** is provided, returns a single matching instance (not a list).
+     * List instances of a custom object type. Three modes are supported: - **No filter** — returns
+     * all instances for the type. - **`references_contact_id`** — returns instances associated with
+     * the given contact. - **`references_conversation_id`** — returns instances associated with the
+     * given conversation. When **`external_id`** is provided, returns a single matching instance
+     * (not a list).
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
-     * @param referencesContactId Return instances associated with the given contact
-     *   ID.
-     * @param referencesConversationId Return instances associated with the given
-     *   conversation ID.
-     * @param externalId Return the single instance with this external ID. When
-     *   provided, the response is a single object rather than a list.
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
+     * @param referencesContactId Return instances associated with the given contact ID.
+     * @param referencesConversationId Return instances associated with the given conversation ID.
+     * @param externalId Return the single instance with this external ID. When provided, the
+     *   response is a single object rather than a list.
      * @param page Page number of results to fetch.
      * @param perPage Number of results per page. Maximum 150.
      */
@@ -122,23 +128,25 @@ object CustomObjectInstances {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstancesPaginatedList {
         return listCustomObjectInstancesWithRawResponse(
-            clientConfig,
-            customObjectTypeIdentifier,
-            referencesContactId,
-            referencesConversationId,
-            externalId,
-            page,
-            perPage,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                customObjectTypeIdentifier,
+                referencesContactId,
+                referencesConversationId,
+                externalId,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listCustomObjectInstances], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listCustomObjectInstances], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listCustomObjectInstancesWithRawResponse(
         clientConfig: ClientConfig,
@@ -149,7 +157,7 @@ object CustomObjectInstances {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomObjectInstancesPaginatedList> {
         if (perPage != null) {
             Validation.validateRange("per_page", perPage, Validation.RangeOpts(max = 150.0))
@@ -161,38 +169,44 @@ object CustomObjectInstances {
                 "/custom_object_instances" +
                     "/${SdkClient.encodePathSegment(customObjectTypeIdentifier, name = "custom_object_type_identifier")}",
                 config = clientConfig,
-                query = mapOf("references_contact_id" to
-                        SdkClient.queryValue(referencesContactId), "references_conversation_id" to
-                        SdkClient.queryValue(referencesConversationId),
+                query =
+                    mapOf(
+                        "references_contact_id" to SdkClient.queryValue(referencesContactId),
+                        "references_conversation_id" to
+                            SdkClient.queryValue(referencesConversationId),
                         "external_id" to SdkClient.queryValue(externalId),
                         "page" to SdkClient.queryValue(page),
-                        "per_page" to SdkClient.queryValue(perPage)),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listCustomObjectInstances",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-     * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-     * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+     * Lists instances of a custom object type, with optional filtering by contact or conversation.
+     * Supply `references_contact_id` or `references_conversation_id` to return associated
+     * instances, or `external_id` to retrieve one matching instance instead of a list. Use `page`
+     * and `per_page` to paginate the results.
      *
-     * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
-     * the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-     * **`references_conversation_id`** — returns instances associated with the given conversation. When
-     * **`external_id`** is provided, returns a single matching instance (not a list).
+     * List instances of a custom object type. Three modes are supported: - **No filter** — returns
+     * all instances for the type. - **`references_contact_id`** — returns instances associated with
+     * the given contact. - **`references_conversation_id`** — returns instances associated with the
+     * given conversation. When **`external_id`** is provided, returns a single matching instance
+     * (not a list).
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
-     * @param referencesContactId Return instances associated with the given contact
-     *   ID.
-     * @param referencesConversationId Return instances associated with the given
-     *   conversation ID.
-     * @param externalId Return the single instance with this external ID. When
-     *   provided, the response is a single object rather than a list.
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
+     * @param referencesContactId Return instances associated with the given contact ID.
+     * @param referencesConversationId Return instances associated with the given conversation ID.
+     * @param externalId Return the single instance with this external ID. When provided, the
+     *   response is a single object rather than a list.
      * @param page Page number of results to fetch.
      * @param perPage Number of results per page. Maximum 150.
      */
@@ -205,7 +219,7 @@ object CustomObjectInstances {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CustomObjectInstance?> =
         sdkItems(
             listCustomObjectInstancesPages(
@@ -217,7 +231,7 @@ object CustomObjectInstances {
                 page,
                 perPage,
                 intercomVersion,
-                options
+                options,
             )
         )
 
@@ -231,61 +245,66 @@ object CustomObjectInstances {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<CustomObjectInstancesPaginatedList, CustomObjectInstance?>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listCustomObjectInstances(
-            clientConfig,
-            customObjectTypeIdentifier,
-            referencesContactId,
-            referencesConversationId,
-            externalId,
-            count,
-            perPage,
-            intercomVersion,
-            options
-        )
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<CustomObjectInstancesPaginatedList, CustomObjectInstance?>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                listCustomObjectInstances(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    referencesContactId,
+                    referencesConversationId,
+                    externalId,
+                    count,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Deletes a custom object instance using its external identifier. Supply the custom object type identifier and the
-     * instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
+     * Deletes a custom object instance using its external identifier. Supply the custom object type
+     * identifier and the instance's `external_id` to select the instance. The response confirms
+     * whether the instance was deleted.
      *
      * Delete a single Custom Object instance by external_id.
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
      */
     suspend fun deleteCustomObjectInstancesById(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         externalId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstanceDeleted {
         return deleteCustomObjectInstancesByIdWithRawResponse(
-            clientConfig,
-            customObjectTypeIdentifier,
-            externalId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                customObjectTypeIdentifier,
+                externalId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteCustomObjectInstancesById], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteCustomObjectInstancesById], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteCustomObjectInstancesByIdWithRawResponse(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         externalId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomObjectInstanceDeleted> {
         return SdkClient.request<CustomObjectInstanceDeleted>(
             SdkClient.RequestSpec(
@@ -295,50 +314,54 @@ object CustomObjectInstances {
                 config = clientConfig,
                 query = mapOf("external_id" to SdkClient.queryValue(externalId)),
                 operationId = "deleteCustomObjectInstancesById",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a custom object instance by ID. Supply the custom object type identifier and an instance identifier to
-     * select the record. The instance identifier can be either the Intercom-defined ID or the external ID.
+     * Retrieves a custom object instance by ID. Supply the custom object type identifier and an
+     * instance identifier to select the record. The instance identifier can be either the
+     * Intercom-defined ID or the external ID.
      *
      * Fetch a Custom Object Instance by id.
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
-     * @param customObjectInstanceId The id or external_id of the custom object
-     *   instance
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
+     * @param customObjectInstanceId The id or external_id of the custom object instance
      */
     suspend fun getCustomObjectInstancesById(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstance {
         return getCustomObjectInstancesByIdWithRawResponse(
-            clientConfig,
-            customObjectTypeIdentifier,
-            customObjectInstanceId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                customObjectTypeIdentifier,
+                customObjectInstanceId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getCustomObjectInstancesById], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getCustomObjectInstancesById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getCustomObjectInstancesByIdWithRawResponse(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomObjectInstance> {
         return SdkClient.request<CustomObjectInstance>(
             SdkClient.RequestSpec(
@@ -348,50 +371,54 @@ object CustomObjectInstances {
                     "/${SdkClient.encodePathSegment(customObjectInstanceId, name = "custom_object_instance_id")}",
                 config = clientConfig,
                 operationId = "getCustomObjectInstancesById",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and
-     * instance ID to identify the record to remove. The response confirms whether the instance was deleted.
+     * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type
+     * identifier and instance ID to identify the record to remove. The response confirms whether
+     * the instance was deleted.
      *
      * Delete a single Custom Object instance using the Intercom defined id.
      *
-     * @param customObjectTypeIdentifier The unique identifier of the custom object
-     *   type that defines the structure of the custom object instance.
-     * @param customObjectInstanceId The Intercom defined id of the custom object
-     *   instance
+     * @param customObjectTypeIdentifier The unique identifier of the custom object type that
+     *   defines the structure of the custom object instance.
+     * @param customObjectInstanceId The Intercom defined id of the custom object instance
      */
     suspend fun deleteCustomObjectInstancesByExternalId(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstanceDeleted {
         return deleteCustomObjectInstancesByExternalIdWithRawResponse(
-            clientConfig,
-            customObjectTypeIdentifier,
-            customObjectInstanceId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                customObjectTypeIdentifier,
+                customObjectInstanceId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteCustomObjectInstancesByExternalId], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [deleteCustomObjectInstancesByExternalId], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun deleteCustomObjectInstancesByExternalIdWithRawResponse(
         clientConfig: ClientConfig,
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomObjectInstanceDeleted> {
         return SdkClient.request<CustomObjectInstanceDeleted>(
             SdkClient.RequestSpec(
@@ -401,11 +428,13 @@ object CustomObjectInstances {
                     "/${SdkClient.encodePathSegment(customObjectInstanceId, name = "custom_object_instance_id")}",
                 config = clientConfig,
                 operationId = "deleteCustomObjectInstancesByExternalId",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

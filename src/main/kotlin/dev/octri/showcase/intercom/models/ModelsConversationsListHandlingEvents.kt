@@ -9,36 +9,25 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * A pause or resume event for a conversation
- */
+/** A pause or resume event for a conversation */
 data class HandlingEvent(
-    /**
-     * A reference to a teammate
-     */
+    /** A reference to a teammate */
     val teammate: TeammateReference,
-    /**
-     * The type of handling event
-     */
+    /** The type of handling event */
     val type: HandlingEventTypeEnum,
-    /**
-     * ISO8601 timestamp when the event occurred
-     */
+    /** ISO8601 timestamp when the event occurred */
     val timestamp: OffsetDateTime,
-    /**
-     * Optional reason for the event (e.g., "Paused", "Away")
-     */
-    val reason: String? = null
+    /** Optional reason for the event (e.g., "Paused", "Away") */
+    val reason: String? = null,
 ) : SdkResource()
 
-/**
- * The type of handling event
- */
-class HandlingEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HandlingEventTypeEnum && value == other.value
+/** The type of handling event */
+class HandlingEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HandlingEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,50 +36,36 @@ class HandlingEventTypeEnum private constructor(
         @JvmField val RESUMED = HandlingEventTypeEnum("resumed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HandlingEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HandlingEventTypeEnum(value)
     }
 }
 
-/**
- * A list of handling events for a conversation
- */
+/** A list of handling events for a conversation */
 data class HandlingEventList(
-    /**
-     * Array of handling events
-     */
+    /** Array of handling events */
     @JsonProperty("handling_events") val handlingEvents: List<HandlingEvent>? = null
 ) : SdkResource()
 
-/**
- * A reference to a teammate
- */
+/** A reference to a teammate */
 data class TeammateReference(
-    /**
-     * The type of teammate
-     */
+    /** The type of teammate */
     val type: TeammateReferenceTypeEnum,
-    /**
-     * The unique identifier of the teammate
-     */
+    /** The unique identifier of the teammate */
     val id: Long,
-    /**
-     * The display name of the teammate
-     */
+    /** The display name of the teammate */
     val name: String,
-    /**
-     * The email address of the teammate (optional for teams/bots)
-     */
-    val email: String? = null
+    /** The email address of the teammate (optional for teams/bots) */
+    val email: String? = null,
 ) : SdkResource()
 
-/**
- * The type of teammate
- */
-class TeammateReferenceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TeammateReferenceTypeEnum && value == other.value
+/** The type of teammate */
+class TeammateReferenceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TeammateReferenceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,6 +75,7 @@ class TeammateReferenceTypeEnum private constructor(
         @JvmField val BOT = TeammateReferenceTypeEnum("bot")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TeammateReferenceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TeammateReferenceTypeEnum(value)
     }
 }

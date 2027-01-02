@@ -21,8 +21,8 @@ import kotlinx.coroutines.flow.Flow
 object ContentSnippets {
 
     /**
-     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-     * snippet objects and pagination metadata.
+     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+     * each page includes snippet objects and pagination metadata.
      *
      * You can fetch a list of all content snippets for a workspace.
      *
@@ -34,35 +34,52 @@ object ContentSnippets {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippetList {
-        return listContentSnippetsWithRawResponse(clientConfig, page, perPage, intercomVersion, options).data
+        return listContentSnippetsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listContentSnippets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContentSnippets], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listContentSnippetsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentSnippetList> {
         return SdkClient.request<ContentSnippetList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/content_snippets",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listContentSnippets",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-     * snippet objects and pagination metadata.
+     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+     * each page includes snippet objects and pagination metadata.
      *
      * You can fetch a list of all content snippets for a workspace.
      *
@@ -74,7 +91,7 @@ object ContentSnippets {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContentSnippet> =
         sdkItems(listContentSnippetsPages(clientConfig, page, perPage, intercomVersion, options))
 
@@ -84,39 +101,40 @@ object ContentSnippets {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ContentSnippetList, ContentSnippet>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listContentSnippets(clientConfig, count, perPage, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ContentSnippetList, ContentSnippet>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = listContentSnippets(clientConfig, count, perPage, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either `json_blocks` or
-     * `body_markdown` for the snippet content; those content fields are mutually exclusive. You can optionally set the
-     * snippet's locale, availability, and audience targeting.
+     * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either
+     * `json_blocks` or `body_markdown` for the snippet content; those content fields are mutually
+     * exclusive. You can optionally set the snippet's locale, availability, and audience targeting.
      *
      * You can create a new content snippet.
      *
      * @param title The title of the content snippet.
-     * @param jsonBlocks The content blocks that make up the body of the snippet.
-     *   Mutually exclusive with `body_markdown`.
-     * @param bodyMarkdown The content of the snippet in markdown. An alternative to
-     *   `json_blocks` — you can provide content as markdown instead of structured
-     *   blocks. Mutually exclusive with `json_blocks`.
+     * @param jsonBlocks The content blocks that make up the body of the snippet. Mutually exclusive
+     *   with `body_markdown`.
+     * @param bodyMarkdown The content of the snippet in markdown. An alternative to `json_blocks` —
+     *   you can provide content as markdown instead of structured blocks. Mutually exclusive with
+     *   `json_blocks`.
      * @param locale The locale of the content snippet. Defaults to `en`.
-     * @param audienceIds The list of audience IDs to target this content snippet to
-     *   for Fin AI Agent. Pass an empty array or omit the field for no audience
-     *   targeting. Unknown audience IDs return a `404` error with no partial commit.
-     * @param aiChatbotAvailability Whether the content snippet should be available
-     *   for AI Chatbot (Fin). Defaults to false.
-     * @param aiCopilotAvailability Whether the content snippet should be available
-     *   for AI Copilot. Defaults to false.
-     * @param aiSalesAgentAvailability Whether the content snippet should be
-     *   available for AI Sales Agent. Defaults to false.
+     * @param audienceIds The list of audience IDs to target this content snippet to for Fin AI
+     *   Agent. Pass an empty array or omit the field for no audience targeting. Unknown audience
+     *   IDs return a `404` error with no partial commit.
+     * @param aiChatbotAvailability Whether the content snippet should be available for AI Chatbot
+     *   (Fin). Defaults to false.
+     * @param aiCopilotAvailability Whether the content snippet should be available for AI Copilot.
+     *   Defaults to false.
+     * @param aiSalesAgentAvailability Whether the content snippet should be available for AI Sales
+     *   Agent. Defaults to false.
      */
     suspend fun createContentSnippet(
         clientConfig: ClientConfig,
@@ -129,24 +147,28 @@ object ContentSnippets {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return createContentSnippetWithRawResponse(
-            clientConfig,
-            title,
-            intercomVersion,
-            jsonBlocks,
-            bodyMarkdown,
-            locale,
-            audienceIds,
-            aiChatbotAvailability,
-            aiCopilotAvailability,
-            aiSalesAgentAvailability,
-            options
-        ).data
+                clientConfig,
+                title,
+                intercomVersion,
+                jsonBlocks,
+                bodyMarkdown,
+                locale,
+                audienceIds,
+                aiChatbotAvailability,
+                aiCopilotAvailability,
+                aiSalesAgentAvailability,
+                options,
+            )
+            .data
     }
 
-    /** [createContentSnippet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createContentSnippet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createContentSnippetWithRawResponse(
         clientConfig: ClientConfig,
         title: String,
@@ -158,7 +180,7 @@ object ContentSnippets {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentSnippet> {
         Validation.validateLength("title", title, Validation.LengthOpts(max = 255))
 
@@ -167,27 +189,32 @@ object ContentSnippets {
                 "POST",
                 "/content_snippets",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "json_blocks" to SdkClient.omitIfNull(jsonBlocks),
-                    "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
-                    "locale" to SdkClient.omitIfNull(locale),
-                    "audience_ids" to SdkClient.omitIfNull(audienceIds),
-                    "ai_chatbot_availability" to
-                            SdkClient.omitIfNull(aiChatbotAvailability), "ai_copilot_availability" to
-                            SdkClient.omitIfNull(aiCopilotAvailability), "ai_sales_agent_availability" to
-                            SdkClient.omitIfNull(aiSalesAgentAvailability)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "json_blocks" to SdkClient.omitIfNull(jsonBlocks),
+                        "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
+                        "locale" to SdkClient.omitIfNull(locale),
+                        "audience_ids" to SdkClient.omitIfNull(audienceIds),
+                        "ai_chatbot_availability" to SdkClient.omitIfNull(aiChatbotAvailability),
+                        "ai_copilot_availability" to SdkClient.omitIfNull(aiCopilotAvailability),
+                        "ai_sales_agent_availability" to
+                            SdkClient.omitIfNull(aiSalesAgentAvailability),
+                    ),
                 operationId = "createContentSnippet",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
-     * locale, availability settings, or audience targeting.
+     * Retrieves a content snippet by its unique identifier. Use this operation when you need the
+     * snippet's content, locale, availability settings, or audience targeting.
      *
      * You can fetch a single content snippet by its id.
      *
@@ -197,17 +224,20 @@ object ContentSnippets {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return getContentSnippetWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [getContentSnippet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getContentSnippet], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getContentSnippetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentSnippet> {
         return SdkClient.request<ContentSnippet>(
             SdkClient.RequestSpec(
@@ -215,37 +245,40 @@ object ContentSnippets {
                 "/content_snippets/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "getContentSnippet",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Replaces the specified fields on an existing content snippet. Send only the fields you want to change; omitted
-     * fields remain unchanged. Provide either `json_blocks` or `body_markdown` to change the content, but not both.
+     * Replaces the specified fields on an existing content snippet. Send only the fields you want
+     * to change; omitted fields remain unchanged. Provide either `json_blocks` or `body_markdown`
+     * to change the content, but not both.
      *
      * You can update an existing content snippet.
      *
      * @param id The unique identifier for the content snippet.
      * @param title The title of the content snippet.
-     * @param jsonBlocks The content blocks that make up the body of the snippet.
-     *   Mutually exclusive with `body_markdown`.
-     * @param bodyMarkdown The content of the snippet in markdown. An alternative to
-     *   `json_blocks` — you can provide content as markdown instead of structured
-     *   blocks. Mutually exclusive with `json_blocks`.
+     * @param jsonBlocks The content blocks that make up the body of the snippet. Mutually exclusive
+     *   with `body_markdown`.
+     * @param bodyMarkdown The content of the snippet in markdown. An alternative to `json_blocks` —
+     *   you can provide content as markdown instead of structured blocks. Mutually exclusive with
+     *   `json_blocks`.
      * @param locale The locale of the content snippet.
-     * @param audienceIds The list of audience IDs to target this content snippet to
-     *   for Fin AI Agent. Omitting the field leaves existing audience memberships
-     *   unchanged (PATCH semantics). Pass `[]` to clear all audience memberships.
-     *   Unknown audience IDs return a `404` error with no partial commit.
-     * @param aiChatbotAvailability Whether the content snippet should be available
-     *   for AI Chatbot (Fin).
-     * @param aiCopilotAvailability Whether the content snippet should be available
-     *   for AI Copilot.
-     * @param aiSalesAgentAvailability Whether the content snippet should be
-     *   available for AI Sales Agent.
+     * @param audienceIds The list of audience IDs to target this content snippet to for Fin AI
+     *   Agent. Omitting the field leaves existing audience memberships unchanged (PATCH semantics).
+     *   Pass `[]` to clear all audience memberships. Unknown audience IDs return a `404` error with
+     *   no partial commit.
+     * @param aiChatbotAvailability Whether the content snippet should be available for AI Chatbot
+     *   (Fin).
+     * @param aiCopilotAvailability Whether the content snippet should be available for AI Copilot.
+     * @param aiSalesAgentAvailability Whether the content snippet should be available for AI Sales
+     *   Agent.
      */
     suspend fun updateContentSnippet(
         clientConfig: ClientConfig,
@@ -259,25 +292,29 @@ object ContentSnippets {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return updateContentSnippetWithRawResponse(
-            clientConfig,
-            id,
-            intercomVersion,
-            title,
-            jsonBlocks,
-            bodyMarkdown,
-            locale,
-            audienceIds,
-            aiChatbotAvailability,
-            aiCopilotAvailability,
-            aiSalesAgentAvailability,
-            options
-        ).data
+                clientConfig,
+                id,
+                intercomVersion,
+                title,
+                jsonBlocks,
+                bodyMarkdown,
+                locale,
+                audienceIds,
+                aiChatbotAvailability,
+                aiCopilotAvailability,
+                aiSalesAgentAvailability,
+                options,
+            )
+            .data
     }
 
-    /** [updateContentSnippet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateContentSnippet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateContentSnippetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -290,7 +327,7 @@ object ContentSnippets {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContentSnippet> {
         if (title != null) {
             Validation.validateLength("title", title, Validation.LengthOpts(max = 255))
@@ -301,27 +338,32 @@ object ContentSnippets {
                 "PUT",
                 "/content_snippets/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "json_blocks" to SdkClient.omitIfNull(jsonBlocks),
-                    "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
-                    "locale" to SdkClient.omitIfNull(locale),
-                    "audience_ids" to SdkClient.omitIfNull(audienceIds),
-                    "ai_chatbot_availability" to
-                            SdkClient.omitIfNull(aiChatbotAvailability), "ai_copilot_availability" to
-                            SdkClient.omitIfNull(aiCopilotAvailability), "ai_sales_agent_availability" to
-                            SdkClient.omitIfNull(aiSalesAgentAvailability)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "json_blocks" to SdkClient.omitIfNull(jsonBlocks),
+                        "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
+                        "locale" to SdkClient.omitIfNull(locale),
+                        "audience_ids" to SdkClient.omitIfNull(audienceIds),
+                        "ai_chatbot_availability" to SdkClient.omitIfNull(aiChatbotAvailability),
+                        "ai_copilot_availability" to SdkClient.omitIfNull(aiCopilotAvailability),
+                        "ai_sales_agent_availability" to
+                            SdkClient.omitIfNull(aiSalesAgentAvailability),
+                    ),
                 operationId = "updateContentSnippet",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet;
-     * deletion is blocked if the snippet has procedure dependencies.
+     * Deletes a content snippet by its unique identifier. Use this operation when you no longer
+     * need the snippet; deletion is blocked if the snippet has procedure dependencies.
      *
      * You can delete a single content snippet by its id.
      *
@@ -331,17 +373,20 @@ object ContentSnippets {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteContentSnippetWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [deleteContentSnippet], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteContentSnippet], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteContentSnippetWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -350,26 +395,30 @@ object ContentSnippets {
                 config = clientConfig,
                 operationId = "deleteContentSnippet",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the workspace,
-     * and the authenticated user must have the `manage_knowledge_base_content` permission and
-     * `read_write_content_snippets` OAuth scope.
+     * Applies an existing tag to a content snippet and returns the tag. The tag must already exist
+     * in the workspace, and the authenticated user must have the `manage_knowledge_base_content`
+     * permission and `read_write_content_snippets` OAuth scope.
      *
-     * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must already exist in the
-     * workspace (create tags with the Tags API), and the authenticating teammate must have the
-     * `manage_knowledge_base_content` permission. Requires the `read_write_content_snippets` OAuth scope.
+     * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must
+     * already exist in the workspace (create tags with the Tags API), and the authenticating
+     * teammate must have the `manage_knowledge_base_content` permission. Requires the
+     * `read_write_content_snippets` OAuth scope.
      *
      * @param contentSnippetId The unique identifier for the content snippet.
      * @param id The unique identifier of the tag to apply, as given by Intercom.
-     * @param adminId Optional id of the teammate to attribute the tagging to.
-     *   Defaults to the authenticating teammate. Does not affect authorization.
+     * @param adminId Optional id of the teammate to attribute the tagging to. Defaults to the
+     *   authenticating teammate. Does not affect authorization.
      */
     suspend fun attachContentSnippetsTag(
         clientConfig: ClientConfig,
@@ -377,20 +426,22 @@ object ContentSnippets {
         id: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return attachContentSnippetsTagWithRawResponse(
-            clientConfig,
-            contentSnippetId,
-            id,
-            intercomVersion,
-            adminId,
-            options
-        ).data
+                clientConfig,
+                contentSnippetId,
+                id,
+                intercomVersion,
+                adminId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [attachContentSnippetsTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [attachContentSnippetsTag], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun attachContentSnippetsTagWithRawResponse(
         clientConfig: ClientConfig,
@@ -398,7 +449,7 @@ object ContentSnippets {
         id: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Tag> {
         return SdkClient.request<Tag>(
             SdkClient.RequestSpec(
@@ -409,24 +460,29 @@ object ContentSnippets {
                 config = clientConfig,
                 body = SdkClient.bodyMap("id" to id, "admin_id" to SdkClient.omitIfNull(adminId)),
                 operationId = "attachContentSnippetsTag",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes a tag from a content snippet and returns the removed tag. The authenticated user must have the
-     * `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
+     * Removes a tag from a content snippet and returns the removed tag. The authenticated user must
+     * have the `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth
+     * scope.
      *
-     * Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at` and `applied_by`.
-     * The authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
-     * `read_write_content_snippets` OAuth scope.
+     * Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at`
+     * and `applied_by`. The authenticating teammate must have the `manage_knowledge_base_content`
+     * permission. Requires the `read_write_content_snippets` OAuth scope.
      *
      * @param contentSnippetId The unique identifier for the content snippet.
      * @param id The unique identifier of the tag to remove, as given by Intercom.
@@ -436,26 +492,28 @@ object ContentSnippets {
         contentSnippetId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return detachContentSnippetsTagWithRawResponse(
-            clientConfig,
-            contentSnippetId,
-            id,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                contentSnippetId,
+                id,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [detachContentSnippetsTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [detachContentSnippetsTag], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun detachContentSnippetsTagWithRawResponse(
         clientConfig: ClientConfig,
         contentSnippetId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Tag> {
         return SdkClient.request<Tag>(
             SdkClient.RequestSpec(
@@ -465,15 +523,18 @@ object ContentSnippets {
                     "/tags/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "detachContentSnippetsTag",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

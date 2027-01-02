@@ -8,38 +8,51 @@ import dev.octri.showcase.intercom.models.jobs.Jobs
 
 class JobsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
-     * pending, successful, or failed.
+     * Retrieves the execution status of a specific job. Use `job_id` to identify the job and check
+     * whether it is pending, successful, or failed.
      *
      * Retrieve the status of job execution.
      */
-    suspend fun status(jobId: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Jobs {
-        return dev.octri.showcase.intercom.methods.JobsMethods.jobsStatus(clientConfig, jobId, intercomVersion, options)
+    suspend fun status(
+        jobId: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Jobs {
+        return dev.octri.showcase.intercom.methods.JobsMethods.jobsStatus(
+            clientConfig,
+            jobId,
+            intercomVersion,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [JobsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [JobsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
-         * pending, successful, or failed.
+         * Retrieves the execution status of a specific job. Use `job_id` to identify the job and
+         * check whether it is pending, successful, or failed.
          *
          * Retrieve the status of job execution.
          */
         suspend fun status(
             jobId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Jobs> {
             return dev.octri.showcase.intercom.methods.JobsMethods.jobsStatusWithRawResponse(
                 clientConfig,
                 jobId,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

@@ -13,22 +13,28 @@ import dev.octri.showcase.intercom.models.news.NewsfeedAssignment
 
 class NewsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
-     * through the results. Each response includes a total count and an array of news item objects.
+     * Lists news items across the workspace in a paginated response. Use the cursor-based page
+     * metadata to navigate through the results. Each response includes a total count and an array
+     * of news item objects.
      *
      * You can fetch a list of all news items
      */
     suspend fun listItems(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
-        return dev.octri.showcase.intercom.methods.News.listNewsItems(clientConfig, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.News.listNewsItems(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Creates a news item for announcing product updates, company news, promotions, events, or other content to
-     * customers. Supply `title` and `sender_id`; set `state` to `live` for visibility in assigned newsfeeds, or leave
-     * it as `draft`. You can assign the item to newsfeeds and configure labels, reactions, and silent delivery.
+     * Creates a news item for announcing product updates, company news, promotions, events, or
+     * other content to customers. Supply `title` and `sender_id`; set `state` to `live` for
+     * visibility in assigned newsfeeds, or leave it as `draft`. You can assign the item to
+     * newsfeeds and configure labels, reactions, and silent delivery.
      *
      * You can create a news item
      */
@@ -42,7 +48,7 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
         return dev.octri.showcase.intercom.methods.News.createNewsItem(
             clientConfig,
@@ -55,33 +61,34 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
             labels,
             reactions,
             newsfeedAssignments,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
-     * content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
+     * Retrieves the details of a single news item by its unique identifier. Use this operation to
+     * fetch the item's content, state, and newsfeed assignments. The response includes the item's
+     * metadata and timestamps.
      *
      * You can fetch the details of a single news item.
      */
     suspend fun retrieveItem(
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
         return dev.octri.showcase.intercom.methods.News.retrieveNewsItem(
             clientConfig,
             newsItemId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and include any other
-     * fields you want to set, such as `body`, `state`, or newsfeed assignments. Set `state` to `live` for visibility in
-     * assigned newsfeeds.
+     * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and
+     * include any other fields you want to set, such as `body`, `state`, or newsfeed assignments.
+     * Set `state` to `live` for visibility in assigned newsfeeds.
      */
     suspend fun updateItem(
         newsItemId: Long,
@@ -94,7 +101,7 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
         return dev.octri.showcase.intercom.methods.News.updateNewsItem(
             clientConfig,
@@ -108,107 +115,120 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
             labels,
             reactions,
             newsfeedAssignments,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from
-     * the workspace. The response indicates whether deletion succeeded and includes the identifier of the deleted item.
+     * Deletes a single news item by its unique identifier. Use this operation when you want to
+     * remove a news item from the workspace. The response indicates whether deletion succeeded and
+     * includes the identifier of the deleted item.
      *
      * You can delete a single news item.
      */
     suspend fun deleteItem(
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
         return dev.octri.showcase.intercom.methods.News.deleteNewsItem(
             clientConfig,
             newsItemId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose items
-     * you want to retrieve. The response includes cursor-based page metadata and a total count.
+     * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the
+     * feed whose items you want to retrieve. The response includes cursor-based page metadata and a
+     * total count.
      *
      * You can fetch a list of all news items that are live on a given newsfeed
      */
     suspend fun listLiveNewsfeedItems(
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
         return dev.octri.showcase.intercom.methods.News.listLiveNewsfeedItems(
             clientConfig,
             newsfeedId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to navigate through the
-     * results. The response includes a total count and an array of newsfeed objects.
+     * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to
+     * navigate through the results. The response includes a total count and an array of newsfeed
+     * objects.
      *
      * You can fetch a list of all newsfeeds
      */
     suspend fun listNewsfeeds(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
-        return dev.octri.showcase.intercom.methods.News.listNewsfeeds(clientConfig, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.News.listNewsfeeds(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be edited
-     * through the API.
+     * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds
+     * cannot be edited through the API.
      *
      * You can fetch the details of a single newsfeed
      */
     suspend fun retrieveNewsfeed(
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Newsfeed {
         return dev.octri.showcase.intercom.methods.News.retrieveNewsfeed(
             clientConfig,
             newsfeedId,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [NewsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [NewsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
-         * through the results. Each response includes a total count and an array of news item objects.
+         * Lists news items across the workspace in a paginated response. Use the cursor-based page
+         * metadata to navigate through the results. Each response includes a total count and an
+         * array of news item objects.
          *
          * You can fetch a list of all news items
          */
         suspend fun listItems(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedResponse> {
             return dev.octri.showcase.intercom.methods.News.listNewsItemsWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a news item for announcing product updates, company news, promotions, events, or other content to
-         * customers. Supply `title` and `sender_id`; set `state` to `live` for visibility in assigned newsfeeds, or
-         * leave it as `draft`. You can assign the item to newsfeeds and configure labels, reactions, and silent
-         * delivery.
+         * Creates a news item for announcing product updates, company news, promotions, events, or
+         * other content to customers. Supply `title` and `sender_id`; set `state` to `live` for
+         * visibility in assigned newsfeeds, or leave it as `draft`. You can assign the item to
+         * newsfeeds and configure labels, reactions, and silent delivery.
          *
          * You can create a news item
          */
@@ -222,7 +242,7 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
             labels: List<String>? = null,
             reactions: List<String?>? = null,
             newsfeedAssignments: List<NewsfeedAssignment>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NewsItem> {
             return dev.octri.showcase.intercom.methods.News.createNewsItemWithRawResponse(
                 clientConfig,
@@ -235,33 +255,34 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
                 labels,
                 reactions,
                 newsfeedAssignments,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
-         * content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
+         * Retrieves the details of a single news item by its unique identifier. Use this operation
+         * to fetch the item's content, state, and newsfeed assignments. The response includes the
+         * item's metadata and timestamps.
          *
          * You can fetch the details of a single news item.
          */
         suspend fun retrieveItem(
             newsItemId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NewsItem> {
             return dev.octri.showcase.intercom.methods.News.retrieveNewsItemWithRawResponse(
                 clientConfig,
                 newsItemId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and include any
-         * other fields you want to set, such as `body`, `state`, or newsfeed assignments. Set `state` to `live` for
-         * visibility in assigned newsfeeds.
+         * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`,
+         * and include any other fields you want to set, such as `body`, `state`, or newsfeed
+         * assignments. Set `state` to `live` for visibility in assigned newsfeeds.
          */
         suspend fun updateItem(
             newsItemId: Long,
@@ -274,7 +295,7 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
             labels: List<String>? = null,
             reactions: List<String?>? = null,
             newsfeedAssignments: List<NewsfeedAssignment>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NewsItem> {
             return dev.octri.showcase.intercom.methods.News.updateNewsItemWithRawResponse(
                 clientConfig,
@@ -288,84 +309,85 @@ class NewsNamespace(private val clientConfig: ClientConfig) {
                 labels,
                 reactions,
                 newsfeedAssignments,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item
-         * from the workspace. The response indicates whether deletion succeeded and includes the identifier of the
-         * deleted item.
+         * Deletes a single news item by its unique identifier. Use this operation when you want to
+         * remove a news item from the workspace. The response indicates whether deletion succeeded
+         * and includes the identifier of the deleted item.
          *
          * You can delete a single news item.
          */
         suspend fun deleteItem(
             newsItemId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedObject> {
             return dev.octri.showcase.intercom.methods.News.deleteNewsItemWithRawResponse(
                 clientConfig,
                 newsItemId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose
-         * items you want to retrieve. The response includes cursor-based page metadata and a total count.
+         * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select
+         * the feed whose items you want to retrieve. The response includes cursor-based page
+         * metadata and a total count.
          *
          * You can fetch a list of all news items that are live on a given newsfeed
          */
         suspend fun listLiveNewsfeedItems(
             newsfeedId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedResponse> {
             return dev.octri.showcase.intercom.methods.News.listLiveNewsfeedItemsWithRawResponse(
                 clientConfig,
                 newsfeedId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to navigate through the
-         * results. The response includes a total count and an array of newsfeed objects.
+         * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to
+         * navigate through the results. The response includes a total count and an array of
+         * newsfeed objects.
          *
          * You can fetch a list of all newsfeeds
          */
         suspend fun listNewsfeeds(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PaginatedResponse> {
             return dev.octri.showcase.intercom.methods.News.listNewsfeedsWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be
-         * edited through the API.
+         * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed.
+         * Newsfeeds cannot be edited through the API.
          *
          * You can fetch the details of a single newsfeed
          */
         suspend fun retrieveNewsfeed(
             newsfeedId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Newsfeed> {
             return dev.octri.showcase.intercom.methods.News.retrieveNewsfeedWithRawResponse(
                 clientConfig,
                 newsfeedId,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

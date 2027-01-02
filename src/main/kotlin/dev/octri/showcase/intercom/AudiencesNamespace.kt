@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.Flow
 
 class AudiencesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-     * represents a group of contacts that can be targeted by Fin.
+     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+     * results; each audience represents a group of contacts that can be targeted by Fin.
      *
      * You can fetch a list of all audiences for the workspace.
      */
@@ -20,20 +20,20 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AudienceList {
         return dev.octri.showcase.intercom.methods.Audiences.listAudiences(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-     * represents a group of contacts that can be targeted by Fin.
+     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+     * results; each audience represents a group of contacts that can be targeted by Fin.
      *
      * You can fetch a list of all audiences for the workspace.
      */
@@ -41,20 +41,20 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Audience> {
         return dev.octri.showcase.intercom.methods.Audiences.listAudiencesPaginated(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-     * represents a group of contacts that can be targeted by Fin.
+     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+     * results; each audience represents a group of contacts that can be targeted by Fin.
      *
      * You can fetch a list of all audiences for the workspace.
      */
@@ -62,21 +62,21 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<AudienceList, Audience>> {
         return dev.octri.showcase.intercom.methods.Audiences.listAudiencesPages(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
-     * membership and role-based predicates that further filter membership. The response includes the created audience
-     * and its generated identifier.
+     * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that
+     * define audience membership and role-based predicates that further filter membership. The
+     * response includes the created audience and its generated identifier.
      *
      * You can create a new audience by making a POST request to `api.intercom.io
      */
@@ -85,7 +85,7 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         intercomVersion: IntercomVersion? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return dev.octri.showcase.intercom.methods.Audiences.createAudience(
             clientConfig,
@@ -93,32 +93,33 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             predicates,
             rolePredicates,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a single audience. Use `id` to select the audience and inspect its name, membership
-     * predicates, and timestamps.
+     * Retrieves the details of a single audience. Use `id` to select the audience and inspect its
+     * name, membership predicates, and timestamps.
      *
      * You can fetch the details of a single audience by making a GET request to `api.intercom.io
      */
     suspend fun retrieve(
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return dev.octri.showcase.intercom.methods.Audiences.retrieveAudience(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to select
-     * the audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
+     * Replaces the supplied details of an existing audience while leaving omitted fields unchanged.
+     * Use `id` to select the audience, and provide any combination of `name`, `predicates`, and
+     * `role_predicates` to update.
      *
      * You can update the details of a single audience by making a PUT request to `api.intercom.io
      */
@@ -128,7 +129,7 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return dev.octri.showcase.intercom.methods.Audiences.updateAudience(
             clientConfig,
@@ -137,28 +138,43 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
             name,
             predicates,
             rolePredicates,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a single audience from the workspace. Use `id` to select the audience to remove. The operation does not
-     * return an audience representation.
+     * Deletes a single audience from the workspace. Use `id` to select the audience to remove. The
+     * operation does not return an audience representation.
      *
      * You can delete a single audience by making a DELETE request to `api.intercom.io
      */
-    suspend fun delete(id: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Unit {
-        return dev.octri.showcase.intercom.methods.Audiences.deleteAudience(clientConfig, id, intercomVersion, options)
+    suspend fun delete(
+        id: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Unit {
+        return dev.octri.showcase.intercom.methods.Audiences.deleteAudience(
+            clientConfig,
+            id,
+            intercomVersion,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AudiencesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AudiencesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each
-         * audience represents a group of contacts that can be targeted by Fin.
+         * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+         * results; each audience represents a group of contacts that can be targeted by Fin.
          *
          * You can fetch a list of all audiences for the workspace.
          */
@@ -166,21 +182,21 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AudienceList> {
             return dev.octri.showcase.intercom.methods.Audiences.listAudiencesWithRawResponse(
                 clientConfig,
                 page,
                 perPage,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
-         * membership and role-based predicates that further filter membership. The response includes the created
-         * audience and its generated identifier.
+         * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates
+         * that define audience membership and role-based predicates that further filter membership.
+         * The response includes the created audience and its generated identifier.
          *
          * You can create a new audience by making a POST request to `api.intercom.io
          */
@@ -189,7 +205,7 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion: IntercomVersion? = null,
             predicates: List<Predicate>? = null,
             rolePredicates: List<Predicate>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Audience> {
             return dev.octri.showcase.intercom.methods.Audiences.createAudienceWithRawResponse(
                 clientConfig,
@@ -197,34 +213,37 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
                 intercomVersion,
                 predicates,
                 rolePredicates,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single audience. Use `id` to select the audience and inspect its name, membership
-         * predicates, and timestamps.
+         * Retrieves the details of a single audience. Use `id` to select the audience and inspect
+         * its name, membership predicates, and timestamps.
          *
-         * You can fetch the details of a single audience by making a GET request to `api.intercom.io
+         * You can fetch the details of a single audience by making a GET request to
+         * `api.intercom.io
          */
         suspend fun retrieve(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Audience> {
             return dev.octri.showcase.intercom.methods.Audiences.retrieveAudienceWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to
-         * select the audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
+         * Replaces the supplied details of an existing audience while leaving omitted fields
+         * unchanged. Use `id` to select the audience, and provide any combination of `name`,
+         * `predicates`, and `role_predicates` to update.
          *
-         * You can update the details of a single audience by making a PUT request to `api.intercom.io
+         * You can update the details of a single audience by making a PUT request to
+         * `api.intercom.io
          */
         suspend fun update(
             id: String,
@@ -232,7 +251,7 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             predicates: List<Predicate>? = null,
             rolePredicates: List<Predicate>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Audience> {
             return dev.octri.showcase.intercom.methods.Audiences.updateAudienceWithRawResponse(
                 clientConfig,
@@ -241,28 +260,27 @@ class AudiencesNamespace(private val clientConfig: ClientConfig) {
                 name,
                 predicates,
                 rolePredicates,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a single audience from the workspace. Use `id` to select the audience to remove. The operation does
-         * not return an audience representation.
+         * Deletes a single audience from the workspace. Use `id` to select the audience to remove.
+         * The operation does not return an audience representation.
          *
          * You can delete a single audience by making a DELETE request to `api.intercom.io
          */
         suspend fun delete(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.intercom.methods.Audiences.deleteAudienceWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

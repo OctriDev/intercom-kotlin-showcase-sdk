@@ -6,38 +6,23 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Contains data for an email address header for a conversation part that was sent as an email.
- */
+/** Contains data for an email address header for a conversation part that was sent as an email. */
 data class EmailAddressHeader(
-    /**
-     * The type of email address header
-     */
+    /** The type of email address header */
     val type: String? = null,
-    /**
-     * The email address
-     */
+    /** The email address */
     @JsonProperty("email_address") val emailAddress: String? = null,
-    /**
-     * The name associated with the email address
-     */
-    val name: String? = null
+    /** The name associated with the email address */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * Contains metadata if the message was sent as an email
- */
+/** Contains metadata if the message was sent as an email */
 data class EmailMessageMetadata(
-    /**
-     * The subject of the email
-     */
+    /** The subject of the email */
     val subject: String? = null,
-    /**
-     * A list of an email address headers.
-     */
-    @JsonProperty("email_address_headers") val emailAddressHeaders: List<EmailAddressHeader>? = null,
-    /**
-     * The unique identifier for the email message as specified in the Message-ID header
-     */
-    @JsonProperty("message_id") val messageId: String? = null
+    /** A list of an email address headers. */
+    @JsonProperty("email_address_headers")
+    val emailAddressHeaders: List<EmailAddressHeader>? = null,
+    /** The unique identifier for the email message as specified in the Message-ID header */
+    @JsonProperty("message_id") val messageId: String? = null,
 ) : SdkResource()

@@ -8,30 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Pagination metadata.
- */
+/** Pagination metadata. */
 data class SideConversationListPages(
     val type: SideConversationListPagesTypeEnum? = null,
-    /**
-     * The current page number.
-     */
+    /** The current page number. */
     val page: Long? = null,
-    /**
-     * The number of results per page.
-     */
+    /** The number of results per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * The total number of pages.
-     */
-    @JsonProperty("total_pages") val totalPages: Long? = null
+    /** The total number of pages. */
+    @JsonProperty("total_pages") val totalPages: Long? = null,
 ) : SdkResource()
 
-class SideConversationListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SideConversationListPagesTypeEnum && value == other.value
+class SideConversationListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SideConversationListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,65 +32,50 @@ class SideConversationListPagesTypeEnum private constructor(
         @JvmField val PAGES = SideConversationListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SideConversationListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SideConversationListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of side conversations for a conversation.
- */
+/** A paginated list of side conversations for a conversation. */
 data class SideConversationList(
-    /**
-     * The type of the response object.
-     */
+    /** The type of the response object. */
     val type: SideConversationListTypeEnum? = null,
-    /**
-     * An array of side conversation objects.
-     */
-    @JsonProperty("side_conversations") val sideConversations: List<SideConversationSummary>? = null,
-    /**
-     * The total number of side conversations.
-     */
+    /** An array of side conversation objects. */
+    @JsonProperty("side_conversations")
+    val sideConversations: List<SideConversationSummary>? = null,
+    /** The total number of side conversations. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * Pagination metadata.
-     */
-    val pages: SideConversationListPages? = null
+    /** Pagination metadata. */
+    val pages: SideConversationListPages? = null,
 ) : SdkResource()
 
-/**
- * The type of the response object.
- */
-class SideConversationListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SideConversationListTypeEnum && value == other.value
+/** The type of the response object. */
+class SideConversationListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SideConversationListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val SIDE_CONVERSATION_LIST = SideConversationListTypeEnum("side_conversation.list")
+        @JvmField
+        val SIDE_CONVERSATION_LIST = SideConversationListTypeEnum("side_conversation.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SideConversationListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SideConversationListTypeEnum(value)
     }
 }
 
-/**
- * A side conversation with its conversation parts.
- */
+/** A side conversation with its conversation parts. */
 data class SideConversationSummary(
-    /**
-     * The unique identifier for the side conversation.
-     */
+    /** The unique identifier for the side conversation. */
     @JsonProperty("side_conversation_id") val sideConversationId: String? = null,
-    /**
-     * The conversation parts (messages) in this side conversation.
-     */
+    /** The conversation parts (messages) in this side conversation. */
     @JsonProperty("conversation_parts") val conversationParts: List<ConversationPart>? = null,
-    /**
-     * The total number of conversation parts in this side conversation.
-     */
-    @JsonProperty("total_count") val totalCount: Long? = null
+    /** The total number of conversation parts in this side conversation. */
+    @JsonProperty("total_count") val totalCount: Long? = null,
 ) : SdkResource()

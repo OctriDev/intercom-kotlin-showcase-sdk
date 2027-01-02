@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 
 data class DetachContactFromConversationRequest(
-    /**
-     * The `id` of the admin who is performing the action.
-     */
+    /** The `id` of the admin who is performing the action. */
     @JsonProperty("admin_id") val adminId: String
 ) : SdkResource()

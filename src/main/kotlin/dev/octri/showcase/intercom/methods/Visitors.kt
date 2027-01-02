@@ -18,49 +18,38 @@ import dev.octri.showcase.intercom.models.contacts.Contact
 
 object Visitors {
 
-    /**
-     * The unique identifiers retained after converting or merging.
-     */
+    /** The unique identifiers retained after converting or merging. */
     data class ConvertVisitorRequestUser(
-        /**
-         * The unique identifier for the contact which is given by Intercom.
-         */
+        /** The unique identifier for the contact which is given by Intercom. */
         val id: String? = null,
         /**
-         * A unique identifier for the contact which is given to Intercom, which will be represented as external_id.
+         * A unique identifier for the contact which is given to Intercom, which will be represented
+         * as external_id.
          */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * The contact's email, retained by default if one is present.
-         */
-        val email: String? = null
+        /** The contact's email, retained by default if one is present. */
+        val email: String? = null,
     ) : SdkResource()
 
-    /**
-     * The unique identifiers to convert a single Visitor.
-     */
+    /** The unique identifiers to convert a single Visitor. */
     data class ConvertVisitorRequestVisitor(
-        /**
-         * The unique identifier for the contact which is given by Intercom.
-         */
+        /** The unique identifier for the contact which is given by Intercom. */
         val id: String? = null,
-        /**
-         * A unique identifier for the contact which is given to Intercom.
-         */
+        /** A unique identifier for the contact which is given to Intercom. */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * The visitor's email.
-         */
-        val email: String? = null
+        /** The visitor's email. */
+        val email: String? = null,
     ) : SdkResource()
 
     /**
-     * Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or `user_id` in the
-     * request body, and provide only the fields you want to update. The response returns the updated visitor.
+     * Updates an existing visitor's name or custom attributes. Identify the visitor with `id` or
+     * `user_id` in the request body, and provide only the fields you want to update. The response
+     * returns the updated visitor.
      *
-     * Sending a PUT request to `/visitors` will result in an update of an existing Visitor. **Option 1.** You can
-     * update a visitor by passing in the `user_id` of the visitor in the Request body. **Option 2.** You can update a
-     * visitor by passing in the `id` of the visitor in the Request body.
+     * Sending a PUT request to `/visitors` will result in an update of an existing Visitor.
+     * **Option 1.** You can update a visitor by passing in the `user_id` of the visitor in the
+     * Request body. **Option 2.** You can update a visitor by passing in the `id` of the visitor in
+     * the Request body.
      *
      * @param id A unique identified for the visitor which is given by Intercom.
      * @param userId A unique identified for the visitor which is given by you.
@@ -74,20 +63,24 @@ object Visitors {
         userId: String? = null,
         name: String? = null,
         customAttributes: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Visitor {
         return updateVisitorWithRawResponse(
-            clientConfig,
-            intercomVersion,
-            id,
-            userId,
-            name,
-            customAttributes,
-            options
-        ).data
+                clientConfig,
+                intercomVersion,
+                id,
+                userId,
+                name,
+                customAttributes,
+                options,
+            )
+            .data
     }
 
-    /** [updateVisitor], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateVisitor], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateVisitorWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
@@ -95,30 +88,34 @@ object Visitors {
         userId: String? = null,
         name: String? = null,
         customAttributes: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Visitor> {
         return SdkClient.request<Visitor>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/visitors",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "id" to SdkClient.omitIfNull(id),
-                    "user_id" to SdkClient.omitIfNull(userId),
-                    "name" to SdkClient.omitIfNull(name),
-                    "custom_attributes" to
-                            SdkClient.omitIfNull(customAttributes)),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to SdkClient.omitIfNull(id),
+                        "user_id" to SdkClient.omitIfNull(userId),
+                        "name" to SdkClient.omitIfNull(name),
+                        "custom_attributes" to SdkClient.omitIfNull(customAttributes),
+                    ),
                 operationId = "updateVisitor",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a visitor by the user identifier you provide. Use `user_id` to look up the visitor; the response
-     * includes visitor identity, custom attributes, and associated metadata.
+     * Retrieves a visitor by the user identifier you provide. Use `user_id` to look up the visitor;
+     * the response includes visitor identity, custom attributes, and associated metadata.
      *
      * You can fetch the details of a single visitor.
      *
@@ -128,19 +125,26 @@ object Visitors {
         clientConfig: ClientConfig,
         userId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Visitor {
-        return retrieveVisitorWithUserIdWithRawResponse(clientConfig, userId, intercomVersion, options).data
+        return retrieveVisitorWithUserIdWithRawResponse(
+                clientConfig,
+                userId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [retrieveVisitorWithUserId], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [retrieveVisitorWithUserId], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun retrieveVisitorWithUserIdWithRawResponse(
         clientConfig: ClientConfig,
         userId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Visitor> {
         return SdkClient.request<Visitor>(
             SdkClient.RequestSpec(
@@ -149,25 +153,28 @@ object Visitors {
                 config = clientConfig,
                 query = mapOf("user_id" to SdkClient.queryValue(userId)),
                 operationId = "retrieveVisitorWithUserId",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Converts a visitor into a contact with the `lead` or `user` role. Provide the visitor's identifier and the
-     * identifiers to retain for the resulting contact; if the contact already exists, the visitor is merged into it and
-     * deleted. If the contact does not exist, the visitor is converted into a contact.
+     * Converts a visitor into a contact with the `lead` or `user` role. Provide the visitor's
+     * identifier and the identifiers to retain for the resulting contact; if the contact already
+     * exists, the visitor is merged into it and deleted. If the contact does not exist, the visitor
+     * is converted into a contact.
      *
-     * You can merge a Visitor to a Contact of role type `lead` or `user`. > 📘 What happens upon a visitor being
-     * converted? > > If the User exists, then the Visitor will be merged into it, the Visitor deleted and the User
-     * returned. If the User does not exist, the Visitor will be converted to a User, with the User identifiers
-     * replacing it's Visitor identifiers.
+     * You can merge a Visitor to a Contact of role type `lead` or `user`. > 📘 What happens upon a
+     * visitor being converted? > > If the User exists, then the Visitor will be merged into it, the
+     * Visitor deleted and the User returned. If the User does not exist, the Visitor will be
+     * converted to a User, with the User identifiers replacing it's Visitor identifiers.
      *
-     * @param type Represents the role of the Contact model. Accepts `lead` or
-     *   `user`.
+     * @param type Represents the role of the Contact model. Accepts `lead` or `user`.
      * @param user The unique identifiers retained after converting or merging.
      * @param visitor The unique identifiers to convert a single Visitor.
      */
@@ -177,19 +184,30 @@ object Visitors {
         user: ConvertVisitorRequestUser,
         visitor: ConvertVisitorRequestVisitor,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contact {
-        return convertVisitorWithRawResponse(clientConfig, type, user, visitor, intercomVersion, options).data
+        return convertVisitorWithRawResponse(
+                clientConfig,
+                type,
+                user,
+                visitor,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [convertVisitor], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [convertVisitor], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun convertVisitorWithRawResponse(
         clientConfig: ClientConfig,
         type: String,
         user: ConvertVisitorRequestUser,
         visitor: ConvertVisitorRequestVisitor,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contact> {
         return SdkClient.request<Contact>(
             SdkClient.RequestSpec(
@@ -198,11 +216,13 @@ object Visitors {
                 config = clientConfig,
                 body = SdkClient.bodyMap("type" to type, "user" to user, "visitor" to visitor),
                 operationId = "convertVisitor",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
-
 }

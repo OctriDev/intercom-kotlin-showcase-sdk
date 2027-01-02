@@ -10,41 +10,32 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.tickets.TicketType
 
 /**
- * The request payload for creating a ticket type. You can copy the `icon` property for your ticket type from Twemoji
- * Cheatsheet
+ * The request payload for creating a ticket type. You can copy the `icon` property for your ticket
+ * type from Twemoji Cheatsheet
  */
 data class CreateTicketTypeRequest(
-    /**
-     * The name of the ticket type.
-     */
+    /** The name of the ticket type. */
     val name: String,
-    /**
-     * The description of the ticket type.
-     */
+    /** The description of the ticket type. */
     val description: String? = null,
-    /**
-     * Category of the Ticket Type.
-     */
+    /** Category of the Ticket Type. */
     val category: CreateTicketTypeRequestCategoryEnum? = null,
-    /**
-     * The icon of the ticket type.
-     */
+    /** The icon of the ticket type. */
     val icon: String? = null,
     /**
-     * Whether the tickets associated with this ticket type are intended for internal use only or will be shared with
-     * customers. This is currently a limited attribute.
+     * Whether the tickets associated with this ticket type are intended for internal use only or
+     * will be shared with customers. This is currently a limited attribute.
      */
-    @JsonProperty("is_internal") val isInternal: Boolean? = null
+    @JsonProperty("is_internal") val isInternal: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Category of the Ticket Type.
- */
-class CreateTicketTypeRequestCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateTicketTypeRequestCategoryEnum && value == other.value
+/** Category of the Ticket Type. */
+class CreateTicketTypeRequestCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateTicketTypeRequestCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -54,64 +45,48 @@ class CreateTicketTypeRequestCategoryEnum private constructor(
         @JvmField val TRACKER = CreateTicketTypeRequestCategoryEnum("Tracker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTicketTypeRequestCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTicketTypeRequestCategoryEnum(value)
     }
 }
 
-/**
- * A list of ticket types associated with a given workspace.
- */
+/** A list of ticket types associated with a given workspace. */
 data class TicketTypeList(
-    /**
-     * String representing the object's type. Always has the value `list`.
-     */
+    /** String representing the object's type. Always has the value `list`. */
     val type: String? = null,
-    /**
-     * A list of ticket_types associated with a given workspace.
-     */
-    val data: List<TicketType?>? = null
+    /** A list of ticket_types associated with a given workspace. */
+    val data: List<TicketType?>? = null,
 ) : SdkResource()
 
 /**
- * The request payload for updating a ticket type. You can copy the `icon` property for your ticket type from Twemoji
- * Cheatsheet
+ * The request payload for updating a ticket type. You can copy the `icon` property for your ticket
+ * type from Twemoji Cheatsheet
  */
 data class UpdateTicketTypeRequest(
-    /**
-     * The name of the ticket type.
-     */
+    /** The name of the ticket type. */
     val name: String? = null,
-    /**
-     * The description of the ticket type.
-     */
+    /** The description of the ticket type. */
     val description: String? = null,
-    /**
-     * Category of the Ticket Type.
-     */
+    /** Category of the Ticket Type. */
     val category: UpdateTicketTypeRequestCategoryEnum? = null,
-    /**
-     * The icon of the ticket type.
-     */
+    /** The icon of the ticket type. */
     val icon: String? = null,
-    /**
-     * The archived status of the ticket type.
-     */
+    /** The archived status of the ticket type. */
     val archived: Boolean? = null,
     /**
-     * Whether the tickets associated with this ticket type are intended for internal use only or will be shared with
-     * customers. This is currently a limited attribute.
+     * Whether the tickets associated with this ticket type are intended for internal use only or
+     * will be shared with customers. This is currently a limited attribute.
      */
-    @JsonProperty("is_internal") val isInternal: Boolean? = null
+    @JsonProperty("is_internal") val isInternal: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Category of the Ticket Type.
- */
-class UpdateTicketTypeRequestCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateTicketTypeRequestCategoryEnum && value == other.value
+/** Category of the Ticket Type. */
+class UpdateTicketTypeRequestCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateTicketTypeRequestCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,6 +96,7 @@ class UpdateTicketTypeRequestCategoryEnum private constructor(
         @JvmField val TRACKER = UpdateTicketTypeRequestCategoryEnum("Tracker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateTicketTypeRequestCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateTicketTypeRequestCategoryEnum(value)
     }
 }

@@ -8,48 +8,33 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * A segment is a group of your contacts defined by the rules that you set.
- */
+/** A segment is a group of your contacts defined by the rules that you set. */
 data class Segment(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     val type: SegmentTypeEnum? = null,
-    /**
-     * The unique identifier representing the segment.
-     */
+    /** The unique identifier representing the segment. */
     val id: String? = null,
-    /**
-     * The name of the segment.
-     */
+    /** The name of the segment. */
     val name: String? = null,
-    /**
-     * The time the segment was created.
-     */
+    /** The time the segment was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the segment was updated.
-     */
+    /** The time the segment was updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Type of the contact: contact (lead) or user.
-     */
+    /** Type of the contact: contact (lead) or user. */
     @JsonProperty("person_type") val personType: SegmentPersonTypeEnum? = null,
     /**
-     * The number of items in the user segment. It's returned when `include_count=true` is included in the request.
+     * The number of items in the user segment. It's returned when `include_count=true` is included
+     * in the request.
      */
-    val count: Long? = null
+    val count: Long? = null,
 ) : SdkResource()
 
-/**
- * The type of object.
- */
-class SegmentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of object. */
+class SegmentTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SegmentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,18 +42,18 @@ class SegmentTypeEnum private constructor(
         @JvmField val SEGMENT = SegmentTypeEnum("segment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentTypeEnum(value)
     }
 }
 
-/**
- * Type of the contact: contact (lead) or user.
- */
-class SegmentPersonTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SegmentPersonTypeEnum && value == other.value
+/** Type of the contact: contact (lead) or user. */
+class SegmentPersonTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SegmentPersonTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -77,6 +62,7 @@ class SegmentPersonTypeEnum private constructor(
         @JvmField val USER = SegmentPersonTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentPersonTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentPersonTypeEnum(value)
     }
 }

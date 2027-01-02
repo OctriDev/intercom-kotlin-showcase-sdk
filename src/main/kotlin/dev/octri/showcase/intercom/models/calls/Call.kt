@@ -7,69 +7,39 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.Datetime
 
-/**
- * Represents a phone call in Intercom
- */
+/** Represents a phone call in Intercom */
 data class Call(
-    /**
-     * String representing the object's type. Always has the value `call`.
-     */
+    /** String representing the object's type. Always has the value `call`. */
     val type: String? = null,
-    /**
-     * The id of the call.
-     */
+    /** The id of the call. */
     val id: String? = null,
-    /**
-     * The id of the conversation associated with the call, if any.
-     */
+    /** The id of the conversation associated with the call, if any. */
     @JsonProperty("conversation_id") val conversationId: String? = null,
-    /**
-     * The id of the admin associated with the call, if any.
-     */
+    /** The id of the admin associated with the call, if any. */
     @JsonProperty("admin_id") val adminId: String? = null,
-    /**
-     * The id of the contact associated with the call, if any.
-     */
+    /** The id of the contact associated with the call, if any. */
     @JsonProperty("contact_id") val contactId: String? = null,
-    /**
-     * The current state of the call.
-     */
+    /** The current state of the call. */
     val state: String? = null,
     @JsonProperty("initiated_at") val initiatedAt: Datetime? = null,
     @JsonProperty("answered_at") val answeredAt: Datetime? = null,
     @JsonProperty("ended_at") val endedAt: Datetime? = null,
     @JsonProperty("created_at") val createdAt: Datetime? = null,
     @JsonProperty("updated_at") val updatedAt: Datetime? = null,
-    /**
-     * API URL to download or redirect to the call recording if available.
-     */
+    /** API URL to download or redirect to the call recording if available. */
     @JsonProperty("recording_url") val recordingUrl: String? = null,
-    /**
-     * API URL to download or redirect to the call transcript if available.
-     */
+    /** API URL to download or redirect to the call transcript if available. */
     @JsonProperty("transcription_url") val transcriptionUrl: String? = null,
-    /**
-     * The type of call.
-     */
+    /** The type of call. */
     @JsonProperty("call_type") val callType: String? = null,
-    /**
-     * The direction of the call.
-     */
+    /** The direction of the call. */
     val direction: String? = null,
-    /**
-     * The reason for the call end, if applicable.
-     */
+    /** The reason for the call end, if applicable. */
     @JsonProperty("ended_reason") val endedReason: String? = null,
-    /**
-     * The phone number involved in the call, in E.164 format.
-     */
+    /** The phone number involved in the call, in E.164 format. */
     val phone: String? = null,
-    /**
-     * API URL to the AI Agent (Fin) call recording if available.
-     */
+    /** API URL to the AI Agent (Fin) call recording if available. */
     @JsonProperty("fin_recording_url") val finRecordingUrl: String? = null,
-    /**
-     * API URL to the AI Agent (Fin) call transcript if available.
-     */
-    @JsonProperty("fin_transcription_url") val finTranscriptionUrl: String? = null
+    /** API URL to the AI Agent (Fin) call transcript if available. */
+    @JsonProperty("fin_transcription_url") val finTranscriptionUrl: String? = null,
 ) : SdkResource()

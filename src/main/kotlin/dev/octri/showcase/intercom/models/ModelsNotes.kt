@@ -9,32 +9,23 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.notes.Note
 
-/**
- * Response returned when an object is deleted
- */
+/** Response returned when an object is deleted */
 data class DeletedNoteObject(
-    /**
-     * The unique identifier for the note which you provided in the URL.
-     */
+    /** The unique identifier for the note which you provided in the URL. */
     val id: String? = null,
-    /**
-     * The type of object which was deleted. - `note`
-     */
+    /** The type of object which was deleted. - `note` */
     val type: DeletedNoteObjectTypeEnum? = null,
-    /**
-     * Whether the note was deleted successfully or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the note was deleted successfully or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object which was deleted. - `note`
- */
-class DeletedNoteObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedNoteObjectTypeEnum && value == other.value
+/** The type of object which was deleted. - `note` */
+class DeletedNoteObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedNoteObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,30 +33,23 @@ class DeletedNoteObjectTypeEnum private constructor(
         @JvmField val NOTE = DeletedNoteObjectTypeEnum("note")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedNoteObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedNoteObjectTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of notes associated with a contact or a company.
- */
+/** A paginated list of notes associated with a contact or a company. */
 data class NoteList(
-    /**
-     * String representing the object's type. Always has the value `list`.
-     */
+    /** String representing the object's type. Always has the value `list`. */
     val type: String? = null,
-    /**
-     * An array of notes.
-     */
+    /** An array of notes. */
     val data: List<Note>? = null,
-    /**
-     * A count of the total number of notes.
-     */
+    /** A count of the total number of notes. */
     @JsonProperty("total_count") val totalCount: Long? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
-    val pages: CursorPages? = null
+    val pages: CursorPages? = null,
 ) : SdkResource()

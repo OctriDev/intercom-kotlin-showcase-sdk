@@ -9,48 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 data class UpdateDataConnectorRequestHeadersItem(
-    /**
-     * The header name.
-     */
+    /** The header name. */
     val name: String? = null,
-    /**
-     * The header value. Supports template variables.
-     */
-    val value: String? = null
+    /** The header value. Supports template variables. */
+    val value: String? = null,
 ) : SdkResource()
 
 data class UpdateDataConnectorRequestDataInputsItem(
-    /**
-     * The name of the input parameter.
-     */
+    /** The name of the input parameter. */
     val name: String? = null,
-    /**
-     * The data type of the input.
-     */
+    /** The data type of the input. */
     val type: UpdateDataConnectorRequestDataInputsItemTypeEnum? = null,
-    /**
-     * A description of the input parameter. Required for each input.
-     */
+    /** A description of the input parameter. Required for each input. */
     val description: String? = null,
-    /**
-     * Whether this input is required.
-     */
+    /** Whether this input is required. */
     val required: Boolean? = null,
-    /**
-     * The default value for this input, if any.
-     */
-    @JsonProperty("default_value") val defaultValue: String? = null
+    /** The default value for this input, if any. */
+    @JsonProperty("default_value") val defaultValue: String? = null,
 ) : SdkResource()
 
-/**
- * The data type of the input.
- */
-class UpdateDataConnectorRequestDataInputsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the input. */
+class UpdateDataConnectorRequestDataInputsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateDataConnectorRequestDataInputsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,66 +46,42 @@ class UpdateDataConnectorRequestDataInputsItemTypeEnum private constructor(
         @JvmField val BOOLEAN = UpdateDataConnectorRequestDataInputsItemTypeEnum("boolean")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDataConnectorRequestDataInputsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDataConnectorRequestDataInputsItemTypeEnum(value)
     }
 }
 
 /**
- * Update an existing data connector. All fields are optional — only provided fields will be updated. Set `state` to
- * `live` or `draft` to change the connector's state.
+ * Update an existing data connector. All fields are optional — only provided fields will be
+ * updated. Set `state` to `live` or `draft` to change the connector's state.
  */
 data class UpdateDataConnectorRequest(
-    /**
-     * The name of the data connector.
-     */
+    /** The name of the data connector. */
     val name: String? = null,
-    /**
-     * A description of what this data connector does.
-     */
+    /** A description of what this data connector does. */
     val description: String? = null,
-    /**
-     * The desired state of the connector.
-     */
+    /** The desired state of the connector. */
     val state: UpdateDataConnectorRequestStateEnum? = null,
-    /**
-     * The HTTP method used by the data connector.
-     */
+    /** The HTTP method used by the data connector. */
     @JsonProperty("http_method") val httpMethod: UpdateDataConnectorRequestHttpMethodEnum? = null,
-    /**
-     * The URL of the external API endpoint. Supports template variables like `{{order_id}}`.
-     */
+    /** The URL of the external API endpoint. Supports template variables like `{{order_id}}`. */
     val url: String? = null,
-    /**
-     * The request body template. Supports template variables.
-     */
+    /** The request body template. Supports template variables. */
     val body: String? = null,
-    /**
-     * Whether this connector is used directly by Fin.
-     */
+    /** Whether this connector is used directly by Fin. */
     @JsonProperty("direct_fin_usage") val directFinUsage: Boolean? = null,
-    /**
-     * The audience types this connector targets.
-     */
+    /** The audience types this connector targets. */
     val audiences: List<UpdateDataConnectorRequestAudiencesItemEnum>? = null,
-    /**
-     * HTTP headers to include in the request.
-     */
+    /** HTTP headers to include in the request. */
     val headers: List<UpdateDataConnectorRequestHeadersItem>? = null,
-    /**
-     * The input parameters accepted by this data connector. Replaces all existing inputs.
-     */
-    @JsonProperty("data_inputs") val dataInputs: List<UpdateDataConnectorRequestDataInputsItem>? = null,
-    /**
-     * Whether OTP authentication is enabled for this connector.
-     */
+    /** The input parameters accepted by this data connector. Replaces all existing inputs. */
+    @JsonProperty("data_inputs")
+    val dataInputs: List<UpdateDataConnectorRequestDataInputsItem>? = null,
+    /** Whether OTP authentication is enabled for this connector. */
     @JsonProperty("customer_authentication") val customerAuthentication: Boolean? = null,
-    /**
-     * Whether authentication is bypassed for this connector.
-     */
+    /** Whether authentication is bypassed for this connector. */
     @JsonProperty("bypass_authentication") val bypassAuthentication: Boolean? = null,
-    /**
-     * Whether to validate missing attributes before execution.
-     */
+    /** Whether to validate missing attributes before execution. */
     @JsonProperty("validate_missing_attributes") val validateMissingAttributes: Boolean? = null,
     /**
      * A sample JSON response from the external API. Auto-generates `response_fields` and sets
@@ -128,19 +89,19 @@ data class UpdateDataConnectorRequest(
      */
     @JsonProperty("mock_response") val mockResponse: Map<String, Any>? = null,
     /**
-     * IDs of authentication tokens to attach to this data connector. An empty array removes all tokens.
+     * IDs of authentication tokens to attach to this data connector. An empty array removes all
+     * tokens.
      */
-    @JsonProperty("token_ids") val tokenIds: List<String>? = null
+    @JsonProperty("token_ids") val tokenIds: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The desired state of the connector.
- */
-class UpdateDataConnectorRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateDataConnectorRequestStateEnum && value == other.value
+/** The desired state of the connector. */
+class UpdateDataConnectorRequestStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateDataConnectorRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,19 +110,19 @@ class UpdateDataConnectorRequestStateEnum private constructor(
         @JvmField val LIVE = UpdateDataConnectorRequestStateEnum("live")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDataConnectorRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDataConnectorRequestStateEnum(value)
     }
 }
 
-/**
- * The HTTP method used by the data connector.
- */
-class UpdateDataConnectorRequestHttpMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method used by the data connector. */
+class UpdateDataConnectorRequestHttpMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateDataConnectorRequestHttpMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -173,16 +134,18 @@ class UpdateDataConnectorRequestHttpMethodEnum private constructor(
         @JvmField val PATCH = UpdateDataConnectorRequestHttpMethodEnum("patch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDataConnectorRequestHttpMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDataConnectorRequestHttpMethodEnum(value)
     }
 }
 
-class UpdateDataConnectorRequestAudiencesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateDataConnectorRequestAudiencesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateDataConnectorRequestAudiencesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -192,6 +155,7 @@ class UpdateDataConnectorRequestAudiencesItemEnum private constructor(
         @JvmField val VISITORS = UpdateDataConnectorRequestAudiencesItemEnum("visitors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateDataConnectorRequestAudiencesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateDataConnectorRequestAudiencesItemEnum(value)
     }
 }

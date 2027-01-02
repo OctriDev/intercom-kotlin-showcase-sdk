@@ -19,29 +19,34 @@ import dev.octri.showcase.intercom.models.admins.Admin
 object Admins {
 
     /**
-     * Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the
-     * admin associated with the active API authorization; the response includes `email_verified` for custom sign-in
-     * flows. <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified, because this
-     * can create an impersonation risk.</Callout>
+     * Retrieves details for the authenticated user and the embedded app workspace. Use this
+     * endpoint to identify the admin associated with the active API authorization; the response
+     * includes `email_verified` for custom sign-in flows. <Callout type="warning">Do not accept
+     * sign-ins from admins whose email address is unverified, because this can create an
+     * impersonation risk.</Callout>
      *
-     * You can view the currently authorised admin along with the embedded app object (a "workspace" in legacy
-     * terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with Intercom" flow for your site, and
-     * you call the `/me` endpoint to identify the logged-in user, you should not accept any sign-ins from users with
-     * unverified email addresses as it poses a potential impersonation security risk.
+     * You can view the currently authorised admin along with the embedded app object (a "workspace"
+     * in legacy terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with
+     * Intercom" flow for your site, and you call the `/me` endpoint to identify the logged-in user,
+     * you should not accept any sign-ins from users with unverified email addresses as it poses a
+     * potential impersonation security risk.
      */
     suspend fun identifyAdmin(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminWithApp {
         return identifyAdminWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [identifyAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [identifyAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun identifyAdminWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AdminWithApp> {
         return SdkClient.request<AdminWithApp>(
             SdkClient.RequestSpec(
@@ -49,24 +54,26 @@ object Admins {
                 "/me",
                 config = clientConfig,
                 operationId = "identifyAdmin",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
-     * admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away status
-     * reason.
+     * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and
+     * `away_mode_reassign` to control the admin's status and how new conversation replies are
+     * handled; `away_status_reason_id` can identify an away status reason.
      *
      * You can set an Admin as away for the Inbox.
      *
      * @param adminId The unique identifier of a given admin
-     * @param awayModeEnabled Set to "true" to change the status of the admin to
-     *   away.
-     * @param awayModeReassign Set to "true" to assign any new conversation replies
-     *   to your default inbox.
+     * @param awayModeEnabled Set to "true" to change the status of the admin to away.
+     * @param awayModeReassign Set to "true" to assign any new conversation replies to your default
+     *   inbox.
      * @param awayStatusReasonId The unique identifier of the away status reason
      */
     suspend fun setAwayAdmin(
@@ -76,20 +83,24 @@ object Admins {
         awayModeReassign: Boolean,
         intercomVersion: IntercomVersion? = null,
         awayStatusReasonId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Admin {
         return setAwayAdminWithRawResponse(
-            clientConfig,
-            adminId,
-            awayModeEnabled,
-            awayModeReassign,
-            intercomVersion,
-            awayStatusReasonId,
-            options
-        ).data
+                clientConfig,
+                adminId,
+                awayModeEnabled,
+                awayModeReassign,
+                intercomVersion,
+                awayStatusReasonId,
+                options,
+            )
+            .data
     }
 
-    /** [setAwayAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [setAwayAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun setAwayAdminWithRawResponse(
         clientConfig: ClientConfig,
         adminId: Long,
@@ -97,93 +108,107 @@ object Admins {
         awayModeReassign: Boolean,
         intercomVersion: IntercomVersion? = null,
         awayStatusReasonId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Admin> {
         return SdkClient.request<Admin>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/admins/${SdkClient.encodePathSegment(adminId, name = "admin_id")}/away",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "away_mode_enabled" to awayModeEnabled,
-                    "away_mode_reassign" to awayModeReassign,
-                    "away_status_reason_id" to
-                            SdkClient.omitIfNull(awayStatusReasonId)),
+                body =
+                    SdkClient.bodyMap(
+                        "away_mode_enabled" to awayModeEnabled,
+                        "away_mode_reassign" to awayModeReassign,
+                        "away_status_reason_id" to SdkClient.omitIfNull(awayStatusReasonId),
+                    ),
                 operationId = "setAwayAdmin",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists activity logs for admins in the app within a requested time range. Provide `created_at_after` as the start
-     * of the range and optionally use `created_at_before` to set its end. Results are paginated.
+     * Lists activity logs for admins in the app within a requested time range. Provide
+     * `created_at_after` as the start of the range and optionally use `created_at_before` to set
+     * its end. Results are paginated.
      *
      * You can get a log of activities by all admins in an app.
      *
-     * @param createdAtAfter The start date that you request data for. It must be
-     *   formatted as a UNIX timestamp.
-     * @param createdAtBefore The end date that you request data for. It must be
-     *   formatted as a UNIX timestamp.
+     * @param createdAtAfter The start date that you request data for. It must be formatted as a
+     *   UNIX timestamp.
+     * @param createdAtBefore The end date that you request data for. It must be formatted as a UNIX
+     *   timestamp.
      */
     suspend fun listActivityLogs(
         clientConfig: ClientConfig,
         createdAtAfter: String,
         createdAtBefore: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogList {
         return listActivityLogsWithRawResponse(
-            clientConfig,
-            createdAtAfter,
-            createdAtBefore,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                createdAtAfter,
+                createdAtBefore,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listActivityLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listActivityLogs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listActivityLogsWithRawResponse(
         clientConfig: ClientConfig,
         createdAtAfter: String,
         createdAtBefore: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityLogList> {
         return SdkClient.request<ActivityLogList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/admins/activity_logs",
                 config = clientConfig,
-                query = mapOf(
-                    "created_at_after" to SdkClient.queryValue(createdAtAfter),
-                    "created_at_before" to SdkClient.queryValue(createdAtBefore)
-                ),
+                query =
+                    mapOf(
+                        "created_at_after" to SdkClient.queryValue(createdAtAfter),
+                        "created_at_before" to SdkClient.queryValue(createdAtBefore),
+                    ),
                 operationId = "listActivityLogs",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
-     * `event_types` to restrict results to selected event types; retrieve valid event types from the activity log event
-     * types endpoint. Use `page` and `per_page` to paginate the results.
+     * Searches admin activity logs by time range and optional event type filters. Supply
+     * `created_at_after` and use `event_types` to restrict results to selected event types;
+     * retrieve valid event types from the activity log event types endpoint. Use `page` and
+     * `per_page` to paginate the results.
      *
-     * Search and filter admin activity logs using a POST request with event type filter in the request body. You can
-     * find more details about the available event types in the List all activity log event types endpoint.
+     * Search and filter admin activity logs using a POST request with event type filter in the
+     * request body. You can find more details about the available event types in the List all
+     * activity log event types endpoint.
      *
-     * @param createdAtAfter The start date that you request data for. It must be
-     *   formatted as a UNIX timestamp.
-     * @param createdAtBefore The end date that you request data for. It must be
-     *   formatted as a UNIX timestamp.
-     * @param eventTypes An optional list of event types to filter activity logs by.
-     *   Use the list all activity log event types endpoint to retrieve available
-     *   values.
+     * @param createdAtAfter The start date that you request data for. It must be formatted as a
+     *   UNIX timestamp.
+     * @param createdAtBefore The end date that you request data for. It must be formatted as a UNIX
+     *   timestamp.
+     * @param eventTypes An optional list of event types to filter activity logs by. Use the list
+     *   all activity log event types endpoint to retrieve available values.
      * @param page The page number of results to return.
      * @param perPage The number of results per page. Must be between 1 and 250.
      */
@@ -195,21 +220,25 @@ object Admins {
         eventTypes: List<String>? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogList {
         return searchActivityLogsWithRawResponse(
-            clientConfig,
-            createdAtAfter,
-            intercomVersion,
-            createdAtBefore,
-            eventTypes,
-            page,
-            perPage,
-            options
-        ).data
+                clientConfig,
+                createdAtAfter,
+                intercomVersion,
+                createdAtBefore,
+                eventTypes,
+                page,
+                perPage,
+                options,
+            )
+            .data
     }
 
-    /** [searchActivityLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchActivityLogs], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun searchActivityLogsWithRawResponse(
         clientConfig: ClientConfig,
         createdAtAfter: Long,
@@ -218,10 +247,14 @@ object Admins {
         eventTypes: List<String>? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityLogList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 250.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 250.0),
+            )
         }
 
         return SdkClient.request<ActivityLogList>(
@@ -229,43 +262,48 @@ object Admins {
                 "POST",
                 "/admins/activity_logs/search",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "created_at_after" to createdAtAfter,
-                    "created_at_before" to SdkClient.omitIfNull(createdAtBefore),
-                    "event_types" to SdkClient.omitIfNull(eventTypes),
-                    "page" to SdkClient.omitIfNull(page),
-                    "per_page" to SdkClient.omitIfNull(perPage)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "created_at_after" to createdAtAfter,
+                        "created_at_before" to SdkClient.omitIfNull(createdAtBefore),
+                        "event_types" to SdkClient.omitIfNull(eventTypes),
+                        "page" to SdkClient.omitIfNull(page),
+                        "per_page" to SdkClient.omitIfNull(perPage),
+                    ),
                 operationId = "searchActivityLogs",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the event type values available for filtering admin activity logs. Use the returned values with the
-     * `event_types` filter when searching activity logs.
+     * Lists the event type values available for filtering admin activity logs. Use the returned
+     * values with the `event_types` filter when searching activity logs.
      *
-     * You can get a list of all activity log event types. This is useful for discovering valid values to use with the
-     * `event_types` filter on the List all activity logs endpoint.
+     * You can get a list of all activity log event types. This is useful for discovering valid
+     * values to use with the `event_types` filter on the List all activity logs endpoint.
      */
     suspend fun listActivityLogEventTypes(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogEventTypeList {
         return listActivityLogEventTypesWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
     /**
-     * [listActivityLogEventTypes], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listActivityLogEventTypes], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listActivityLogEventTypesWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ActivityLogEventTypeList> {
         return SdkClient.request<ActivityLogEventTypeList>(
             SdkClient.RequestSpec(
@@ -273,37 +311,43 @@ object Admins {
                 "/admins/activity_log_event_types",
                 config = clientConfig,
                 operationId = "listActivityLogEventTypes",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar
-     * object and image URL; it defaults to `false` when omitted.
+     * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include
+     * each admin's avatar object and image URL; it defaults to `false` when omitted.
      *
      * You can fetch a list of admins for a given workspace.
      *
-     * @param displayAvatar If set to true, the response will include the admin's
-     *   avatar object containing the image URL. Defaults to false.
+     * @param displayAvatar If set to true, the response will include the admin's avatar object
+     *   containing the image URL. Defaults to false.
      */
     suspend fun listAdmins(
         clientConfig: ClientConfig,
         displayAvatar: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminList {
         return listAdminsWithRawResponse(clientConfig, displayAvatar, intercomVersion, options).data
     }
 
-    /** [listAdmins], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAdmins], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAdminsWithRawResponse(
         clientConfig: ClientConfig,
         displayAvatar: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AdminList> {
         return SdkClient.request<AdminList>(
             SdkClient.RequestSpec(
@@ -312,16 +356,20 @@ object Admins {
                 config = clientConfig,
                 query = mapOf("display_avatar" to SdkClient.queryValue(displayAvatar)),
                 operationId = "listAdmins",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's contact details, role,
-     * team assignments, and away-mode settings. The response may include role details only when a role is assigned.
+     * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's
+     * contact details, role, team assignments, and away-mode settings. The response may include
+     * role details only when a role is assigned.
      *
      * You can retrieve the details of a single admin.
      *
@@ -331,17 +379,20 @@ object Admins {
         clientConfig: ClientConfig,
         adminId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Admin {
         return retrieveAdminWithRawResponse(clientConfig, adminId, intercomVersion, options).data
     }
 
-    /** [retrieveAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveAdmin], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveAdminWithRawResponse(
         clientConfig: ClientConfig,
         adminId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Admin> {
         return SdkClient.request<Admin>(
             SdkClient.RequestSpec(
@@ -349,11 +400,13 @@ object Admins {
                 "/admins/${SdkClient.encodePathSegment(adminId, name = "admin_id")}",
                 config = clientConfig,
                 operationId = "retrieveAdmin",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

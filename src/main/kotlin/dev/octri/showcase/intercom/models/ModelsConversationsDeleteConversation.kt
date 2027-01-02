@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * deleted conversation object
- */
+/** deleted conversation object */
 data class ConversationDeleted(
-    /**
-     * The unique identifier for the conversation.
-     */
+    /** The unique identifier for the conversation. */
     val id: String? = null,
-    /**
-     * always conversation
-     */
+    /** always conversation */
     @JsonProperty("object") val `object`: ConversationDeletedObjectEnum? = null,
-    /**
-     * Whether the conversation is deleted or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the conversation is deleted or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * always conversation
- */
-class ConversationDeletedObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConversationDeletedObjectEnum && value == other.value
+/** always conversation */
+class ConversationDeletedObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConversationDeletedObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +32,7 @@ class ConversationDeletedObjectEnum private constructor(
         @JvmField val CONVERSATION = ConversationDeletedObjectEnum("conversation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationDeletedObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationDeletedObjectEnum(value)
     }
 }

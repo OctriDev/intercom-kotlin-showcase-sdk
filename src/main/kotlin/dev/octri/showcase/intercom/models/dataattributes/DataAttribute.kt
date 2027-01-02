@@ -9,90 +9,60 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * Data Attributes are metadata used to describe your contact and company models. These include standard and custom
- * attributes. By using the data attributes endpoint, you can get the global list of attributes for your workspace, as
- * well as create and archive custom attributes.
+ * Data Attributes are metadata used to describe your contact and company models. These include
+ * standard and custom attributes. By using the data attributes endpoint, you can get the global
+ * list of attributes for your workspace, as well as create and archive custom attributes.
  */
 data class DataAttribute(
-    /**
-     * Value is `data_attribute`.
-     */
+    /** Value is `data_attribute`. */
     val type: DataAttributeTypeEnum? = null,
     /**
-     * The unique identifier for the data attribute which is given by Intercom. Only available for custom attributes.
+     * The unique identifier for the data attribute which is given by Intercom. Only available for
+     * custom attributes.
      */
     val id: Long? = null,
-    /**
-     * Value is `contact` for user/lead attributes and `company` for company attributes.
-     */
+    /** Value is `contact` for user/lead attributes and `company` for company attributes. */
     val model: DataAttributeModelEnum? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
     /**
-     * Full name of the attribute. Should match the name unless it's a nested attribute. We can split full_name on `.`
-     * to access nested user object values.
+     * Full name of the attribute. Should match the name unless it's a nested attribute. We can
+     * split full_name on `.` to access nested user object values.
      */
     @JsonProperty("full_name") val fullName: String? = null,
-    /**
-     * Readable name of the attribute (i.e. name you see in the UI)
-     */
+    /** Readable name of the attribute (i.e. name you see in the UI) */
     val label: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
-    /**
-     * The data type of the attribute.
-     */
+    /** The data type of the attribute. */
     @JsonProperty("data_type") val dataType: DataAttributeDataTypeEnum? = null,
-    /**
-     * List of predefined options for attribute value.
-     */
+    /** List of predefined options for attribute value. */
     val options: List<String>? = null,
-    /**
-     * Can this attribute be updated through API
-     */
+    /** Can this attribute be updated through API */
     @JsonProperty("api_writable") val apiWritable: Boolean? = null,
-    /**
-     * Can this attribute be updated by the Messenger
-     */
+    /** Can this attribute be updated by the Messenger */
     @JsonProperty("messenger_writable") val messengerWritable: Boolean? = null,
-    /**
-     * Can this attribute be updated in the UI
-     */
+    /** Can this attribute be updated in the UI */
     @JsonProperty("ui_writable") val uiWritable: Boolean? = null,
-    /**
-     * Set to true if this is a CDA
-     */
+    /** Set to true if this is a CDA */
     val custom: Boolean? = null,
-    /**
-     * Is this attribute archived. (Only applicable to CDAs)
-     */
+    /** Is this attribute archived. (Only applicable to CDAs) */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp
-     */
+    /** The time the attribute was created as a UTC Unix timestamp */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Teammate who created the attribute. Only applicable to CDAs
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** Teammate who created the attribute. Only applicable to CDAs */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource()
 
-/**
- * Value is `data_attribute`.
- */
-class DataAttributeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataAttributeTypeEnum && value == other.value
+/** Value is `data_attribute`. */
+class DataAttributeTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataAttributeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,18 +70,18 @@ class DataAttributeTypeEnum private constructor(
         @JvmField val DATA_ATTRIBUTE = DataAttributeTypeEnum("data_attribute")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataAttributeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataAttributeTypeEnum(value)
     }
 }
 
-/**
- * Value is `contact` for user/lead attributes and `company` for company attributes.
- */
-class DataAttributeModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataAttributeModelEnum && value == other.value
+/** Value is `contact` for user/lead attributes and `company` for company attributes. */
+class DataAttributeModelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataAttributeModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,18 +90,18 @@ class DataAttributeModelEnum private constructor(
         @JvmField val COMPANY = DataAttributeModelEnum("company")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataAttributeModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataAttributeModelEnum(value)
     }
 }
 
-/**
- * The data type of the attribute.
- */
-class DataAttributeDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataAttributeDataTypeEnum && value == other.value
+/** The data type of the attribute. */
+class DataAttributeDataTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataAttributeDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,6 +113,7 @@ class DataAttributeDataTypeEnum private constructor(
         @JvmField val DATE = DataAttributeDataTypeEnum("date")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataAttributeDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataAttributeDataTypeEnum(value)
     }
 }

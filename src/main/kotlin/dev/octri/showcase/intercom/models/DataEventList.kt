@@ -8,40 +8,29 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.dataevents.DataEvent
 
-/**
- * Pagination
- */
+/** Pagination */
 data class DataEventListPages(
     val next: String? = null,
-    val since: String? = null
+    val since: String? = null,
 ) : SdkResource()
 
-/**
- * This will return a list of data events for the App.
- */
+/** This will return a list of data events for the App. */
 data class DataEventList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: DataEventListTypeEnum? = null,
-    /**
-     * A list of data events
-     */
+    /** A list of data events */
     val events: List<DataEvent>? = null,
-    /**
-     * Pagination
-     */
-    val pages: DataEventListPages? = null
+    /** Pagination */
+    val pages: DataEventListPages? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class DataEventListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataEventListTypeEnum && value == other.value
+/** The type of the object */
+class DataEventListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataEventListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -49,6 +38,7 @@ class DataEventListTypeEnum private constructor(
         @JvmField val EVENT_LIST = DataEventListTypeEnum("event.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataEventListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataEventListTypeEnum(value)
     }
 }

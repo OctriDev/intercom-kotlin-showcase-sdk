@@ -14,111 +14,84 @@ import dev.octri.showcase.intercom.SdkResource
 
 data class CreateDataEventRequest(
     /**
-     * The name of the event that occurred. This is presented to your App's admins when filtering and creating segments -
-     * a good event name is typically a past tense 'verb-noun' combination, to improve readability, for example
-     * `updated-plan`.
+     * The name of the event that occurred. This is presented to your App's admins when filtering
+     * and creating segments - a good event name is typically a past tense 'verb-noun' combination,
+     * to improve readability, for example `updated-plan`.
      */
     @JsonProperty("event_name") val eventName: String? = null,
-    /**
-     * The time the event occurred as a UTC Unix timestamp
-     */
+    /** The time the event occurred as a UTC Unix timestamp */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Your identifier for the user.
-     */
+    /** Your identifier for the user. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * The unique identifier for the contact (lead or user) which is given by Intercom.
-     */
+    /** The unique identifier for the contact (lead or user) which is given by Intercom. */
     val id: String? = null,
     /**
-     * An email address for your user. An email should only be used where your application uses email to uniquely
-     * identify users.
+     * An email address for your user. An email should only be used where your application uses
+     * email to uniquely identify users.
      */
     val email: String? = null,
-    /**
-     * Optional metadata about the event.
-     */
-    val metadata: Map<String, String>? = null
+    /** Optional metadata about the event. */
+    val metadata: Map<String, String>? = null,
 ) : SdkResource()
 
 /**
- * A list of event summaries for the user. Each event summary should contain the event name, the time the event
- * occurred, and the number of times the event occurred. The event name should be a past tense 'verb-noun' combination,
- * to improve readability, for example `updated-plan`.
+ * A list of event summaries for the user. Each event summary should contain the event name, the
+ * time the event occurred, and the number of times the event occurred. The event name should be a
+ * past tense 'verb-noun' combination, to improve readability, for example `updated-plan`.
  */
 data class CreateDataEventSummariesRequestEventSummaries(
     /**
-     * The name of the event that occurred. A good event name is typically a past tense 'verb-noun' combination, to
-     * improve readability, for example `updated-plan`.
-     */
-    @JsonProperty("event_name") val eventName: String? = null,
-    /**
-     * The number of times the event occurred.
-     */
-    val count: Long? = null,
-    /**
-     * The first time the event was sent
-     */
-    val first: Long? = null,
-    /**
-     * The last time the event was sent
-     */
-    val last: Long? = null
-) : SdkResource()
-
-/**
- * You can send a list of event summaries for a user. Each event summary should contain the event name, the time the
- * event occurred, and the number of times the event occurred. The event name should be a past tense "verb-noun"
- * combination, to improve readability, for example `updated-plan`.
- */
-data class CreateDataEventSummariesRequest(
-    /**
-     * Your identifier for the user.
-     */
-    @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * A list of event summaries for the user. Each event summary should contain the event name, the time the event
-     * occurred, and the number of times the event occurred. The event name should be a past tense 'verb-noun'
+     * The name of the event that occurred. A good event name is typically a past tense 'verb-noun'
      * combination, to improve readability, for example `updated-plan`.
      */
-    @JsonProperty("event_summaries") val eventSummaries: CreateDataEventSummariesRequestEventSummaries? = null
+    @JsonProperty("event_name") val eventName: String? = null,
+    /** The number of times the event occurred. */
+    val count: Long? = null,
+    /** The first time the event was sent */
+    val first: Long? = null,
+    /** The last time the event was sent */
+    val last: Long? = null,
 ) : SdkResource()
 
 /**
- * This will return a summary of data events for the App.
+ * You can send a list of event summaries for a user. Each event summary should contain the event
+ * name, the time the event occurred, and the number of times the event occurred. The event name
+ * should be a past tense "verb-noun" combination, to improve readability, for example
+ * `updated-plan`.
  */
-data class DataEventSummary(
-    /**
-     * The type of the object
-     */
-    val type: DataEventSummaryTypeEnum? = null,
-    /**
-     * The email address of the user
-     */
-    val email: String? = null,
-    /**
-     * The Intercom user ID of the user
-     */
-    @JsonProperty("intercom_user_id") val intercomUserId: String? = null,
-    /**
-     * The user ID of the user
-     */
+data class CreateDataEventSummariesRequest(
+    /** Your identifier for the user. */
     @JsonProperty("user_id") val userId: String? = null,
     /**
-     * A summary of data events
+     * A list of event summaries for the user. Each event summary should contain the event name, the
+     * time the event occurred, and the number of times the event occurred. The event name should be
+     * a past tense 'verb-noun' combination, to improve readability, for example `updated-plan`.
      */
-    val events: List<DataEventSummaryItem?>? = null
+    @JsonProperty("event_summaries")
+    val eventSummaries: CreateDataEventSummariesRequestEventSummaries? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class DataEventSummaryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataEventSummaryTypeEnum && value == other.value
+/** This will return a summary of data events for the App. */
+data class DataEventSummary(
+    /** The type of the object */
+    val type: DataEventSummaryTypeEnum? = null,
+    /** The email address of the user */
+    val email: String? = null,
+    /** The Intercom user ID of the user */
+    @JsonProperty("intercom_user_id") val intercomUserId: String? = null,
+    /** The user ID of the user */
+    @JsonProperty("user_id") val userId: String? = null,
+    /** A summary of data events */
+    val events: List<DataEventSummaryItem?>? = null,
+) : SdkResource()
+
+/** The type of the object */
+class DataEventSummaryTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataEventSummaryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,55 +99,45 @@ class DataEventSummaryTypeEnum private constructor(
         @JvmField val EVENT_SUMMARY = DataEventSummaryTypeEnum("event.summary")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataEventSummaryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataEventSummaryTypeEnum(value)
     }
 }
 
-/**
- * This will return a summary of a data event for the App.
- */
+/** This will return a summary of a data event for the App. */
 data class DataEventSummaryItem(
-    /**
-     * The name of the event
-     */
+    /** The name of the event */
     val name: String? = null,
-    /**
-     * The first time the event was sent
-     */
+    /** The first time the event was sent */
     val first: String? = null,
-    /**
-     * The last time the event was sent
-     */
+    /** The last time the event was sent */
     val last: String? = null,
-    /**
-     * The number of times the event was sent
-     */
+    /** The number of times the event was sent */
     val count: Long? = null,
-    /**
-     * The description of the event
-     */
-    val description: String? = null
+    /** The description of the event */
+    val description: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ListDataEventsFilterUserIdQueryParameter(
-    @JsonProperty("user_id") val userId: String
-) : SdkResource(), ListDataEventsFilter
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ListDataEventsFilterUserIdQueryParameter(@JsonProperty("user_id") val userId: String) :
+    SdkResource(), ListDataEventsFilter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ListDataEventsFilterIntercomUserIdQueryParameter(
     @JsonProperty("intercom_user_id") val intercomUserId: String
 ) : SdkResource(), ListDataEventsFilter
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class ListDataEventsFilterEmailQueryParameter(
-    val email: String
-) : SdkResource(), ListDataEventsFilter
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class ListDataEventsFilterEmailQueryParameter(val email: String) :
+    SdkResource(), ListDataEventsFilter
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = ListDataEventsFilterUserIdQueryParameter::class),
     JsonSubTypes.Type(value = ListDataEventsFilterIntercomUserIdQueryParameter::class),
-    JsonSubTypes.Type(value = ListDataEventsFilterEmailQueryParameter::class)
+    JsonSubTypes.Type(value = ListDataEventsFilterEmailQueryParameter::class),
 )
 sealed interface ListDataEventsFilter

@@ -7,13 +7,15 @@ import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
 /**
- * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
+ * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if
+ * not provided.
  */
-class CreateTicketChannelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateTicketChannelEnum && value == other.value
+class CreateTicketChannelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateTicketChannelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -21,18 +23,21 @@ class CreateTicketChannelEnum private constructor(
         @JvmField val EMAIL = CreateTicketChannelEnum("email")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTicketChannelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTicketChannelEnum(value)
     }
 }
 
 /**
- * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
+ * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if
+ * not provided.
  */
-class EnqueueCreateTicketChannelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is EnqueueCreateTicketChannelEnum && value == other.value
+class EnqueueCreateTicketChannelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is EnqueueCreateTicketChannelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,6 +45,7 @@ class EnqueueCreateTicketChannelEnum private constructor(
         @JvmField val EMAIL = EnqueueCreateTicketChannelEnum("email")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EnqueueCreateTicketChannelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EnqueueCreateTicketChannelEnum(value)
     }
 }

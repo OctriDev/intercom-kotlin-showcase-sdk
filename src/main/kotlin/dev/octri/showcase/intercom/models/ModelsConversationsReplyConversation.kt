@@ -17,50 +17,42 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Payload of the request to reply on behalf of an admin
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of an admin */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AdminReplyConversationRequest(
     @JsonProperty("message_type") val messageType: AdminReplyConversationRequestMessageTypeEnum,
     val type: AdminReplyConversationRequestTypeEnum,
-    /**
-     * The id of the admin who is authoring the comment.
-     */
+    /** The id of the admin who is authoring the comment. */
     @JsonProperty("admin_id") val adminId: String,
     /**
-     * The text body of the reply. Notes accept some HTML formatting. Must be present for comment and note message
-     * types.
+     * The text body of the reply. Notes accept some HTML formatting. Must be present for comment
+     * and note message types.
      */
     val body: String? = null,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * The quick reply options to display to the end user. Must be present for quick_reply message types.
+     * The quick reply options to display to the end user. Must be present for quick_reply message
+     * types.
      */
     @JsonProperty("reply_options") val replyOptions: List<QuickReplyOption>? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
-    /**
-     * A list of files that will be added as attachments. You can include up to 10 files
-     */
-    @JsonProperty("attachment_files") val attachmentFiles: List<ConversationAttachmentFiles>? = null,
-    /**
-     * Option to disable notifications when replying to a conversation.
-     */
-    @JsonProperty("skip_notifications") val skipNotifications: Boolean? = null
+    /** A list of files that will be added as attachments. You can include up to 10 files */
+    @JsonProperty("attachment_files")
+    val attachmentFiles: List<ConversationAttachmentFiles>? = null,
+    /** Option to disable notifications when replying to a conversation. */
+    @JsonProperty("skip_notifications") val skipNotifications: Boolean? = null,
 ) : SdkResource(), ReplyConversationRequest
 
-class AdminReplyConversationRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class AdminReplyConversationRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is AdminReplyConversationRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,15 +62,17 @@ class AdminReplyConversationRequestMessageTypeEnum private constructor(
         @JvmField val QUICK_REPLY = AdminReplyConversationRequestMessageTypeEnum("quick_reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdminReplyConversationRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdminReplyConversationRequestMessageTypeEnum(value)
     }
 }
 
-class AdminReplyConversationRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdminReplyConversationRequestTypeEnum && value == other.value
+class AdminReplyConversationRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdminReplyConversationRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -86,7 +80,8 @@ class AdminReplyConversationRequestTypeEnum private constructor(
         @JvmField val ADMIN = AdminReplyConversationRequestTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdminReplyConversationRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdminReplyConversationRequestTypeEnum(value)
     }
 }
 
@@ -94,60 +89,49 @@ class AdminReplyConversationRequestTypeEnum private constructor(
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContactReplyIntercomUserIdRequest::class),
     JsonSubTypes.Type(value = ContactReplyEmailRequest::class),
-    JsonSubTypes.Type(value = ContactReplyUserIdRequest::class)
+    JsonSubTypes.Type(value = ContactReplyUserIdRequest::class),
 )
 sealed interface ContactReplyConversationRequest : ReplyConversationRequest
 
 data class ContactReplyEmailRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `email`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `email` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyEmailRequest(
     @JsonProperty("message_type") val messageType: ContactReplyEmailRequestMessageTypeEnum,
     val type: ContactReplyEmailRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The email you have defined for the user.
-     */
+    /** The email you have defined for the user. */
     val email: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyEmailRequestReplyOptionsItem>? = null,
-    /**
-     * A list of files that will be added as attachments.
-     */
-    @JsonProperty("attachment_files") val attachmentFiles: List<ConversationAttachmentFiles>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyEmailRequestReplyOptionsItem>? = null,
+    /** A list of files that will be added as attachments. */
+    @JsonProperty("attachment_files")
+    val attachmentFiles: List<ConversationAttachmentFiles>? = null,
 ) : SdkResource(), ContactReplyConversationRequest
 
-class ContactReplyEmailRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyEmailRequestMessageTypeEnum && value == other.value
+class ContactReplyEmailRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyEmailRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -155,15 +139,17 @@ class ContactReplyEmailRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyEmailRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyEmailRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyEmailRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyEmailRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyEmailRequestTypeEnum && value == other.value
+class ContactReplyEmailRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyEmailRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -171,61 +157,50 @@ class ContactReplyEmailRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyEmailRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyEmailRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyEmailRequestTypeEnum(value)
     }
 }
 
 data class ContactReplyIntercomUserIdRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `intercom_user_id`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `intercom_user_id` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyIntercomUserIdRequest(
     @JsonProperty("message_type") val messageType: ContactReplyIntercomUserIdRequestMessageTypeEnum,
     val type: ContactReplyIntercomUserIdRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The identifier for the contact as given by Intercom.
-     */
+    /** The identifier for the contact as given by Intercom. */
     @JsonProperty("intercom_user_id") val intercomUserId: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyIntercomUserIdRequestReplyOptionsItem>? = null,
-    /**
-     * A list of files that will be added as attachments.
-     */
-    @JsonProperty("attachment_files") val attachmentFiles: List<ConversationAttachmentFiles>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyIntercomUserIdRequestReplyOptionsItem>? = null,
+    /** A list of files that will be added as attachments. */
+    @JsonProperty("attachment_files")
+    val attachmentFiles: List<ConversationAttachmentFiles>? = null,
 ) : SdkResource(), ContactReplyConversationRequest
 
-class ContactReplyIntercomUserIdRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyIntercomUserIdRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyIntercomUserIdRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -233,16 +208,18 @@ class ContactReplyIntercomUserIdRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyIntercomUserIdRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyIntercomUserIdRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyIntercomUserIdRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyIntercomUserIdRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyIntercomUserIdRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyIntercomUserIdRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -250,61 +227,50 @@ class ContactReplyIntercomUserIdRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyIntercomUserIdRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyIntercomUserIdRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyIntercomUserIdRequestTypeEnum(value)
     }
 }
 
 data class ContactReplyUserIdRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `user_id`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `user_id` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyUserIdRequest(
     @JsonProperty("message_type") val messageType: ContactReplyUserIdRequestMessageTypeEnum,
     val type: ContactReplyUserIdRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The external_id you have defined for the contact.
-     */
+    /** The external_id you have defined for the contact. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyUserIdRequestReplyOptionsItem>? = null,
-    /**
-     * A list of files that will be added as attachments. You can include up to 10 files.
-     */
-    @JsonProperty("attachment_files") val attachmentFiles: List<ConversationAttachmentFiles>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyUserIdRequestReplyOptionsItem>? = null,
+    /** A list of files that will be added as attachments. You can include up to 10 files. */
+    @JsonProperty("attachment_files")
+    val attachmentFiles: List<ConversationAttachmentFiles>? = null,
 ) : SdkResource(), ContactReplyConversationRequest
 
-class ContactReplyUserIdRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyUserIdRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyUserIdRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -312,15 +278,17 @@ class ContactReplyUserIdRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyUserIdRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyUserIdRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyUserIdRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyUserIdRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyUserIdRequestTypeEnum && value == other.value
+class ContactReplyUserIdRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyUserIdRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -328,20 +296,20 @@ class ContactReplyUserIdRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyUserIdRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyUserIdRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyUserIdRequestTypeEnum(value)
     }
 }
 
 data class QuickReplyOption(
-    /**
-     * The text to display in this quick reply option.
-     */
+    /** The text to display in this quick reply option. */
     val text: String,
     /**
-     * A unique identifier for this quick reply option. This value will be available within the metadata of the comment
-     * conversation part that is created when a user clicks on this reply option.
+     * A unique identifier for this quick reply option. This value will be available within the
+     * metadata of the comment conversation part that is created when a user clicks on this reply
+     * option.
      */
-    val uuid: String
+    val uuid: String,
 ) : SdkResource()
 
 @JsonDeserialize(using = ReplyConversationRequest.Deserializer::class)
@@ -354,16 +322,21 @@ sealed interface ReplyConversationRequest {
         ): ReplyConversationRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out ReplyConversationRequest>> = listOf(
-                AdminReplyConversationRequest::class.java,
-                ContactReplyConversationRequest::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out ReplyConversationRequest>> =
+                listOf(
+                    AdminReplyConversationRequest::class.java,
+                    ContactReplyConversationRequest::class.java,
+                )
+            dev.octri.showcase.intercom.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ReplyConversationRequest::class.java,
-                    "no ReplyConversationRequest branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ReplyConversationRequest::class.java,
+                        "no ReplyConversationRequest branch accepts this payload",
+                    )
             }
         }
     }

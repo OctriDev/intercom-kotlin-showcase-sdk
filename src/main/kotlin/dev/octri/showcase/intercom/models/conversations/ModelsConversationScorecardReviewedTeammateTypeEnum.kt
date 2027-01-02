@@ -9,15 +9,16 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * The kind of reviewee. `ai` if the conversation was handled by Fin or scored without a specific teammate; `admin` if a
- * specific teammate was reviewed.
+ * The kind of reviewee. `ai` if the conversation was handled by Fin or scored without a specific
+ * teammate; `admin` if a specific teammate was reviewed.
  */
-class ConversationScorecardReviewedTeammateTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ConversationScorecardReviewedTeammateTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConversationScorecardReviewedTeammateTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -26,33 +27,36 @@ class ConversationScorecardReviewedTeammateTypeEnum private constructor(
         @JvmField val ADMIN = ConversationScorecardReviewedTeammateTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationScorecardReviewedTeammateTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationScorecardReviewedTeammateTypeEnum(value)
     }
 }
 
 /**
- * Who the review of this scorecard is assigned to. `ai` when it is assigned to Fin; `admin` when it is assigned to a
- * teammate. Null when no review exists for this scorecard or the review is unassigned.
+ * Who the review of this scorecard is assigned to. `ai` when it is assigned to Fin; `admin` when it
+ * is assigned to a teammate. Null when no review exists for this scorecard or the review is
+ * unassigned.
  */
 data class ConversationScorecardReviewer(
     /**
-     * The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a teammate.
+     * The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a
+     * teammate.
      */
     val type: ConversationScorecardReviewerTypeEnum? = null,
-    /**
-     * The id of the admin the review is assigned to. Present only when `type` is `admin`.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** The id of the admin the review is assigned to. Present only when `type` is `admin`. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource()
 
 /**
- * The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a teammate.
+ * The kind of reviewer. `ai` if the review is assigned to Fin; `admin` if it is assigned to a
+ * teammate.
  */
-class ConversationScorecardReviewerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConversationScorecardReviewerTypeEnum && value == other.value
+class ConversationScorecardReviewerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConversationScorecardReviewerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,34 +65,30 @@ class ConversationScorecardReviewerTypeEnum private constructor(
         @JvmField val ADMIN = ConversationScorecardReviewerTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationScorecardReviewerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationScorecardReviewerTypeEnum(value)
     }
 }
 
 /**
- * Who last changed the review of this scorecard after it was submitted. `ai` when Fin made the change; `admin` when a
- * teammate did. Null while the review is unreviewed, when it has not been changed since it was submitted, or when no
- * review exists for this scorecard.
+ * Who last changed the review of this scorecard after it was submitted. `ai` when Fin made the
+ * change; `admin` when a teammate did. Null while the review is unreviewed, when it has not been
+ * changed since it was submitted, or when no review exists for this scorecard.
  */
 data class ConversationScorecardRevisedBy(
-    /**
-     * The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did.
-     */
+    /** The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did. */
     val type: ConversationScorecardRevisedByTypeEnum? = null,
-    /**
-     * The id of the admin who last changed the review. Present only when `type` is `admin`.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** The id of the admin who last changed the review. Present only when `type` is `admin`. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource()
 
-/**
- * The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did.
- */
-class ConversationScorecardRevisedByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConversationScorecardRevisedByTypeEnum && value == other.value
+/** The kind of reviser. `ai` if Fin changed the review; `admin` if a teammate did. */
+class ConversationScorecardRevisedByTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConversationScorecardRevisedByTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -97,35 +97,31 @@ class ConversationScorecardRevisedByTypeEnum private constructor(
         @JvmField val ADMIN = ConversationScorecardRevisedByTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationScorecardRevisedByTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationScorecardRevisedByTypeEnum(value)
     }
 }
 
 /**
- * Who last submitted the review of this scorecard, which can differ from the `reviewer` it is assigned to. `ai` when
- * Fin submitted it; `admin` when a teammate did. Null while the review is unreviewed or when no review exists for this
- * scorecard.
+ * Who last submitted the review of this scorecard, which can differ from the `reviewer` it is
+ * assigned to. `ai` when Fin submitted it; `admin` when a teammate did. Null while the review is
+ * unreviewed or when no review exists for this scorecard.
  */
 data class ConversationScorecardSubmittedBy(
-    /**
-     * The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did.
-     */
+    /** The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did. */
     val type: ConversationScorecardSubmittedByTypeEnum? = null,
-    /**
-     * The id of the admin who submitted the review. Present only when `type` is `admin`.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** The id of the admin who submitted the review. Present only when `type` is `admin`. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource()
 
-/**
- * The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did.
- */
-class ConversationScorecardSubmittedByTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The kind of submitter. `ai` if Fin submitted the review; `admin` if a teammate did. */
+class ConversationScorecardSubmittedByTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConversationScorecardSubmittedByTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -134,6 +130,7 @@ class ConversationScorecardSubmittedByTypeEnum private constructor(
         @JvmField val ADMIN = ConversationScorecardSubmittedByTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationScorecardSubmittedByTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationScorecardSubmittedByTypeEnum(value)
     }
 }

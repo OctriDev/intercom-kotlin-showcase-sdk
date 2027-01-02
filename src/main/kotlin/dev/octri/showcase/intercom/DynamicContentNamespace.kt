@@ -12,75 +12,76 @@ import kotlinx.coroutines.flow.Flow
 
 class DynamicContentNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
-     * and `per_page` to paginate the results.
+     * Lists dynamic content in the workspace, ordered from most recently updated to least recently
+     * updated. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-     * `read_dynamic_content` scope.
+     * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+     * Requires the `read_dynamic_content` scope.
      */
     suspend fun list(
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContentList {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.listDynamicContents(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
-     * and `per_page` to paginate the results.
+     * Lists dynamic content in the workspace, ordered from most recently updated to least recently
+     * updated. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-     * `read_dynamic_content` scope.
+     * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+     * Requires the `read_dynamic_content` scope.
      */
     fun listPaginated(
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DynamicContent> {
-        return dev.octri.showcase.intercom.methods.DynamicContentMethods.listDynamicContentsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.DynamicContentMethods
+            .listDynamicContentsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
-     * and `per_page` to paginate the results.
+     * Lists dynamic content in the workspace, ordered from most recently updated to least recently
+     * updated. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-     * `read_dynamic_content` scope.
+     * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+     * Requires the `read_dynamic_content` scope.
      */
     fun listPages(
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<DynamicContentList, DynamicContent>> {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.listDynamicContentsPages(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`, choose
-     * `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
-     * `default_locale` and applies to all brands.
+     * Creates reusable dynamic content that you can insert into Help Center articles. Provide a
+     * unique `name`, choose `inline` or `block` for `content_type`, and include at least one
+     * variation with a locale that matches `default_locale` and applies to all brands.
      *
      * You can create dynamic content. Requires the `read_write_dynamic_content` scope.
      */
@@ -90,7 +91,7 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
         defaultLocale: String,
         variations: List<DynamicContentVariationRequest>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.createDynamicContent(
             clientConfig,
@@ -99,36 +100,36 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
             defaultLocale,
             variations,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type,
-     * default locale, and locale- and brand-specific variations.
+     * Retrieves one dynamic content item by its identifier. Use this operation to inspect its name,
+     * content type, default locale, and locale- and brand-specific variations.
      *
      * You can fetch a single dynamic content by its id. Requires the `read_dynamic_content` scope.
      */
     suspend fun get(
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.getDynamicContent(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`,
-     * `default_locale`, or the full set of `variations` to update, noting that omitted existing variations are deleted
-     * when you provide `variations`.
+     * Updates an existing dynamic content item; only the fields you provide are changed. Supply
+     * `name`, `default_locale`, or the full set of `variations` to update, noting that omitted
+     * existing variations are deleted when you provide `variations`.
      *
-     * You can update existing dynamic content. Only the fields you provide are changed. Requires the
-     * `read_write_dynamic_content` scope.
+     * You can update existing dynamic content. Only the fields you provide are changed. Requires
+     * the `read_write_dynamic_content` scope.
      */
     suspend fun update(
         id: String,
@@ -136,7 +137,7 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
         name: String? = null,
         defaultLocale: String? = null,
         variations: List<DynamicContentVariationRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.updateDynamicContent(
             clientConfig,
@@ -145,57 +146,68 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
             name,
             defaultLocale,
             variations,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in an
-     * article, and the operation requires the `read_write_dynamic_content` scope.
+     * Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is
+     * still used in an article, and the operation requires the `read_write_dynamic_content` scope.
      *
-     * You can delete a single dynamic content by its id. Dynamic content that is still used in an article can't be
-     * deleted. Requires the `read_write_dynamic_content` scope.
+     * You can delete a single dynamic content by its id. Dynamic content that is still used in an
+     * article can't be deleted. Requires the `read_write_dynamic_content` scope.
      */
-    suspend fun delete(id: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Unit {
+    suspend fun delete(
+        id: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.intercom.methods.DynamicContentMethods.deleteDynamicContent(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DynamicContentNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DynamicContentNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use
-         * `page` and `per_page` to paginate the results.
+         * Lists dynamic content in the workspace, ordered from most recently updated to least
+         * recently updated. Use `page` and `per_page` to paginate the results.
          *
-         * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-         * `read_dynamic_content` scope.
+         * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+         * Requires the `read_dynamic_content` scope.
          */
         suspend fun list(
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DynamicContentList> {
-            return dev.octri.showcase.intercom.methods.DynamicContentMethods.listDynamicContentsWithRawResponse(
-                clientConfig,
-                page,
-                perPage,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DynamicContentMethods
+                .listDynamicContentsWithRawResponse(
+                    clientConfig,
+                    page,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`,
-         * choose `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
-         * `default_locale` and applies to all brands.
+         * Creates reusable dynamic content that you can insert into Help Center articles. Provide a
+         * unique `name`, choose `inline` or `block` for `content_type`, and include at least one
+         * variation with a locale that matches `default_locale` and applies to all brands.
          *
          * You can create dynamic content. Requires the `read_write_dynamic_content` scope.
          */
@@ -205,45 +217,48 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
             defaultLocale: String,
             variations: List<DynamicContentVariationRequest>,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DynamicContent> {
-            return dev.octri.showcase.intercom.methods.DynamicContentMethods.createDynamicContentWithRawResponse(
-                clientConfig,
-                name,
-                contentType,
-                defaultLocale,
-                variations,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DynamicContentMethods
+                .createDynamicContentWithRawResponse(
+                    clientConfig,
+                    name,
+                    contentType,
+                    defaultLocale,
+                    variations,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type,
-         * default locale, and locale- and brand-specific variations.
+         * Retrieves one dynamic content item by its identifier. Use this operation to inspect its
+         * name, content type, default locale, and locale- and brand-specific variations.
          *
-         * You can fetch a single dynamic content by its id. Requires the `read_dynamic_content` scope.
+         * You can fetch a single dynamic content by its id. Requires the `read_dynamic_content`
+         * scope.
          */
         suspend fun get(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DynamicContent> {
-            return dev.octri.showcase.intercom.methods.DynamicContentMethods.getDynamicContentWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DynamicContentMethods
+                .getDynamicContentWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`,
-         * `default_locale`, or the full set of `variations` to update, noting that omitted existing variations are
-         * deleted when you provide `variations`.
+         * Updates an existing dynamic content item; only the fields you provide are changed. Supply
+         * `name`, `default_locale`, or the full set of `variations` to update, noting that omitted
+         * existing variations are deleted when you provide `variations`.
          *
-         * You can update existing dynamic content. Only the fields you provide are changed. Requires the
-         * `read_write_dynamic_content` scope.
+         * You can update existing dynamic content. Only the fields you provide are changed.
+         * Requires the `read_write_dynamic_content` scope.
          */
         suspend fun update(
             id: String,
@@ -251,38 +266,40 @@ class DynamicContentNamespace(private val clientConfig: ClientConfig) {
             name: String? = null,
             defaultLocale: String? = null,
             variations: List<DynamicContentVariationRequest>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DynamicContent> {
-            return dev.octri.showcase.intercom.methods.DynamicContentMethods.updateDynamicContentWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                name,
-                defaultLocale,
-                variations,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DynamicContentMethods
+                .updateDynamicContentWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    name,
+                    defaultLocale,
+                    variations,
+                    options,
+                )
         }
 
         /**
-         * Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in
-         * an article, and the operation requires the `read_write_dynamic_content` scope.
+         * Deletes one dynamic content item by its identifier. You cannot delete dynamic content
+         * that is still used in an article, and the operation requires the
+         * `read_write_dynamic_content` scope.
          *
-         * You can delete a single dynamic content by its id. Dynamic content that is still used in an article can't be
-         * deleted. Requires the `read_write_dynamic_content` scope.
+         * You can delete a single dynamic content by its id. Dynamic content that is still used in
+         * an article can't be deleted. Requires the `read_write_dynamic_content` scope.
          */
         suspend fun delete(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.intercom.methods.DynamicContentMethods.deleteDynamicContentWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DynamicContentMethods
+                .deleteDynamicContentWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

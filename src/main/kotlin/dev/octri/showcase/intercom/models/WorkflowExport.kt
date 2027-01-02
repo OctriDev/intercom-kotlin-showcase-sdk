@@ -9,72 +9,43 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import java.time.OffsetDateTime
 
-/**
- * The workflow configuration.
- */
+/** The workflow configuration. */
 data class WorkflowExportWorkflow(
-    /**
-     * The unique identifier for the workflow.
-     */
+    /** The unique identifier for the workflow. */
     val id: String? = null,
-    /**
-     * The title of the workflow.
-     */
+    /** The title of the workflow. */
     val title: String? = null,
-    /**
-     * The description of the workflow.
-     */
+    /** The description of the workflow. */
     val description: String? = null,
-    /**
-     * The type of trigger that starts this workflow.
-     */
+    /** The type of trigger that starts this workflow. */
     @JsonProperty("trigger_type") val triggerType: String? = null,
-    /**
-     * The current state of the workflow.
-     */
+    /** The current state of the workflow. */
     val state: WorkflowExportWorkflowStateEnum? = null,
-    /**
-     * The channels this workflow targets.
-     */
+    /** The channels this workflow targets. */
     @JsonProperty("target_channels") val targetChannels: List<String>? = null,
-    /**
-     * The preferred devices for this workflow.
-     */
+    /** The preferred devices for this workflow. */
     @JsonProperty("preferred_devices") val preferredDevices: List<String>? = null,
-    /**
-     * When the workflow was created.
-     */
+    /** When the workflow was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * When the workflow was last updated.
-     */
+    /** When the workflow was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The targeting rules for this workflow.
-     */
+    /** The targeting rules for this workflow. */
     val targeting: Map<String, Any>? = null,
-    /**
-     * The current snapshot of workflow steps and configuration.
-     */
+    /** The current snapshot of workflow steps and configuration. */
     val snapshot: Map<String, Any>? = null,
-    /**
-     * Custom attributes defined for this workflow.
-     */
+    /** Custom attributes defined for this workflow. */
     val attributes: List<Map<String, Any>>? = null,
-    /**
-     * Rules embedded within the workflow steps.
-     */
-    @JsonProperty("embedded_rules") val embeddedRules: List<Map<String, Any>>? = null
+    /** Rules embedded within the workflow steps. */
+    @JsonProperty("embedded_rules") val embeddedRules: List<Map<String, Any>>? = null,
 ) : SdkResource()
 
-/**
- * The current state of the workflow.
- */
-class WorkflowExportWorkflowStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WorkflowExportWorkflowStateEnum && value == other.value
+/** The current state of the workflow. */
+class WorkflowExportWorkflowStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WorkflowExportWorkflowStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -84,28 +55,19 @@ class WorkflowExportWorkflowStateEnum private constructor(
         @JvmField val PAUSED = WorkflowExportWorkflowStateEnum("paused")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WorkflowExportWorkflowStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WorkflowExportWorkflowStateEnum(value)
     }
 }
 
-/**
- * A workflow export containing the complete workflow configuration.
- */
+/** A workflow export containing the complete workflow configuration. */
 data class WorkflowExport(
-    /**
-     * The version of the export format.
-     */
+    /** The version of the export format. */
     @JsonProperty("export_version") val exportVersion: String? = null,
-    /**
-     * The timestamp when the export was generated.
-     */
+    /** The timestamp when the export was generated. */
     @JsonProperty("exported_at") val exportedAt: OffsetDateTime? = null,
-    /**
-     * The workspace identifier.
-     */
+    /** The workspace identifier. */
     @JsonProperty("app_id") val appId: Long? = null,
-    /**
-     * The workflow configuration.
-     */
-    val workflow: WorkflowExportWorkflow? = null
+    /** The workflow configuration. */
+    val workflow: WorkflowExportWorkflow? = null,
 ) : SdkResource()

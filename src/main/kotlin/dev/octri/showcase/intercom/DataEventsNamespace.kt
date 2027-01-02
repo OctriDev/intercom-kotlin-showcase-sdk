@@ -9,15 +9,17 @@ import dev.octri.showcase.intercom.models.ListDataEventsFilter
 
 class DataEventsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`, and
-     * one contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an access
-     * token with write permissions and send the request as JSON.
+     * Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`,
+     * `created_at`, and one contact identifier: `id`, `user_id`, or `email`; event metadata
+     * supports up to 10 flat keys. Use an access token with write permissions and send the request
+     * as JSON.
      *
-     * You will need an Access Token that has write permissions to send Events. Once you have a key you can submit
-     * events via POST to the Events resource, which is located at api.intercom.io or you can send events using one of
-     * the client libraries. When working with the HTTP API directly a client should send the event with a
-     * `Content-Type` of `application/json`. When using the JavaScript API, adding the code to your app makes the Events
-     * API available. Once added, you can submit an…
+     * You will need an Access Token that has write permissions to send Events. Once you have a key
+     * you can submit events via POST to the Events resource, which is located at api.intercom.io or
+     * you can send events using one of the client libraries. When working with the HTTP API
+     * directly a client should send the event with a `Content-Type` of `application/json`. When
+     * using the JavaScript API, adding the code to your app makes the Events API available. Once
+     * added, you can submit an…
      */
     suspend fun create(
         intercomVersion: IntercomVersion? = null,
@@ -27,7 +29,7 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
         id: String? = null,
         email: String? = null,
         metadata: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.intercom.methods.DataEvents.createDataEvent(
             clientConfig,
@@ -38,27 +40,29 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
             id,
             email,
             metadata,
-            options
+            options,
         )
     }
 
     /**
-     * Lists data events associated with a user or lead, identified by `user_id`, `email`, or `intercom_user_id`. Set
-     * `type` to `user` and use `summary` to request a summary response. You can list individual events only when they
-     * are less than 90 days old; summaries can include older events.
+     * Lists data events associated with a user or lead, identified by `user_id`, `email`, or
+     * `intercom_user_id`. Set `type` to `user` and use `summary` to request a summary response. You
+     * can list individual events only when they are less than 90 days old; summaries can include
+     * older events.
      *
-     * > 🚧 > > Please note that you can only 'list' events that are less than 90 days old. Event counts and summaries
-     * will still include your events older than 90 days but you cannot 'list' these events individually if they are
-     * older than 90 days The events belonging to a customer can be listed by sending a GET request to `api.intercom.io
-     * with a user or lead identifier along with a `type` parameter. The identifier parameter can be one of `user_id`,
-     * `email` or `intercom_user_id`.…
+     * > 🚧 > > Please note that you can only 'list' events that are less than 90 days old. Event
+     * > counts and summaries will still include your events older than 90 days but you cannot
+     * > 'list' these events individually if they are older than 90 days The events belonging to a
+     * > customer can be listed by sending a GET request to `api.intercom.io with a user or lead
+     * > identifier along with a `type` parameter. The identifier parameter can be one of `user_id`,
+     * > `email` or `intercom_user_id`.…
      */
     suspend fun list(
         filter: ListDataEventsFilter,
         type: String,
         summary: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataEventSummary {
         return dev.octri.showcase.intercom.methods.DataEvents.listDataEvents(
             clientConfig,
@@ -66,48 +70,58 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
             type,
             summary,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates event summaries that track how often an event occurred and when it first and last occurred for a user.
-     * Supply the user's `user_id` and an `event_summaries` object containing event names, counts, and timestamps. Use
-     * past-tense verb-noun event names, such as `updated-plan`.
+     * Creates event summaries that track how often an event occurred and when it first and last
+     * occurred for a user. Supply the user's `user_id` and an `event_summaries` object containing
+     * event names, counts, and timestamps. Use past-tense verb-noun event names, such as
+     * `updated-plan`.
      *
-     * Create event summaries for a user. Event summaries are used to track the number of times an event has occurred,
-     * the first time it occurred and the last time it occurred.
+     * Create event summaries for a user. Event summaries are used to track the number of times an
+     * event has occurred, the first time it occurred and the last time it occurred.
      */
     suspend fun summaries(
         intercomVersion: IntercomVersion? = null,
         userId: String? = null,
-        eventSummaries: dev.octri.showcase.intercom.methods.DataEvents.CreateDataEventSummariesRequestEventSummaries? =
+        eventSummaries:
+            dev.octri.showcase.intercom.methods.DataEvents.CreateDataEventSummariesRequestEventSummaries? =
             null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.intercom.methods.DataEvents.dataEventSummaries(
             clientConfig,
             intercomVersion,
             userId,
             eventSummaries,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DataEventsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DataEventsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Submits an event associated with a user, lead, or visitor for tracking. Include `event_name`, `created_at`,
-         * and one contact identifier: `id`, `user_id`, or `email`; event metadata supports up to 10 flat keys. Use an
-         * access token with write permissions and send the request as JSON.
+         * Submits an event associated with a user, lead, or visitor for tracking. Include
+         * `event_name`, `created_at`, and one contact identifier: `id`, `user_id`, or `email`;
+         * event metadata supports up to 10 flat keys. Use an access token with write permissions
+         * and send the request as JSON.
          *
-         * You will need an Access Token that has write permissions to send Events. Once you have a key you can submit
-         * events via POST to the Events resource, which is located at api.intercom.io or you can send events using one
-         * of the client libraries. When working with the HTTP API directly a client should send the event with a
-         * `Content-Type` of `application/json`. When using the JavaScript API, adding the code to your app makes the
+         * You will need an Access Token that has write permissions to send Events. Once you have a
+         * key you can submit events via POST to the Events resource, which is located at
+         * api.intercom.io or you can send events using one of the client libraries. When working
+         * with the HTTP API directly a client should send the event with a `Content-Type` of
+         * `application/json`. When using the JavaScript API, adding the code to your app makes the
          * Events API available. Once added, you can submit an…
          */
         suspend fun create(
@@ -118,7 +132,7 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
             id: String? = null,
             email: String? = null,
             metadata: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.intercom.methods.DataEvents.createDataEventWithRawResponse(
                 clientConfig,
@@ -129,27 +143,29 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
                 id,
                 email,
                 metadata,
-                options
+                options,
             )
         }
 
         /**
-         * Lists data events associated with a user or lead, identified by `user_id`, `email`, or `intercom_user_id`.
-         * Set `type` to `user` and use `summary` to request a summary response. You can list individual events only
-         * when they are less than 90 days old; summaries can include older events.
+         * Lists data events associated with a user or lead, identified by `user_id`, `email`, or
+         * `intercom_user_id`. Set `type` to `user` and use `summary` to request a summary response.
+         * You can list individual events only when they are less than 90 days old; summaries can
+         * include older events.
          *
-         * > 🚧 > > Please note that you can only 'list' events that are less than 90 days old. Event counts and
-         * summaries will still include your events older than 90 days but you cannot 'list' these events individually
-         * if they are older than 90 days The events belonging to a customer can be listed by sending a GET request to
-         * `api.intercom.io with a user or lead identifier along with a `type` parameter. The identifier parameter can
-         * be one of `user_id`, `email` or `intercom_user_id`.…
+         * > 🚧 > > Please note that you can only 'list' events that are less than 90 days old.
+         * > Event counts and summaries will still include your events older than 90 days but you
+         * > cannot 'list' these events individually if they are older than 90 days The events
+         * > belonging to a customer can be listed by sending a GET request to `api.intercom.io with
+         * > a user or lead identifier along with a `type` parameter. The identifier parameter can
+         * > be one of `user_id`, `email` or `intercom_user_id`.…
          */
         suspend fun list(
             filter: ListDataEventsFilter,
             type: String,
             summary: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataEventSummary> {
             return dev.octri.showcase.intercom.methods.DataEvents.listDataEventsWithRawResponse(
                 clientConfig,
@@ -157,33 +173,34 @@ class DataEventsNamespace(private val clientConfig: ClientConfig) {
                 type,
                 summary,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates event summaries that track how often an event occurred and when it first and last occurred for a
-         * user. Supply the user's `user_id` and an `event_summaries` object containing event names, counts, and
-         * timestamps. Use past-tense verb-noun event names, such as `updated-plan`.
+         * Creates event summaries that track how often an event occurred and when it first and last
+         * occurred for a user. Supply the user's `user_id` and an `event_summaries` object
+         * containing event names, counts, and timestamps. Use past-tense verb-noun event names,
+         * such as `updated-plan`.
          *
-         * Create event summaries for a user. Event summaries are used to track the number of times an event has
-         * occurred, the first time it occurred and the last time it occurred.
+         * Create event summaries for a user. Event summaries are used to track the number of times
+         * an event has occurred, the first time it occurred and the last time it occurred.
          */
         suspend fun summaries(
             intercomVersion: IntercomVersion? = null,
             userId: String? = null,
-            eventSummaries: dev.octri.showcase.intercom.methods.DataEvents.CreateDataEventSummariesRequestEventSummaries? =
+            eventSummaries:
+                dev.octri.showcase.intercom.methods.DataEvents.CreateDataEventSummariesRequestEventSummaries? =
                 null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.intercom.methods.DataEvents.dataEventSummariesWithRawResponse(
                 clientConfig,
                 intercomVersion,
                 userId,
                 eventSummaries,
-                options
+                options,
             )
         }
-
     }
 }

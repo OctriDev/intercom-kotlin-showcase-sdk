@@ -11,23 +11,31 @@ import dev.octri.showcase.intercom.models.tickets.TicketType
 
 class TicketTypesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
-     * attributes, states, and archive status.
+     * Lists the ticket types associated with the workspace. Use the returned ticket type details to
+     * review their attributes, states, and archive status.
      *
      * You can get a list of all ticket types for a workspace.
      */
-    suspend fun list(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): TicketTypeList {
-        return dev.octri.showcase.intercom.methods.TicketTypes.listTicketTypes(clientConfig, intercomVersion, options)
+    suspend fun list(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): TicketTypeList {
+        return dev.octri.showcase.intercom.methods.TicketTypes.listTicketTypes(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Creates a new ticket type with its name, description, category, icon, and internal-use setting. Supply `name`;
-     * `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values default to 🎟️
-     * and false. The created ticket type includes the default `_default_title_` and `_default_description_` attributes.
+     * Creates a new ticket type with its name, description, category, icon, and internal-use
+     * setting. Supply `name`; `category` accepts Customer, Back-office, or Tracker, and omitted
+     * `icon` and `is_internal` values default to 🎟️ and false. The created ticket type includes
+     * the default `_default_title_` and `_default_description_` attributes.
      *
-     * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be created with two
-     * default attributes: _default_title_ and _default_description_. > For the `icon` propery, use an emoji from
-     * Twemoji Cheatsheet
+     * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be
+     * created with two default attributes: _default_title_ and _default_description_. > For the
+     * `icon` propery, use an emoji from Twemoji Cheatsheet
      */
     suspend fun create(
         name: String,
@@ -36,7 +44,7 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
         category: CreateTicketTypeRequestCategoryEnum? = null,
         icon: String? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
         return dev.octri.showcase.intercom.methods.TicketTypes.createTicketType(
             clientConfig,
@@ -46,36 +54,37 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
             category,
             icon,
             isInternal,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an API
-     * version if you need to override the default version.
+     * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the
+     * ticket type and an API version if you need to override the default version.
      *
      * You can fetch the details of a single ticket type.
      */
     suspend fun get(
         ticketTypeId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
         return dev.octri.showcase.intercom.methods.TicketTypes.getTicketType(
             clientConfig,
             ticketTypeId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the configurable details of an existing ticket type. Supply only the fields you want to change;
-     * `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values use their
-     * defined defaults when provided. The updated response includes the ticket type's current details.
+     * Replaces the configurable details of an existing ticket type. Supply only the fields you want
+     * to change; `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and
+     * `is_internal` values use their defined defaults when provided. The updated response includes
+     * the ticket type's current details.
      *
-     * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an emoji from Twemoji
-     * Cheatsheet
+     * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an
+     * emoji from Twemoji Cheatsheet
      */
     suspend fun update(
         ticketTypeId: String,
@@ -86,7 +95,7 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
         icon: String? = null,
         archived: Boolean? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
         return dev.octri.showcase.intercom.methods.TicketTypes.updateTicketType(
             clientConfig,
@@ -98,41 +107,47 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
             icon,
             archived,
             isInternal,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TicketTypesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TicketTypesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
-         * attributes, states, and archive status.
+         * Lists the ticket types associated with the workspace. Use the returned ticket type
+         * details to review their attributes, states, and archive status.
          *
          * You can get a list of all ticket types for a workspace.
          */
         suspend fun list(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketTypeList> {
             return dev.octri.showcase.intercom.methods.TicketTypes.listTicketTypesWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a new ticket type with its name, description, category, icon, and internal-use setting. Supply
-         * `name`; `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values
-         * default to 🎟️ and false. The created ticket type includes the default `_default_title_` and
-         * `_default_description_` attributes.
+         * Creates a new ticket type with its name, description, category, icon, and internal-use
+         * setting. Supply `name`; `category` accepts Customer, Back-office, or Tracker, and omitted
+         * `icon` and `is_internal` values default to 🎟️ and false. The created ticket type
+         * includes the default `_default_title_` and `_default_description_` attributes.
          *
-         * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be created with two
-         * default attributes: _default_title_ and _default_description_. > For the `icon` propery, use an emoji from
-         * Twemoji Cheatsheet
+         * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will
+         * be created with two default attributes: _default_title_ and _default_description_. > For
+         * the `icon` propery, use an emoji from Twemoji Cheatsheet
          */
         suspend fun create(
             name: String,
@@ -141,7 +156,7 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
             category: CreateTicketTypeRequestCategoryEnum? = null,
             icon: String? = null,
             isInternal: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketType> {
             return dev.octri.showcase.intercom.methods.TicketTypes.createTicketTypeWithRawResponse(
                 clientConfig,
@@ -151,36 +166,37 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
                 category,
                 icon,
                 isInternal,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an
-         * API version if you need to override the default version.
+         * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the
+         * ticket type and an API version if you need to override the default version.
          *
          * You can fetch the details of a single ticket type.
          */
         suspend fun get(
             ticketTypeId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketType> {
             return dev.octri.showcase.intercom.methods.TicketTypes.getTicketTypeWithRawResponse(
                 clientConfig,
                 ticketTypeId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces the configurable details of an existing ticket type. Supply only the fields you want to change;
-         * `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values use their
-         * defined defaults when provided. The updated response includes the ticket type's current details.
+         * Replaces the configurable details of an existing ticket type. Supply only the fields you
+         * want to change; `category` accepts Customer, Back-office, or Tracker, and omitted `icon`
+         * and `is_internal` values use their defined defaults when provided. The updated response
+         * includes the ticket type's current details.
          *
-         * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an emoji from
-         * Twemoji Cheatsheet
+         * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery,
+         * use an emoji from Twemoji Cheatsheet
          */
         suspend fun update(
             ticketTypeId: String,
@@ -191,7 +207,7 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
             icon: String? = null,
             archived: Boolean? = null,
             isInternal: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketType> {
             return dev.octri.showcase.intercom.methods.TicketTypes.updateTicketTypeWithRawResponse(
                 clientConfig,
@@ -203,9 +219,8 @@ class TicketTypesNamespace(private val clientConfig: ClientConfig) {
                 icon,
                 archived,
                 isInternal,
-                options
+                options,
             )
         }
-
     }
 }

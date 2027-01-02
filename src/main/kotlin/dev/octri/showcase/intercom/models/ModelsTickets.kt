@@ -15,72 +15,56 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.tickets.Ticket
 
-/**
- * You can change the type of a Ticket
- */
+/** You can change the type of a Ticket */
 data class ChangeTicketTypeRequest(
-    /**
-     * The ID of the new ticket type. Must be in the same category as the current type.
-     */
+    /** The ID of the new ticket type. Must be in the same category as the current type. */
     @JsonProperty("ticket_type_id") val ticketTypeId: String,
-    /**
-     * The ID of the ticket state for the new ticket type.
-     */
+    /** The ID of the ticket state for the new ticket type. */
     @JsonProperty("ticket_state_id") val ticketStateId: String,
     /**
-     * The attributes to set on the ticket for the new type. Attributes matching by name and type are transferred
-     * automatically from the old type; values provided here override the transferred values.
+     * The attributes to set on the ticket for the new type. Attributes matching by name and type
+     * are transferred automatically from the old type; values provided here override the
+     * transferred values.
      */
-    @JsonProperty("ticket_attributes") val ticketAttributes: Map<String, Any>? = null
+    @JsonProperty("ticket_attributes") val ticketAttributes: Map<String, Any>? = null,
 ) : SdkResource()
 
 data class ContactReplyTicketEmailRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `email`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `email` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyTicketEmailRequest(
     @JsonProperty("message_type") val messageType: ContactReplyTicketEmailRequestMessageTypeEnum,
     val type: ContactReplyTicketEmailRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The email you have defined for the user.
-     */
+    /** The email you have defined for the user. */
     val email: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyTicketEmailRequestReplyOptionsItem>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyTicketEmailRequestReplyOptionsItem>? = null,
 ) : SdkResource(), ContactReplyTicketRequest
 
-class ContactReplyTicketEmailRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyTicketEmailRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyTicketEmailRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,15 +72,17 @@ class ContactReplyTicketEmailRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyTicketEmailRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketEmailRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketEmailRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyTicketEmailRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyTicketEmailRequestTypeEnum && value == other.value
+class ContactReplyTicketEmailRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyTicketEmailRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,58 +90,48 @@ class ContactReplyTicketEmailRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyTicketEmailRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketEmailRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketEmailRequestTypeEnum(value)
     }
 }
 
 data class ContactReplyTicketIntercomUserIdRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `intercom_user_id`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `intercom_user_id` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyTicketIntercomUserIdRequest(
-    @JsonProperty("message_type") val messageType: ContactReplyTicketIntercomUserIdRequestMessageTypeEnum,
+    @JsonProperty("message_type")
+    val messageType: ContactReplyTicketIntercomUserIdRequestMessageTypeEnum,
     val type: ContactReplyTicketIntercomUserIdRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The identifier for the contact as given by Intercom.
-     */
+    /** The identifier for the contact as given by Intercom. */
     @JsonProperty("intercom_user_id") val intercomUserId: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
     @JsonProperty("reply_options")
-    val replyOptions: List<ContactReplyTicketIntercomUserIdRequestReplyOptionsItem>? = null
+    val replyOptions: List<ContactReplyTicketIntercomUserIdRequestReplyOptionsItem>? = null,
 ) : SdkResource(), ContactReplyTicketRequest
 
-class ContactReplyTicketIntercomUserIdRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyTicketIntercomUserIdRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyTicketIntercomUserIdRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -163,16 +139,18 @@ class ContactReplyTicketIntercomUserIdRequestMessageTypeEnum private constructor
         @JvmField val COMMENT = ContactReplyTicketIntercomUserIdRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketIntercomUserIdRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketIntercomUserIdRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyTicketIntercomUserIdRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyTicketIntercomUserIdRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyTicketIntercomUserIdRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -180,57 +158,47 @@ class ContactReplyTicketIntercomUserIdRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyTicketIntercomUserIdRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketIntercomUserIdRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketIntercomUserIdRequestTypeEnum(value)
     }
 }
 
 data class ContactReplyTicketUserIdRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of a contact using their `user_id`
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of a contact using their `user_id` */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContactReplyTicketUserIdRequest(
     @JsonProperty("message_type") val messageType: ContactReplyTicketUserIdRequestMessageTypeEnum,
     val type: ContactReplyTicketUserIdRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The external_id you have defined for the contact.
-     */
+    /** The external_id you have defined for the contact. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyTicketUserIdRequestReplyOptionsItem>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyTicketUserIdRequestReplyOptionsItem>? = null,
 ) : SdkResource(), ContactReplyTicketRequest
 
-class ContactReplyTicketUserIdRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContactReplyTicketUserIdRequestMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContactReplyTicketUserIdRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -238,15 +206,18 @@ class ContactReplyTicketUserIdRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyTicketUserIdRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketUserIdRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketUserIdRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyTicketUserIdRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyTicketUserIdRequestTypeEnum && value == other.value
+class ContactReplyTicketUserIdRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyTicketUserIdRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -254,31 +225,31 @@ class ContactReplyTicketUserIdRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyTicketUserIdRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyTicketUserIdRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyTicketUserIdRequestTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTicketRequestContactsItemId(
-    /**
-     * The identifier for the contact as given by Intercom.
-     */
+    /** The identifier for the contact as given by Intercom. */
     val id: String
 ) : SdkResource(), CreateTicketRequestContactsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTicketRequestContactsItemExternalID(
-    /**
-     * The external_id you have defined for the contact who is being added as a participant.
-     */
+    /** The external_id you have defined for the contact who is being added as a participant. */
     @JsonProperty("external_id") val externalId: String
 ) : SdkResource(), CreateTicketRequestContactsItem
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateTicketRequestContactsItemEmail(
     /**
-     * The email you have defined for the contact who is being added as a participant. If a contact with this email does
-     * not exist, one will be created.
+     * The email you have defined for the contact who is being added as a participant. If a contact
+     * with this email does not exist, one will be created.
      */
     val email: String
 ) : SdkResource(), CreateTicketRequestContactsItem
@@ -287,36 +258,27 @@ data class CreateTicketRequestContactsItemEmail(
 @JsonSubTypes(
     JsonSubTypes.Type(value = CreateTicketRequestContactsItemId::class),
     JsonSubTypes.Type(value = CreateTicketRequestContactsItemExternalID::class),
-    JsonSubTypes.Type(value = CreateTicketRequestContactsItemEmail::class)
+    JsonSubTypes.Type(value = CreateTicketRequestContactsItemEmail::class),
 )
 sealed interface CreateTicketRequestContactsItem
 
-/**
- * deleted ticket object
- */
+/** deleted ticket object */
 data class TicketDeleted(
-    /**
-     * The unique identifier for the ticket.
-     */
+    /** The unique identifier for the ticket. */
     val id: String? = null,
-    /**
-     * always ticket
-     */
+    /** always ticket */
     @JsonProperty("object") val `object`: TicketDeletedObjectEnum? = null,
-    /**
-     * Whether the ticket is deleted or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the ticket is deleted or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * always ticket
- */
-class TicketDeletedObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketDeletedObjectEnum && value == other.value
+/** always ticket */
+class TicketDeletedObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketDeletedObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -324,42 +286,33 @@ class TicketDeletedObjectEnum private constructor(
         @JvmField val TICKET = TicketDeletedObjectEnum("ticket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketDeletedObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketDeletedObjectEnum(value)
     }
 }
 
-/**
- * Tickets are how you track requests from your users.
- */
+/** Tickets are how you track requests from your users. */
 data class TicketList(
-    /**
-     * Always ticket.list
-     */
+    /** Always ticket.list */
     val type: TicketListTypeEnum? = null,
-    /**
-     * The list of ticket objects
-     */
+    /** The list of ticket objects */
     val tickets: List<Ticket?>? = null,
-    /**
-     * A count of the total number of objects.
-     */
+    /** A count of the total number of objects. */
     @JsonProperty("total_count") val totalCount: Long? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
-    val pages: CursorPages? = null
+    val pages: CursorPages? = null,
 ) : SdkResource()
 
-/**
- * Always ticket.list
- */
-class TicketListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Always ticket.list */
+class TicketListTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TicketListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -367,18 +320,18 @@ class TicketListTypeEnum private constructor(
         @JvmField val TICKET_LIST = TicketListTypeEnum("ticket.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketListTypeEnum(value)
     }
 }
 
 /**
- * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic. `original`
- * holds the locale code the reply was written in; every other key holds the reply translated into that locale.
+ * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook
+ * topic. `original` holds the locale code the reply was written in; every other key holds the reply
+ * translated into that locale.
  */
 data class TicketReplyTranslations(
-    /**
-     * The locale code identifying the language the reply was originally written in.
-     */
+    /** The locale code identifying the language the reply was originally written in. */
     val original: String
 ) : SdkResource() {
     @field:JsonAnySetter
@@ -386,62 +339,40 @@ data class TicketReplyTranslations(
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * A Ticket Part representing a note, comment, or quick_reply on a ticket
- */
+/** A Ticket Part representing a note, comment, or quick_reply on a ticket */
 data class TicketReply(
-    /**
-     * Always ticket_part
-     */
+    /** Always ticket_part */
     val type: TicketReplyTypeEnum? = null,
-    /**
-     * The id representing the part.
-     */
+    /** The id representing the part. */
     val id: String? = null,
-    /**
-     * Type of the part
-     */
+    /** Type of the part */
     @JsonProperty("part_type") val partType: TicketReplyPartTypeEnum? = null,
-    /**
-     * The message body, which may contain HTML.
-     */
+    /** The message body, which may contain HTML. */
     val body: String? = null,
-    /**
-     * The time the note was created.
-     */
+    /** The time the note was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The last time the note was updated.
-     */
+    /** The last time the note was updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The author that wrote or triggered the part. Can be a bot, admin, team or user.
-     */
+    /** The author that wrote or triggered the part. Can be a bot, admin, team or user. */
     val author: TicketPartAuthor? = null,
-    /**
-     * A list of attachments for the part.
-     */
+    /** A list of attachments for the part. */
     val attachments: List<PartAttachment>? = null,
-    /**
-     * Whether or not the ticket part has been redacted.
-     */
+    /** Whether or not the ticket part has been redacted. */
     val redacted: Boolean? = null,
     /**
-     * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic.
-     * `original` holds the locale code the reply was written in; every other key holds the reply translated into that
-     * locale.
+     * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated`
+     * webhook topic. `original` holds the locale code the reply was written in; every other key
+     * holds the reply translated into that locale.
      */
-    val translations: TicketReplyTranslations? = null
+    val translations: TicketReplyTranslations? = null,
 ) : SdkResource()
 
-/**
- * Always ticket_part
- */
-class TicketReplyTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Always ticket_part */
+class TicketReplyTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TicketReplyTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -449,18 +380,18 @@ class TicketReplyTypeEnum private constructor(
         @JvmField val TICKET_PART = TicketReplyTypeEnum("ticket_part")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketReplyTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketReplyTypeEnum(value)
     }
 }
 
-/**
- * Type of the part
- */
-class TicketReplyPartTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketReplyPartTypeEnum && value == other.value
+/** Type of the part */
+class TicketReplyPartTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketReplyPartTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -470,6 +401,7 @@ class TicketReplyPartTypeEnum private constructor(
         @JvmField val QUICK_REPLY = TicketReplyPartTypeEnum("quick_reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketReplyPartTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketReplyPartTypeEnum(value)
     }
 }

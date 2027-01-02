@@ -21,98 +21,83 @@ import dev.octri.showcase.intercom.models.TicketPartUpdatedAttributeDataValueLab
 import dev.octri.showcase.intercom.models.TicketParts
 import dev.octri.showcase.intercom.models.TicketTypeAttributeList
 
-/**
- * Tickets are how you track requests from your users.
- */
+/** Tickets are how you track requests from your users. */
 data class Ticket(
-    /**
-     * Always ticket
-     */
+    /** Always ticket */
     val type: TicketTypeEnum? = null,
-    /**
-     * The unique identifier for the ticket which is given by Intercom.
-     */
+    /** The unique identifier for the ticket which is given by Intercom. */
     val id: String? = null,
     /**
-     * The ID of the Ticket used in the Intercom Inbox and Messenger. Do not use ticket_id for API queries.
+     * The ID of the Ticket used in the Intercom Inbox and Messenger. Do not use ticket_id for API
+     * queries.
      */
     @JsonProperty("ticket_id") val ticketId: String? = null,
-    /**
-     * Category of the Ticket.
-     */
+    /** Category of the Ticket. */
     val category: TicketCategoryEnum? = null,
     /**
-     * The channel the ticket was created through. Defaults to messenger when no channel is specified at creation.
+     * The channel the ticket was created through. Defaults to messenger when no channel is
+     * specified at creation.
      */
     val channel: String? = null,
     /**
-     * An object containing the different attributes associated to the ticket as key-value pairs. For the default title
-     * and description attributes, the keys are `_default_title_` and `_default_description_`.
+     * An object containing the different attributes associated to the ticket as key-value pairs.
+     * For the default title and description attributes, the keys are `_default_title_` and
+     * `_default_description_`.
      */
     @JsonProperty("ticket_attributes") val ticketAttributes: TicketCustomAttributes? = null,
-    /**
-     * A ticket state, used to define the state of a ticket.
-     */
+    /** A ticket state, used to define the state of a ticket. */
     @JsonProperty("ticket_state") val ticketState: TicketState? = null,
-    /**
-     * A ticket type, used to define the data fields to be captured in a ticket.
-     */
+    /** A ticket type, used to define the data fields to be captured in a ticket. */
     @JsonProperty("ticket_type") val ticketType: TicketType? = null,
-    /**
-     * The list of contacts affected by a ticket.
-     */
+    /** The list of contacts affected by a ticket. */
     val contacts: TicketContacts? = null,
     /**
-     * The id representing the admin assigned to the ticket. If it's not assigned to an admin it will return 0.
+     * The id representing the admin assigned to the ticket. If it's not assigned to an admin it
+     * will return 0.
      */
     @JsonProperty("admin_assignee_id") val adminAssigneeId: Long? = null,
     /**
-     * The id representing the team assigned to the ticket. If it's not assigned to a team it will return 0.
+     * The id representing the team assigned to the ticket. If it's not assigned to a team it will
+     * return 0.
      */
     @JsonProperty("team_assignee_id") val teamAssigneeId: Long? = null,
-    /**
-     * The time the ticket was created as a UTC Unix timestamp.
-     */
+    /** The time the ticket was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The last time the ticket was updated as a UTC Unix timestamp.
-     */
+    /** The last time the ticket was updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Whether or not the ticket is open. If false, the ticket is closed.
-     */
+    /** Whether or not the ticket is open. If false, the ticket is closed. */
     val open: Boolean? = null,
     /**
-     * The time the ticket will be snoozed until as a UTC Unix timestamp. If null, the ticket is not currently snoozed.
+     * The time the ticket will be snoozed until as a UTC Unix timestamp. If null, the ticket is not
+     * currently snoozed.
      */
     @JsonProperty("snoozed_until") val snoozedUntil: Long? = null,
     /**
-     * An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
+     * An object containing metadata about linked conversations and linked tickets. Up to 1000 can
+     * be returned.
      */
     @JsonProperty("linked_objects") val linkedObjects: LinkedObjectList? = null,
     /**
-     * A list of Ticket Part objects for each note and event in the ticket. There is a limit of 500 parts.
+     * A list of Ticket Part objects for each note and event in the ticket. There is a limit of 500
+     * parts.
      */
     @JsonProperty("ticket_parts") val ticketParts: TicketParts? = null,
-    /**
-     * Whether or not the ticket is shared with the customer.
-     */
+    /** Whether or not the ticket is shared with the customer. */
     @JsonProperty("is_shared") val isShared: Boolean? = null,
     /**
-     * The ID of the previous ticket state from the most recent state change. Returns null if no state change history
-     * exists. Useful for tracking state transitions for reporting and compliance.
+     * The ID of the previous ticket state from the most recent state change. Returns null if no
+     * state change history exists. Useful for tracking state transitions for reporting and
+     * compliance.
      */
-    @JsonProperty("previous_ticket_state_id") val previousTicketStateId: String? = null
+    @JsonProperty("previous_ticket_state_id") val previousTicketStateId: String? = null,
 ) : SdkResource()
 
-/**
- * Always ticket
- */
-class TicketTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Always ticket */
+class TicketTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TicketTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -120,18 +105,17 @@ class TicketTypeEnum private constructor(
         @JvmField val TICKET = TicketTypeEnum("ticket")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketTypeEnum(value)
     }
 }
 
-/**
- * Category of the Ticket.
- */
-class TicketCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Category of the Ticket. */
+class TicketCategoryEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TicketCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -141,32 +125,26 @@ class TicketCategoryEnum private constructor(
         @JvmField val TRACKER = TicketCategoryEnum("Tracker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketCategoryEnum(value)
     }
 }
 
-/**
- * The list of contacts affected by a ticket.
- */
+/** The list of contacts affected by a ticket. */
 data class TicketContacts(
-    /**
-     * always contact.list
-     */
+    /** always contact.list */
     val type: TicketContactsTypeEnum? = null,
-    /**
-     * The list of contacts affected by this ticket.
-     */
-    val contacts: List<ContactReference>? = null
+    /** The list of contacts affected by this ticket. */
+    val contacts: List<ContactReference>? = null,
 ) : SdkResource()
 
-/**
- * always contact.list
- */
-class TicketContactsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketContactsTypeEnum && value == other.value
+/** always contact.list */
+class TicketContactsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketContactsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -174,18 +152,18 @@ class TicketContactsTypeEnum private constructor(
         @JvmField val CONTACT_LIST = TicketContactsTypeEnum("contact.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketContactsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketContactsTypeEnum(value)
     }
 }
 
 /**
- * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic. `original`
- * holds the locale code the reply was written in; every other key holds the reply translated into that locale.
+ * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook
+ * topic. `original` holds the locale code the reply was written in; every other key holds the reply
+ * translated into that locale.
  */
 data class TicketPartTranslations(
-    /**
-     * The locale code identifying the language the reply was originally written in.
-     */
+    /** The locale code identifying the language the reply was originally written in. */
     val original: String
 ) : SdkResource() {
     @field:JsonAnySetter
@@ -193,33 +171,24 @@ data class TicketPartTranslations(
     val additionalProperties: MutableMap<String, Any?> = linkedMapOf()
 }
 
-/**
- * Information about the attribute that was updated.
- */
+/** Information about the attribute that was updated. */
 data class TicketPartUpdatedAttributeDataAttribute(
-    /**
-     * The type of the object. Always 'attribute'.
-     */
+    /** The type of the object. Always 'attribute'. */
     val type: TicketPartUpdatedAttributeDataAttributeTypeEnum,
-    /**
-     * The unique identifier of the attribute.
-     */
+    /** The unique identifier of the attribute. */
     val id: String,
-    /**
-     * The human-readable name of the attribute.
-     */
-    val label: String
+    /** The human-readable name of the attribute. */
+    val label: String,
 ) : SdkResource()
 
-/**
- * The type of the object. Always 'attribute'.
- */
-class TicketPartUpdatedAttributeDataAttributeTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object. Always 'attribute'. */
+class TicketPartUpdatedAttributeDataAttributeTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TicketPartUpdatedAttributeDataAttributeTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -227,31 +196,27 @@ class TicketPartUpdatedAttributeDataAttributeTypeEnum private constructor(
         @JvmField val ATTRIBUTE = TicketPartUpdatedAttributeDataAttributeTypeEnum("attribute")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketPartUpdatedAttributeDataAttributeTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketPartUpdatedAttributeDataAttributeTypeEnum(value)
     }
 }
 
-/**
- * The new value of the attribute.
- */
+/** The new value of the attribute. */
 data class TicketPartUpdatedAttributeDataValue(
-    /**
-     * The type of the object. Always 'value'.
-     */
+    /** The type of the object. Always 'value'. */
     val type: TicketPartUpdatedAttributeDataValueTypeEnum,
     @get:JsonInclude val id: TicketPartUpdatedAttributeDataValueId?,
-    val label: TicketPartUpdatedAttributeDataValueLabel
+    val label: TicketPartUpdatedAttributeDataValueLabel,
 ) : SdkResource()
 
-/**
- * The type of the object. Always 'value'.
- */
-class TicketPartUpdatedAttributeDataValueTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object. Always 'value'. */
+class TicketPartUpdatedAttributeDataValueTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is TicketPartUpdatedAttributeDataValueTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -259,121 +224,92 @@ class TicketPartUpdatedAttributeDataValueTypeEnum private constructor(
         @JvmField val VALUE = TicketPartUpdatedAttributeDataValueTypeEnum("value")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketPartUpdatedAttributeDataValueTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketPartUpdatedAttributeDataValueTypeEnum(value)
     }
 }
 
-/**
- * The updated attribute data of the ticket part. Only present for attribute update parts.
- */
+/** The updated attribute data of the ticket part. Only present for attribute update parts. */
 data class TicketPartUpdatedAttributeData(
-    /**
-     * Information about the attribute that was updated.
-     */
+    /** Information about the attribute that was updated. */
     val attribute: TicketPartUpdatedAttributeDataAttribute,
-    /**
-     * The new value of the attribute.
-     */
-    val value: TicketPartUpdatedAttributeDataValue
+    /** The new value of the attribute. */
+    val value: TicketPartUpdatedAttributeDataValue,
 ) : SdkResource()
 
-/**
- * A Ticket Part represents a message in the ticket.
- */
+/** A Ticket Part represents a message in the ticket. */
 data class TicketPart(
-    /**
-     * Always ticket_part
-     */
+    /** Always ticket_part */
     val type: String? = null,
-    /**
-     * The id representing the ticket part.
-     */
+    /** The id representing the ticket part. */
     val id: String? = null,
-    /**
-     * The type of ticket part.
-     */
+    /** The type of ticket part. */
     @JsonProperty("part_type") val partType: String? = null,
-    /**
-     * The message body, which may contain HTML.
-     */
+    /** The message body, which may contain HTML. */
     val body: String? = null,
-    /**
-     * The previous state of the ticket.
-     */
-    @JsonProperty("previous_ticket_state") val previousTicketState: TicketPartPreviousTicketStateEnum? = null,
-    /**
-     * The state of the ticket.
-     */
+    /** The previous state of the ticket. */
+    @JsonProperty("previous_ticket_state")
+    val previousTicketState: TicketPartPreviousTicketStateEnum? = null,
+    /** The state of the ticket. */
     @JsonProperty("ticket_state") val ticketState: TicketPartTicketStateEnum? = null,
-    /**
-     * The time the ticket part was created.
-     */
+    /** The time the ticket part was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The last time the ticket part was updated.
-     */
+    /** The last time the ticket part was updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
     /**
-     * The assignee this ticket_part assigned the ticket to, as a reference whose `type` is `admin`, `team` or `bot`.
-     * When the part unassigned the ticket, `type` is `nobody_admin` and `id` is `null`. Null when the part did not
-     * change the assignment, or when the assignee has since been deleted.
+     * The assignee this ticket_part assigned the ticket to, as a reference whose `type` is `admin`,
+     * `team` or `bot`. When the part unassigned the ticket, `type` is `nobody_admin` and `id` is
+     * `null`. Null when the part did not change the assignment, or when the assignee has since been
+     * deleted.
      */
     @JsonProperty("assigned_to") val assignedTo: Reference? = null,
     /**
-     * The id of the teammate that this ticket_part assigned the ticket to, or 0 if the part removed the teammate. Null
-     * or absent when the part did not change the teammate, including an unassignment that did not name which assignee
-     * it cleared. A bot is reported here, because assignment treats anything that is not a team as a teammate.
+     * The id of the teammate that this ticket_part assigned the ticket to, or 0 if the part removed
+     * the teammate. Null or absent when the part did not change the teammate, including an
+     * unassignment that did not name which assignee it cleared. A bot is reported here, because
+     * assignment treats anything that is not a team as a teammate.
      */
     @JsonProperty("admin_assignee_id") val adminAssigneeId: Long? = null,
     /**
-     * The id of the team that this ticket_part assigned the ticket to, or 0 if the part removed the team. Null or
-     * absent when the part did not change the team, including an unassignment that did not name which assignee it
-     * cleared. A part can assign a team and a teammate at the same time, for example when the team uses Round Robin
-     * distribution and the teammate is resolved inline. In that case assigned_to reports only the teammate, and these
-     * two fields report each assignee…
+     * The id of the team that this ticket_part assigned the ticket to, or 0 if the part removed the
+     * team. Null or absent when the part did not change the team, including an unassignment that
+     * did not name which assignee it cleared. A part can assign a team and a teammate at the same
+     * time, for example when the team uses Round Robin distribution and the teammate is resolved
+     * inline. In that case assigned_to reports only the teammate, and these two fields report each
+     * assignee…
      */
     @JsonProperty("team_assignee_id") val teamAssigneeId: Long? = null,
-    /**
-     * The author that wrote or triggered the part. Can be a bot, admin, team or user.
-     */
+    /** The author that wrote or triggered the part. Can be a bot, admin, team or user. */
     val author: TicketPartAuthor? = null,
-    /**
-     * A list of attachments for the part.
-     */
+    /** A list of attachments for the part. */
     val attachments: List<PartAttachment>? = null,
-    /**
-     * The external id of the ticket part
-     */
+    /** The external id of the ticket part */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * Whether or not the ticket part has been redacted.
-     */
+    /** Whether or not the ticket part has been redacted. */
     val redacted: Boolean? = null,
     /**
-     * The app package code if this part was created via API. Note this field won't show if the part was not created via
-     * API.
+     * The app package code if this part was created via API. Note this field won't show if the part
+     * was not created via API.
      */
     @JsonProperty("app_package_code") val appPackageCode: String? = null,
     /**
-     * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated` webhook topic.
-     * `original` holds the locale code the reply was written in; every other key holds the reply translated into that
-     * locale.
+     * A map of the reply text keyed by locale code. Backs the `ticket.admin.replied.translated`
+     * webhook topic. `original` holds the locale code the reply was written in; every other key
+     * holds the reply translated into that locale.
      */
     val translations: TicketPartTranslations? = null,
-    /**
-     * The updated attribute data of the ticket part. Only present for attribute update parts.
-     */
-    @JsonProperty("updated_attribute_data") val updatedAttributeData: TicketPartUpdatedAttributeData? = null
+    /** The updated attribute data of the ticket part. Only present for attribute update parts. */
+    @JsonProperty("updated_attribute_data")
+    val updatedAttributeData: TicketPartUpdatedAttributeData? = null,
 ) : SdkResource()
 
-/**
- * The previous state of the ticket.
- */
-class TicketPartPreviousTicketStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketPartPreviousTicketStateEnum && value == other.value
+/** The previous state of the ticket. */
+class TicketPartPreviousTicketStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketPartPreviousTicketStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -384,18 +320,18 @@ class TicketPartPreviousTicketStateEnum private constructor(
         @JvmField val RESOLVED = TicketPartPreviousTicketStateEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketPartPreviousTicketStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketPartPreviousTicketStateEnum(value)
     }
 }
 
-/**
- * The state of the ticket.
- */
-class TicketPartTicketStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketPartTicketStateEnum && value == other.value
+/** The state of the ticket. */
+class TicketPartTicketStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketPartTicketStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -406,45 +342,35 @@ class TicketPartTicketStateEnum private constructor(
         @JvmField val RESOLVED = TicketPartTicketStateEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketPartTicketStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketPartTicketStateEnum(value)
     }
 }
 
-/**
- * A ticket state, used to define the state of a ticket.
- */
+/** A ticket state, used to define the state of a ticket. */
 data class TicketState(
-    /**
-     * String representing the object's type. Always has the value `ticket_state`.
-     */
+    /** String representing the object's type. Always has the value `ticket_state`. */
     val type: String? = null,
-    /**
-     * The id of the ticket state
-     */
+    /** The id of the ticket state */
     val id: String? = null,
-    /**
-     * The category of the ticket state
-     */
+    /** The category of the ticket state */
     val category: TicketStateCategoryEnum? = null,
-    /**
-     * The state the ticket is currently in, in a human readable form - visible in Intercom
-     */
+    /** The state the ticket is currently in, in a human readable form - visible in Intercom */
     @JsonProperty("internal_label") val internalLabel: String? = null,
     /**
-     * The state the ticket is currently in, in a human readable form - visible to customers, in the messenger, email
-     * and tickets portal.
+     * The state the ticket is currently in, in a human readable form - visible to customers, in the
+     * messenger, email and tickets portal.
      */
-    @JsonProperty("external_label") val externalLabel: String? = null
+    @JsonProperty("external_label") val externalLabel: String? = null,
 ) : SdkResource()
 
-/**
- * The category of the ticket state
- */
-class TicketStateCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketStateCategoryEnum && value == other.value
+/** The category of the ticket state */
+class TicketStateCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketStateCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -455,67 +381,47 @@ class TicketStateCategoryEnum private constructor(
         @JvmField val RESOLVED = TicketStateCategoryEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketStateCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketStateCategoryEnum(value)
     }
 }
 
-/**
- * A list of ticket types associated with a given ticket state.
- */
+/** A list of ticket types associated with a given ticket state. */
 data class TicketStateDetailedTicketTypes(
-    /**
-     * String representing the object's type. Always has the value `list`.
-     */
+    /** String representing the object's type. Always has the value `list`. */
     val type: String? = null,
-    /**
-     * A list of ticket type attributes associated with a given ticket type.
-     */
-    val data: List<TicketType?>? = null
+    /** A list of ticket type attributes associated with a given ticket type. */
+    val data: List<TicketType?>? = null,
 ) : SdkResource()
 
-/**
- * A ticket state, used to define the state of a ticket.
- */
+/** A ticket state, used to define the state of a ticket. */
 data class TicketStateDetailed(
-    /**
-     * String representing the object's type. Always has the value `ticket_state`.
-     */
+    /** String representing the object's type. Always has the value `ticket_state`. */
     val type: String? = null,
-    /**
-     * The id of the ticket state
-     */
+    /** The id of the ticket state */
     val id: String? = null,
-    /**
-     * The category of the ticket state
-     */
+    /** The category of the ticket state */
     val category: TicketStateDetailedCategoryEnum? = null,
-    /**
-     * The state the ticket is currently in, in a human readable form - visible in Intercom
-     */
+    /** The state the ticket is currently in, in a human readable form - visible in Intercom */
     @JsonProperty("internal_label") val internalLabel: String? = null,
     /**
-     * The state the ticket is currently in, in a human readable form - visible to customers, in the messenger, email
-     * and tickets portal.
+     * The state the ticket is currently in, in a human readable form - visible to customers, in the
+     * messenger, email and tickets portal.
      */
     @JsonProperty("external_label") val externalLabel: String? = null,
-    /**
-     * Whether the ticket state is archived
-     */
+    /** Whether the ticket state is archived */
     val archived: Boolean? = null,
-    /**
-     * A list of ticket types associated with a given ticket state.
-     */
-    @JsonProperty("ticket_types") val ticketTypes: TicketStateDetailedTicketTypes? = null
+    /** A list of ticket types associated with a given ticket state. */
+    @JsonProperty("ticket_types") val ticketTypes: TicketStateDetailedTicketTypes? = null,
 ) : SdkResource()
 
-/**
- * The category of the ticket state
- */
-class TicketStateDetailedCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketStateDetailedCategoryEnum && value == other.value
+/** The category of the ticket state */
+class TicketStateDetailedCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketStateDetailedCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -526,86 +432,55 @@ class TicketStateDetailedCategoryEnum private constructor(
         @JvmField val RESOLVED = TicketStateDetailedCategoryEnum("resolved")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketStateDetailedCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketStateDetailedCategoryEnum(value)
     }
 }
 
-/**
- * A list of ticket states associated with a given ticket type.
- */
+/** A list of ticket states associated with a given ticket type. */
 data class TicketTypeTicketStates(
-    /**
-     * String representing the object's type. Always has the value `list`.
-     */
+    /** String representing the object's type. Always has the value `list`. */
     val type: String? = null,
-    /**
-     * A list of ticket states associated with a given ticket type.
-     */
-    val data: List<TicketState?>? = null
+    /** A list of ticket states associated with a given ticket type. */
+    val data: List<TicketState?>? = null,
 ) : SdkResource()
 
-/**
- * A ticket type, used to define the data fields to be captured in a ticket.
- */
+/** A ticket type, used to define the data fields to be captured in a ticket. */
 data class TicketType(
-    /**
-     * String representing the object's type. Always has the value `ticket_type`.
-     */
+    /** String representing the object's type. Always has the value `ticket_type`. */
     val type: String? = null,
-    /**
-     * The id representing the ticket type.
-     */
+    /** The id representing the ticket type. */
     val id: String? = null,
-    /**
-     * Category of the Ticket Type.
-     */
+    /** Category of the Ticket Type. */
     val category: TicketTypeCategoryEnum? = null,
-    /**
-     * The name of the ticket type
-     */
+    /** The name of the ticket type */
     val name: String? = null,
-    /**
-     * The description of the ticket type
-     */
+    /** The description of the ticket type */
     val description: String? = null,
-    /**
-     * The icon of the ticket type
-     */
+    /** The icon of the ticket type */
     val icon: String? = null,
-    /**
-     * The id of the workspace that the ticket type belongs to.
-     */
+    /** The id of the workspace that the ticket type belongs to. */
     @JsonProperty("workspace_id") val workspaceId: String? = null,
-    /**
-     * A list of attributes associated with a given ticket type.
-     */
-    @JsonProperty("ticket_type_attributes") val ticketTypeAttributes: TicketTypeAttributeList? = null,
-    /**
-     * A list of ticket states associated with a given ticket type.
-     */
+    /** A list of attributes associated with a given ticket type. */
+    @JsonProperty("ticket_type_attributes")
+    val ticketTypeAttributes: TicketTypeAttributeList? = null,
+    /** A list of ticket states associated with a given ticket type. */
     @JsonProperty("ticket_states") val ticketStates: TicketTypeTicketStates? = null,
-    /**
-     * Whether the ticket type is archived or not.
-     */
+    /** Whether the ticket type is archived or not. */
     val archived: Boolean? = null,
-    /**
-     * The date and time the ticket type was created.
-     */
+    /** The date and time the ticket type was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The date and time the ticket type was last updated.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** The date and time the ticket type was last updated. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * Category of the Ticket Type.
- */
-class TicketTypeCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is TicketTypeCategoryEnum && value == other.value
+/** Category of the Ticket Type. */
+class TicketTypeCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is TicketTypeCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -615,6 +490,7 @@ class TicketTypeCategoryEnum private constructor(
         @JvmField val TRACKER = TicketTypeCategoryEnum("Tracker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TicketTypeCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TicketTypeCategoryEnum(value)
     }
 }

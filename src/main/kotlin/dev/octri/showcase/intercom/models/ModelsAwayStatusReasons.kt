@@ -10,58 +10,37 @@ import dev.octri.showcase.intercom.SdkResource
 
 data class AwayStatusReason(
     val type: String? = null,
-    /**
-     * The unique identifier for the away status reason
-     */
+    /** The unique identifier for the away status reason */
     val id: String? = null,
-    /**
-     * The display text for the away status reason
-     */
+    /** The display text for the away status reason */
     val label: String? = null,
-    /**
-     * The emoji associated with the status reason
-     */
+    /** The emoji associated with the status reason */
     val emoji: String? = null,
-    /**
-     * The display order of the status reason
-     */
+    /** The display order of the status reason */
     val order: Long? = null,
-    /**
-     * Whether the status reason has been soft deleted
-     */
+    /** Whether the status reason has been soft deleted */
     val deleted: Boolean? = null,
-    /**
-     * The Unix timestamp when the status reason was created
-     */
+    /** The Unix timestamp when the status reason was created */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The Unix timestamp when the status reason was last updated
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** The Unix timestamp when the status reason was last updated */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * A list of away status reasons.
- */
+/** A list of away status reasons. */
 data class AwayStatusReasonList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: AwayStatusReasonListTypeEnum? = null,
-    /**
-     * A list of away status reason objects.
-     */
-    val data: List<AwayStatusReason>? = null
+    /** A list of away status reason objects. */
+    val data: List<AwayStatusReason>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class AwayStatusReasonListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AwayStatusReasonListTypeEnum && value == other.value
+/** The type of the object */
+class AwayStatusReasonListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AwayStatusReasonListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,6 +48,7 @@ class AwayStatusReasonListTypeEnum private constructor(
         @JvmField val LIST = AwayStatusReasonListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AwayStatusReasonListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AwayStatusReasonListTypeEnum(value)
     }
 }

@@ -25,85 +25,53 @@ import kotlinx.coroutines.flow.Flow
 object Calls {
 
     data class ListCallsWithTranscriptsResponseDataItem(
-        /**
-         * String representing the object's type. Always has the value `call`.
-         */
+        /** String representing the object's type. Always has the value `call`. */
         val type: String? = null,
-        /**
-         * The id of the call.
-         */
+        /** The id of the call. */
         val id: String? = null,
-        /**
-         * The id of the conversation associated with the call, if any.
-         */
+        /** The id of the conversation associated with the call, if any. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
-        /**
-         * The id of the admin associated with the call, if any.
-         */
+        /** The id of the admin associated with the call, if any. */
         @JsonProperty("admin_id") val adminId: String? = null,
-        /**
-         * The id of the contact associated with the call, if any.
-         */
+        /** The id of the contact associated with the call, if any. */
         @JsonProperty("contact_id") val contactId: String? = null,
-        /**
-         * The current state of the call.
-         */
+        /** The current state of the call. */
         val state: String? = null,
         @JsonProperty("initiated_at") val initiatedAt: Datetime? = null,
         @JsonProperty("answered_at") val answeredAt: Datetime? = null,
         @JsonProperty("ended_at") val endedAt: Datetime? = null,
         @JsonProperty("created_at") val createdAt: Datetime? = null,
         @JsonProperty("updated_at") val updatedAt: Datetime? = null,
-        /**
-         * API URL to download or redirect to the call recording if available.
-         */
+        /** API URL to download or redirect to the call recording if available. */
         @JsonProperty("recording_url") val recordingUrl: String? = null,
-        /**
-         * API URL to download or redirect to the call transcript if available.
-         */
+        /** API URL to download or redirect to the call transcript if available. */
         @JsonProperty("transcription_url") val transcriptionUrl: String? = null,
-        /**
-         * The type of call.
-         */
+        /** The type of call. */
         @JsonProperty("call_type") val callType: String? = null,
-        /**
-         * The direction of the call.
-         */
+        /** The direction of the call. */
         val direction: String? = null,
-        /**
-         * The reason for the call end, if applicable.
-         */
+        /** The reason for the call end, if applicable. */
         @JsonProperty("ended_reason") val endedReason: String? = null,
-        /**
-         * The phone number involved in the call, in E.164 format.
-         */
+        /** The phone number involved in the call, in E.164 format. */
         val phone: String? = null,
-        /**
-         * API URL to the AI Agent (Fin) call recording if available.
-         */
+        /** API URL to the AI Agent (Fin) call recording if available. */
         @JsonProperty("fin_recording_url") val finRecordingUrl: String? = null,
-        /**
-         * API URL to the AI Agent (Fin) call transcript if available.
-         */
+        /** API URL to the AI Agent (Fin) call transcript if available. */
         @JsonProperty("fin_transcription_url") val finTranscriptionUrl: String? = null,
-        /**
-         * The call transcript if available, otherwise an empty array.
-         */
+        /** The call transcript if available, otherwise an empty array. */
         val transcript: List<Map<String, Any>>? = null,
-        /**
-         * The status of the transcript if available.
-         */
-        @JsonProperty("transcript_status") val transcriptStatus: String? = null
+        /** The status of the transcript if available. */
+        @JsonProperty("transcript_status") val transcriptStatus: String? = null,
     ) : SdkResource()
 
     data class ListCallsWithTranscriptsResponse(
         val type: String? = null,
-        val data: List<ListCallsWithTranscriptsResponseDataItem>? = null
+        val data: List<ListCallsWithTranscriptsResponseDataItem>? = null,
     ) : SdkResource()
 
     /**
-     * Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results; `per_page` defaults to
-     * 25 and cannot exceed 25.
+     * Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results;
+     * `per_page` defaults to 25 and cannot exceed 25.
      *
      * Retrieve a paginated list of calls.
      *
@@ -115,36 +83,46 @@ object Calls {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CallList {
         return listCallsWithRawResponse(clientConfig, page, perPage, intercomVersion, options).data
     }
 
-    /** [listCalls], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listCalls], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listCallsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CallList> {
         return SdkClient.request<CallList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/calls",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listCalls",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results; `per_page` defaults to
-     * 25 and cannot exceed 25.
+     * Lists calls in a paginated result set. Use `page` and `per_page` to paginate the results;
+     * `per_page` defaults to 25 and cannot exceed 25.
      *
      * Retrieve a paginated list of calls.
      *
@@ -156,9 +134,8 @@ object Calls {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<Call> =
-        sdkItems(listCallsPages(clientConfig, page, perPage, intercomVersion, options))
+        options: RequestOptions? = null,
+    ): Flow<Call> = sdkItems(listCallsPages(clientConfig, page, perPage, intercomVersion, options))
 
     /** The pages of [listCallsPaginated], each with the answer it came in. */
     fun listCallsPages(
@@ -166,19 +143,21 @@ object Calls {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<CallList, Call>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listCalls(clientConfig, count, perPage, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<CallList, Call>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = listCalls(clientConfig, count, perPage, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a single call by its identifier. Use the `call_id` path parameter to select the call you want to
-     * inspect.
+     * Retrieves a single call by its identifier. Use the `call_id` path parameter to select the
+     * call you want to inspect.
      *
      * Retrieve a single call by id.
      *
@@ -188,17 +167,20 @@ object Calls {
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Call {
         return showCallWithRawResponse(clientConfig, callId, intercomVersion, options).data
     }
 
-    /** [showCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [showCall], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun showCallWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Call> {
         return SdkClient.request<Call>(
             SdkClient.RequestSpec(
@@ -206,16 +188,19 @@ object Calls {
                 "/calls/${SdkClient.encodePathSegment(callId, name = "call_id")}",
                 config = clientConfig,
                 operationId = "showCall",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a call recording when one is available. Use the `call_id` path parameter to identify the call; the
-     * response redirects to a signed recording URL.
+     * Retrieves a call recording when one is available. Use the `call_id` path parameter to
+     * identify the call; the response redirects to a signed recording URL.
      *
      * Redirects to a signed URL for the call's recording if it exists.
      *
@@ -225,17 +210,20 @@ object Calls {
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Any {
         return showCallRecordingWithRawResponse(clientConfig, callId, intercomVersion, options).data
     }
 
-    /** [showCallRecording], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [showCallRecording], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun showCallRecordingWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Any> {
         return SdkClient.request<Any>(
             SdkClient.RequestSpec(
@@ -244,16 +232,19 @@ object Calls {
                 config = clientConfig,
                 operationId = "showCallRecording",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the transcript for a call as a downloadable text file. Use `call_id` to identify the call whose
-     * transcript you need.
+     * Retrieves the transcript for a call as a downloadable text file. Use `call_id` to identify
+     * the call whose transcript you need.
      *
      * Returns the transcript for the specified call as a downloadable text file.
      *
@@ -263,17 +254,21 @@ object Calls {
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): String {
-        return showCallTranscriptWithRawResponse(clientConfig, callId, intercomVersion, options).data
+        return showCallTranscriptWithRawResponse(clientConfig, callId, intercomVersion, options)
+            .data
     }
 
-    /** [showCallTranscript], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [showCallTranscript], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun showCallTranscriptWithRawResponse(
         clientConfig: ClientConfig,
         callId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<String> {
         return SdkClient.request<String>(
             SdkClient.RequestSpec(
@@ -282,43 +277,57 @@ object Calls {
                 config = clientConfig,
                 operationId = "showCallTranscript",
                 decoder = SdkClient.ResponseDecoder.TEXT,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists calls associated with the supplied conversation identifiers and includes transcripts when available.
-     * Provide between 1 and 20 identifiers in `conversation_ids`; the response can include calls without transcripts
-     * when none are available.
+     * Lists calls associated with the supplied conversation identifiers and includes transcripts
+     * when available. Provide between 1 and 20 identifiers in `conversation_ids`; the response can
+     * include calls without transcripts when none are available.
      *
-     * Retrieve calls by a list of conversation ids and include transcripts when available. A maximum of 20
-     * `conversation_ids` can be provided. If none are provided or more than 20 are provided, a 400 error is returned.
+     * Retrieve calls by a list of conversation ids and include transcripts when available. A
+     * maximum of 20 `conversation_ids` can be provided. If none are provided or more than 20 are
+     * provided, a 400 error is returned.
      *
-     * @param conversationIds A list of conversation ids to fetch calls for. Maximum
-     *   20.
+     * @param conversationIds A list of conversation ids to fetch calls for. Maximum 20.
      */
     suspend fun listCallsWithTranscripts(
         clientConfig: ClientConfig,
         conversationIds: List<String>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCallsWithTranscriptsResponse {
-        return listCallsWithTranscriptsWithRawResponse(clientConfig, conversationIds, intercomVersion, options).data
+        return listCallsWithTranscriptsWithRawResponse(
+                clientConfig,
+                conversationIds,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listCallsWithTranscripts], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listCallsWithTranscripts], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listCallsWithTranscriptsWithRawResponse(
         clientConfig: ClientConfig,
         conversationIds: List<String>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListCallsWithTranscriptsResponse> {
-        Validation.validateItems("conversation_ids", conversationIds, Validation.LengthOpts(min = 1, max = 20))
+        Validation.validateItems(
+            "conversation_ids",
+            conversationIds,
+            Validation.LengthOpts(min = 1, max = 20),
+        )
 
         return SdkClient.request<ListCallsWithTranscriptsResponse>(
             SdkClient.RequestSpec(
@@ -327,22 +336,24 @@ object Calls {
                 config = clientConfig,
                 body = SdkClient.bodyMap("conversation_ids" to conversationIds),
                 operationId = "listCallsWithTranscripts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Register a Fin Voice call with Intercom. This endpoint creates an external reference that links an external call
-     * identifier to an Intercom call and conversation. The call can be from different sources: - AWS Connect (default) -
-     * Five9 - Zoom Phone
+     * Register a Fin Voice call with Intercom. This endpoint creates an external reference that
+     * links an external call identifier to an Intercom call and conversation. The call can be from
+     * different sources: - AWS Connect (default) - Five9 - Zoom Phone
      *
      * @param phoneNumber Phone number in E.164 format for the call
      * @param callId External call identifier from the call provider
-     * @param source Source of the call. Can be "five9", "zoom_phone", or defaults to
-     *   "aws_connect"
+     * @param source Source of the call. Can be "five9", "zoom_phone", or defaults to "aws_connect"
      * @param data Additional metadata about the call
      */
     suspend fun registerFinVoiceCall(
@@ -351,38 +362,51 @@ object Calls {
         callId: String,
         source: RegisterFinVoiceCallRequestSourceEnum? = null,
         data: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiCallResponse {
-        return registerFinVoiceCallWithRawResponse(clientConfig, phoneNumber, callId, source, data, options).data
+        return registerFinVoiceCallWithRawResponse(
+                clientConfig,
+                phoneNumber,
+                callId,
+                source,
+                data,
+                options,
+            )
+            .data
     }
 
-    /** [registerFinVoiceCall], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [registerFinVoiceCall], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun registerFinVoiceCallWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumber: String,
         callId: String,
         source: RegisterFinVoiceCallRequestSourceEnum? = null,
         data: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiCallResponse> {
         return SdkClient.request<AiCallResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/fin_voice/register",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "phone_number" to phoneNumber,
-                    "call_id" to callId,
-                    "source" to SdkClient.omitIfNull(source),
-                    "data" to SdkClient.omitIfNull(data)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "phone_number" to phoneNumber,
+                        "call_id" to callId,
+                        "source" to SdkClient.omitIfNull(source),
+                        "data" to SdkClient.omitIfNull(data),
+                    ),
                 operationId = "registerFinVoiceCall",
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "409" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "409" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -395,18 +419,19 @@ object Calls {
     suspend fun collectFinVoiceCallById(
         clientConfig: ClientConfig,
         id: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiCallResponse {
         return collectFinVoiceCallByIdWithRawResponse(clientConfig, id, options).data
     }
 
     /**
-     * [collectFinVoiceCallById], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [collectFinVoiceCallById], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun collectFinVoiceCallByIdWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiCallResponse> {
         return SdkClient.request<AiCallResponse>(
             SdkClient.RequestSpec(
@@ -415,7 +440,7 @@ object Calls {
                 config = clientConfig,
                 operationId = "collectFinVoiceCallById",
                 options = options,
-                errors = mapOf("404" to ApiError::class.java, "default" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java, "default" to ApiError::class.java),
             )
         )
     }
@@ -428,19 +453,20 @@ object Calls {
     suspend fun collectFinVoiceCallByExternalId(
         clientConfig: ClientConfig,
         externalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiCallResponse {
-        return collectFinVoiceCallByExternalIdWithRawResponse(clientConfig, externalId, options).data
+        return collectFinVoiceCallByExternalIdWithRawResponse(clientConfig, externalId, options)
+            .data
     }
 
     /**
-     * [collectFinVoiceCallByExternalId], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [collectFinVoiceCallByExternalId], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun collectFinVoiceCallByExternalIdWithRawResponse(
         clientConfig: ClientConfig,
         externalId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiCallResponse> {
         return SdkClient.request<AiCallResponse>(
             SdkClient.RequestSpec(
@@ -450,33 +476,34 @@ object Calls {
                 config = clientConfig,
                 operationId = "collectFinVoiceCallByExternalId",
                 options = options,
-                errors = mapOf("404" to ApiError::class.java, "default" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java, "default" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieve information about a Fin Voice call using the phone number. Returns the most recent matched call for the
-     * given phone number, ordered by creation date.
+     * Retrieve information about a Fin Voice call using the phone number. Returns the most recent
+     * matched call for the given phone number, ordered by creation date.
      *
      * @param phoneNumber Phone number in E.164 format
      */
     suspend fun collectFinVoiceCallByPhoneNumber(
         clientConfig: ClientConfig,
         phoneNumber: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AiCallResponse {
-        return collectFinVoiceCallByPhoneNumberWithRawResponse(clientConfig, phoneNumber, options).data
+        return collectFinVoiceCallByPhoneNumberWithRawResponse(clientConfig, phoneNumber, options)
+            .data
     }
 
     /**
-     * [collectFinVoiceCallByPhoneNumber], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [collectFinVoiceCallByPhoneNumber], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun collectFinVoiceCallByPhoneNumberWithRawResponse(
         clientConfig: ClientConfig,
         phoneNumber: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AiCallResponse> {
         return SdkClient.request<AiCallResponse>(
             SdkClient.RequestSpec(
@@ -486,37 +513,44 @@ object Calls {
                 config = clientConfig,
                 operationId = "collectFinVoiceCallByPhoneNumber",
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "default" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "default" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieve information about Fin Voice calls associated with a conversation. Returns all matched calls for the
-     * given conversation ID. A conversation may have multiple associated calls.
+     * Retrieve information about Fin Voice calls associated with a conversation. Returns all
+     * matched calls for the given conversation ID. A conversation may have multiple associated
+     * calls.
      *
      * @param conversationId The Intercom conversation identifier
      */
     suspend fun collectFinVoiceCallsByConversationId(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): List<AiCallResponse> {
-        return collectFinVoiceCallsByConversationIdWithRawResponse(clientConfig, conversationId, options).data
+        return collectFinVoiceCallsByConversationIdWithRawResponse(
+                clientConfig,
+                conversationId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [collectFinVoiceCallsByConversationId], returning the [SdkResponse] envelope: status code, headers, request ID
-     * and latency.
+     * [collectFinVoiceCallsByConversationId], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     suspend fun collectFinVoiceCallsByConversationIdWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<List<AiCallResponse>> {
         return SdkClient.request<List<AiCallResponse>>(
             SdkClient.RequestSpec(
@@ -526,9 +560,8 @@ object Calls {
                 config = clientConfig,
                 operationId = "collectFinVoiceCallsByConversationId",
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "default" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "default" to ApiError::class.java),
             )
         )
     }
-
 }

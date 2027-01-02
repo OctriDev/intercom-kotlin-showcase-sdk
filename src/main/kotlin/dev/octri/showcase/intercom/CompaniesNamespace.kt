@@ -16,15 +16,17 @@ import kotlinx.coroutines.flow.Flow
 
 class CompaniesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a company or updates the company matched by `company_id`. Set `company_id` when creating a company
-     * because it cannot be changed after creation; a company is visible in the workspace only when it has at least one
-     * associated user. The response contains the created or updated company object.
+     * Creates a company or updates the company matched by `company_id`. Set `company_id` when
+     * creating a company because it cannot be changed after creation; a company is visible in the
+     * workspace only when it has at least one associated user. The response contains the created or
+     * updated company object.
      *
-     * You can create or update a company. Companies will be only visible in Intercom when there is at least one
-     * associated user. Companies are looked up via `company_id` in a `POST` request, if not found via `company_id`, the
-     * new company will be created, if found, that company will be updated. {% admonition type="warning" name="Using
-     * `company_id`" %} You can set a unique `company_id` value when creating a company. However, it is not possible to
-     * update `company_id`. Be sure to set…
+     * You can create or update a company. Companies will be only visible in Intercom when there is
+     * at least one associated user. Companies are looked up via `company_id` in a `POST` request,
+     * if not found via `company_id`, the new company will be created, if found, that company will
+     * be updated. {% admonition type="warning" name="Using `company_id`" %} You can set a unique
+     * `company_id` value when creating a company. However, it is not possible to update
+     * `company_id`. Be sure to set…
      */
     suspend fun createOrUpdate(
         intercomVersion: IntercomVersion? = null,
@@ -38,7 +40,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         remoteCreatedAt: Long? = null,
         updateLastRequestAt: Boolean? = null,
         monthlySpend: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Company {
         return dev.octri.showcase.intercom.methods.Companies.createOrUpdateCompany(
             clientConfig,
@@ -53,18 +55,18 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             remoteCreatedAt,
             updateLastRequestAt,
             monthlySpend,
-            options
+            options,
         )
     }
 
     /**
-     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
-     * single company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to paginate
-     * the results.
+     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or
+     * `name` to look up a single company, or use `tag_id` or `segment_id` to filter the company
+     * list. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io `api.intercom.io You can
-     * fetch all companies and filter by `segment_id` or `tag_id` as a query parameter. `api.intercom.io
-     * `api.intercom.io
+     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io
+     * `api.intercom.io You can fetch all companies and filter by `segment_id` or `tag_id` as a
+     * query parameter. `api.intercom.io `api.intercom.io
      */
     suspend fun retrieve(
         name: String? = null,
@@ -74,7 +76,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyList {
         return dev.octri.showcase.intercom.methods.Companies.retrieveCompany(
             clientConfig,
@@ -85,18 +87,18 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
-     * single company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to paginate
-     * the results.
+     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or
+     * `name` to look up a single company, or use `tag_id` or `segment_id` to filter the company
+     * list. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io `api.intercom.io You can
-     * fetch all companies and filter by `segment_id` or `tag_id` as a query parameter. `api.intercom.io
-     * `api.intercom.io
+     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io
+     * `api.intercom.io You can fetch all companies and filter by `segment_id` or `tag_id` as a
+     * query parameter. `api.intercom.io `api.intercom.io
      */
     fun retrievePaginated(
         name: String? = null,
@@ -106,7 +108,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Company> {
         return dev.octri.showcase.intercom.methods.Companies.retrieveCompanyPaginated(
             clientConfig,
@@ -117,18 +119,18 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
-     * single company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to paginate
-     * the results.
+     * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or
+     * `name` to look up a single company, or use `tag_id` or `segment_id` to filter the company
+     * list. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io `api.intercom.io You can
-     * fetch all companies and filter by `segment_id` or `tag_id` as a query parameter. `api.intercom.io
-     * `api.intercom.io
+     * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io
+     * `api.intercom.io You can fetch all companies and filter by `segment_id` or `tag_id` as a
+     * query parameter. `api.intercom.io `api.intercom.io
      */
     fun retrievePages(
         name: String? = null,
@@ -138,7 +140,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<CompanyList, Company>> {
         return dev.octri.showcase.intercom.methods.Companies.retrieveCompanyPages(
             clientConfig,
@@ -149,38 +151,39 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify the company whose
-     * details you need. The response includes company information such as its name, custom attributes, plan, and
-     * associated segments.
+     * Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify the
+     * company whose details you need. The response includes company information such as its name,
+     * custom attributes, plan, and associated segments.
      *
      * You can fetch a single company.
      */
     suspend fun retrieveById(
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Company {
         return dev.octri.showcase.intercom.methods.Companies.retrieveCompaniesById(
             clientConfig,
             companyId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the submitted properties on a company identified by its Intercom-provisioned ID. Supply only the company
-     * fields you want to update; `company_id` cannot be changed after creation. The response contains the updated
-     * company object.
+     * Replaces the submitted properties on a company identified by its Intercom-provisioned ID.
+     * Supply only the company fields you want to update; `company_id` cannot be changed after
+     * creation. The response contains the updated company object.
      *
-     * You can update a single company using the Intercom provisioned `id`. {% admonition type="warning" name="Using
-     * `company_id`" %} When updating a company it is not possible to update `company_id`. This can only be set once
-     * upon creation of the company. {% /admonition %}
+     * You can update a single company using the Intercom provisioned `id`. {% admonition
+     * type="warning" name="Using `company_id`" %} When updating a company it is not possible to
+     * update `company_id`. This can only be set once upon creation of the company. {% /admonition
+     * %}
      */
     suspend fun update(
         companyId: String,
@@ -192,7 +195,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         industry: String? = null,
         customAttributes: Map<String, String>? = null,
         monthlySpend: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Company {
         return dev.octri.showcase.intercom.methods.Companies.updateCompany(
             clientConfig,
@@ -205,89 +208,94 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             industry,
             customAttributes,
             monthlySpend,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a company while keeping its record in the workspace and detaching all of its contacts. Contact detachment
-     * is permanent, and the contacts themselves are not deleted. Remove or filter the company from any syncing
-     * third-party integration before deletion if you want to prevent it from being recreated.
+     * Deletes a company while keeping its record in the workspace and detaching all of its
+     * contacts. Contact detachment is permanent, and the contacts themselves are not deleted.
+     * Remove or filter the company from any syncing third-party integration before deletion if you
+     * want to prevent it from being recreated.
      *
-     * Delete a single company. The company record is kept in your workspace, but all contacts are detached. The
-     * contacts themselves are not deleted. Detaching contacts is permanent and can't be reversed. A `company.deleted`
-     * webhook is sent when the company is deleted. These changes may take some time to be reflected in your workspace.
-     * {% admonition type="warning" %} Third-party integrations that sync companies into Intercom (for example,
-     * Salesforce or Chargebee) will recreate any…
+     * Delete a single company. The company record is kept in your workspace, but all contacts are
+     * detached. The contacts themselves are not deleted. Detaching contacts is permanent and can't
+     * be reversed. A `company.deleted` webhook is sent when the company is deleted. These changes
+     * may take some time to be reflected in your workspace. {% admonition type="warning" %}
+     * Third-party integrations that sync companies into Intercom (for example, Salesforce or
+     * Chargebee) will recreate any…
      */
     suspend fun delete(
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedCompanyObject {
         return dev.octri.showcase.intercom.methods.Companies.deleteCompany(
             clientConfig,
             companyId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the contacts associated with a company identified by `company_id`. Use this endpoint to retrieve the
-     * company's attached contacts; the response includes contact records and cursor-based page metadata.
+     * Lists the contacts associated with a company identified by `company_id`. Use this endpoint to
+     * retrieve the company's attached contacts; the response includes contact records and
+     * cursor-based page metadata.
      *
      * You can fetch a list of all contacts that belong to a company.
      */
     suspend fun listAttachedContacts(
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyAttachedContacts {
         return dev.octri.showcase.intercom.methods.Companies.listAttachedContacts(
             clientConfig,
             companyId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the segments associated with a company identified by `company_id`. Use this endpoint to inspect the
-     * company's attached segments; the response includes segment records.
+     * Lists the segments associated with a company identified by `company_id`. Use this endpoint to
+     * inspect the company's attached segments; the response includes segment records.
      *
      * You can fetch a list of all segments that belong to a company.
      */
     suspend fun listAttachedSegments(
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyAttachedSegments {
         return dev.octri.showcase.intercom.methods.Companies.listCompaniesAttachedSegments(
             clientConfig,
             companyId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Searches companies by their attributes using filters in the request body. Use `query` to combine filters, `sort`
-     * to order results, and `pagination` to retrieve subsequent pages; filter groups support up to two nested levels
-     * and 15 filters per AND or OR group. Search results exclude companies without associated users.
+     * Searches companies by their attributes using filters in the request body. Use `query` to
+     * combine filters, `sort` to order results, and `pagination` to retrieve subsequent pages;
+     * filter groups support up to two nested levels and 15 filters per AND or OR group. Search
+     * results exclude companies without associated users.
      *
-     * You can search for companies by the value of their attributes in order to fetch exactly the companies you want.
-     * To search for companies, send a `POST` request to `api.intercom.io with a query object in the body defining your
-     * filters. Note that the API does not include companies who have no associated users in search results. {%
-     * admonition type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing them
-     * can help the performance of your…
+     * You can search for companies by the value of their attributes in order to fetch exactly the
+     * companies you want. To search for companies, send a `POST` request to `api.intercom.io with a
+     * query object in the body defining your filters. Note that the API does not include companies
+     * who have no associated users in search results. {% admonition type="warning" name="Optimizing
+     * search queries" %} Search queries can be complex, so optimizing them can help the performance
+     * of your…
      */
     suspend fun search(
         query: CompanySearchRequestQuery,
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
         sort: dev.octri.showcase.intercom.methods.Companies.CompanySearchRequestSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyList {
         return dev.octri.showcase.intercom.methods.Companies.searchCompanies(
             clientConfig,
@@ -295,27 +303,28 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             pagination,
             sort,
-            options
+            options,
         )
     }
 
     /**
-     * Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to
-     * retrieve results in pages; companies without associated users are excluded, and this endpoint can return at most
-     * 10,000 companies.
+     * Lists companies, ordered by `last_request_at` and descending by default. Use the pagination
+     * parameters to retrieve results in pages; companies without associated users are excluded, and
+     * this endpoint can return at most 10,000 companies.
      *
-     * You can list companies. The company list is sorted by the `last_request_at` field and by default is ordered
-     * descending, most recently requested first. Note that the API does not include companies who have no associated
-     * users in list responses. When using the Companies endpoint and the pages object to iterate through the returned
-     * companies, there is a limit of 10,000 Companies that can be returned. If you need to list or iterate on more than
-     * 10,000 Companies, please use the…
+     * You can list companies. The company list is sorted by the `last_request_at` field and by
+     * default is ordered descending, most recently requested first. Note that the API does not
+     * include companies who have no associated users in list responses. When using the Companies
+     * endpoint and the pages object to iterate through the returned companies, there is a limit of
+     * 10,000 Companies that can be returned. If you need to list or iterate on more than 10,000
+     * Companies, please use the…
      */
     suspend fun listAll(
         page: Long? = null,
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyList {
         return dev.octri.showcase.intercom.methods.Companies.listAllCompanies(
             clientConfig,
@@ -323,37 +332,38 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             perPage,
             order,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit `scroll_param` to start a
-     * scroll, then pass the returned value on subsequent requests; only one scroll can be open per app at a time, and
-     * an unused scroll expires after one minute.
+     * Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit
+     * `scroll_param` to start a scroll, then pass the returned value on subsequent requests; only
+     * one scroll can be open per app at a time, and an unused scroll expires after one minute.
      *
-     * The `list all companies` functionality does not work well for huge datasets, and can result in errors and
-     * performance problems when paging deeply. The Scroll API provides an efficient mechanism for iterating over all
-     * companies in a dataset. - Each app can only have 1 scroll open at a time. You'll get an error message if you try
-     * to have more than one open per app. - If the scroll isn't used for 1 minute, it expires and calls with that
-     * scroll param will fail - If the end of…
+     * The `list all companies` functionality does not work well for huge datasets, and can result
+     * in errors and performance problems when paging deeply. The Scroll API provides an efficient
+     * mechanism for iterating over all companies in a dataset. - Each app can only have 1 scroll
+     * open at a time. You'll get an error message if you try to have more than one open per app. -
+     * If the scroll isn't used for 1 minute, it expires and calls with that scroll param will
+     * fail - If the end of…
      */
     suspend fun scrollOverAll(
         scrollParam: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CompanyScroll {
         return dev.octri.showcase.intercom.methods.Companies.scrollOverAllCompanies(
             clientConfig,
             scrollParam,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom identifier in the body
-     * field `id`. The response returns the attached company object.
+     * Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom
+     * identifier in the body field `id`. The response returns the attached company object.
      *
      * You can attach a company to a single contact.
      */
@@ -361,20 +371,21 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         contactId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Company {
         return dev.octri.showcase.intercom.methods.Companies.attachCompaniesContact(
             clientConfig,
             contactId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the association between a contact and a company. Identify both records with `contact_id` and `company_id`
-     * to detach the company from the contact. The response returns the company object.
+     * Removes the association between a contact and a company. Identify both records with
+     * `contact_id` and `company_id` to detach the company from the contact. The response returns
+     * the company object.
      *
      * You can detach a company from a single contact.
      */
@@ -382,32 +393,40 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
         contactId: String,
         companyId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Company {
         return dev.octri.showcase.intercom.methods.Companies.detachCompaniesContact(
             clientConfig,
             contactId,
             companyId,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CompaniesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CompaniesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a company or updates the company matched by `company_id`. Set `company_id` when creating a company
-         * because it cannot be changed after creation; a company is visible in the workspace only when it has at least
-         * one associated user. The response contains the created or updated company object.
+         * Creates a company or updates the company matched by `company_id`. Set `company_id` when
+         * creating a company because it cannot be changed after creation; a company is visible in
+         * the workspace only when it has at least one associated user. The response contains the
+         * created or updated company object.
          *
-         * You can create or update a company. Companies will be only visible in Intercom when there is at least one
-         * associated user. Companies are looked up via `company_id` in a `POST` request, if not found via `company_id`,
-         * the new company will be created, if found, that company will be updated. {% admonition type="warning"
-         * name="Using `company_id`" %} You can set a unique `company_id` value when creating a company. However, it is
-         * not possible to update `company_id`. Be sure to set…
+         * You can create or update a company. Companies will be only visible in Intercom when there
+         * is at least one associated user. Companies are looked up via `company_id` in a `POST`
+         * request, if not found via `company_id`, the new company will be created, if found, that
+         * company will be updated. {% admonition type="warning" name="Using `company_id`" %} You
+         * can set a unique `company_id` value when creating a company. However, it is not possible
+         * to update `company_id`. Be sure to set…
          */
         suspend fun createOrUpdate(
             intercomVersion: IntercomVersion? = null,
@@ -421,33 +440,34 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             remoteCreatedAt: Long? = null,
             updateLastRequestAt: Boolean? = null,
             monthlySpend: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Company> {
-            return dev.octri.showcase.intercom.methods.Companies.createOrUpdateCompanyWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                name,
-                companyId,
-                plan,
-                size,
-                website,
-                industry,
-                customAttributes,
-                remoteCreatedAt,
-                updateLastRequestAt,
-                monthlySpend,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .createOrUpdateCompanyWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    name,
+                    companyId,
+                    plan,
+                    size,
+                    website,
+                    industry,
+                    customAttributes,
+                    remoteCreatedAt,
+                    updateLastRequestAt,
+                    monthlySpend,
+                    options,
+                )
         }
 
         /**
-         * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or `name` to look up a
-         * single company, or use `tag_id` or `segment_id` to filter the company list. Use `page` and `per_page` to
-         * paginate the results.
+         * Lists companies or retrieves a company matching the supplied filters. Use `company_id` or
+         * `name` to look up a single company, or use `tag_id` or `segment_id` to filter the company
+         * list. Use `page` and `per_page` to paginate the results.
          *
-         * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io `api.intercom.io You
-         * can fetch all companies and filter by `segment_id` or `tag_id` as a query parameter. `api.intercom.io
-         * `api.intercom.io
+         * You can fetch a single company by passing in `company_id` or `name`. `api.intercom.io
+         * `api.intercom.io You can fetch all companies and filter by `segment_id` or `tag_id` as a
+         * query parameter. `api.intercom.io `api.intercom.io
          */
         suspend fun retrieve(
             name: String? = null,
@@ -457,7 +477,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyList> {
             return dev.octri.showcase.intercom.methods.Companies.retrieveCompanyWithRawResponse(
                 clientConfig,
@@ -468,38 +488,40 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
                 page,
                 perPage,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify the company whose
-         * details you need. The response includes company information such as its name, custom attributes, plan, and
-         * associated segments.
+         * Retrieves a company by its Intercom-provisioned identifier. Use `company_id` to identify
+         * the company whose details you need. The response includes company information such as its
+         * name, custom attributes, plan, and associated segments.
          *
          * You can fetch a single company.
          */
         suspend fun retrieveById(
             companyId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Company> {
-            return dev.octri.showcase.intercom.methods.Companies.retrieveCompaniesByIdWithRawResponse(
-                clientConfig,
-                companyId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .retrieveCompaniesByIdWithRawResponse(
+                    clientConfig,
+                    companyId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Replaces the submitted properties on a company identified by its Intercom-provisioned ID. Supply only the
-         * company fields you want to update; `company_id` cannot be changed after creation. The response contains the
-         * updated company object.
+         * Replaces the submitted properties on a company identified by its Intercom-provisioned ID.
+         * Supply only the company fields you want to update; `company_id` cannot be changed after
+         * creation. The response contains the updated company object.
          *
-         * You can update a single company using the Intercom provisioned `id`. {% admonition type="warning" name="Using
-         * `company_id`" %} When updating a company it is not possible to update `company_id`. This can only be set once
-         * upon creation of the company. {% /admonition %}
+         * You can update a single company using the Intercom provisioned `id`. {% admonition
+         * type="warning" name="Using `company_id`" %} When updating a company it is not possible to
+         * update `company_id`. This can only be set once upon creation of the company. {%
+         * /admonition %}
          */
         suspend fun update(
             companyId: String,
@@ -511,7 +533,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             industry: String? = null,
             customAttributes: Map<String, String>? = null,
             monthlySpend: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Company> {
             return dev.octri.showcase.intercom.methods.Companies.updateCompanyWithRawResponse(
                 clientConfig,
@@ -524,81 +546,89 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
                 industry,
                 customAttributes,
                 monthlySpend,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a company while keeping its record in the workspace and detaching all of its contacts. Contact
-         * detachment is permanent, and the contacts themselves are not deleted. Remove or filter the company from any
-         * syncing third-party integration before deletion if you want to prevent it from being recreated.
+         * Deletes a company while keeping its record in the workspace and detaching all of its
+         * contacts. Contact detachment is permanent, and the contacts themselves are not deleted.
+         * Remove or filter the company from any syncing third-party integration before deletion if
+         * you want to prevent it from being recreated.
          *
-         * Delete a single company. The company record is kept in your workspace, but all contacts are detached. The
-         * contacts themselves are not deleted. Detaching contacts is permanent and can't be reversed. A
-         * `company.deleted` webhook is sent when the company is deleted. These changes may take some time to be
-         * reflected in your workspace. {% admonition type="warning" %} Third-party integrations that sync companies
-         * into Intercom (for example, Salesforce or Chargebee) will recreate any…
+         * Delete a single company. The company record is kept in your workspace, but all contacts
+         * are detached. The contacts themselves are not deleted. Detaching contacts is permanent
+         * and can't be reversed. A `company.deleted` webhook is sent when the company is deleted.
+         * These changes may take some time to be reflected in your workspace. {% admonition
+         * type="warning" %} Third-party integrations that sync companies into Intercom (for
+         * example, Salesforce or Chargebee) will recreate any…
          */
         suspend fun delete(
             companyId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedCompanyObject> {
             return dev.octri.showcase.intercom.methods.Companies.deleteCompanyWithRawResponse(
                 clientConfig,
                 companyId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the contacts associated with a company identified by `company_id`. Use this endpoint to retrieve the
-         * company's attached contacts; the response includes contact records and cursor-based page metadata.
+         * Lists the contacts associated with a company identified by `company_id`. Use this
+         * endpoint to retrieve the company's attached contacts; the response includes contact
+         * records and cursor-based page metadata.
          *
          * You can fetch a list of all contacts that belong to a company.
          */
         suspend fun listAttachedContacts(
             companyId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyAttachedContacts> {
-            return dev.octri.showcase.intercom.methods.Companies.listAttachedContactsWithRawResponse(
-                clientConfig,
-                companyId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .listAttachedContactsWithRawResponse(
+                    clientConfig,
+                    companyId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists the segments associated with a company identified by `company_id`. Use this endpoint to inspect the
-         * company's attached segments; the response includes segment records.
+         * Lists the segments associated with a company identified by `company_id`. Use this
+         * endpoint to inspect the company's attached segments; the response includes segment
+         * records.
          *
          * You can fetch a list of all segments that belong to a company.
          */
         suspend fun listAttachedSegments(
             companyId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyAttachedSegments> {
-            return dev.octri.showcase.intercom.methods.Companies.listCompaniesAttachedSegmentsWithRawResponse(
-                clientConfig,
-                companyId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .listCompaniesAttachedSegmentsWithRawResponse(
+                    clientConfig,
+                    companyId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Searches companies by their attributes using filters in the request body. Use `query` to combine filters,
-         * `sort` to order results, and `pagination` to retrieve subsequent pages; filter groups support up to two
-         * nested levels and 15 filters per AND or OR group. Search results exclude companies without associated users.
+         * Searches companies by their attributes using filters in the request body. Use `query` to
+         * combine filters, `sort` to order results, and `pagination` to retrieve subsequent pages;
+         * filter groups support up to two nested levels and 15 filters per AND or OR group. Search
+         * results exclude companies without associated users.
          *
-         * You can search for companies by the value of their attributes in order to fetch exactly the companies you
-         * want. To search for companies, send a `POST` request to `api.intercom.io with a query object in the body
-         * defining your filters. Note that the API does not include companies who have no associated users in search
-         * results. {% admonition type="warning" name="Optimizing search queries" %} Search queries can be complex, so
+         * You can search for companies by the value of their attributes in order to fetch exactly
+         * the companies you want. To search for companies, send a `POST` request to
+         * `api.intercom.io with a query object in the body defining your filters. Note that the API
+         * does not include companies who have no associated users in search results. {% admonition
+         * type="warning" name="Optimizing search queries" %} Search queries can be complex, so
          * optimizing them can help the performance of your…
          */
         suspend fun search(
@@ -606,7 +636,7 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion: IntercomVersion? = null,
             pagination: StartingAfterPaging? = null,
             sort: dev.octri.showcase.intercom.methods.Companies.CompanySearchRequestSort? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyList> {
             return dev.octri.showcase.intercom.methods.Companies.searchCompaniesWithRawResponse(
                 clientConfig,
@@ -614,27 +644,28 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
                 intercomVersion,
                 pagination,
                 sort,
-                options
+                options,
             )
         }
 
         /**
-         * Lists companies, ordered by `last_request_at` and descending by default. Use the pagination parameters to
-         * retrieve results in pages; companies without associated users are excluded, and this endpoint can return at
-         * most 10,000 companies.
+         * Lists companies, ordered by `last_request_at` and descending by default. Use the
+         * pagination parameters to retrieve results in pages; companies without associated users
+         * are excluded, and this endpoint can return at most 10,000 companies.
          *
-         * You can list companies. The company list is sorted by the `last_request_at` field and by default is ordered
-         * descending, most recently requested first. Note that the API does not include companies who have no
-         * associated users in list responses. When using the Companies endpoint and the pages object to iterate through
-         * the returned companies, there is a limit of 10,000 Companies that can be returned. If you need to list or
-         * iterate on more than 10,000 Companies, please use the…
+         * You can list companies. The company list is sorted by the `last_request_at` field and by
+         * default is ordered descending, most recently requested first. Note that the API does not
+         * include companies who have no associated users in list responses. When using the
+         * Companies endpoint and the pages object to iterate through the returned companies, there
+         * is a limit of 10,000 Companies that can be returned. If you need to list or iterate on
+         * more than 10,000 Companies, please use the…
          */
         suspend fun listAll(
             page: Long? = null,
             perPage: Long? = null,
             order: String? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyList> {
             return dev.octri.showcase.intercom.methods.Companies.listAllCompaniesWithRawResponse(
                 clientConfig,
@@ -642,37 +673,40 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
                 perPage,
                 order,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit `scroll_param` to
-         * start a scroll, then pass the returned value on subsequent requests; only one scroll can be open per app at a
-         * time, and an unused scroll expires after one minute.
+         * Lists companies by using a cursor-based scroll to iterate through a large dataset. Omit
+         * `scroll_param` to start a scroll, then pass the returned value on subsequent requests;
+         * only one scroll can be open per app at a time, and an unused scroll expires after one
+         * minute.
          *
-         * The `list all companies` functionality does not work well for huge datasets, and can result in errors and
-         * performance problems when paging deeply. The Scroll API provides an efficient mechanism for iterating over
-         * all companies in a dataset. - Each app can only have 1 scroll open at a time. You'll get an error message if
-         * you try to have more than one open per app. - If the scroll isn't used for 1 minute, it expires and calls
-         * with that scroll param will fail - If the end of…
+         * The `list all companies` functionality does not work well for huge datasets, and can
+         * result in errors and performance problems when paging deeply. The Scroll API provides an
+         * efficient mechanism for iterating over all companies in a dataset. - Each app can only
+         * have 1 scroll open at a time. You'll get an error message if you try to have more than
+         * one open per app. - If the scroll isn't used for 1 minute, it expires and calls with that
+         * scroll param will fail - If the end of…
          */
         suspend fun scrollOverAll(
             scrollParam: String? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CompanyScroll> {
-            return dev.octri.showcase.intercom.methods.Companies.scrollOverAllCompaniesWithRawResponse(
-                clientConfig,
-                scrollParam,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .scrollOverAllCompaniesWithRawResponse(
+                    clientConfig,
+                    scrollParam,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom identifier in the
-         * body field `id`. The response returns the attached company object.
+         * Attaches a company to a contact identified by `contact_id`. Supply the company's Intercom
+         * identifier in the body field `id`. The response returns the attached company object.
          *
          * You can attach a company to a single contact.
          */
@@ -680,20 +714,22 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             contactId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Company> {
-            return dev.octri.showcase.intercom.methods.Companies.attachCompaniesContactWithRawResponse(
-                clientConfig,
-                contactId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .attachCompaniesContactWithRawResponse(
+                    clientConfig,
+                    contactId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Removes the association between a contact and a company. Identify both records with `contact_id` and
-         * `company_id` to detach the company from the contact. The response returns the company object.
+         * Removes the association between a contact and a company. Identify both records with
+         * `contact_id` and `company_id` to detach the company from the contact. The response
+         * returns the company object.
          *
          * You can detach a company from a single contact.
          */
@@ -701,16 +737,16 @@ class CompaniesNamespace(private val clientConfig: ClientConfig) {
             contactId: String,
             companyId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Company> {
-            return dev.octri.showcase.intercom.methods.Companies.detachCompaniesContactWithRawResponse(
-                clientConfig,
-                contactId,
-                companyId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Companies
+                .detachCompaniesContactWithRawResponse(
+                    clientConfig,
+                    contactId,
+                    companyId,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

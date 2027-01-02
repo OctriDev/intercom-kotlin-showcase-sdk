@@ -9,43 +9,35 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 data class ContactReplyBaseRequestReplyOptionsItem(
-    /**
-     * The text of the chosen reply option.
-     */
+    /** The text of the chosen reply option. */
     val text: String,
-    /**
-     * The unique identifier for the quick reply option selected.
-     */
-    val uuid: String
+    /** The unique identifier for the quick reply option selected. */
+    val uuid: String,
 ) : SdkResource()
 
 data class ContactReplyBaseRequest(
     @JsonProperty("message_type") val messageType: ContactReplyBaseRequestMessageTypeEnum,
     val type: ContactReplyBaseRequestTypeEnum,
-    /**
-     * The text body of the comment.
-     */
+    /** The text body of the comment. */
     val body: String,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The quick reply selection the contact wishes to respond with. These map to buttons displayed in the Messenger UI
-     * if sent by a bot, or the reply options sent by an Admin via the API.
+     * The quick reply selection the contact wishes to respond with. These map to buttons displayed
+     * in the Messenger UI if sent by a bot, or the reply options sent by an Admin via the API.
      */
-    @JsonProperty("reply_options") val replyOptions: List<ContactReplyBaseRequestReplyOptionsItem>? = null
+    @JsonProperty("reply_options")
+    val replyOptions: List<ContactReplyBaseRequestReplyOptionsItem>? = null,
 ) : SdkResource()
 
-class ContactReplyBaseRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyBaseRequestMessageTypeEnum && value == other.value
+class ContactReplyBaseRequestMessageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyBaseRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,15 +45,17 @@ class ContactReplyBaseRequestMessageTypeEnum private constructor(
         @JvmField val COMMENT = ContactReplyBaseRequestMessageTypeEnum("comment")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyBaseRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyBaseRequestMessageTypeEnum(value)
     }
 }
 
-class ContactReplyBaseRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactReplyBaseRequestTypeEnum && value == other.value
+class ContactReplyBaseRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactReplyBaseRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -69,7 +63,8 @@ class ContactReplyBaseRequestTypeEnum private constructor(
         @JvmField val USER = ContactReplyBaseRequestTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactReplyBaseRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactReplyBaseRequestTypeEnum(value)
     }
 }
 
@@ -77,20 +72,12 @@ class ContactReplyBaseRequestTypeEnum private constructor(
  * An object containing Subscription Types meta data about the SubscriptionTypes that a contact has.
  */
 data class ContactSubscriptionTypes(
-    /**
-     * This object represents the subscriptions attached to a contact.
-     */
+    /** This object represents the subscriptions attached to a contact. */
     val data: List<AddressableList>? = null,
-    /**
-     * Url to get more subscription type resources for this contact
-     */
+    /** Url to get more subscription type resources for this contact */
     val url: String? = null,
-    /**
-     * Int representing the total number of subscription types attached to this contact
-     */
+    /** Int representing the total number of subscription types attached to this contact */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * Whether there's more Addressable Objects to be viewed. If true, use the url to view all
-     */
-    @JsonProperty("has_more") val hasMore: Boolean? = null
+    /** Whether there's more Addressable Objects to be viewed. If true, use the url to view all */
+    @JsonProperty("has_more") val hasMore: Boolean? = null,
 ) : SdkResource()

@@ -6,14 +6,13 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * Fin's current status in the conversation workflow.
- */
-class AskFinResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AskFinResponseStatusEnum && value == other.value
+/** Fin's current status in the conversation workflow. */
+class AskFinResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AskFinResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -24,18 +23,20 @@ class AskFinResponseStatusEnum private constructor(
         @JvmField val COMPLETE = AskFinResponseStatusEnum("complete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AskFinResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AskFinResponseStatusEnum(value)
     }
 }
 
 /**
  * The rating the user selected — one of the `key` values from the `csat_requested` event's options.
  */
-class SubmitFinCsatRatingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubmitFinCsatRatingEnum && value == other.value
+class SubmitFinCsatRatingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubmitFinCsatRatingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,18 +48,18 @@ class SubmitFinCsatRatingEnum private constructor(
         @JvmField val AMAZING = SubmitFinCsatRatingEnum("amazing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubmitFinCsatRatingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubmitFinCsatRatingEnum(value)
     }
 }
 
-/**
- * The rating now recorded on the conversation.
- */
-class SubmitFinCsatResponseRatingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubmitFinCsatResponseRatingEnum && value == other.value
+/** The rating now recorded on the conversation. */
+class SubmitFinCsatResponseRatingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubmitFinCsatResponseRatingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,18 +71,18 @@ class SubmitFinCsatResponseRatingEnum private constructor(
         @JvmField val AMAZING = SubmitFinCsatResponseRatingEnum("amazing")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubmitFinCsatResponseRatingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubmitFinCsatResponseRatingEnum(value)
     }
 }
 
-/**
- * The result of the submission.
- */
-class SubmitFinCsatResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubmitFinCsatResponseStatusEnum && value == other.value
+/** The result of the submission. */
+class SubmitFinCsatResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubmitFinCsatResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -89,19 +90,19 @@ class SubmitFinCsatResponseStatusEnum private constructor(
         @JvmField val RATED = SubmitFinCsatResponseStatusEnum("rated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubmitFinCsatResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubmitFinCsatResponseStatusEnum(value)
     }
 }
 
-/**
- * The resulting status of the conversation.
- */
-class EscalateFinConversationResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The resulting status of the conversation. */
+class EscalateFinConversationResponseStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is EscalateFinConversationResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -109,18 +110,18 @@ class EscalateFinConversationResponseStatusEnum private constructor(
         @JvmField val ESCALATED = EscalateFinConversationResponseStatusEnum("escalated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EscalateFinConversationResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = EscalateFinConversationResponseStatusEnum(value)
     }
 }
 
-/**
- * Fin's current status in the conversation workflow.
- */
-class RunFinProcedureResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RunFinProcedureResponseStatusEnum && value == other.value
+/** Fin's current status in the conversation workflow. */
+class RunFinProcedureResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RunFinProcedureResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -133,18 +134,18 @@ class RunFinProcedureResponseStatusEnum private constructor(
         @JvmField val COMPLETE = RunFinProcedureResponseStatusEnum("complete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RunFinProcedureResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RunFinProcedureResponseStatusEnum(value)
     }
 }
 
-/**
- * Fin's current status in the conversation workflow.
- */
-class ReplyToFinResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ReplyToFinResponseStatusEnum && value == other.value
+/** Fin's current status in the conversation workflow. */
+class ReplyToFinResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ReplyToFinResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -157,30 +158,32 @@ class ReplyToFinResponseStatusEnum private constructor(
         @JvmField val COMPLETE = ReplyToFinResponseStatusEnum("complete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ReplyToFinResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ReplyToFinResponseStatusEnum(value)
     }
 }
 
-/**
- * Fin's current status in the conversation workflow.
- */
-class StartFinConversationResponseStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is StartFinConversationResponseStatusEnum && value == other.value
+/** Fin's current status in the conversation workflow. */
+class StartFinConversationResponseStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is StartFinConversationResponseStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val THINKING = StartFinConversationResponseStatusEnum("thinking")
         @JvmField val REPLYING = StartFinConversationResponseStatusEnum("replying")
-        @JvmField val AWAITING_USER_REPLY = StartFinConversationResponseStatusEnum("awaiting_user_reply")
+        @JvmField
+        val AWAITING_USER_REPLY = StartFinConversationResponseStatusEnum("awaiting_user_reply")
         @JvmField val ESCALATED = StartFinConversationResponseStatusEnum("escalated")
         @JvmField val RESOLVED = StartFinConversationResponseStatusEnum("resolved")
         @JvmField val COMPLETE = StartFinConversationResponseStatusEnum("complete")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = StartFinConversationResponseStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = StartFinConversationResponseStatusEnum(value)
     }
 }

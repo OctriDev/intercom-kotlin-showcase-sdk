@@ -9,9 +9,9 @@ import dev.octri.showcase.intercom.models.TicketTypeAttribute
 
 class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates an attribute for a ticket type to define a data field captured on tickets. Supply `name`, `description`,
-     * and `data_type`; `data_type` must be one of the supported values. Use the remaining fields to configure the
-     * attribute's visibility and input options.
+     * Creates an attribute for a ticket type to define a data field captured on tickets. Supply
+     * `name`, `description`, and `data_type`; `data_type` must be one of the supported values. Use
+     * the remaining fields to configure the attribute's visibility and input options.
      *
      * You can create a new attribute for a ticket type.
      */
@@ -28,7 +28,7 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
         multiline: Boolean? = null,
         listItems: String? = null,
         allowMultipleValues: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketTypeAttribute {
         return dev.octri.showcase.intercom.methods.TicketTypeAttributes.createTicketTypeAttribute(
             clientConfig,
@@ -44,13 +44,14 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
             multiline,
             listItems,
             allowMultipleValues,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id` and `attribute_id` path
-     * parameters to identify the attribute; provide only the fields you want to change.
+     * Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id` and
+     * `attribute_id` path parameters to identify the attribute; provide only the fields you want to
+     * change.
      *
      * You can update an existing attribute for a ticket type.
      */
@@ -68,7 +69,7 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
         listItems: String? = null,
         allowMultipleValues: Boolean? = null,
         archived: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketTypeAttribute {
         return dev.octri.showcase.intercom.methods.TicketTypeAttributes.updateTicketTypeAttribute(
             clientConfig,
@@ -85,19 +86,25 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
             listItems,
             allowMultipleValues,
             archived,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TicketTypeAttributesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TicketTypeAttributesNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates an attribute for a ticket type to define a data field captured on tickets. Supply `name`,
-         * `description`, and `data_type`; `data_type` must be one of the supported values. Use the remaining fields to
-         * configure the attribute's visibility and input options.
+         * Creates an attribute for a ticket type to define a data field captured on tickets. Supply
+         * `name`, `description`, and `data_type`; `data_type` must be one of the supported values.
+         * Use the remaining fields to configure the attribute's visibility and input options.
          *
          * You can create a new attribute for a ticket type.
          */
@@ -114,29 +121,31 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
             multiline: Boolean? = null,
             listItems: String? = null,
             allowMultipleValues: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketTypeAttribute> {
-            return dev.octri.showcase.intercom.methods.TicketTypeAttributes.createTicketTypeAttributeWithRawResponse(
-                clientConfig,
-                ticketTypeId,
-                name,
-                description,
-                dataType,
-                intercomVersion,
-                requiredToCreate,
-                requiredToCreateForContacts,
-                visibleOnCreate,
-                visibleToContacts,
-                multiline,
-                listItems,
-                allowMultipleValues,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TicketTypeAttributes
+                .createTicketTypeAttributeWithRawResponse(
+                    clientConfig,
+                    ticketTypeId,
+                    name,
+                    description,
+                    dataType,
+                    intercomVersion,
+                    requiredToCreate,
+                    requiredToCreateForContacts,
+                    visibleOnCreate,
+                    visibleToContacts,
+                    multiline,
+                    listItems,
+                    allowMultipleValues,
+                    options,
+                )
         }
 
         /**
-         * Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id` and `attribute_id`
-         * path parameters to identify the attribute; provide only the fields you want to change.
+         * Updates the configuration of an existing ticket type attribute. Use the `ticket_type_id`
+         * and `attribute_id` path parameters to identify the attribute; provide only the fields you
+         * want to change.
          *
          * You can update an existing attribute for a ticket type.
          */
@@ -154,26 +163,26 @@ class TicketTypeAttributesNamespace(private val clientConfig: ClientConfig) {
             listItems: String? = null,
             allowMultipleValues: Boolean? = null,
             archived: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketTypeAttribute> {
-            return dev.octri.showcase.intercom.methods.TicketTypeAttributes.updateTicketTypeAttributeWithRawResponse(
-                clientConfig,
-                ticketTypeId,
-                attributeId,
-                intercomVersion,
-                name,
-                description,
-                requiredToCreate,
-                requiredToCreateForContacts,
-                visibleOnCreate,
-                visibleToContacts,
-                multiline,
-                listItems,
-                allowMultipleValues,
-                archived,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.TicketTypeAttributes
+                .updateTicketTypeAttributeWithRawResponse(
+                    clientConfig,
+                    ticketTypeId,
+                    attributeId,
+                    intercomVersion,
+                    name,
+                    description,
+                    requiredToCreate,
+                    requiredToCreateForContacts,
+                    visibleOnCreate,
+                    visibleToContacts,
+                    multiline,
+                    listItems,
+                    allowMultipleValues,
+                    archived,
+                    options,
+                )
         }
-
     }
 }

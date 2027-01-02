@@ -10,20 +10,12 @@ import dev.octri.showcase.intercom.SdkResource
  * A deleted conversation record containing its ID, metrics retained status and deletion timestamp.
  */
 data class DeletedConversationItem(
-    /**
-     * String representing the object's type. Always has the value `conversation`.
-     */
+    /** String representing the object's type. Always has the value `conversation`. */
     val type: String? = null,
-    /**
-     * The ID of the deleted conversation.
-     */
+    /** The ID of the deleted conversation. */
     val id: String? = null,
-    /**
-     * Whether reporting metrics are retained for this conversation ID
-     */
+    /** Whether reporting metrics are retained for this conversation ID */
     @JsonProperty("metrics_retained") val metricsRetained: Boolean? = null,
-    /**
-     * The time when the conversation was deleted.
-     */
-    @JsonProperty("deleted_at") val deletedAt: Long? = null
+    /** The time when the conversation was deleted. */
+    @JsonProperty("deleted_at") val deletedAt: Long? = null,
 ) : SdkResource()

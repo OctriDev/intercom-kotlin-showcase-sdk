@@ -19,24 +19,28 @@ import dev.octri.showcase.intercom.models.news.NewsfeedAssignment
 object News {
 
     /**
-     * Lists news items across the workspace in a paginated response. Use the cursor-based page metadata to navigate
-     * through the results. Each response includes a total count and an array of news item objects.
+     * Lists news items across the workspace in a paginated response. Use the cursor-based page
+     * metadata to navigate through the results. Each response includes a total count and an array
+     * of news item objects.
      *
      * You can fetch a list of all news items
      */
     suspend fun listNewsItems(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
         return listNewsItemsWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listNewsItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNewsItems], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listNewsItemsWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedResponse> {
         return SdkClient.request<PaginatedResponse>(
             SdkClient.RequestSpec(
@@ -44,33 +48,36 @@ object News {
                 "/news/news_items",
                 config = clientConfig,
                 operationId = "listNewsItems",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a news item for announcing product updates, company news, promotions, events, or other content to
-     * customers. Supply `title` and `sender_id`; set `state` to `live` for visibility in assigned newsfeeds, or leave
-     * it as `draft`. You can assign the item to newsfeeds and configure labels, reactions, and silent delivery.
+     * Creates a news item for announcing product updates, company news, promotions, events, or
+     * other content to customers. Supply `title` and `sender_id`; set `state` to `live` for
+     * visibility in assigned newsfeeds, or leave it as `draft`. You can assign the item to
+     * newsfeeds and configure labels, reactions, and silent delivery.
      *
      * You can create a news item
      *
      * @param title The title of the news item.
-     * @param senderId The id of the sender of the news item. Must be a teammate on
-     *   the workspace.
+     * @param senderId The id of the sender of the news item. Must be a teammate on the workspace.
      * @param body The news item body, which may contain HTML.
-     * @param state News items will not be visible to your users in the assigned
-     *   newsfeeds until they are set live.
-     * @param deliverSilently When set to `true`, the news item will appear in the
-     *   messenger newsfeed without showing a notification badge.
+     * @param state News items will not be visible to your users in the assigned newsfeeds until
+     *   they are set live.
+     * @param deliverSilently When set to `true`, the news item will appear in the messenger
+     *   newsfeed without showing a notification badge.
      * @param labels Label names displayed to users to categorize the news item.
-     * @param reactions Ordered list of emoji reactions to the news item. When empty,
-     *   reactions are disabled.
-     * @param newsfeedAssignments A list of newsfeed_assignments to assign to the
-     *   specified newsfeed.
+     * @param reactions Ordered list of emoji reactions to the news item. When empty, reactions are
+     *   disabled.
+     * @param newsfeedAssignments A list of newsfeed_assignments to assign to the specified
+     *   newsfeed.
      */
     suspend fun createNewsItem(
         clientConfig: ClientConfig,
@@ -83,24 +90,28 @@ object News {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
         return createNewsItemWithRawResponse(
-            clientConfig,
-            title,
-            senderId,
-            intercomVersion,
-            body,
-            state,
-            deliverSilently,
-            labels,
-            reactions,
-            newsfeedAssignments,
-            options
-        ).data
+                clientConfig,
+                title,
+                senderId,
+                intercomVersion,
+                body,
+                state,
+                deliverSilently,
+                labels,
+                reactions,
+                newsfeedAssignments,
+                options,
+            )
+            .data
     }
 
-    /** [createNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createNewsItemWithRawResponse(
         clientConfig: ClientConfig,
         title: String,
@@ -112,55 +123,63 @@ object News {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NewsItem> {
         return SdkClient.request<NewsItem>(
             SdkClient.RequestSpec(
                 "POST",
                 "/news/news_items",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "sender_id" to senderId,
-                    "body" to SdkClient.omitIfNull(body),
-                    "state" to SdkClient.omitIfNull(state),
-                    "deliver_silently" to SdkClient.omitIfNull(deliverSilently),
-                    "labels" to SdkClient.omitIfNull(labels),
-                    "reactions" to SdkClient.omitIfNull(reactions),
-                    "newsfeed_assignments" to
-                            SdkClient.omitIfNull(newsfeedAssignments)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "sender_id" to senderId,
+                        "body" to SdkClient.omitIfNull(body),
+                        "state" to SdkClient.omitIfNull(state),
+                        "deliver_silently" to SdkClient.omitIfNull(deliverSilently),
+                        "labels" to SdkClient.omitIfNull(labels),
+                        "reactions" to SdkClient.omitIfNull(reactions),
+                        "newsfeed_assignments" to SdkClient.omitIfNull(newsfeedAssignments),
+                    ),
                 operationId = "createNewsItem",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single news item by its unique identifier. Use this operation to fetch the item's
-     * content, state, and newsfeed assignments. The response includes the item's metadata and timestamps.
+     * Retrieves the details of a single news item by its unique identifier. Use this operation to
+     * fetch the item's content, state, and newsfeed assignments. The response includes the item's
+     * metadata and timestamps.
      *
      * You can fetch the details of a single news item.
      *
-     * @param newsItemId The unique identifier for the news item which is given by
-     *   Intercom.
+     * @param newsItemId The unique identifier for the news item which is given by Intercom.
      */
     suspend fun retrieveNewsItem(
         clientConfig: ClientConfig,
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
-        return retrieveNewsItemWithRawResponse(clientConfig, newsItemId, intercomVersion, options).data
+        return retrieveNewsItemWithRawResponse(clientConfig, newsItemId, intercomVersion, options)
+            .data
     }
 
-    /** [retrieveNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveNewsItemWithRawResponse(
         clientConfig: ClientConfig,
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NewsItem> {
         return SdkClient.request<NewsItem>(
             SdkClient.RequestSpec(
@@ -169,33 +188,34 @@ object News {
                     "/${SdkClient.encodePathSegment(newsItemId, name = "news_item_id")}",
                 config = clientConfig,
                 operationId = "retrieveNewsItem",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and include any other
-     * fields you want to set, such as `body`, `state`, or newsfeed assignments. Set `state` to `live` for visibility in
-     * assigned newsfeeds.
+     * Updates a news item identified by its unique identifier. Supply `title` and `sender_id`, and
+     * include any other fields you want to set, such as `body`, `state`, or newsfeed assignments.
+     * Set `state` to `live` for visibility in assigned newsfeeds.
      *
-     * @param newsItemId The unique identifier for the news item which is given by
-     *   Intercom.
+     * @param newsItemId The unique identifier for the news item which is given by Intercom.
      * @param title The title of the news item.
-     * @param senderId The id of the sender of the news item. Must be a teammate on
-     *   the workspace.
+     * @param senderId The id of the sender of the news item. Must be a teammate on the workspace.
      * @param body The news item body, which may contain HTML.
-     * @param state News items will not be visible to your users in the assigned
-     *   newsfeeds until they are set live.
-     * @param deliverSilently When set to `true`, the news item will appear in the
-     *   messenger newsfeed without showing a notification badge.
+     * @param state News items will not be visible to your users in the assigned newsfeeds until
+     *   they are set live.
+     * @param deliverSilently When set to `true`, the news item will appear in the messenger
+     *   newsfeed without showing a notification badge.
      * @param labels Label names displayed to users to categorize the news item.
-     * @param reactions Ordered list of emoji reactions to the news item. When empty,
-     *   reactions are disabled.
-     * @param newsfeedAssignments A list of newsfeed_assignments to assign to the
-     *   specified newsfeed.
+     * @param reactions Ordered list of emoji reactions to the news item. When empty, reactions are
+     *   disabled.
+     * @param newsfeedAssignments A list of newsfeed_assignments to assign to the specified
+     *   newsfeed.
      */
     suspend fun updateNewsItem(
         clientConfig: ClientConfig,
@@ -209,25 +229,29 @@ object News {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NewsItem {
         return updateNewsItemWithRawResponse(
-            clientConfig,
-            newsItemId,
-            title,
-            senderId,
-            intercomVersion,
-            body,
-            state,
-            deliverSilently,
-            labels,
-            reactions,
-            newsfeedAssignments,
-            options
-        ).data
+                clientConfig,
+                newsItemId,
+                title,
+                senderId,
+                intercomVersion,
+                body,
+                state,
+                deliverSilently,
+                labels,
+                reactions,
+                newsfeedAssignments,
+                options,
+            )
+            .data
     }
 
-    /** [updateNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateNewsItemWithRawResponse(
         clientConfig: ClientConfig,
         newsItemId: Long,
@@ -240,7 +264,7 @@ object News {
         labels: List<String>? = null,
         reactions: List<String?>? = null,
         newsfeedAssignments: List<NewsfeedAssignment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NewsItem> {
         return SdkClient.request<NewsItem>(
             SdkClient.RequestSpec(
@@ -248,48 +272,56 @@ object News {
                 "/news/news_items" +
                     "/${SdkClient.encodePathSegment(newsItemId, name = "news_item_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "sender_id" to senderId,
-                    "body" to SdkClient.omitIfNull(body),
-                    "state" to SdkClient.omitIfNull(state),
-                    "deliver_silently" to SdkClient.omitIfNull(deliverSilently),
-                    "labels" to SdkClient.omitIfNull(labels),
-                    "reactions" to SdkClient.omitIfNull(reactions),
-                    "newsfeed_assignments" to
-                            SdkClient.omitIfNull(newsfeedAssignments)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "sender_id" to senderId,
+                        "body" to SdkClient.omitIfNull(body),
+                        "state" to SdkClient.omitIfNull(state),
+                        "deliver_silently" to SdkClient.omitIfNull(deliverSilently),
+                        "labels" to SdkClient.omitIfNull(labels),
+                        "reactions" to SdkClient.omitIfNull(reactions),
+                        "newsfeed_assignments" to SdkClient.omitIfNull(newsfeedAssignments),
+                    ),
                 operationId = "updateNewsItem",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a single news item by its unique identifier. Use this operation when you want to remove a news item from
-     * the workspace. The response indicates whether deletion succeeded and includes the identifier of the deleted item.
+     * Deletes a single news item by its unique identifier. Use this operation when you want to
+     * remove a news item from the workspace. The response indicates whether deletion succeeded and
+     * includes the identifier of the deleted item.
      *
      * You can delete a single news item.
      *
-     * @param newsItemId The unique identifier for the news item which is given by
-     *   Intercom.
+     * @param newsItemId The unique identifier for the news item which is given by Intercom.
      */
     suspend fun deleteNewsItem(
         clientConfig: ClientConfig,
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedObject {
-        return deleteNewsItemWithRawResponse(clientConfig, newsItemId, intercomVersion, options).data
+        return deleteNewsItemWithRawResponse(clientConfig, newsItemId, intercomVersion, options)
+            .data
     }
 
-    /** [deleteNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteNewsItem], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteNewsItemWithRawResponse(
         clientConfig: ClientConfig,
         newsItemId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedObject> {
         return SdkClient.request<DeletedObject>(
             SdkClient.RequestSpec(
@@ -298,37 +330,49 @@ object News {
                     "/${SdkClient.encodePathSegment(newsItemId, name = "news_item_id")}",
                 config = clientConfig,
                 operationId = "deleteNewsItem",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the feed whose items
-     * you want to retrieve. The response includes cursor-based page metadata and a total count.
+     * Lists the live news items assigned to a specific newsfeed. Supply `newsfeed_id` to select the
+     * feed whose items you want to retrieve. The response includes cursor-based page metadata and a
+     * total count.
      *
      * You can fetch a list of all news items that are live on a given newsfeed
      *
-     * @param newsfeedId The unique identifier for the news feed item which is given
-     *   by Intercom.
+     * @param newsfeedId The unique identifier for the news feed item which is given by Intercom.
      */
     suspend fun listLiveNewsfeedItems(
         clientConfig: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
-        return listLiveNewsfeedItemsWithRawResponse(clientConfig, newsfeedId, intercomVersion, options).data
+        return listLiveNewsfeedItemsWithRawResponse(
+                clientConfig,
+                newsfeedId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listLiveNewsfeedItems], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listLiveNewsfeedItems], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listLiveNewsfeedItemsWithRawResponse(
         clientConfig: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedResponse> {
         return SdkClient.request<PaginatedResponse>(
             SdkClient.RequestSpec(
@@ -337,32 +381,39 @@ object News {
                     "/items",
                 config = clientConfig,
                 operationId = "listLiveNewsfeedItems",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to navigate through the
-     * results. The response includes a total count and an array of newsfeed objects.
+     * Lists the newsfeeds available in the workspace. Use the cursor-based page metadata to
+     * navigate through the results. The response includes a total count and an array of newsfeed
+     * objects.
      *
      * You can fetch a list of all newsfeeds
      */
     suspend fun listNewsfeeds(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PaginatedResponse {
         return listNewsfeedsWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listNewsfeeds], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listNewsfeeds], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listNewsfeedsWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PaginatedResponse> {
         return SdkClient.request<PaginatedResponse>(
             SdkClient.RequestSpec(
@@ -370,37 +421,43 @@ object News {
                 "/news/newsfeeds",
                 config = clientConfig,
                 operationId = "listNewsfeeds",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds cannot be edited
-     * through the API.
+     * Retrieves the details of a single newsfeed. Use `newsfeed_id` to identify the feed. Newsfeeds
+     * cannot be edited through the API.
      *
      * You can fetch the details of a single newsfeed
      *
-     * @param newsfeedId The unique identifier for the news feed item which is given
-     *   by Intercom.
+     * @param newsfeedId The unique identifier for the news feed item which is given by Intercom.
      */
     suspend fun retrieveNewsfeed(
         clientConfig: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Newsfeed {
-        return retrieveNewsfeedWithRawResponse(clientConfig, newsfeedId, intercomVersion, options).data
+        return retrieveNewsfeedWithRawResponse(clientConfig, newsfeedId, intercomVersion, options)
+            .data
     }
 
-    /** [retrieveNewsfeed], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveNewsfeed], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveNewsfeedWithRawResponse(
         clientConfig: ClientConfig,
         newsfeedId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Newsfeed> {
         return SdkClient.request<Newsfeed>(
             SdkClient.RequestSpec(
@@ -408,11 +465,13 @@ object News {
                 "/news/newsfeeds/${SdkClient.encodePathSegment(newsfeedId, name = "newsfeed_id")}",
                 config = clientConfig,
                 operationId = "retrieveNewsfeed",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
-
 }

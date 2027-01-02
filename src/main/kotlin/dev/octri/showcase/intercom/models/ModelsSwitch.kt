@@ -8,38 +8,37 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * You can create an phone switch
- */
+/** You can create an phone switch */
 data class CreatePhoneSwitchRequest(
     /**
-     * Phone number in E.164 format, that will receive the SMS to continue the conversation in the Messenger.
+     * Phone number in E.164 format, that will receive the SMS to continue the conversation in the
+     * Messenger.
      */
     val phone: String,
     /**
-     * The custom attributes which are set on this object, as key-value pairs. For relationship attributes the value
-     * should be a list of custom object instance models. Only attributes a caller may set are accepted here —
-     * attributes Intercom generates are returned in responses only.
+     * The custom attributes which are set on this object, as key-value pairs. For relationship
+     * attributes the value should be a list of custom object instance models. Only attributes a
+     * caller may set are accepted here — attributes Intercom generates are returned in responses
+     * only.
      */
-    @JsonProperty("custom_attributes") val customAttributes: CustomAttributesRequest? = null
+    @JsonProperty("custom_attributes") val customAttributes: CustomAttributesRequest? = null,
 ) : SdkResource()
 
-/**
- * Phone Switch Response
- */
+/** Phone Switch Response */
 data class PhoneSwitch(
     val type: PhoneSwitchTypeEnum? = null,
     /**
-     * Phone number in E.164 format, that has received the SMS to continue the conversation in the Messenger.
+     * Phone number in E.164 format, that has received the SMS to continue the conversation in the
+     * Messenger.
      */
-    val phone: String? = null
+    val phone: String? = null,
 ) : SdkResource()
 
-class PhoneSwitchTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PhoneSwitchTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PhoneSwitchTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -47,6 +46,7 @@ class PhoneSwitchTypeEnum private constructor(
         @JvmField val PHONE_CALL_REDIRECT = PhoneSwitchTypeEnum("phone_call_redirect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PhoneSwitchTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PhoneSwitchTypeEnum(value)
     }
 }

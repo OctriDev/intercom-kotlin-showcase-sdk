@@ -10,17 +10,18 @@ import kotlinx.coroutines.flow.Flow
 
 class FoldersNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-     * folder, and use `page` and `per_page` to paginate the results.
+     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+     * children of a specific folder, and use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+     * You can fetch a list of all folders for organizing content by making a GET request to
+     * `api.intercom.io
      */
     suspend fun list(
         page: Long? = null,
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.intercom.methods.Folders.ListFoldersResponse {
         return dev.octri.showcase.intercom.methods.Folders.listFolders(
             clientConfig,
@@ -28,22 +29,23 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
             perPage,
             parentFolderId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-     * folder, and use `page` and `per_page` to paginate the results.
+     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+     * children of a specific folder, and use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+     * You can fetch a list of all folders for organizing content by making a GET request to
+     * `api.intercom.io
      */
     fun listPaginated(
         page: Long? = null,
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Folder> {
         return dev.octri.showcase.intercom.methods.Folders.listFoldersPaginated(
             clientConfig,
@@ -51,22 +53,23 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
             perPage,
             parentFolderId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-     * folder, and use `page` and `per_page` to paginate the results.
+     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+     * children of a specific folder, and use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+     * You can fetch a list of all folders for organizing content by making a GET request to
+     * `api.intercom.io
      */
     fun listPages(
         page: Long? = null,
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<dev.octri.showcase.intercom.methods.Folders.ListFoldersResponse, Folder>> {
         return dev.octri.showcase.intercom.methods.Folders.listFoldersPages(
             clientConfig,
@@ -74,37 +77,55 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
             perPage,
             parentFolderId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a folder for organizing content. Supply a `folder` object with a `name`, and optionally include its
-     * description, emoji, or parent folder ID. The response includes the new folder's identifier and content count.
+     * Creates a folder for organizing content. Supply a `folder` object with a `name`, and
+     * optionally include its description, emoji, or parent folder ID. The response includes the new
+     * folder's identifier and content count.
      *
-     * You can create a new folder for organizing content by making a POST request to `api.intercom.io
+     * You can create a new folder for organizing content by making a POST request to
+     * `api.intercom.io
      */
     suspend fun create(
         folder: dev.octri.showcase.intercom.methods.Folders.CreateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Folder {
-        return dev.octri.showcase.intercom.methods.Folders.createFolder(clientConfig, folder, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.Folders.createFolder(
+            clientConfig,
+            folder,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the folder.
-     * The response includes its name, description, parent folder, content count, and timestamps.
+     * Retrieves the details of a folder used to organize content. Use the folder's unique `id` to
+     * identify the folder. The response includes its name, description, parent folder, content
+     * count, and timestamps.
      *
      * You can fetch the details of a single folder by making a GET request to `api.intercom.io
      */
-    suspend fun retrieve(id: Long, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Folder {
-        return dev.octri.showcase.intercom.methods.Folders.retrieveFolder(clientConfig, id, intercomVersion, options)
+    suspend fun retrieve(
+        id: Long,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Folder {
+        return dev.octri.showcase.intercom.methods.Folders.retrieveFolder(
+            clientConfig,
+            id,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object with the properties you
-     * want to change; `company_id` is not applicable to folders. The response contains the updated folder details.
+     * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object
+     * with the properties you want to change; `company_id` is not applicable to folders. The
+     * response contains the updated folder details.
      *
      * You can update a folder by making a PUT request to `api.intercom.io
      */
@@ -112,48 +133,61 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
         id: Long,
         folder: dev.octri.showcase.intercom.methods.Folders.UpdateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Folder {
         return dev.octri.showcase.intercom.methods.Folders.updateFolder(
             clientConfig,
             id,
             folder,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
-     * response confirms whether deletion succeeded.
+     * Deletes a folder that contains no content. Use the folder's unique `id` to identify the
+     * folder to remove. The response confirms whether deletion succeeded.
      *
-     * You can delete a folder (if it contains no content) by making a DELETE request to `api.intercom.io
+     * You can delete a folder (if it contains no content) by making a DELETE request to
+     * `api.intercom.io
      */
     suspend fun delete(
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedFolderObject {
-        return dev.octri.showcase.intercom.methods.Folders.deleteFolder(clientConfig, id, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.Folders.deleteFolder(
+            clientConfig,
+            id,
+            intercomVersion,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [FoldersNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [FoldersNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-         * folder, and use `page` and `per_page` to paginate the results.
+         * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+         * children of a specific folder, and use `page` and `per_page` to paginate the results.
          *
-         * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+         * You can fetch a list of all folders for organizing content by making a GET request to
+         * `api.intercom.io
          */
         suspend fun list(
             page: Long? = null,
             perPage: Long? = null,
             parentFolderId: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.intercom.methods.Folders.ListFoldersResponse> {
             return dev.octri.showcase.intercom.methods.Folders.listFoldersWithRawResponse(
                 clientConfig,
@@ -161,52 +195,55 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
                 perPage,
                 parentFolderId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates a folder for organizing content. Supply a `folder` object with a `name`, and optionally include its
-         * description, emoji, or parent folder ID. The response includes the new folder's identifier and content count.
+         * Creates a folder for organizing content. Supply a `folder` object with a `name`, and
+         * optionally include its description, emoji, or parent folder ID. The response includes the
+         * new folder's identifier and content count.
          *
-         * You can create a new folder for organizing content by making a POST request to `api.intercom.io
+         * You can create a new folder for organizing content by making a POST request to
+         * `api.intercom.io
          */
         suspend fun create(
             folder: dev.octri.showcase.intercom.methods.Folders.CreateFolderFolder,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Folder> {
             return dev.octri.showcase.intercom.methods.Folders.createFolderWithRawResponse(
                 clientConfig,
                 folder,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the
-         * folder. The response includes its name, description, parent folder, content count, and timestamps.
+         * Retrieves the details of a folder used to organize content. Use the folder's unique `id`
+         * to identify the folder. The response includes its name, description, parent folder,
+         * content count, and timestamps.
          *
          * You can fetch the details of a single folder by making a GET request to `api.intercom.io
          */
         suspend fun retrieve(
             id: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Folder> {
             return dev.octri.showcase.intercom.methods.Folders.retrieveFolderWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object with the properties
-         * you want to change; `company_id` is not applicable to folders. The response contains the updated folder
-         * details.
+         * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object
+         * with the properties you want to change; `company_id` is not applicable to folders. The
+         * response contains the updated folder details.
          *
          * You can update a folder by making a PUT request to `api.intercom.io
          */
@@ -214,35 +251,35 @@ class FoldersNamespace(private val clientConfig: ClientConfig) {
             id: Long,
             folder: dev.octri.showcase.intercom.methods.Folders.UpdateFolderFolder,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Folder> {
             return dev.octri.showcase.intercom.methods.Folders.updateFolderWithRawResponse(
                 clientConfig,
                 id,
                 folder,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
-         * response confirms whether deletion succeeded.
+         * Deletes a folder that contains no content. Use the folder's unique `id` to identify the
+         * folder to remove. The response confirms whether deletion succeeded.
          *
-         * You can delete a folder (if it contains no content) by making a DELETE request to `api.intercom.io
+         * You can delete a folder (if it contains no content) by making a DELETE request to
+         * `api.intercom.io
          */
         suspend fun delete(
             id: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedFolderObject> {
             return dev.octri.showcase.intercom.methods.Folders.deleteFolderWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

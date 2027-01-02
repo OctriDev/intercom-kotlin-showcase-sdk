@@ -15,25 +15,29 @@ import dev.octri.showcase.intercom.models.brands.BrandList
 object Brands {
 
     /**
-     * Lists all brands configured for the workspace, including the default brand. Use this operation to retrieve brand
-     * identifiers and configuration details. The default brand's ID matches the workspace ID.
+     * Lists all brands configured for the workspace, including the default brand. Use this
+     * operation to retrieve brand identifiers and configuration details. The default brand's ID
+     * matches the workspace ID.
      *
-     * Retrieves all brands for the workspace, including the default brand. The default brand id always matches the
-     * workspace
+     * Retrieves all brands for the workspace, including the default brand. The default brand id
+     * always matches the workspace
      */
     suspend fun listBrands(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BrandList {
         return listBrandsWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listBrands], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBrands], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listBrandsWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BrandList> {
         return SdkClient.request<BrandList>(
             SdkClient.RequestSpec(
@@ -41,16 +45,20 @@ object Brands {
                 "/brands",
                 config = clientConfig,
                 operationId = "listBrands",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a brand by its unique identifier. Use `id` to select the brand; the response includes its display name,
-     * default status, and associated help center and email settings identifiers.
+     * Retrieves a brand by its unique identifier. Use `id` to select the brand; the response
+     * includes its display name, default status, and associated help center and email settings
+     * identifiers.
      *
      * Fetches a specific brand by its unique identifier
      *
@@ -60,17 +68,20 @@ object Brands {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Brand {
         return retrieveBrandWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [retrieveBrand], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveBrand], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveBrandWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Brand> {
         return SdkClient.request<Brand>(
             SdkClient.RequestSpec(
@@ -78,11 +89,13 @@ object Brands {
                 "/brands/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "retrieveBrand",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

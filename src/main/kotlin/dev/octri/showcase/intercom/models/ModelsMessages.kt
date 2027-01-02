@@ -17,28 +17,21 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * The sender of the message. If not provided, the default sender will be used.
- */
+/** The sender of the message. If not provided, the default sender will be used. */
 data class CreateMessageRequestFrom(
-    /**
-     * Always `admin`.
-     */
+    /** Always `admin`. */
     val type: CreateMessageRequestFromTypeEnum,
-    /**
-     * The identifier for the admin which is given by Intercom.
-     */
-    val id: Long
+    /** The identifier for the admin which is given by Intercom. */
+    val id: Long,
 ) : SdkResource()
 
-/**
- * Always `admin`.
- */
-class CreateMessageRequestFromTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateMessageRequestFromTypeEnum && value == other.value
+/** Always `admin`. */
+class CreateMessageRequestFromTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateMessageRequestFromTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,57 +39,43 @@ class CreateMessageRequestFromTypeEnum private constructor(
         @JvmField val ADMIN = CreateMessageRequestFromTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateMessageRequestFromTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateMessageRequestFromTypeEnum(value)
     }
 }
 
-/**
- * You can create a message
- */
+/** You can create a message */
 data class CreateMessageRequest(
-    /**
-     * The kind of message being created. Values: `in_app`, `email` or `whatsapp`.
-     */
+    /** The kind of message being created. Values: `in_app`, `email` or `whatsapp`. */
     @JsonProperty("message_type") val messageType: CreateMessageRequestMessageTypeEnum? = null,
-    /**
-     * The title of the email.
-     */
+    /** The title of the email. */
     val subject: String? = null,
-    /**
-     * The content of the message. HTML and plaintext are supported.
-     */
+    /** The content of the message. HTML and plaintext are supported. */
     val body: String? = null,
-    /**
-     * The style of the outgoing message. Possible values `plain` or `personal`.
-     */
+    /** The style of the outgoing message. Possible values `plain` or `personal`. */
     val template: String? = null,
-    /**
-     * The sender of the message. If not provided, the default sender will be used.
-     */
+    /** The sender of the message. If not provided, the default sender will be used. */
     val from: CreateMessageRequestFrom? = null,
     val to: CreateMessageRequestTo? = null,
     val cc: CreateMessageRequestCc? = null,
     val bcc: CreateMessageRequestBcc? = null,
-    /**
-     * The time the message was created. If not provided, the current time will be used.
-     */
+    /** The time the message was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * Whether a conversation should be opened in the inbox for the message without the contact replying. Defaults to
-     * false if not provided.
+     * Whether a conversation should be opened in the inbox for the message without the contact
+     * replying. Defaults to false if not provided.
      */
     @JsonProperty("create_conversation_without_contact_reply")
-    val createConversationWithoutContactReply: Boolean? = null
+    val createConversationWithoutContactReply: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The kind of message being created. Values: `in_app`, `email` or `whatsapp`.
- */
-class CreateMessageRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateMessageRequestMessageTypeEnum && value == other.value
+/** The kind of message being created. Values: `in_app`, `email` or `whatsapp`. */
+class CreateMessageRequestMessageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateMessageRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,7 +85,8 @@ class CreateMessageRequestMessageTypeEnum private constructor(
         @JvmField val WHATSAPP = CreateMessageRequestMessageTypeEnum("whatsapp")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateMessageRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateMessageRequestMessageTypeEnum(value)
     }
 }
 
@@ -120,7 +100,8 @@ sealed interface CreateMessageRequestBcc {
         ): CreateMessageRequestBcc {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateMessageRequestBcc>> = listOf(Recipient::class.java)
+            val objectTypes: List<Class<out CreateMessageRequestBcc>> =
+                listOf(Recipient::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -129,16 +110,22 @@ sealed interface CreateMessageRequestBcc {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Recipient>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateMessageRequestBcc::class.java,
-                    "no CreateMessageRequestBcc branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Recipient>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageRequestBcc::class.java,
+                        "no CreateMessageRequestBcc branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Recipient>) : CreateMessageRequestBcc
 
     companion object {
@@ -165,14 +152,22 @@ sealed interface CreateMessageRequestCc {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Recipient>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CreateMessageRequestCc::class.java, "no CreateMessageRequestCc branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Recipient>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageRequestCc::class.java,
+                        "no CreateMessageRequestCc branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Recipient>) : CreateMessageRequestCc
 
     companion object {
@@ -199,14 +194,22 @@ sealed interface CreateMessageRequestTo {
                 }
             }
             return when {
-                node.isArray -> ListValue(mapper.convertValue(node, object : TypeReference<List<Recipient>>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser, CreateMessageRequestTo::class.java, "no CreateMessageRequestTo branch accepts this payload")
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(node, object : TypeReference<List<Recipient>>() {})
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateMessageRequestTo::class.java,
+                        "no CreateMessageRequestTo branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class ListValue(@get:JsonValue val value: List<Recipient>) : CreateMessageRequestTo
 
     companion object {
@@ -214,29 +217,22 @@ sealed interface CreateMessageRequestTo {
     }
 }
 
-/**
- * A recipient of a message
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** A recipient of a message */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class Recipient(
-    /**
-     * The role associated to the contact - `user` or `lead`.
-     */
+    /** The role associated to the contact - `user` or `lead`. */
     val type: RecipientTypeEnum,
-    /**
-     * The identifier for the contact which is given by Intercom.
-     */
-    val id: String
+    /** The identifier for the contact which is given by Intercom. */
+    val id: String,
 ) : SdkResource(), CreateMessageRequestTo, CreateMessageRequestCc, CreateMessageRequestBcc
 
-/**
- * The role associated to the contact - `user` or `lead`.
- */
-class RecipientTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The role associated to the contact - `user` or `lead`. */
+class RecipientTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is RecipientTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -245,70 +241,46 @@ class RecipientTypeEnum private constructor(
         @JvmField val LEAD = RecipientTypeEnum("lead")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RecipientTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RecipientTypeEnum(value)
     }
 }
 
-/**
- * Error details, present only when status is "failed"
- */
+/** Error details, present only when status is "failed" */
 data class WhatsappMessageStatusError(
-    /**
-     * Error message
-     */
+    /** Error message */
     val message: String? = null,
-    /**
-     * Detailed error information
-     */
-    val details: String? = null
+    /** Detailed error information */
+    val details: String? = null,
 ) : SdkResource()
 
-/**
- * The delivery status of a specific WhatsApp message.
- */
+/** The delivery status of a specific WhatsApp message. */
 data class WhatsappMessageStatus(
-    /**
-     * ID of the conversation
-     */
+    /** ID of the conversation */
     @JsonProperty("conversation_id") val conversationId: String? = null,
-    /**
-     * Current delivery status of the message
-     */
+    /** Current delivery status of the message */
     val status: WhatsappMessageStatusStatusEnum? = null,
-    /**
-     * Event type
-     */
+    /** Event type */
     val type: String? = null,
-    /**
-     * Creation timestamp
-     */
+    /** Creation timestamp */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Last update timestamp
-     */
+    /** Last update timestamp */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Name of the WhatsApp template used
-     */
+    /** Name of the WhatsApp template used */
     @JsonProperty("template_name") val templateName: String? = null,
-    /**
-     * The WhatsApp message ID
-     */
+    /** The WhatsApp message ID */
     @JsonProperty("message_id") val messageId: String? = null,
-    /**
-     * Error details, present only when status is "failed"
-     */
-    val error: WhatsappMessageStatusError? = null
+    /** Error details, present only when status is "failed" */
+    val error: WhatsappMessageStatusError? = null,
 ) : SdkResource()
 
-/**
- * Current delivery status of the message
- */
-class WhatsappMessageStatusStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WhatsappMessageStatusStatusEnum && value == other.value
+/** Current delivery status of the message */
+class WhatsappMessageStatusStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WhatsappMessageStatusStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -319,41 +291,33 @@ class WhatsappMessageStatusStatusEnum private constructor(
         @JvmField val FAILED = WhatsappMessageStatusStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WhatsappMessageStatusStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WhatsappMessageStatusStatusEnum(value)
     }
 }
 
-/**
- * Information for fetching next page (null if no more pages)
- */
+/** Information for fetching next page (null if no more pages) */
 data class WhatsappMessageStatusListPagesNext(
-    /**
-     * Cursor for the next page
-     */
+    /** Cursor for the next page */
     @JsonProperty("starting_after") val startingAfter: String? = null
 ) : SdkResource()
 
 data class WhatsappMessageStatusListPages(
     val type: WhatsappMessageStatusListPagesTypeEnum,
-    /**
-     * Number of results per page
-     */
+    /** Number of results per page */
     @JsonProperty("per_page") val perPage: Long,
-    /**
-     * Total number of pages
-     */
+    /** Total number of pages */
     @JsonProperty("total_pages") val totalPages: Long,
-    /**
-     * Information for fetching next page (null if no more pages)
-     */
-    val next: WhatsappMessageStatusListPagesNext? = null
+    /** Information for fetching next page (null if no more pages) */
+    val next: WhatsappMessageStatusListPagesNext? = null,
 ) : SdkResource()
 
-class WhatsappMessageStatusListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WhatsappMessageStatusListPagesTypeEnum && value == other.value
+class WhatsappMessageStatusListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WhatsappMessageStatusListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -361,54 +325,38 @@ class WhatsappMessageStatusListPagesTypeEnum private constructor(
         @JvmField val PAGES = WhatsappMessageStatusListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WhatsappMessageStatusListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WhatsappMessageStatusListPagesTypeEnum(value)
     }
 }
 
 data class WhatsappMessageStatusListEventsItem(
-    /**
-     * Event ID
-     */
+    /** Event ID */
     val id: String,
-    /**
-     * ID of the conversation
-     */
+    /** ID of the conversation */
     @JsonProperty("conversation_id") val conversationId: String,
-    /**
-     * Current status of the message
-     */
+    /** Current status of the message */
     val status: WhatsappMessageStatusListEventsItemStatusEnum,
-    /**
-     * Event type
-     */
+    /** Event type */
     val type: WhatsappMessageStatusListEventsItemTypeEnum,
-    /**
-     * Creation timestamp
-     */
+    /** Creation timestamp */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * Last update timestamp
-     */
+    /** Last update timestamp */
     @JsonProperty("updated_at") val updatedAt: Long,
-    /**
-     * WhatsApp's message identifier
-     */
+    /** WhatsApp's message identifier */
     @JsonProperty("whatsapp_message_id") val whatsappMessageId: String,
-    /**
-     * Name of the WhatsApp template used
-     */
-    @JsonProperty("template_name") val templateName: String? = null
+    /** Name of the WhatsApp template used */
+    @JsonProperty("template_name") val templateName: String? = null,
 ) : SdkResource()
 
-/**
- * Current status of the message
- */
-class WhatsappMessageStatusListEventsItemStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Current status of the message */
+class WhatsappMessageStatusListEventsItemStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WhatsappMessageStatusListEventsItemStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -419,49 +367,48 @@ class WhatsappMessageStatusListEventsItemStatusEnum private constructor(
         @JvmField val FAILED = WhatsappMessageStatusListEventsItemStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WhatsappMessageStatusListEventsItemStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WhatsappMessageStatusListEventsItemStatusEnum(value)
     }
 }
 
-/**
- * Event type
- */
-class WhatsappMessageStatusListEventsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Event type */
+class WhatsappMessageStatusListEventsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is WhatsappMessageStatusListEventsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val BROADCAST_OUTBOUND = WhatsappMessageStatusListEventsItemTypeEnum("broadcast_outbound")
+        @JvmField
+        val BROADCAST_OUTBOUND = WhatsappMessageStatusListEventsItemTypeEnum("broadcast_outbound")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WhatsappMessageStatusListEventsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WhatsappMessageStatusListEventsItemTypeEnum(value)
     }
 }
 
 data class WhatsappMessageStatusList(
     val type: WhatsappMessageStatusListTypeEnum,
-    /**
-     * The provided ruleset ID
-     */
+    /** The provided ruleset ID */
     @JsonProperty("ruleset_id") val rulesetId: String,
     val pages: WhatsappMessageStatusListPages,
-    /**
-     * Total number of events
-     */
+    /** Total number of events */
     @JsonProperty("total_count") val totalCount: Long,
-    val events: List<WhatsappMessageStatusListEventsItem>
+    val events: List<WhatsappMessageStatusListEventsItem>,
 ) : SdkResource()
 
-class WhatsappMessageStatusListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is WhatsappMessageStatusListTypeEnum && value == other.value
+class WhatsappMessageStatusListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is WhatsappMessageStatusListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -469,6 +416,7 @@ class WhatsappMessageStatusListTypeEnum private constructor(
         @JvmField val LIST = WhatsappMessageStatusListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = WhatsappMessageStatusListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = WhatsappMessageStatusListTypeEnum(value)
     }
 }

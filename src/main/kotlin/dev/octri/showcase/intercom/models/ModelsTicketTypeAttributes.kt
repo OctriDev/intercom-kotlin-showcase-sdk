@@ -8,37 +8,28 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * You can create a Ticket Type Attribute
- */
+/** You can create a Ticket Type Attribute */
 data class CreateTicketTypeAttributeRequest(
-    /**
-     * The name of the ticket type attribute
-     */
+    /** The name of the ticket type attribute */
     val name: String,
-    /**
-     * The description of the attribute presented to the teammate or contact
-     */
+    /** The description of the attribute presented to the teammate or contact */
     val description: String,
-    /**
-     * The data type of the attribute
-     */
+    /** The data type of the attribute */
     @JsonProperty("data_type") val dataType: CreateTicketTypeAttributeRequestDataTypeEnum,
     /**
-     * Whether the attribute is required to be filled in when teammates are creating the ticket in Inbox.
+     * Whether the attribute is required to be filled in when teammates are creating the ticket in
+     * Inbox.
      */
     @JsonProperty("required_to_create") val requiredToCreate: Boolean? = null,
     /**
-     * Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.
+     * Whether the attribute is required to be filled in when contacts are creating the ticket in
+     * Messenger.
      */
-    @JsonProperty("required_to_create_for_contacts") val requiredToCreateForContacts: Boolean? = null,
-    /**
-     * Whether the attribute is visible to teammates when creating a ticket in Inbox.
-     */
+    @JsonProperty("required_to_create_for_contacts")
+    val requiredToCreateForContacts: Boolean? = null,
+    /** Whether the attribute is visible to teammates when creating a ticket in Inbox. */
     @JsonProperty("visible_on_create") val visibleOnCreate: Boolean? = null,
-    /**
-     * Whether the attribute is visible to contacts when creating a ticket in Messenger.
-     */
+    /** Whether the attribute is visible to contacts when creating a ticket in Messenger. */
     @JsonProperty("visible_to_contacts") val visibleToContacts: Boolean? = null,
     /**
      * Whether the attribute allows multiple lines of text (only applicable to string attributes)
@@ -49,20 +40,20 @@ data class CreateTicketTypeAttributeRequest(
      */
     @JsonProperty("list_items") val listItems: String? = null,
     /**
-     * Whether the attribute allows multiple files to be attached to it (only applicable to file attributes)
+     * Whether the attribute allows multiple files to be attached to it (only applicable to file
+     * attributes)
      */
-    @JsonProperty("allow_multiple_values") val allowMultipleValues: Boolean? = null
+    @JsonProperty("allow_multiple_values") val allowMultipleValues: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The data type of the attribute
- */
-class CreateTicketTypeAttributeRequestDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the attribute */
+class CreateTicketTypeAttributeRequestDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateTicketTypeAttributeRequestDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,37 +67,31 @@ class CreateTicketTypeAttributeRequestDataTypeEnum private constructor(
         @JvmField val FILES = CreateTicketTypeAttributeRequestDataTypeEnum("files")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTicketTypeAttributeRequestDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTicketTypeAttributeRequestDataTypeEnum(value)
     }
 }
 
-/**
- * You can update a Ticket Type Attribute
- */
+/** You can update a Ticket Type Attribute */
 data class UpdateTicketTypeAttributeRequest(
-    /**
-     * The name of the ticket type attribute
-     */
+    /** The name of the ticket type attribute */
     val name: String? = null,
-    /**
-     * The description of the attribute presented to the teammate or contact
-     */
+    /** The description of the attribute presented to the teammate or contact */
     val description: String? = null,
     /**
-     * Whether the attribute is required to be filled in when teammates are creating the ticket in Inbox.
+     * Whether the attribute is required to be filled in when teammates are creating the ticket in
+     * Inbox.
      */
     @JsonProperty("required_to_create") val requiredToCreate: Boolean? = null,
     /**
-     * Whether the attribute is required to be filled in when contacts are creating the ticket in Messenger.
+     * Whether the attribute is required to be filled in when contacts are creating the ticket in
+     * Messenger.
      */
-    @JsonProperty("required_to_create_for_contacts") val requiredToCreateForContacts: Boolean? = null,
-    /**
-     * Whether the attribute is visible to teammates when creating a ticket in Inbox.
-     */
+    @JsonProperty("required_to_create_for_contacts")
+    val requiredToCreateForContacts: Boolean? = null,
+    /** Whether the attribute is visible to teammates when creating a ticket in Inbox. */
     @JsonProperty("visible_on_create") val visibleOnCreate: Boolean? = null,
-    /**
-     * Whether the attribute is visible to contacts when creating a ticket in Messenger.
-     */
+    /** Whether the attribute is visible to contacts when creating a ticket in Messenger. */
     @JsonProperty("visible_to_contacts") val visibleToContacts: Boolean? = null,
     /**
      * Whether the attribute allows multiple lines of text (only applicable to string attributes)
@@ -117,12 +102,13 @@ data class UpdateTicketTypeAttributeRequest(
      */
     @JsonProperty("list_items") val listItems: String? = null,
     /**
-     * Whether the attribute allows multiple files to be attached to it (only applicable to file attributes)
+     * Whether the attribute allows multiple files to be attached to it (only applicable to file
+     * attributes)
      */
     @JsonProperty("allow_multiple_values") val allowMultipleValues: Boolean? = null,
     /**
-     * Whether the attribute should be archived and not shown during creation of the ticket (it will still be present on
-     * previously created tickets)
+     * Whether the attribute should be archived and not shown during creation of the ticket (it will
+     * still be present on previously created tickets)
      */
-    val archived: Boolean? = null
+    val archived: Boolean? = null,
 ) : SdkResource()

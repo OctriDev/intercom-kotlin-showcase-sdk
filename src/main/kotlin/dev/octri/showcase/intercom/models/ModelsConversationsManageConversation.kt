@@ -13,32 +13,28 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Payload of the request to assign a conversation
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to assign a conversation */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AssignConversationRequest(
     @JsonProperty("message_type") val messageType: AssignConversationRequestMessageTypeEnum,
     val type: AssignConversationRequestTypeEnum,
-    /**
-     * The id of the admin who is performing the action.
-     */
+    /** The id of the admin who is performing the action. */
     @JsonProperty("admin_id") val adminId: String,
     /**
-     * The `id` of the `admin` or `team` which will be assigned the conversation. A conversation can be assigned both an
-     * admin and a team.\nSet `0` if you want this assign to no admin or team (ie. Unassigned).
+     * The `id` of the `admin` or `team` which will be assigned the conversation. A conversation can
+     * be assigned both an admin and a team.\nSet `0` if you want this assign to no admin or team
+     * (ie. Unassigned).
      */
     @JsonProperty("assignee_id") val assigneeId: String,
-    /**
-     * Optionally you can send a response in the conversation when it is assigned.
-     */
+    /** Optionally you can send a response in the conversation when it is assigned. */
     val body: String? = null,
     /**
-     * When true, assigning a closed conversation leaves it closed instead of reopening it. No reopen event is recorded,
-     * so the conversation keeps its original close timestamp and the assignment does not count as a new closure in
-     * reporting.
+     * When true, assigning a closed conversation leaves it closed instead of reopening it. No
+     * reopen event is recorded, so the conversation keeps its original close timestamp and the
+     * assignment does not count as a new closure in reporting.
      */
-    @JsonProperty("skip_reopen") val skipReopen: Boolean? = null
+    @JsonProperty("skip_reopen") val skipReopen: Boolean? = null,
 ) : SdkResource(), ManageConversationBody
 
 enum class AssignConversationRequestMessageTypeEnum(@JsonValue val value: String) {
@@ -49,16 +45,18 @@ enum class AssignConversationRequestMessageTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class AssignConversationRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AssignConversationRequestTypeEnum && value == other.value
+class AssignConversationRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AssignConversationRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,26 +65,24 @@ class AssignConversationRequestTypeEnum private constructor(
         @JvmField val TEAM = AssignConversationRequestTypeEnum("team")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AssignConversationRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AssignConversationRequestTypeEnum(value)
     }
 }
 
-/**
- * Payload of the request to close a conversation
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to close a conversation */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CloseConversationRequest(
     @JsonProperty("message_type") val messageType: CloseConversationRequestMessageTypeEnum,
     val type: CloseConversationRequestTypeEnum,
-    /**
-     * The id of the admin who is performing the action.
-     */
+    /** The id of the admin who is performing the action. */
     @JsonProperty("admin_id") val adminId: String,
     /**
-     * Optionally you can leave a message in the conversation to provide additional context to the user and other
-     * teammates.
+     * Optionally you can leave a message in the conversation to provide additional context to the
+     * user and other teammates.
      */
-    val body: String? = null
+    val body: String? = null,
 ) : SdkResource(), ManageConversationBody
 
 enum class CloseConversationRequestMessageTypeEnum(@JsonValue val value: String) {
@@ -97,16 +93,18 @@ enum class CloseConversationRequestMessageTypeEnum(@JsonValue val value: String)
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-class CloseConversationRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CloseConversationRequestTypeEnum && value == other.value
+class CloseConversationRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CloseConversationRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -114,7 +112,8 @@ class CloseConversationRequestTypeEnum private constructor(
         @JvmField val ADMIN = CloseConversationRequestTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CloseConversationRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CloseConversationRequestTypeEnum(value)
     }
 }
 
@@ -122,35 +121,37 @@ class CloseConversationRequestTypeEnum private constructor(
     use = JsonTypeInfo.Id.NAME,
     property = "message_type",
     visible = true,
-    defaultImpl = ManageConversationBody.Unknown::class
+    defaultImpl = ManageConversationBody.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = CloseConversationRequest::class, name = "close"),
     JsonSubTypes.Type(value = SnoozeConversationRequest::class, name = "snoozed"),
     JsonSubTypes.Type(value = OpenConversationRequest::class, name = "open"),
-    JsonSubTypes.Type(value = AssignConversationRequest::class, name = "assignment")
+    JsonSubTypes.Type(value = AssignConversationRequest::class, name = "assignment"),
 )
 sealed interface ManageConversationBody {
-    /** A [ManageConversationBody] whose `message_type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ManageConversationBody {
+    /**
+     * A [ManageConversationBody] whose `message_type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ManageConversationBody {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("message_type").asText()
+        val tag: String
+            get() = raw.path("message_type").asText()
     }
 }
 
-/**
- * Payload of the request to open a conversation
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to open a conversation */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OpenConversationRequest(
     @JsonProperty("message_type") val messageType: OpenConversationRequestMessageTypeEnum,
-    /**
-     * The id of the admin who is performing the action.
-     */
-    @JsonProperty("admin_id") val adminId: String
+    /** The id of the admin who is performing the action. */
+    @JsonProperty("admin_id") val adminId: String,
 ) : SdkResource(), ManageConversationBody
 
 enum class OpenConversationRequestMessageTypeEnum(@JsonValue val value: String) {
@@ -161,25 +162,21 @@ enum class OpenConversationRequestMessageTypeEnum(@JsonValue val value: String) 
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Payload of the request to snooze a conversation
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to snooze a conversation */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SnoozeConversationRequest(
     @JsonProperty("message_type") val messageType: SnoozeConversationRequestMessageTypeEnum,
-    /**
-     * The id of the admin who is performing the action.
-     */
+    /** The id of the admin who is performing the action. */
     @JsonProperty("admin_id") val adminId: String,
-    /**
-     * The time you want the conversation to reopen.
-     */
-    @JsonProperty("snoozed_until") val snoozedUntil: Long
+    /** The time you want the conversation to reopen. */
+    @JsonProperty("snoozed_until") val snoozedUntil: Long,
 ) : SdkResource(), ManageConversationBody
 
 enum class SnoozeConversationRequestMessageTypeEnum(@JsonValue val value: String) {
@@ -190,7 +187,8 @@ enum class SnoozeConversationRequestMessageTypeEnum(@JsonValue val value: String
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

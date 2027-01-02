@@ -9,36 +9,27 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.dataconnectors.DataConnectorVersion
 
-/**
- * Cursor for the next page of results.
- */
+/** Cursor for the next page of results. */
 data class DataConnectorVersionListPagesNext(
-    /**
-     * The cursor value to use for the next page.
-     */
+    /** The cursor value to use for the next page. */
     @JsonProperty("starting_after") val startingAfter: String? = null
 ) : SdkResource()
 
-/**
- * Pagination information. `next` is omitted on the last page.
- */
+/** Pagination information. `next` is omitted on the last page. */
 data class DataConnectorVersionListPages(
     val type: DataConnectorVersionListPagesTypeEnum? = null,
-    /**
-     * The number of results per page.
-     */
+    /** The number of results per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Cursor for the next page of results.
-     */
-    val next: DataConnectorVersionListPagesNext? = null
+    /** Cursor for the next page of results. */
+    val next: DataConnectorVersionListPagesNext? = null,
 ) : SdkResource()
 
-class DataConnectorVersionListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorVersionListPagesTypeEnum && value == other.value
+class DataConnectorVersionListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorVersionListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,36 +37,28 @@ class DataConnectorVersionListPagesTypeEnum private constructor(
         @JvmField val PAGES = DataConnectorVersionListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorVersionListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorVersionListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of data connector versions, newest first.
- */
+/** A paginated list of data connector versions, newest first. */
 data class DataConnectorVersionList(
-    /**
-     * The type of object - `list`.
-     */
+    /** The type of object - `list`. */
     val type: DataConnectorVersionListTypeEnum? = null,
-    /**
-     * An array of data connector version objects.
-     */
+    /** An array of data connector version objects. */
     val data: List<DataConnectorVersion>? = null,
-    /**
-     * Pagination information. `next` is omitted on the last page.
-     */
-    val pages: DataConnectorVersionListPages? = null
+    /** Pagination information. `next` is omitted on the last page. */
+    val pages: DataConnectorVersionListPages? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `list`.
- */
-class DataConnectorVersionListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorVersionListTypeEnum && value == other.value
+/** The type of object - `list`. */
+class DataConnectorVersionListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorVersionListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,6 +66,7 @@ class DataConnectorVersionListTypeEnum private constructor(
         @JvmField val LIST = DataConnectorVersionListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorVersionListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorVersionListTypeEnum(value)
     }
 }

@@ -12,154 +12,148 @@ import dev.octri.showcase.intercom.models.ArticleTranslatedContent
 import dev.octri.showcase.intercom.models.Tags
 
 /**
- * The Articles API is a central place to gather all information and take actions on your articles. Articles can live
- * within collections and sections, or alternatively they can stand alone.
+ * The Articles API is a central place to gather all information and take actions on your articles.
+ * Articles can live within collections and sections, or alternatively they can stand alone.
  */
 data class Article(
-    /**
-     * The type of object - `article`.
-     */
+    /** The type of object - `article`. */
     val type: ArticleTypeEnum? = null,
-    /**
-     * The unique identifier for the article which is given by Intercom.
-     */
+    /** The unique identifier for the article which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The id of the workspace which the article belongs to.
-     */
+    /** The id of the workspace which the article belongs to. */
     @JsonProperty("workspace_id") val workspaceId: String? = null,
     /**
-     * The title of the article. For multilingual articles, this will be the title of the default language's content.
+     * The title of the article. For multilingual articles, this will be the title of the default
+     * language's content.
      */
     val title: String? = null,
     /**
-     * The description of the article. For multilingual articles, this will be the description of the default language's
-     * content.
+     * The description of the article. For multilingual articles, this will be the description of
+     * the default language's content.
      */
     val description: String? = null,
     /**
-     * The body of the article in HTML. For multilingual articles, this will be the body of the default language's
-     * content.
+     * The body of the article in HTML. For multilingual articles, this will be the body of the
+     * default language's content.
      */
     val body: String? = null,
     /**
-     * The body of the article in markdown. For multilingual articles, this will be the body of the default language's
-     * content.
+     * The body of the article in markdown. For multilingual articles, this will be the body of the
+     * default language's content.
      */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
     /**
-     * The id of the author of the article. For multilingual articles, this will be the id of the author of the default
-     * language's content. Must be a teammate on the help center's workspace.
+     * The id of the author of the article. For multilingual articles, this will be the id of the
+     * author of the default language's content. Must be a teammate on the help center's workspace.
      */
     @JsonProperty("author_id") val authorId: Long? = null,
     /**
-     * Whether the article is `published` or is a `draft`. For multilingual articles, this will be the state of the
-     * default language's content.
+     * Whether the article is `published` or is a `draft`. For multilingual articles, this will be
+     * the state of the default language's content.
      */
     val state: ArticleStateEnum? = null,
     /**
-     * The time when the article was created. For multilingual articles, this will be the timestamp of creation of the
-     * default language's content in seconds.
+     * The time when the article was created. For multilingual articles, this will be the timestamp
+     * of creation of the default language's content in seconds.
      */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * The time when the article was last updated. For multilingual articles, this will be the timestamp of last update
-     * of the default language's content in seconds.
+     * The time when the article was last updated. For multilingual articles, this will be the
+     * timestamp of last update of the default language's content in seconds.
      */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
     /**
-     * Whether the published article has unpublished changes staged as a draft on top of its live content. For
-     * multilingual articles this reflects the default language's content; a pure draft (never published) reports
-     * `false`.
+     * Whether the published article has unpublished changes staged as a draft on top of its live
+     * content. For multilingual articles this reflects the default language's content; a pure draft
+     * (never published) reports `false`.
      */
     @JsonProperty("has_unpublished_changes") val hasUnpublishedChanges: Boolean? = null,
     /**
-     * The time, in seconds, when the staged draft was last edited, or `null` when there is no staged draft.
+     * The time, in seconds, when the staged draft was last edited, or `null` when there is no
+     * staged draft.
      */
     @JsonProperty("draft_updated_at") val draftUpdatedAt: Long? = null,
     /**
-     * The URL of the article. For multilingual articles, this will be the URL of the default language's content.
+     * The URL of the article. For multilingual articles, this will be the URL of the default
+     * language's content.
      */
     val url: String? = null,
     /**
-     * The ids of the article's parent collections or sections. An article without this field stands alone.
+     * The ids of the article's parent collections or sections. An article without this field stands
+     * alone.
      */
     @JsonProperty("parent_ids") val parentIds: List<Long>? = null,
     /**
-     * Whether the article is available for AI Chatbot. For multilingual articles, this will be the value of the default
-     * language's content.
+     * Whether the article is available for AI Chatbot. For multilingual articles, this will be the
+     * value of the default language's content.
      */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
     /**
-     * Whether the article is available for AI Copilot. For multilingual articles, this will be the value of the default
-     * language's content.
+     * Whether the article is available for AI Copilot. For multilingual articles, this will be the
+     * value of the default language's content.
      */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
     /**
-     * Whether the article is available for AI Sales Agent. For multilingual articles, this will be the value of the
-     * default language's content.
+     * Whether the article is available for AI Sales Agent. For multilingual articles, this will be
+     * the value of the default language's content.
      */
     @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
     /**
-     * The ID of the teammate who created the article. For multilingual articles, this will be the creator of the
-     * default language's content.
+     * The ID of the teammate who created the article. For multilingual articles, this will be the
+     * creator of the default language's content.
      */
     @JsonProperty("created_by_id") val createdById: Long? = null,
     /**
-     * The ID of the teammate who last updated the article. For multilingual articles, this will be the last editor of
-     * the default language's content.
+     * The ID of the teammate who last updated the article. For multilingual articles, this will be
+     * the last editor of the default language's content.
      */
     @JsonProperty("updated_by_id") val updatedById: Long? = null,
+    /** Whether the article is excluded from Fin AI Agent article suggestions. */
+    @JsonProperty("exclude_from_article_suggestions")
+    val excludeFromArticleSuggestions: Boolean? = null,
     /**
-     * Whether the article is excluded from Fin AI Agent article suggestions.
+     * The audience that can view this article in the Help Center. `everyone` means all users and
+     * visitors can view it; `restricted` indicates a custom audience ruleset. For multilingual
+     * articles, this is the article-level audience.
      */
-    @JsonProperty("exclude_from_article_suggestions") val excludeFromArticleSuggestions: Boolean? = null,
+    @JsonProperty("help_center_audience")
+    val helpCenterAudience: ArticleHelpCenterAudienceEnum? = null,
     /**
-     * The audience that can view this article in the Help Center. `everyone` means all users and visitors can view it;
-     * `restricted` indicates a custom audience ruleset. For multilingual articles, this is the article-level audience.
-     */
-    @JsonProperty("help_center_audience") val helpCenterAudience: ArticleHelpCenterAudienceEnum? = null,
-    /**
-     * The Unix timestamp (in seconds) at which the article is scheduled to be published. `null` when no publish is
-     * scheduled. Mutually exclusive with `scheduled_unpublish_at` — at most one pending schedule exists per article.
+     * The Unix timestamp (in seconds) at which the article is scheduled to be published. `null`
+     * when no publish is scheduled. Mutually exclusive with `scheduled_unpublish_at` — at most one
+     * pending schedule exists per article.
      */
     @JsonProperty("scheduled_publish_at") val scheduledPublishAt: Long? = null,
     /**
-     * The Unix timestamp (in seconds) at which the article is scheduled to be unpublished. `null` when no unpublish is
-     * scheduled. Mutually exclusive with `scheduled_publish_at` — at most one pending schedule exists per article.
+     * The Unix timestamp (in seconds) at which the article is scheduled to be unpublished. `null`
+     * when no unpublish is scheduled. Mutually exclusive with `scheduled_publish_at` — at most one
+     * pending schedule exists per article.
      */
     @JsonProperty("scheduled_unpublish_at") val scheduledUnpublishAt: Long? = null,
     /**
-     * The default locale of the help center. This field is only returned for multilingual help centers.
+     * The default locale of the help center. This field is only returned for multilingual help
+     * centers.
      */
     @JsonProperty("default_locale") val defaultLocale: String? = null,
     /**
-     * The Translated Content of an Article. The keys are the locale codes and the values are the translated content of
-     * the article.
+     * The Translated Content of an Article. The keys are the locale codes and the values are the
+     * translated content of the article.
      */
     @JsonProperty("translated_content") val translatedContent: ArticleTranslatedContent? = null,
-    /**
-     * A list of tags objects associated with a conversation
-     */
+    /** A list of tags objects associated with a conversation */
     val tags: Tags? = null,
-    /**
-     * The ID of the folder this article belongs to, or null if not in a folder.
-     */
+    /** The ID of the folder this article belongs to, or null if not in a folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
-    /**
-     * The statistics of an article.
-     */
-    val statistics: ArticleStatistics? = null
+    /** The statistics of an article. */
+    val statistics: ArticleStatistics? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `article`.
- */
-class ArticleTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of object - `article`. */
+class ArticleTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ArticleTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,19 +161,20 @@ class ArticleTypeEnum private constructor(
         @JvmField val ARTICLE = ArticleTypeEnum("article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleTypeEnum(value)
     }
 }
 
 /**
- * Whether the article is `published` or is a `draft`. For multilingual articles, this will be the state of the default
- * language's content.
+ * Whether the article is `published` or is a `draft`. For multilingual articles, this will be the
+ * state of the default language's content.
  */
-class ArticleStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ArticleStateEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ArticleStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -188,19 +183,22 @@ class ArticleStateEnum private constructor(
         @JvmField val DRAFT = ArticleStateEnum("draft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleStateEnum(value)
     }
 }
 
 /**
- * The audience that can view this article in the Help Center. `everyone` means all users and visitors can view it;
- * `restricted` indicates a custom audience ruleset. For multilingual articles, this is the article-level audience.
+ * The audience that can view this article in the Help Center. `everyone` means all users and
+ * visitors can view it; `restricted` indicates a custom audience ruleset. For multilingual
+ * articles, this is the article-level audience.
  */
-class ArticleHelpCenterAudienceEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleHelpCenterAudienceEnum && value == other.value
+class ArticleHelpCenterAudienceEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleHelpCenterAudienceEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -209,89 +207,63 @@ class ArticleHelpCenterAudienceEnum private constructor(
         @JvmField val ALL_USERS = ArticleHelpCenterAudienceEnum("all_users")
         @JvmField val ALL_VISITORS = ArticleHelpCenterAudienceEnum("all_visitors")
         @JvmField val ALL_LEADS = ArticleHelpCenterAudienceEnum("all_leads")
-        @JvmField val ALL_VISITORS_AND_LEADS = ArticleHelpCenterAudienceEnum("all_visitors_and_leads")
+        @JvmField
+        val ALL_VISITORS_AND_LEADS = ArticleHelpCenterAudienceEnum("all_visitors_and_leads")
         @JvmField val RESTRICTED = ArticleHelpCenterAudienceEnum("restricted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleHelpCenterAudienceEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleHelpCenterAudienceEnum(value)
     }
 }
 
 /**
- * The Internal Articles API is a central place to gather all information and take actions on your internal articles.
+ * The Internal Articles API is a central place to gather all information and take actions on your
+ * internal articles.
  */
 data class InternalArticle(
-    /**
-     * The type of object - `internal_article`.
-     */
+    /** The type of object - `internal_article`. */
     val type: InternalArticleListItemTypeEnum? = null,
-    /**
-     * The unique identifier for the article which is given by Intercom.
-     */
+    /** The unique identifier for the article which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The title of the article.
-     */
+    /** The title of the article. */
     val title: String? = null,
-    /**
-     * The body of the article in HTML.
-     */
+    /** The body of the article in HTML. */
     val body: String? = null,
-    /**
-     * The body of the article in markdown.
-     */
+    /** The body of the article in markdown. */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
-    /**
-     * The id of the owner of the article.
-     */
+    /** The id of the owner of the article. */
     @JsonProperty("owner_id") val ownerId: Long? = null,
-    /**
-     * The id of the author of the article.
-     */
+    /** The id of the author of the article. */
     @JsonProperty("author_id") val authorId: Long? = null,
-    /**
-     * The time when the article was created.
-     */
+    /** The time when the article was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time when the article was last updated.
-     */
+    /** The time when the article was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The default locale of the article.
-     */
+    /** The default locale of the article. */
     val locale: String? = null,
-    /**
-     * The ID of the folder this article belongs to, or null if not in a folder.
-     */
+    /** The ID of the folder this article belongs to, or null if not in a folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
     /**
-     * The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array means no audience
-     * targeting is set.
+     * The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array
+     * means no audience targeting is set.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /**
-     * Whether the internal article is available for AI Chatbot (Fin).
-     */
+    /** Whether the internal article is available for AI Chatbot (Fin). */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article is available for AI Copilot.
-     */
+    /** Whether the internal article is available for AI Copilot. */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article is available for AI Sales Agent.
-     */
-    @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null
+    /** Whether the internal article is available for AI Sales Agent. */
+    @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `internal_article`.
- */
-class InternalArticleListItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InternalArticleListItemTypeEnum && value == other.value
+/** The type of object - `internal_article`. */
+class InternalArticleListItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InternalArticleListItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -299,6 +271,7 @@ class InternalArticleListItemTypeEnum private constructor(
         @JvmField val INTERNAL_ARTICLE = InternalArticleListItemTypeEnum("internal_article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InternalArticleListItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InternalArticleListItemTypeEnum(value)
     }
 }

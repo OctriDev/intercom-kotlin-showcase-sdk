@@ -9,38 +9,29 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * The data export API is used to export message delivery and engagement statistics for outbound content (Emails, Posts,
- * Custom Bots, Surveys, Tours, Series, and more) sent in a given timeframe. The exported data includes who received
- * each message, when they received it, and how they engaged with it (opens, clicks, replies, completions, dismissals,
- * unsubscribes, and bounces).
+ * The data export API is used to export message delivery and engagement statistics for outbound
+ * content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more) sent in a given timeframe.
+ * The exported data includes who received each message, when they received it, and how they engaged
+ * with it (opens, clicks, replies, completions, dismissals, unsubscribes, and bounces).
  */
 data class DataExport(
-    /**
-     * The identifier for your job.
-     */
+    /** The identifier for your job. */
     @JsonProperty("job_identifier") val jobIdentifier: String? = null,
-    /**
-     * The current state of your job.
-     */
+    /** The current state of your job. */
     val status: DataExportStatusEnum? = null,
-    /**
-     * The time after which you will not be able to access the data.
-     */
+    /** The time after which you will not be able to access the data. */
     @JsonProperty("download_expires_at") val downloadExpiresAt: String? = null,
-    /**
-     * The location where you can download your data.
-     */
-    @JsonProperty("download_url") val downloadUrl: String? = null
+    /** The location where you can download your data. */
+    @JsonProperty("download_url") val downloadUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The current state of your job.
- */
-class DataExportStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataExportStatusEnum && value == other.value
+/** The current state of your job. */
+class DataExportStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataExportStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,6 +44,7 @@ class DataExportStatusEnum private constructor(
         @JvmField val CANCELED = DataExportStatusEnum("canceled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataExportStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataExportStatusEnum(value)
     }
 }

@@ -15,44 +15,34 @@ import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
 data class StartingAfterPaging(
-    /**
-     * The number of results to fetch per page.
-     */
+    /** The number of results to fetch per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * The cursor to use in the next request to get the next page of results.
-     */
+    /** The cursor to use in the next request to get the next page of results. */
     @JsonProperty("starting_after") val startingAfter: String? = null,
-    /** The fields to send as null, such as `StartingAfterPaging::startingAfter`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<StartingAfterPaging, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `StartingAfterPaging::startingAfter`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<StartingAfterPaging, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * A list of subscription type objects.
- */
+/** A list of subscription type objects. */
 data class SubscriptionTypeList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: SubscriptionTypeListTypeEnum? = null,
-    /**
-     * A list of subscription type objects associated with the workspace .
-     */
-    val data: List<SubscriptionType>? = null
+    /** A list of subscription type objects associated with the workspace . */
+    val data: List<SubscriptionType>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class SubscriptionTypeListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubscriptionTypeListTypeEnum && value == other.value
+/** The type of the object */
+class SubscriptionTypeListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubscriptionTypeListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -60,32 +50,25 @@ class SubscriptionTypeListTypeEnum private constructor(
         @JvmField val LIST = SubscriptionTypeListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubscriptionTypeListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubscriptionTypeListTypeEnum(value)
     }
 }
 
-/**
- * A list of tags objects in the workspace.
- */
+/** A list of tags objects in the workspace. */
 data class TagList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: TagListTypeEnum? = null,
-    /**
-     * A list of tags objects associated with the workspace .
-     */
-    val data: List<Tag>? = null
+    /** A list of tags objects associated with the workspace . */
+    val data: List<Tag>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class TagListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class TagListTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TagListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -93,32 +76,25 @@ class TagListTypeEnum private constructor(
         @JvmField val LIST = TagListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TagListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TagListTypeEnum(value)
     }
 }
 
-/**
- * A list of tags objects associated with a conversation
- */
+/** A list of tags objects associated with a conversation */
 data class Tags(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: TagsTypeEnum? = null,
-    /**
-     * A list of tags objects associated with the conversation.
-     */
-    val tags: List<Tag>? = null
+    /** A list of tags objects associated with the conversation. */
+    val tags: List<Tag>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class TagsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class TagsTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is TagsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -126,38 +102,25 @@ class TagsTypeEnum private constructor(
         @JvmField val TAG_LIST = TagsTypeEnum("tag.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = TagsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = TagsTypeEnum(value)
     }
 }
 
-/**
- * Admin priority levels for teams
- */
+/** Admin priority levels for teams */
 data class TeamPriorityLevel(
-    /**
-     * The primary team ids for the team
-     */
+    /** The primary team ids for the team */
     @JsonProperty("primary_team_ids") val primaryTeamIds: List<Long>? = null,
-    /**
-     * The secondary team ids for the team
-     */
-    @JsonProperty("secondary_team_ids") val secondaryTeamIds: List<Long>? = null
+    /** The secondary team ids for the team */
+    @JsonProperty("secondary_team_ids") val secondaryTeamIds: List<Long>? = null,
 ) : SdkResource()
 
-/**
- * A translation object contains the localised details of a subscription type.
- */
+/** A translation object contains the localised details of a subscription type. */
 data class Translation(
-    /**
-     * The localised name of the subscription type.
-     */
+    /** The localised name of the subscription type. */
     val name: String? = null,
-    /**
-     * The localised description of the subscription type.
-     */
+    /** The localised description of the subscription type. */
     val description: String? = null,
-    /**
-     * The two character identifier for the language of the translation object.
-     */
-    val locale: String? = null
+    /** The two character identifier for the language of the translation object. */
+    val locale: String? = null,
 ) : SdkResource()

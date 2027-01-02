@@ -39,29 +39,38 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ContactsListContactsCompaniesOperation {
     /**
-     * Lists the companies associated with a contact identified by `contact_id`. Use this endpoint to inspect the
-     * contact's company associations; the response includes company records and pagination metadata.
+     * Lists the companies associated with a contact identified by `contact_id`. Use this endpoint
+     * to inspect the contact's company associations; the response includes company records and
+     * pagination metadata.
      *
      * You can fetch a list of companies that are associated to a contact.
      *
-     * @param contactId The unique identifier for the contact which is given by
-     *   Intercom
+     * @param contactId The unique identifier for the contact which is given by Intercom
      */
     suspend fun listContactsCompanies(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactAttachedCompanies {
-        return listContactsCompaniesWithRawResponse(clientConfig, contactId, intercomVersion, options).data
+        return listContactsCompaniesWithRawResponse(
+                clientConfig,
+                contactId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listContactsCompanies], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContactsCompanies], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listContactsCompaniesWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactAttachedCompanies> {
         return SdkClient.request<ContactAttachedCompanies>(
             SdkClient.RequestSpec(
@@ -70,9 +79,12 @@ internal object ContactsListContactsCompaniesOperation {
                     "/companies",
                 config = clientConfig,
                 operationId = "listContactsCompanies",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -80,29 +92,37 @@ internal object ContactsListContactsCompaniesOperation {
 
 internal object ContactsListContactsSegmentsOperation {
     /**
-     * Lists the segments associated with a specific contact. Use the `contact_id` path parameter to identify the
-     * contact whose segments you want to retrieve.
+     * Lists the segments associated with a specific contact. Use the `contact_id` path parameter to
+     * identify the contact whose segments you want to retrieve.
      *
      * You can fetch a list of segments that are associated to a contact.
      *
-     * @param contactId The unique identifier for the contact which is given by
-     *   Intercom
+     * @param contactId The unique identifier for the contact which is given by Intercom
      */
     suspend fun listContactsSegments(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactSegments {
-        return listContactsSegmentsWithRawResponse(clientConfig, contactId, intercomVersion, options).data
+        return listContactsSegmentsWithRawResponse(
+                clientConfig,
+                contactId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listContactsSegments], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContactsSegments], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listContactsSegmentsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactSegments> {
         return SdkClient.request<ContactSegments>(
             SdkClient.RequestSpec(
@@ -111,9 +131,12 @@ internal object ContactsListContactsSegmentsOperation {
                     "/segments",
                 config = clientConfig,
                 operationId = "listContactsSegments",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -121,36 +144,43 @@ internal object ContactsListContactsSegmentsOperation {
 
 internal object ContactsListContactsSubscriptionsOperation {
     /**
-     * Lists the subscription types whose preferences a contact has explicitly set. Use the `contact_id` path parameter
-     * to retrieve the contact's opt-in and opt-out subscriptions; subscriptions left in their default state are not
-     * included.
+     * Lists the subscription types whose preferences a contact has explicitly set. Use the
+     * `contact_id` path parameter to retrieve the contact's opt-in and opt-out subscriptions;
+     * subscriptions left in their default state are not included.
      *
-     * You can fetch a list of subscription types that are attached to a contact. These can be subscriptions that a user
-     * has 'opted-in' to or has 'opted-out' from, depending on the subscription type. This will return a list of
-     * Subscription Type objects that the contact is associated with. The data property will show a combined list of:
-     * 1.Opt-out subscription types that the user has opted-out from. 2.Opt-in subscription types that the user has
-     * opted-in to receiving. **Note:** This…
+     * You can fetch a list of subscription types that are attached to a contact. These can be
+     * subscriptions that a user has 'opted-in' to or has 'opted-out' from, depending on the
+     * subscription type. This will return a list of Subscription Type objects that the contact is
+     * associated with. The data property will show a combined list of: 1.Opt-out subscription types
+     * that the user has opted-out from. 2.Opt-in subscription types that the user has opted-in to
+     * receiving. **Note:** This…
      *
-     * @param contactId The unique identifier for the contact which is given by
-     *   Intercom
+     * @param contactId The unique identifier for the contact which is given by Intercom
      */
     suspend fun listContactsSubscriptions(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubscriptionTypeList {
-        return listContactsSubscriptionsWithRawResponse(clientConfig, contactId, intercomVersion, options).data
+        return listContactsSubscriptionsWithRawResponse(
+                clientConfig,
+                contactId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listContactsSubscriptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listContactsSubscriptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listContactsSubscriptionsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubscriptionTypeList> {
         return SdkClient.request<SubscriptionTypeList>(
             SdkClient.RequestSpec(
@@ -159,9 +189,12 @@ internal object ContactsListContactsSubscriptionsOperation {
                     "/subscriptions",
                 config = clientConfig,
                 operationId = "listContactsSubscriptions",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -169,29 +202,32 @@ internal object ContactsListContactsSubscriptionsOperation {
 
 internal object ContactsListContactsTagsOperation {
     /**
-     * Lists the tags attached to a specific contact. Use the `contact_id` path parameter to retrieve the tags
-     * associated with that contact.
+     * Lists the tags attached to a specific contact. Use the `contact_id` path parameter to
+     * retrieve the tags associated with that contact.
      *
      * You can fetch a list of all tags that are attached to a specific contact.
      *
-     * @param contactId The unique identifier for the contact which is given by
-     *   Intercom
+     * @param contactId The unique identifier for the contact which is given by Intercom
      */
     suspend fun listContactsTags(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TagList {
-        return listContactsTagsWithRawResponse(clientConfig, contactId, intercomVersion, options).data
+        return listContactsTagsWithRawResponse(clientConfig, contactId, intercomVersion, options)
+            .data
     }
 
-    /** [listContactsTags], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContactsTags], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listContactsTagsWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TagList> {
         return SdkClient.request<TagList>(
             SdkClient.RequestSpec(
@@ -199,9 +235,12 @@ internal object ContactsListContactsTagsOperation {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/tags",
                 config = clientConfig,
                 operationId = "listContactsTags",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -209,18 +248,19 @@ internal object ContactsListContactsTagsOperation {
 
 internal object ContactsListDeletedContactsOperation {
     /**
-     * Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page`
-     * parameters to retrieve results in pages and locate contacts by their identifiers or contact details. Each result
-     * includes a status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
+     * Lists contacts in the workspace that are no longer active, with pagination. Use the `page`
+     * and `per_page` parameters to retrieve results in pages and locate contacts by their
+     * identifiers or contact details. Each result includes a status explaining why the contact is
+     * inactive, and merged contacts include `merged_into_id`.
      *
-     * Fetch a paginated list of the contacts in your workspace that are no longer active, so you can recover ones whose
-     * `id`, `email`, or `external_id` you no longer have and then permanently delete them. Each entry carries a
-     * `status` describing why the contact is inactive: `archived`, `blocked`, `merged`, `pending_deletion`, or
-     * `permanently_deleted`. `merged_into_id` is present only when `status` is `merged`, and `external_id` and `email`
-     * are `null` for `permanently_deleted`…
+     * Fetch a paginated list of the contacts in your workspace that are no longer active, so you
+     * can recover ones whose `id`, `email`, or `external_id` you no longer have and then
+     * permanently delete them. Each entry carries a `status` describing why the contact is
+     * inactive: `archived`, `blocked`, `merged`, `pending_deletion`, or `permanently_deleted`.
+     * `merged_into_id` is present only when `status` is `merged`, and `external_id` and `email` are
+     * `null` for `permanently_deleted`…
      *
-     * @param perPage The number of results per page. Defaults to `10`, with a
-     *   maximum of `150`.
+     * @param perPage The number of results per page. Defaults to `10`, with a maximum of `150`.
      * @param page The page of results to fetch. Defaults to `1`.
      */
     suspend fun listDeletedContacts(
@@ -228,21 +268,35 @@ internal object ContactsListDeletedContactsOperation {
         perPage: Long? = null,
         page: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedContactList {
-        return listDeletedContactsWithRawResponse(clientConfig, perPage, page, intercomVersion, options).data
+        return listDeletedContactsWithRawResponse(
+                clientConfig,
+                perPage,
+                page,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listDeletedContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDeletedContacts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listDeletedContactsWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         page: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedContactList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 150.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 150.0),
+            )
         }
 
         if (page != null) {
@@ -254,28 +308,36 @@ internal object ContactsListDeletedContactsOperation {
                 "GET",
                 "/contacts/deleted",
                 config = clientConfig,
-                query = mapOf("per_page" to SdkClient.queryValue(perPage), "page" to SdkClient.queryValue(page)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "page" to SdkClient.queryValue(page),
+                    ),
                 operationId = "listDeletedContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists contacts in the workspace that are no longer active, with pagination. Use the `page` and `per_page`
-     * parameters to retrieve results in pages and locate contacts by their identifiers or contact details. Each result
-     * includes a status explaining why the contact is inactive, and merged contacts include `merged_into_id`.
+     * Lists contacts in the workspace that are no longer active, with pagination. Use the `page`
+     * and `per_page` parameters to retrieve results in pages and locate contacts by their
+     * identifiers or contact details. Each result includes a status explaining why the contact is
+     * inactive, and merged contacts include `merged_into_id`.
      *
-     * Fetch a paginated list of the contacts in your workspace that are no longer active, so you can recover ones whose
-     * `id`, `email`, or `external_id` you no longer have and then permanently delete them. Each entry carries a
-     * `status` describing why the contact is inactive: `archived`, `blocked`, `merged`, `pending_deletion`, or
-     * `permanently_deleted`. `merged_into_id` is present only when `status` is `merged`, and `external_id` and `email`
-     * are `null` for `permanently_deleted`…
+     * Fetch a paginated list of the contacts in your workspace that are no longer active, so you
+     * can recover ones whose `id`, `email`, or `external_id` you no longer have and then
+     * permanently delete them. Each entry carries a `status` describing why the contact is
+     * inactive: `archived`, `blocked`, `merged`, `pending_deletion`, or `permanently_deleted`.
+     * `merged_into_id` is present only when `status` is `merged`, and `external_id` and `email` are
+     * `null` for `permanently_deleted`…
      *
-     * @param perPage The number of results per page. Defaults to `10`, with a
-     *   maximum of `150`.
+     * @param perPage The number of results per page. Defaults to `10`, with a maximum of `150`.
      * @param page The page of results to fetch. Defaults to `1`.
      */
     fun listDeletedContactsPaginated(
@@ -283,7 +345,7 @@ internal object ContactsListDeletedContactsOperation {
         perPage: Long? = null,
         page: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeletedContact> =
         sdkItems(listDeletedContactsPages(clientConfig, perPage, page, intercomVersion, options))
 
@@ -293,30 +355,34 @@ internal object ContactsListDeletedContactsOperation {
         perPage: Long? = null,
         page: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<DeletedContactList, DeletedContact>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listDeletedContacts(clientConfig, perPage, count, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<DeletedContactList, DeletedContact>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = listDeletedContacts(clientConfig, perPage, count, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContactsUpdateContactOperation {
     /**
-     * Updates an existing contact, including its attributes and associations with custom object instances. Supply only
-     * the contact properties or associations you want to change; if you set `email_verified`, include `email` in the
-     * same request. Use `include_merge_history` to request merge history for contacts with a `user` role.
+     * Updates an existing contact, including its attributes and associations with custom object
+     * instances. Supply only the contact properties or associations you want to change; if you set
+     * `email_verified`, include `email` in the same request. Use `include_merge_history` to request
+     * merge history for contacts with a `user` role.
      *
-     * You can update an existing contact (ie. user or lead). {% admonition type="info" %} This endpoint handles both
-     * **contact updates** and **custom object associations**. See _`update a contact with an association to a custom
-     * object instance`_ in the request/response examples to see the custom object association format. {% /admonition %}
+     * You can update an existing contact (ie. user or lead). {% admonition type="info" %} This
+     * endpoint handles both **contact updates** and **custom object associations**. See _`update a
+     * contact with an association to a custom object instance`_ in the request/response examples to
+     * see the custom object association format. {% /admonition %}
      *
      * @param contactId id
-     * @param includeMergeHistory Pass `true` to include the contact's merge history
-     *   in the response. Only returned for contacts with a `user` role.
+     * @param includeMergeHistory Pass `true` to include the contact's merge history in the
+     *   response. Only returned for contacts with a `user` role.
      */
     suspend fun updateContact(
         clientConfig: ClientConfig,
@@ -324,39 +390,45 @@ internal object ContactsUpdateContactOperation {
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         body: UpdateContactRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contacts.UpdateContactResponse {
         return updateContactWithRawResponse(
-            clientConfig,
-            contactId,
-            includeMergeHistory,
-            intercomVersion,
-            body,
-            options
-        ).data
+                clientConfig,
+                contactId,
+                includeMergeHistory,
+                intercomVersion,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [updateContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         body: UpdateContactRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contacts.UpdateContactResponse> {
         return SdkClient.request<Contacts.UpdateContactResponse>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
                 body = body,
                 operationId = "updateContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
@@ -364,14 +436,16 @@ internal object ContactsUpdateContactOperation {
 
 internal object ContactsShowContactOperation {
     /**
-     * Retrieves a contact by its unique identifier. Use `include_merge_history` to request merge history for contacts
-     * with a `user` role. If the contact was merged, the response includes a `Link` header pointing to the canonical
-     * contact.
+     * Retrieves a contact by its unique identifier. Use `include_merge_history` to request merge
+     * history for contacts with a `user` role. If the contact was merged, the response includes a
+     * `Link` header pointing to the canonical contact.
      *
-     * You can fetch the details of a single contact. {% admonition type="info" name="Merged contacts return 410 Gone"
-     * %} If a contact has been merged into another contact via the Merge endpoint (`POST /contacts/merge`), requesting
-     * it by its original ID will return **HTTP 410 Gone** with a `Link` header pointing to the canonical (merged-into)
-     * contact. **Response headers:** ``` Link: </contacts/{canonical_id}>; rel="canonical" ``` **Response body:**
+     * You can fetch the details of a single contact. {% admonition type="info" name="Merged
+     * contacts return 410 Gone" %} If a contact has been merged into another contact via the Merge
+     * endpoint (`POST /contacts/merge`), requesting it by its original ID will return **HTTP 410
+     * Gone** with a `Link` header pointing to the canonical (merged-into) contact. **Response
+     * headers:** ``` Link: </contacts/{canonical_id}>; rel="canonical" ``` **Response body:**
+     *
      * ```json { "type": "error.list",…
      *
      * @param contactId contact_id
@@ -383,30 +457,42 @@ internal object ContactsShowContactOperation {
         contactId: String,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contacts.ShowContactResponse {
-        return showContactWithRawResponse(clientConfig, contactId, includeMergeHistory, intercomVersion, options).data
+        return showContactWithRawResponse(
+                clientConfig,
+                contactId,
+                includeMergeHistory,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [showContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [showContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun showContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contacts.ShowContactResponse> {
         return SdkClient.request<Contacts.ShowContactResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
                 operationId = "showContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "410" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "410" to ApiError::class.java),
             )
         )
     }
@@ -414,8 +500,9 @@ internal object ContactsShowContactOperation {
 
 internal object ContactsDeleteContactOperation {
     /**
-     * Deletes a single contact from the workspace. Use the contact's ID to identify the record to remove. The response
-     * includes a contact reference and indicates whether the contact was deleted.
+     * Deletes a single contact from the workspace. Use the contact's ID to identify the record to
+     * remove. The response includes a contact reference and indicates whether the contact was
+     * deleted.
      *
      * You can delete a single contact.
      *
@@ -425,17 +512,20 @@ internal object ContactsDeleteContactOperation {
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactDeleted {
         return deleteContactWithRawResponse(clientConfig, contactId, intercomVersion, options).data
     }
 
-    /** [deleteContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactDeleted> {
         return SdkClient.request<ContactDeleted>(
             SdkClient.RequestSpec(
@@ -443,9 +533,12 @@ internal object ContactsDeleteContactOperation {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}",
                 config = clientConfig,
                 operationId = "deleteContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
@@ -453,26 +546,24 @@ internal object ContactsDeleteContactOperation {
 
 internal object ContactsMergeContactOperation {
     /**
-     * Merges a lead contact into a user contact. Supply the source contact in `from` and the destination contact in
-     * `into`; set `skip_duplicate_validation` to true only when merging contacts that do not share a matching email or
-     * phone. After the merge, use the target contact's identifier because the source contact is removed from the active
-     * contact list.
+     * Merges a lead contact into a user contact. Supply the source contact in `from` and the
+     * destination contact in `into`; set `skip_duplicate_validation` to true only when merging
+     * contacts that do not share a matching email or phone. After the merge, use the target
+     * contact's identifier because the source contact is removed from the active contact list.
      *
-     * You can merge a contact with a `role` of `lead` into a contact with a `role` of `user`. {% admonition
-     * type="warning" name="Merged contacts are not retrievable via the API" %} Once a merge is completed, the source
-     * contact (`from`) is permanently removed from the active contact list. This means: - **GET /contacts/{id}** —
-     * Requesting the source contact by its original ID will return a `404 Not Found` error. - **POST /contacts/search**
-     * — The source contact will not appear in…
+     * You can merge a contact with a `role` of `lead` into a contact with a `role` of `user`. {%
+     * admonition type="warning" name="Merged contacts are not retrievable via the API" %} Once a
+     * merge is completed, the source contact (`from`) is permanently removed from the active
+     * contact list. This means: - **GET /contacts/{id}** — Requesting the source contact by its
+     * original ID will return a `404 Not Found` error. - **POST /contacts/search** — The source
+     * contact will not appear in…
      *
-     * @param from The unique identifier for the contact to merge away from. Must be
-     *   a lead.
-     * @param into The unique identifier for the contact to merge into. Must be a
-     *   user.
-     * @param includeMergeHistory Pass `true` to include the merge history of the
-     *   resulting contact in the response. Only returned for contacts with a `user`
-     *   role.
-     * @param skipDuplicateValidation Set to `true` to merge two contacts that are
-     *   not duplicates (they share no matching email or phone).
+     * @param from The unique identifier for the contact to merge away from. Must be a lead.
+     * @param into The unique identifier for the contact to merge into. Must be a user.
+     * @param includeMergeHistory Pass `true` to include the merge history of the resulting contact
+     *   in the response. Only returned for contacts with a `user` role.
+     * @param skipDuplicateValidation Set to `true` to merge two contacts that are not duplicates
+     *   (they share no matching email or phone).
      */
     suspend fun mergeContact(
         clientConfig: ClientConfig,
@@ -481,20 +572,24 @@ internal object ContactsMergeContactOperation {
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         skipDuplicateValidation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contacts.MergeContactResponse {
         return mergeContactWithRawResponse(
-            clientConfig,
-            from,
-            into,
-            includeMergeHistory,
-            intercomVersion,
-            skipDuplicateValidation,
-            options
-        ).data
+                clientConfig,
+                from,
+                into,
+                includeMergeHistory,
+                intercomVersion,
+                skipDuplicateValidation,
+                options,
+            )
+            .data
     }
 
-    /** [mergeContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [mergeContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun mergeContactWithRawResponse(
         clientConfig: ClientConfig,
         from: String,
@@ -502,21 +597,28 @@ internal object ContactsMergeContactOperation {
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         skipDuplicateValidation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contacts.MergeContactResponse> {
         return SdkClient.request<Contacts.MergeContactResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts/merge",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
-                body = SdkClient.bodyMap("from" to from, "into" to into, "skip_duplicate_validation" to
-                        SdkClient.omitIfNull(skipDuplicateValidation)),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
+                body =
+                    SdkClient.bodyMap(
+                        "from" to from,
+                        "into" to into,
+                        "skip_duplicate_validation" to
+                            SdkClient.omitIfNull(skipDuplicateValidation),
+                    ),
                 operationId = "mergeContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
@@ -524,26 +626,26 @@ internal object ContactsMergeContactOperation {
 
 internal object ContactsPreviewMergeContactOperation {
     /**
-     * Previews a contact merge without changing any contact data. Supply the source and destination IDs in `from` and
-     * `into`, and optionally set `custom_attribute_names` to include selected custom attributes in the preview. The
-     * result reports whether the merge is allowed and provides either a summary of changes or reasons it is not
-     * allowed.
+     * Previews a contact merge without changing any contact data. Supply the source and destination
+     * IDs in `from` and `into`, and optionally set `custom_attribute_names` to include selected
+     * custom attributes in the preview. The result reports whether the merge is allowed and
+     * provides either a summary of changes or reasons it is not allowed.
      *
-     * Preview the result of merging one contact into another without applying the merge. This is a read-only dry run:
-     * it reports whether the merge is allowed and, if so, exactly what would change, **without modifying any data**.
-     * Send the same `from` and `into` contact IDs you would pass to Merge two contacts. You can merge a contact with a
-     * `role` of `lead` into a contact with a `role` of `user`. You can optionally pass `custom_attribute_names` to
-     * include specific custom attributes…
+     * Preview the result of merging one contact into another without applying the merge. This is a
+     * read-only dry run: it reports whether the merge is allowed and, if so, exactly what would
+     * change, **without modifying any data**. Send the same `from` and `into` contact IDs you would
+     * pass to Merge two contacts. You can merge a contact with a `role` of `lead` into a contact
+     * with a `role` of `user`. You can optionally pass `custom_attribute_names` to include specific
+     * custom attributes…
      *
-     * @param from The unique identifier for the contact to merge away from (the
-     *   source contact).
-     * @param into The unique identifier for the contact to merge into (the
-     *   destination contact). Must have a `role` of `user`.
-     * @param skipDuplicateValidation When `true`, previews the merge even if the
-     *   contacts don't share a common identifier. Must be a JSON boolean; the string
-     *   `"true"` does not bypass the check. Defaults to false.
-     * @param customAttributeNames Custom attribute names to include in the previewed
-     *   attribute changes.
+     * @param from The unique identifier for the contact to merge away from (the source contact).
+     * @param into The unique identifier for the contact to merge into (the destination contact).
+     *   Must have a `role` of `user`.
+     * @param skipDuplicateValidation When `true`, previews the merge even if the contacts don't
+     *   share a common identifier. Must be a JSON boolean; the string `"true"` does not bypass the
+     *   check. Defaults to false.
+     * @param customAttributeNames Custom attribute names to include in the previewed attribute
+     *   changes.
      */
     suspend fun previewMergeContact(
         clientConfig: ClientConfig,
@@ -552,20 +654,24 @@ internal object ContactsPreviewMergeContactOperation {
         intercomVersion: IntercomVersion? = null,
         skipDuplicateValidation: Boolean? = null,
         customAttributeNames: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MergePreviewResponse {
         return previewMergeContactWithRawResponse(
-            clientConfig,
-            from,
-            into,
-            intercomVersion,
-            skipDuplicateValidation,
-            customAttributeNames,
-            options
-        ).data
+                clientConfig,
+                from,
+                into,
+                intercomVersion,
+                skipDuplicateValidation,
+                customAttributeNames,
+                options,
+            )
+            .data
     }
 
-    /** [previewMergeContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [previewMergeContact], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun previewMergeContactWithRawResponse(
         clientConfig: ClientConfig,
         from: String,
@@ -573,20 +679,28 @@ internal object ContactsPreviewMergeContactOperation {
         intercomVersion: IntercomVersion? = null,
         skipDuplicateValidation: Boolean? = null,
         customAttributeNames: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MergePreviewResponse> {
         return SdkClient.request<MergePreviewResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts/merge/preview",
                 config = clientConfig,
-                body = SdkClient.bodyMap("from" to from, "into" to into, "skip_duplicate_validation" to
-                        SdkClient.omitIfNull(skipDuplicateValidation), "custom_attribute_names" to
-                        SdkClient.omitIfNull(customAttributeNames)),
+                body =
+                    SdkClient.bodyMap(
+                        "from" to from,
+                        "into" to into,
+                        "skip_duplicate_validation" to
+                            SdkClient.omitIfNull(skipDuplicateValidation),
+                        "custom_attribute_names" to SdkClient.omitIfNull(customAttributeNames),
+                    ),
                 operationId = "previewMergeContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
@@ -594,18 +708,20 @@ internal object ContactsPreviewMergeContactOperation {
 
 internal object ContactsSearchContactsOperation {
     /**
-     * Searches contacts by applying filters to contact attributes. Provide a `query` with one or more filters, and use
-     * `pagination` to retrieve subsequent result pages or `sort` to order the matches. Search results exclude merged
-     * contacts, and recently created contacts may take a few minutes to become searchable.
+     * Searches contacts by applying filters to contact attributes. Provide a `query` with one or
+     * more filters, and use `pagination` to retrieve subsequent result pages or `sort` to order the
+     * matches. Search results exclude merged contacts, and recently created contacts may take a few
+     * minutes to become searchable.
      *
-     * You can search for multiple contacts by the value of their attributes in order to fetch exactly who you want. To
-     * search for contacts, you need to send a `POST` request to `api.intercom.io This will accept a query object in the
-     * body which will define your filters in order to search for contacts. {% admonition type="warning"
-     * name="Optimizing search queries" %} Search queries can be complex, so optimizing them can help the performance of
+     * You can search for multiple contacts by the value of their attributes in order to fetch
+     * exactly who you want. To search for contacts, you need to send a `POST` request to
+     * `api.intercom.io This will accept a query object in the body which will define your filters
+     * in order to search for contacts. {% admonition type="warning" name="Optimizing search
+     * queries" %} Search queries can be complex, so optimizing them can help the performance of
      * your search. Use the `AND` and `OR`…
      *
-     * @param includeMergeHistory Pass `true` to include a `merge_history` array on
-     *   each contact in the response. Only returned for contacts with a `user` role.
+     * @param includeMergeHistory Pass `true` to include a `merge_history` array on each contact in
+     *   the response. Only returned for contacts with a `user` role.
      * @param sort An optional object to sort the results by.
      */
     suspend fun searchContacts(
@@ -615,20 +731,24 @@ internal object ContactsSearchContactsOperation {
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
         sort: Contacts.ContactSearchRequestSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactList {
         return searchContactsWithRawResponse(
-            clientConfig,
-            query,
-            includeMergeHistory,
-            intercomVersion,
-            pagination,
-            sort,
-            options
-        ).data
+                clientConfig,
+                query,
+                includeMergeHistory,
+                intercomVersion,
+                pagination,
+                sort,
+                options,
+            )
+            .data
     }
 
-    /** [searchContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchContacts], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchContactsWithRawResponse(
         clientConfig: ClientConfig,
         query: ContactSearchRequestQuery,
@@ -636,24 +756,27 @@ internal object ContactsSearchContactsOperation {
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
         sort: Contacts.ContactSearchRequestSort? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactList> {
         return SdkClient.request<ContactList>(
             SdkClient.RequestSpec(
                 "POST",
                 "/contacts/search",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
-                body = SdkClient.bodyMap(
-                    "query" to query,
-                    "pagination" to SdkClient.omitIfNull(pagination),
-                    "sort" to SdkClient.omitIfNull(sort)
-                ),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
+                body =
+                    SdkClient.bodyMap(
+                        "query" to query,
+                        "pagination" to SdkClient.omitIfNull(pagination),
+                        "sort" to SdkClient.omitIfNull(sort),
+                    ),
                 operationId = "searchContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
@@ -661,41 +784,55 @@ internal object ContactsSearchContactsOperation {
 
 internal object ContactsListContactActivitiesOperation {
     /**
-     * Lists contact activity events for the workspace, including contact creation, role updates, merges, and deletions.
-     * Results are ordered from oldest to newest. Use `starting_after` to continue from a previous page and `per_page`
-     * to control the page size, from 1 to 150.
+     * Lists contact activity events for the workspace, including contact creation, role updates,
+     * merges, and deletions. Results are ordered from oldest to newest. Use `starting_after` to
+     * continue from a previous page and `per_page` to control the page size, from 1 to 150.
      *
-     * You can fetch a list of contact activity events for your workspace, such as when contacts are created, role
-     * updated, merged, or deleted. Events are returned oldest first. {% admonition type="warning" name="Pagination" %}
-     * You can use pagination to limit the number of results returned. The default is `50` results per page, with a
-     * maximum of `150`. See the pagination section for more details on how to use the `starting_after` param. {%
-     * /admonition %}
+     * You can fetch a list of contact activity events for your workspace, such as when contacts are
+     * created, role updated, merged, or deleted. Events are returned oldest first. {% admonition
+     * type="warning" name="Pagination" %} You can use pagination to limit the number of results
+     * returned. The default is `50` results per page, with a maximum of `150`. See the pagination
+     * section for more details on how to use the `starting_after` param. {% /admonition %}
      *
-     * @param perPage The number of results to return per page. Defaults to 50,
-     *   minimum 1, maximum 150.
-     * @param startingAfter The cursor value from `pages.next.starting_after` in a
-     *   previous response. Used to paginate through results.
+     * @param perPage The number of results to return per page. Defaults to 50, minimum 1,
+     *   maximum 150.
+     * @param startingAfter The cursor value from `pages.next.starting_after` in a previous
+     *   response. Used to paginate through results.
      */
     suspend fun listContactActivities(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         startingAfter: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactActivityList {
-        return listContactActivitiesWithRawResponse(clientConfig, perPage, startingAfter, intercomVersion, options).data
+        return listContactActivitiesWithRawResponse(
+                clientConfig,
+                perPage,
+                startingAfter,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listContactActivities], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContactActivities], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listContactActivitiesWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         startingAfter: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactActivityList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 150.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 150.0),
+            )
         }
 
         return SdkClient.request<ContactActivityList>(
@@ -703,42 +840,54 @@ internal object ContactsListContactActivitiesOperation {
                 "GET",
                 "/contacts/activities",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "starting_after" to SdkClient.queryValue(startingAfter)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "starting_after" to SdkClient.queryValue(startingAfter),
+                    ),
                 operationId = "listContactActivities",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists contact activity events for the workspace, including contact creation, role updates, merges, and deletions.
-     * Results are ordered from oldest to newest. Use `starting_after` to continue from a previous page and `per_page`
-     * to control the page size, from 1 to 150.
+     * Lists contact activity events for the workspace, including contact creation, role updates,
+     * merges, and deletions. Results are ordered from oldest to newest. Use `starting_after` to
+     * continue from a previous page and `per_page` to control the page size, from 1 to 150.
      *
-     * You can fetch a list of contact activity events for your workspace, such as when contacts are created, role
-     * updated, merged, or deleted. Events are returned oldest first. {% admonition type="warning" name="Pagination" %}
-     * You can use pagination to limit the number of results returned. The default is `50` results per page, with a
-     * maximum of `150`. See the pagination section for more details on how to use the `starting_after` param. {%
-     * /admonition %}
+     * You can fetch a list of contact activity events for your workspace, such as when contacts are
+     * created, role updated, merged, or deleted. Events are returned oldest first. {% admonition
+     * type="warning" name="Pagination" %} You can use pagination to limit the number of results
+     * returned. The default is `50` results per page, with a maximum of `150`. See the pagination
+     * section for more details on how to use the `starting_after` param. {% /admonition %}
      *
-     * @param perPage The number of results to return per page. Defaults to 50,
-     *   minimum 1, maximum 150.
-     * @param startingAfter The cursor value from `pages.next.starting_after` in a
-     *   previous response. Used to paginate through results.
+     * @param perPage The number of results to return per page. Defaults to 50, minimum 1,
+     *   maximum 150.
+     * @param startingAfter The cursor value from `pages.next.starting_after` in a previous
+     *   response. Used to paginate through results.
      */
     fun listContactActivitiesPaginated(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         startingAfter: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContactActivity> =
-        sdkItems(listContactActivitiesPages(clientConfig, perPage, startingAfter, intercomVersion, options))
+        sdkItems(
+            listContactActivitiesPages(
+                clientConfig,
+                perPage,
+                startingAfter,
+                intercomVersion,
+                options,
+            )
+        )
 
     /** The pages of [listContactActivitiesPaginated], each with the answer it came in. */
     fun listContactActivitiesPages(
@@ -746,58 +895,72 @@ internal object ContactsListContactActivitiesOperation {
         perPage: Long? = null,
         startingAfter: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ContactActivityList, ContactActivity>> = sdkPages(startingAfter) { position ->
-        val answer = listContactActivities(clientConfig, perPage, position, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ContactActivityList, ContactActivity>> =
+        sdkPages(startingAfter) { position ->
+            val answer =
+                listContactActivities(clientConfig, perPage, position, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContactsListContactsOperation {
     /**
-     * Lists contacts in your workspace, including users and leads. Use `include_merge_history` to request merge history
-     * for contacts with a `user` role. Results exclude contacts that have been merged, and you can paginate through the
-     * list with the `starting_after` cursor.
+     * Lists contacts in your workspace, including users and leads. Use `include_merge_history` to
+     * request merge history for contacts with a `user` role. Results exclude contacts that have
+     * been merged, and you can paginate through the list with the `starting_after` cursor.
      *
-     * You can fetch a list of all contacts (ie. users or leads) in your workspace. {% admonition type="info"
-     * name="Merged contacts" %} Contacts that have been merged (via POST /contacts/merge) will not appear in list
-     * results. Only the target contact from the merge remains accessible. {% /admonition %} {% admonition
-     * type="warning" name="Pagination" %} You can use pagination to limit the number of results returned. The default
-     * is `10` results per page, with a maximum of `150`. See…
+     * You can fetch a list of all contacts (ie. users or leads) in your workspace. {% admonition
+     * type="info" name="Merged contacts" %} Contacts that have been merged (via POST
+     * /contacts/merge) will not appear in list results. Only the target contact from the merge
+     * remains accessible. {% /admonition %} {% admonition type="warning" name="Pagination" %} You
+     * can use pagination to limit the number of results returned. The default is `10` results per
+     * page, with a maximum of `150`. See…
      *
-     * @param includeMergeHistory Pass `true` to include a `merge_history` array on
-     *   each contact in the response. Only returned for contacts with a `user` role.
+     * @param includeMergeHistory Pass `true` to include a `merge_history` array on each contact in
+     *   the response. Only returned for contacts with a `user` role.
      */
     suspend fun listContacts(
         clientConfig: ClientConfig,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactList {
-        return listContactsWithRawResponse(clientConfig, includeMergeHistory, intercomVersion, options).data
+        return listContactsWithRawResponse(
+                clientConfig,
+                includeMergeHistory,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listContacts], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listContactsWithRawResponse(
         clientConfig: ClientConfig,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactList> {
         return SdkClient.request<ContactList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/contacts",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
                 operationId = "listContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
@@ -805,9 +968,10 @@ internal object ContactsListContactsOperation {
 
 internal object ContactsCreateContactOperation {
     /**
-     * Creates a contact in your workspace as a user or lead. Provide at least one of `email`, `external_id`, or `role`
-     * to identify the type of contact to create; include `email` when setting `email_verified`. The response contains
-     * the created contact and its available details.
+     * Creates a contact in your workspace as a user or lead. Provide at least one of `email`,
+     * `external_id`, or `role` to identify the type of contact to create; include `email` when
+     * setting `email_verified`. The response contains the created contact and its available
+     * details.
      *
      * You can create a new contact (ie. user or lead).
      */
@@ -815,17 +979,20 @@ internal object ContactsCreateContactOperation {
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
         body: CreateContactRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contacts.CreateContactResponse {
         return createContactWithRawResponse(clientConfig, intercomVersion, body, options).data
     }
 
-    /** [createContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createContactWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
         body: CreateContactRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contacts.CreateContactResponse> {
         return SdkClient.request<Contacts.CreateContactResponse>(
             SdkClient.RequestSpec(
@@ -834,9 +1001,12 @@ internal object ContactsCreateContactOperation {
                 config = clientConfig,
                 body = body,
                 operationId = "createContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
@@ -844,44 +1014,47 @@ internal object ContactsCreateContactOperation {
 
 internal object ContactsShowContactByExternalIdOperation {
     /**
-     * Retrieves a user contact by its external identifier; this endpoint does not retrieve leads. Use
-     * `include_merge_history` to request merge history for the contact. If the user has been merged, the response
-     * includes a `Link` header pointing to the canonical contact.
+     * Retrieves a user contact by its external identifier; this endpoint does not retrieve leads.
+     * Use `include_merge_history` to request merge history for the contact. If the user has been
+     * merged, the response includes a `Link` header pointing to the canonical contact.
      *
-     * You can fetch the details of a single contact by external ID. Note that this endpoint only supports users and not
-     * leads. {% admonition type="info" name="Merged contacts return 410 Gone" %} If the contact with this external ID
-     * has been merged into another contact, the API returns **HTTP 410 Gone** with a `Link` header pointing to the
-     * canonical (merged-into) contact. See `GET /contacts/{id}` for details on the response format. {% /admonition %}
+     * You can fetch the details of a single contact by external ID. Note that this endpoint only
+     * supports users and not leads. {% admonition type="info" name="Merged contacts return 410
+     * Gone" %} If the contact with this external ID has been merged into another contact, the API
+     * returns **HTTP 410 Gone** with a `Link` header pointing to the canonical (merged-into)
+     * contact. See `GET /contacts/{id}` for details on the response format. {% /admonition %}
      *
      * @param externalId The external ID of the user that you want to retrieve
-     * @param includeMergeHistory Pass `true` to include the contact's merge history
-     *   in the response. Only returned for contacts with a `user` role.
+     * @param includeMergeHistory Pass `true` to include the contact's merge history in the
+     *   response. Only returned for contacts with a `user` role.
      */
     suspend fun showContactByExternalId(
         clientConfig: ClientConfig,
         externalId: String,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Contacts.ShowContactByExternalIdResponse {
         return showContactByExternalIdWithRawResponse(
-            clientConfig,
-            externalId,
-            includeMergeHistory,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                externalId,
+                includeMergeHistory,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [showContactByExternalId], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [showContactByExternalId], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun showContactByExternalIdWithRawResponse(
         clientConfig: ClientConfig,
         externalId: String,
         includeMergeHistory: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Contacts.ShowContactByExternalIdResponse> {
         return SdkClient.request<Contacts.ShowContactByExternalIdResponse>(
             SdkClient.RequestSpec(
@@ -889,12 +1062,14 @@ internal object ContactsShowContactByExternalIdOperation {
                 "/contacts/find_by_external_id" +
                     "/${SdkClient.encodePathSegment(externalId, name = "external_id")}",
                 config = clientConfig,
-                query = mapOf("include_merge_history" to
-                        SdkClient.queryValue(includeMergeHistory)),
+                query = mapOf("include_merge_history" to SdkClient.queryValue(includeMergeHistory)),
                 operationId = "showContactByExternalId",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "410" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "410" to ApiError::class.java),
             )
         )
     }
@@ -902,8 +1077,8 @@ internal object ContactsShowContactByExternalIdOperation {
 
 internal object ContactsArchiveContactOperation {
     /**
-     * Archives a single contact. Supply the `contact_id` of the contact to archive. The response includes the contact
-     * reference and an `archived` flag.
+     * Archives a single contact. Supply the `contact_id` of the contact to archive. The response
+     * includes the contact reference and an `archived` flag.
      *
      * You can archive a single contact.
      *
@@ -913,17 +1088,20 @@ internal object ContactsArchiveContactOperation {
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactArchived {
         return archiveContactWithRawResponse(clientConfig, contactId, intercomVersion, options).data
     }
 
-    /** [archiveContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [archiveContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun archiveContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactArchived> {
         return SdkClient.request<ContactArchived>(
             SdkClient.RequestSpec(
@@ -931,8 +1109,11 @@ internal object ContactsArchiveContactOperation {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/archive",
                 config = clientConfig,
                 operationId = "archiveContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
@@ -940,8 +1121,8 @@ internal object ContactsArchiveContactOperation {
 
 internal object ContactsUnarchiveContactOperation {
     /**
-     * Unarchives a single contact. Supply the `contact_id` of the contact to restore from the archived state. The
-     * response includes the contact reference and an `archived` flag.
+     * Unarchives a single contact. Supply the `contact_id` of the contact to restore from the
+     * archived state. The response includes the contact reference and an `archived` flag.
      *
      * You can unarchive a single contact.
      *
@@ -951,17 +1132,21 @@ internal object ContactsUnarchiveContactOperation {
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactUnarchived {
-        return unarchiveContactWithRawResponse(clientConfig, contactId, intercomVersion, options).data
+        return unarchiveContactWithRawResponse(clientConfig, contactId, intercomVersion, options)
+            .data
     }
 
-    /** [unarchiveContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [unarchiveContact], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun unarchiveContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactUnarchived> {
         return SdkClient.request<ContactUnarchived>(
             SdkClient.RequestSpec(
@@ -970,8 +1155,11 @@ internal object ContactsUnarchiveContactOperation {
                     "/unarchive",
                 config = clientConfig,
                 operationId = "unarchiveContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
@@ -979,11 +1167,11 @@ internal object ContactsUnarchiveContactOperation {
 
 internal object ContactsBlockContactOperation {
     /**
-     * Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the contact also archives the
-     * contact's conversations.
+     * Blocks a single contact. Supply the `contact_id` of the contact to block. Blocking the
+     * contact also archives the contact's conversations.
      *
-     * Block a single contact. **Note:** conversations of the contact will also be archived during the process. More
-     * details in FAQ How do I block Inbox spam?
+     * Block a single contact. **Note:** conversations of the contact will also be archived during
+     * the process. More details in FAQ How do I block Inbox spam?
      *
      * @param contactId contact_id
      */
@@ -991,17 +1179,20 @@ internal object ContactsBlockContactOperation {
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactBlocked {
         return blockContactWithRawResponse(clientConfig, contactId, intercomVersion, options).data
     }
 
-    /** [blockContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [blockContact], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun blockContactWithRawResponse(
         clientConfig: ClientConfig,
         contactId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactBlocked> {
         return SdkClient.request<ContactBlocked>(
             SdkClient.RequestSpec(
@@ -1009,8 +1200,11 @@ internal object ContactsBlockContactOperation {
                 "/contacts/${SdkClient.encodePathSegment(contactId, name = "contact_id")}/block",
                 config = clientConfig,
                 operationId = "blockContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
@@ -1018,15 +1212,17 @@ internal object ContactsBlockContactOperation {
 
 internal object ContactsListContactMergeHistoryOperation {
     /**
-     * Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-     * subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+     * Lists the merge-history entries for a contact, showing contacts merged into that contact. Use
+     * `cursor` to fetch subsequent pages and `per_page` to set the page size; only contacts with a
+     * `user` role have merge history.
      *
-     * Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
-     * with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
+     * Retrieve the paginated list of contacts that have been merged into a given contact. Only
+     * available for contacts with a `user` role. Returns a `404` if the contact is not found or has
+     * a `lead` role.
      *
      * @param id The id of the contact to fetch merge history for.
-     * @param cursor A cursor for pagination. Pass the `next_cursor` value from a
-     *   previous response to fetch the next page.
+     * @param cursor A cursor for pagination. Pass the `next_cursor` value from a previous response
+     *   to fetch the next page.
      * @param perPage The number of results to return per page (default 50, max 150).
      * @param order The order to return results in. Defaults to descending.
      */
@@ -1037,21 +1233,23 @@ internal object ContactsListContactMergeHistoryOperation {
         perPage: Long? = null,
         order: ListContactMergeHistoryOrder? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MergeHistoryList {
         return listContactMergeHistoryWithRawResponse(
-            clientConfig,
-            id,
-            cursor,
-            perPage,
-            order,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                id,
+                cursor,
+                perPage,
+                order,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listContactMergeHistory], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listContactMergeHistory], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listContactMergeHistoryWithRawResponse(
         clientConfig: ClientConfig,
@@ -1060,10 +1258,14 @@ internal object ContactsListContactMergeHistoryOperation {
         perPage: Long? = null,
         order: ListContactMergeHistoryOrder? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MergeHistoryList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 150.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 150.0),
+            )
         }
 
         return SdkClient.request<MergeHistoryList>(
@@ -1071,29 +1273,35 @@ internal object ContactsListContactMergeHistoryOperation {
                 "GET",
                 "/contacts/${SdkClient.encodePathSegment(id, name = "id")}/merge_history",
                 config = clientConfig,
-                query = mapOf(
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listContactMergeHistory",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the merge-history entries for a contact, showing contacts merged into that contact. Use `cursor` to fetch
-     * subsequent pages and `per_page` to set the page size; only contacts with a `user` role have merge history.
+     * Lists the merge-history entries for a contact, showing contacts merged into that contact. Use
+     * `cursor` to fetch subsequent pages and `per_page` to set the page size; only contacts with a
+     * `user` role have merge history.
      *
-     * Retrieve the paginated list of contacts that have been merged into a given contact. Only available for contacts
-     * with a `user` role. Returns a `404` if the contact is not found or has a `lead` role.
+     * Retrieve the paginated list of contacts that have been merged into a given contact. Only
+     * available for contacts with a `user` role. Returns a `404` if the contact is not found or has
+     * a `lead` role.
      *
      * @param id The id of the contact to fetch merge history for.
-     * @param cursor A cursor for pagination. Pass the `next_cursor` value from a
-     *   previous response to fetch the next page.
+     * @param cursor A cursor for pagination. Pass the `next_cursor` value from a previous response
+     *   to fetch the next page.
      * @param perPage The number of results to return per page (default 50, max 150).
      * @param order The order to return results in. Defaults to descending.
      */
@@ -1104,9 +1312,19 @@ internal object ContactsListContactMergeHistoryOperation {
         perPage: Long? = null,
         order: ListContactMergeHistoryOrder? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<MergeHistoryItem> =
-        sdkItems(listContactMergeHistoryPages(clientConfig, id, cursor, perPage, order, intercomVersion, options))
+        sdkItems(
+            listContactMergeHistoryPages(
+                clientConfig,
+                id,
+                cursor,
+                perPage,
+                order,
+                intercomVersion,
+                options,
+            )
+        )
 
     /** The pages of [listContactMergeHistoryPaginated], each with the answer it came in. */
     fun listContactMergeHistoryPages(
@@ -1116,31 +1334,43 @@ internal object ContactsListContactMergeHistoryOperation {
         perPage: Long? = null,
         order: ListContactMergeHistoryOrder? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MergeHistoryList, MergeHistoryItem>> = sdkPages(cursor) { position ->
-        val answer = listContactMergeHistory(clientConfig, id, position, perPage, order, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.hasMore == true) answer.nextCursor?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MergeHistoryList, MergeHistoryItem>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listContactMergeHistory(
+                    clientConfig,
+                    id,
+                    position,
+                    perPage,
+                    order,
+                    intercomVersion,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next =
+                if (answer.hasMore == true) answer.nextCursor?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 }
 
 internal object ContactsBulkCreateContactsOperation {
     /**
-     * Creates multiple contacts without updating contacts that already exist. Submit up to 100 contact objects in
-     * `contacts`; duplicate `email` or `external_id` values cause those items to be rejected while other contacts in
-     * the batch can still be created. Poll `GET /contacts/bulk/{id}` with the returned job ID to check asynchronous
-     * processing; created contact IDs are not included in the job response.
+     * Creates multiple contacts without updating contacts that already exist. Submit up to 100
+     * contact objects in `contacts`; duplicate `email` or `external_id` values cause those items to
+     * be rejected while other contacts in the batch can still be created. Poll `GET
+     * /contacts/bulk/{id}` with the returned job ID to check asynchronous processing; created
+     * contact IDs are not included in the job response.
      *
-     * You can bulk create contacts by submitting an array of contact objects. This is a **strict create** and never
-     * updates an existing contact. The endpoint creates an async job that processes the items in the background. Use
-     * the returned job ID with `GET /contacts/bulk/{id}` to check the job status. Only the fields listed in the request
-     * schema below can be set. Any other fields in a contact object are ignored. {% admonition type="info"
-     * name="Handling existing contacts" %} If a…
+     * You can bulk create contacts by submitting an array of contact objects. This is a **strict
+     * create** and never updates an existing contact. The endpoint creates an async job that
+     * processes the items in the background. Use the returned job ID with `GET /contacts/bulk/{id}`
+     * to check the job status. Only the fields listed in the request schema below can be set. Any
+     * other fields in a contact object are ignored. {% admonition type="info" name="Handling
+     * existing contacts" %} If a…
      *
-     * @param contacts An array of contact objects to create. Maximum 100 contacts
-     *   per request.
+     * @param contacts An array of contact objects to create. Maximum 100 contacts per request.
      * @param job Optional. Include to append tasks to an existing job.
      */
     suspend fun bulkCreateContacts(
@@ -1148,18 +1378,28 @@ internal object ContactsBulkCreateContactsOperation {
         contacts: List<Contacts.BulkCreateContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkCreateContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactsBulkJob {
-        return bulkCreateContactsWithRawResponse(clientConfig, contacts, intercomVersion, job, options).data
+        return bulkCreateContactsWithRawResponse(
+                clientConfig,
+                contacts,
+                intercomVersion,
+                job,
+                options,
+            )
+            .data
     }
 
-    /** [bulkCreateContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [bulkCreateContacts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun bulkCreateContactsWithRawResponse(
         clientConfig: ClientConfig,
         contacts: List<Contacts.BulkCreateContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkCreateContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactsBulkJob> {
         Validation.validateItems("contacts", contacts, Validation.LengthOpts(max = 100))
 
@@ -1168,16 +1408,21 @@ internal object ContactsBulkCreateContactsOperation {
                 "POST",
                 "/contacts/bulk",
                 config = clientConfig,
-                body = SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
+                body =
+                    SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
                 operationId = "bulkCreateContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1185,18 +1430,20 @@ internal object ContactsBulkCreateContactsOperation {
 
 internal object ContactsBulkUpdateContactsOperation {
     /**
-     * Updates multiple contacts in one asynchronous bulk job. Include each contact's `id` and the fields to change in
-     * `contacts`, with no more than 100 contacts per request; tag changes are best-effort, and unknown tag IDs are
-     * skipped. Poll `GET /contacts/bulk/{id}` with the returned job ID to check the job status.
+     * Updates multiple contacts in one asynchronous bulk job. Include each contact's `id` and the
+     * fields to change in `contacts`, with no more than 100 contacts per request; tag changes are
+     * best-effort, and unknown tag IDs are skipped. Poll `GET /contacts/bulk/{id}` with the
+     * returned job ID to check the job status.
      *
-     * You can bulk update contacts by submitting an array of contact objects with the fields to update. Each contact
-     * must include an `id` field identifying the contact to update. You can also add or remove tags on each contact by
-     * including a `tags` object. Only the fields listed in the request schema below can be set. Any other fields in a
-     * contact object are ignored. The endpoint creates an async job that processes the updates in the background. Use
-     * the returned job ID with `GET…
+     * You can bulk update contacts by submitting an array of contact objects with the fields to
+     * update. Each contact must include an `id` field identifying the contact to update. You can
+     * also add or remove tags on each contact by including a `tags` object. Only the fields listed
+     * in the request schema below can be set. Any other fields in a contact object are ignored. The
+     * endpoint creates an async job that processes the updates in the background. Use the returned
+     * job ID with `GET…
      *
-     * @param contacts An array of contact objects to update. Each must include an
-     *   `id` and the fields to update. Maximum 100 contacts per request.
+     * @param contacts An array of contact objects to update. Each must include an `id` and the
+     *   fields to update. Maximum 100 contacts per request.
      * @param job Optional. Include to append tasks to an existing job.
      */
     suspend fun bulkUpdateContacts(
@@ -1204,18 +1451,28 @@ internal object ContactsBulkUpdateContactsOperation {
         contacts: List<Contacts.BulkUpdateContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkUpdateContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactsBulkJob {
-        return bulkUpdateContactsWithRawResponse(clientConfig, contacts, intercomVersion, job, options).data
+        return bulkUpdateContactsWithRawResponse(
+                clientConfig,
+                contacts,
+                intercomVersion,
+                job,
+                options,
+            )
+            .data
     }
 
-    /** [bulkUpdateContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [bulkUpdateContacts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun bulkUpdateContactsWithRawResponse(
         clientConfig: ClientConfig,
         contacts: List<Contacts.BulkUpdateContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkUpdateContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactsBulkJob> {
         Validation.validateItems("contacts", contacts, Validation.LengthOpts(max = 100))
 
@@ -1224,16 +1481,21 @@ internal object ContactsBulkUpdateContactsOperation {
                 "PUT",
                 "/contacts/bulk",
                 config = clientConfig,
-                body = SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
+                body =
+                    SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
                 operationId = "bulkUpdateContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1241,19 +1503,20 @@ internal object ContactsBulkUpdateContactsOperation {
 
 internal object ContactsBulkDeleteContactsOperation {
     /**
-     * Deletes contacts permanently in a background bulk job. Include up to 100 contact IDs in `contacts`; an item for a
-     * contact that does not exist or cannot be deleted fails without stopping the rest of the batch. Poll `GET
-     * /contacts/bulk/{id}` with the returned job ID to check the job status. <Callout type="warning">Bulk deletion is
-     * permanent.</Callout>
+     * Deletes contacts permanently in a background bulk job. Include up to 100 contact IDs in
+     * `contacts`; an item for a contact that does not exist or cannot be deleted fails without
+     * stopping the rest of the batch. Poll `GET /contacts/bulk/{id}` with the returned job ID to
+     * check the job status. <Callout type="warning">Bulk deletion is permanent.</Callout>
      *
-     * You can delete contacts in bulk by submitting an array of contact `id`s. The endpoint creates an async job that
-     * processes the deletes in the background. Use the returned job ID with `GET /contacts/bulk/{id}` to check the job
-     * status. {% admonition type="warning" name="Permanent deletion" %} A contact that doesn't exist, or can't be
-     * deleted, fails that item and the job's `state` ends as `completed_with_errors` (visible via `GET
-     * /contacts/bulk/{id}`) without failing the rest of…
+     * You can delete contacts in bulk by submitting an array of contact `id`s. The endpoint creates
+     * an async job that processes the deletes in the background. Use the returned job ID with `GET
+     * /contacts/bulk/{id}` to check the job status. {% admonition type="warning" name="Permanent
+     * deletion" %} A contact that doesn't exist, or can't be deleted, fails that item and the job's
+     * `state` ends as `completed_with_errors` (visible via `GET /contacts/bulk/{id}`) without
+     * failing the rest of…
      *
-     * @param contacts An array of contacts to delete, each identified by `id`.
-     *   Maximum 100 contacts per request.
+     * @param contacts An array of contacts to delete, each identified by `id`. Maximum 100 contacts
+     *   per request.
      * @param job Optional. Include to append tasks to an existing job.
      */
     suspend fun bulkDeleteContacts(
@@ -1261,18 +1524,28 @@ internal object ContactsBulkDeleteContactsOperation {
         contacts: List<Contacts.BulkDeleteContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkDeleteContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactsBulkJob {
-        return bulkDeleteContactsWithRawResponse(clientConfig, contacts, intercomVersion, job, options).data
+        return bulkDeleteContactsWithRawResponse(
+                clientConfig,
+                contacts,
+                intercomVersion,
+                job,
+                options,
+            )
+            .data
     }
 
-    /** [bulkDeleteContacts], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [bulkDeleteContacts], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun bulkDeleteContactsWithRawResponse(
         clientConfig: ClientConfig,
         contacts: List<Contacts.BulkDeleteContactsRequestContactsItem>,
         intercomVersion: IntercomVersion? = null,
         job: Contacts.BulkDeleteContactsRequestJob? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactsBulkJob> {
         Validation.validateItems("contacts", contacts, Validation.LengthOpts(max = 100))
 
@@ -1281,16 +1554,21 @@ internal object ContactsBulkDeleteContactsOperation {
                 "POST",
                 "/contacts/bulk/delete",
                 config = clientConfig,
-                body = SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
+                body =
+                    SdkClient.bodyMap("contacts" to contacts, "job" to SdkClient.omitIfNull(job)),
                 operationId = "bulkDeleteContacts",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1298,12 +1576,12 @@ internal object ContactsBulkDeleteContactsOperation {
 
 internal object ContactsShowBulkUpdateContactsJobOperation {
     /**
-     * Retrieves the status of an asynchronous bulk contact job. Supply the job's `id` to view its overall state, task
-     * details, and timestamps. Use the state to determine whether processing is pending, running, completed, or
-     * completed with errors.
+     * Retrieves the status of an asynchronous bulk contact job. Supply the job's `id` to view its
+     * overall state, task details, and timestamps. Use the state to determine whether processing is
+     * pending, running, completed, or completed with errors.
      *
-     * You can check the status of a bulk contact update job. The `state` field indicates the overall job progress:
-     * `pending`, `running`, `completed`, or `completed_with_errors`.
+     * You can check the status of a bulk contact update job. The `state` field indicates the
+     * overall job progress: `pending`, `running`, `completed`, or `completed_with_errors`.
      *
      * @param id The unique identifier for the bulk job.
      */
@@ -1311,19 +1589,21 @@ internal object ContactsShowBulkUpdateContactsJobOperation {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContactsBulkJob {
-        return showBulkUpdateContactsJobWithRawResponse(clientConfig, id, intercomVersion, options).data
+        return showBulkUpdateContactsJobWithRawResponse(clientConfig, id, intercomVersion, options)
+            .data
     }
 
     /**
-     * [showBulkUpdateContactsJob], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [showBulkUpdateContactsJob], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun showBulkUpdateContactsJobWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ContactsBulkJob> {
         return SdkClient.request<ContactsBulkJob>(
             SdkClient.RequestSpec(
@@ -1331,9 +1611,12 @@ internal object ContactsShowBulkUpdateContactsJobOperation {
                 "/contacts/bulk/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "showBulkUpdateContactsJob",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }

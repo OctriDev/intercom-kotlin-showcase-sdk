@@ -7,7 +7,8 @@ import dev.octri.showcase.intercom.SdkResource
 
 data class SubmitFinCsatUnprocessableEntityError(
     /**
-     * Validation messages keyed by the field they apply to, or `base` for conversation-level failures.
+     * Validation messages keyed by the field they apply to, or `base` for conversation-level
+     * failures.
      */
     val errors: Map<String, String>? = null
 ) : SdkResource(), dev.octri.showcase.intercom.ErrorBody

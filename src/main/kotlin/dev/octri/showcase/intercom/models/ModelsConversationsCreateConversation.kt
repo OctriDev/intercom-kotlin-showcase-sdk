@@ -9,24 +9,19 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 data class CreateConversationRequestFrom(
-    /**
-     * The role associated to the contact - user or lead.
-     */
+    /** The role associated to the contact - user or lead. */
     val type: CreateConversationRequestFromTypeEnum,
-    /**
-     * The identifier for the contact which is given by Intercom.
-     */
-    val id: String
+    /** The identifier for the contact which is given by Intercom. */
+    val id: String,
 ) : SdkResource()
 
-/**
- * The role associated to the contact - user or lead.
- */
-class CreateConversationRequestFromTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateConversationRequestFromTypeEnum && value == other.value
+/** The role associated to the contact - user or lead. */
+class CreateConversationRequestFromTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateConversationRequestFromTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -36,35 +31,29 @@ class CreateConversationRequestFromTypeEnum private constructor(
         @JvmField val CONTACT = CreateConversationRequestFromTypeEnum("contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConversationRequestFromTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConversationRequestFromTypeEnum(value)
     }
 }
 
 /**
- * Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an
- * outbound message, or when one admin directly sends a message to a single contact.
+ * Conversations are how you can communicate with users in Intercom. They are created when a contact
+ * replies to an outbound message, or when one admin directly sends a message to a single contact.
  */
 data class CreateConversationRequest(
     val from: CreateConversationRequestFrom,
-    /**
-     * The content of the message. HTML is not supported.
-     */
+    /** The content of the message. HTML is not supported. */
     val body: String,
-    /**
-     * The title of the email. Only applicable if the message type is email.
-     */
+    /** The title of the email. Only applicable if the message type is email. */
     val subject: String? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used.
-     * This field is only recommneded for migrating past conversations from another source into Intercom.
+     * The time the conversation was created as a UTC Unix timestamp. If not provided, the current
+     * time will be used. This field is only recommneded for migrating past conversations from
+     * another source into Intercom.
      */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The unique identifier of the brand to associate with this conversation.
-     */
-    @JsonProperty("brand_id") val brandId: String? = null
+    /** The unique identifier of the brand to associate with this conversation. */
+    @JsonProperty("brand_id") val brandId: String? = null,
 ) : SdkResource()

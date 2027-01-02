@@ -9,13 +9,9 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.ContentSourcesList
 
-/**
- * Data related to AI Agent involvement in the conversation.
- */
+/** Data related to AI Agent involvement in the conversation. */
 data class AiAgent(
-    /**
-     * The type of the source that triggered AI Agent involvement in the conversation.
-     */
+    /** The type of the source that triggered AI Agent involvement in the conversation. */
     @JsonProperty("source_type") val sourceType: AiAgentSourceTypeEnum? = null,
     /**
      * The title of the source that triggered AI Agent involvement in the conversation. If this is
@@ -23,40 +19,33 @@ data class AiAgent(
      */
     @JsonProperty("source_title") val sourceTitle: String? = null,
     /**
-     * The type of the last answer delivered by AI Agent. If no answer was delivered then this will return `null`
+     * The type of the last answer delivered by AI Agent. If no answer was delivered then this will
+     * return `null`
      */
     @JsonProperty("last_answer_type") val lastAnswerType: AiAgentLastAnswerTypeEnum? = null,
     /**
-     * The resolution state of AI Agent. If no AI or custom answer has been delivered then this will return `null`.
+     * The resolution state of AI Agent. If no AI or custom answer has been delivered then this will
+     * return `null`.
      */
     @JsonProperty("resolution_state") val resolutionState: AiAgentResolutionStateEnum? = null,
-    /**
-     * The customer satisfaction rating given to AI Agent, from 1-5.
-     */
+    /** The customer satisfaction rating given to AI Agent, from 1-5. */
     val rating: Long? = null,
-    /**
-     * The customer satisfaction rating remark given to AI Agent.
-     */
+    /** The customer satisfaction rating remark given to AI Agent. */
     @JsonProperty("rating_remark") val ratingRemark: String? = null,
-    /**
-     * The time when the AI agent rating was created.
-     */
+    /** The time when the AI agent rating was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time when the AI agent rating was last updated.
-     */
+    /** The time when the AI agent rating was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    @JsonProperty("content_sources") val contentSources: ContentSourcesList? = null
+    @JsonProperty("content_sources") val contentSources: ContentSourcesList? = null,
 ) : SdkResource()
 
-/**
- * The type of the source that triggered AI Agent involvement in the conversation.
- */
-class AiAgentSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiAgentSourceTypeEnum && value == other.value
+/** The type of the source that triggered AI Agent involvement in the conversation. */
+class AiAgentSourceTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiAgentSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -68,18 +57,21 @@ class AiAgentSourceTypeEnum private constructor(
         @JvmField val FIN_PREVIEW = AiAgentSourceTypeEnum("fin_preview")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiAgentSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiAgentSourceTypeEnum(value)
     }
 }
 
 /**
- * The type of the last answer delivered by AI Agent. If no answer was delivered then this will return `null`
+ * The type of the last answer delivered by AI Agent. If no answer was delivered then this will
+ * return `null`
  */
-class AiAgentLastAnswerTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiAgentLastAnswerTypeEnum && value == other.value
+class AiAgentLastAnswerTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiAgentLastAnswerTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -88,18 +80,21 @@ class AiAgentLastAnswerTypeEnum private constructor(
         @JvmField val CUSTOM_ANSWER = AiAgentLastAnswerTypeEnum("custom_answer")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiAgentLastAnswerTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiAgentLastAnswerTypeEnum(value)
     }
 }
 
 /**
- * The resolution state of AI Agent. If no AI or custom answer has been delivered then this will return `null`.
+ * The resolution state of AI Agent. If no AI or custom answer has been delivered then this will
+ * return `null`.
  */
-class AiAgentResolutionStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AiAgentResolutionStateEnum && value == other.value
+class AiAgentResolutionStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AiAgentResolutionStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -111,6 +106,7 @@ class AiAgentResolutionStateEnum private constructor(
         @JvmField val PROCEDURE_HANDOFF = AiAgentResolutionStateEnum("procedure_handoff")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AiAgentResolutionStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AiAgentResolutionStateEnum(value)
     }
 }

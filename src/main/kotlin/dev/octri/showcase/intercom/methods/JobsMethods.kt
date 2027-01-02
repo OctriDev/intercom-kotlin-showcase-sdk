@@ -14,8 +14,8 @@ import dev.octri.showcase.intercom.models.jobs.Jobs
 object JobsMethods {
 
     /**
-     * Retrieves the execution status of a specific job. Use `job_id` to identify the job and check whether it is
-     * pending, successful, or failed.
+     * Retrieves the execution status of a specific job. Use `job_id` to identify the job and check
+     * whether it is pending, successful, or failed.
      *
      * Retrieve the status of job execution.
      *
@@ -25,17 +25,20 @@ object JobsMethods {
         clientConfig: ClientConfig,
         jobId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Jobs {
         return jobsStatusWithRawResponse(clientConfig, jobId, intercomVersion, options).data
     }
 
-    /** [jobsStatus], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [jobsStatus], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun jobsStatusWithRawResponse(
         clientConfig: ClientConfig,
         jobId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Jobs> {
         return SdkClient.request<Jobs>(
             SdkClient.RequestSpec(
@@ -43,11 +46,13 @@ object JobsMethods {
                 "/jobs/status/${SdkClient.encodePathSegment(jobId, name = "job_id")}",
                 config = clientConfig,
                 operationId = "jobsStatus",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

@@ -30,26 +30,30 @@ import kotlinx.coroutines.flow.Flow
 object Articles {
 
     /**
-     * Lists articles, ordered by `updated_at` with the most recently updated articles first. Use cursor-based
-     * pagination to retrieve additional pages of results.
+     * Lists articles, ordered by `updated_at` with the most recently updated articles first. Use
+     * cursor-based pagination to retrieve additional pages of results.
      *
-     * You can fetch a list of all articles by making a GET request to `api.intercom.io > 📘 How are the articles sorted
-     * and ordered? > > Articles will be returned in descending order on the `updated_at` attribute. This means if you
-     * need to iterate through results then we'll show the most recently updated articles first.
+     * You can fetch a list of all articles by making a GET request to `api.intercom.io > 📘 How are
+     * the articles sorted and ordered? > > Articles will be returned in descending order on the
+     * `updated_at` attribute. This means if you need to iterate through results then we'll show the
+     * most recently updated articles first.
      */
     suspend fun listArticles(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ArticleList {
         return listArticlesWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listArticles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listArticles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listArticlesWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ArticleList> {
         return SdkClient.request<ArticleList>(
             SdkClient.RequestSpec(
@@ -57,75 +61,69 @@ object Articles {
                 "/articles",
                 config = clientConfig,
                 operationId = "listArticles",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a new article in the help center. Supply `title` and `author_id`; choose either `body` or `body_markdown`
-     * for the article content, and set `state` to control whether the article is published or saved as a draft.
+     * Creates a new article in the help center. Supply `title` and `author_id`; choose either
+     * `body` or `body_markdown` for the article content, and set `state` to control whether the
+     * article is published or saved as a draft.
      *
-     * You can create a new article by making a POST request to `api.intercom.io > 📘 Tags cannot be managed via the
-     * Articles API > > Article tags are read-only in responses. To create, update, or delete tags, use the Intercom UI
-     * or the Tags API endpoints.
+     * You can create a new article by making a POST request to `api.intercom.io > 📘 Tags cannot be
+     * managed via the Articles API > > Article tags are read-only in responses. To create, update,
+     * or delete tags, use the Intercom UI or the Tags API endpoints.
      *
-     * @param title The title of the article.For multilingual articles, this will be
-     *   the title of the default language's content.
-     * @param authorId The id of the author of the article. For multilingual
-     *   articles, this will be the id of the author of the default language's content.
-     *   Must be a teammate on the help center's workspace.
-     * @param description The description of the article. For multilingual articles,
-     *   this will be the description of the default language's content.
-     * @param body The content of the article in HTML. For multilingual articles,
-     *   this will be the body of the default language's content. Mutually exclusive
-     *   with `body_markdown`.
-     * @param bodyMarkdown The content of the article in markdown. For multilingual
-     *   articles, this will be the body of the default language's content. An
-     *   alternative to `body` — you can provide content as markdown instead of HTML.
-     *   Mutually exclusive with `body`.
-     * @param state Whether the article will be `published` or will be a `draft`.
-     *   Defaults to draft. For multilingual articles, this will be the state of the
-     *   default language's content.
-     * @param parentId The id of the article's parent collection or section. An
-     *   article without this field stands alone.
-     * @param parentType The type of parent, which can either be a `collection` or
-     *   `section`.
-     * @param translatedContent The Translated Content of an Article. The keys are
-     *   the locale codes and the values are the translated content of the article.
-     * @param folderId The ID of the folder to place this article in, or null to
-     *   leave it without a folder.
-     * @param audienceIds The list of audience IDs to assign to this article for Fin
-     *   AI Agent targeting. Sending a top-level `audience_ids` broadcasts the same set
-     *   to every locale. For per-locale targeting, use
-     *   `translated_content.<locale>.audience_ids` instead. Sending both top-level and
-     *   per-locale in the same request causes top-level to win. Unknown audience IDs
+     * @param title The title of the article.For multilingual articles, this will be the title of
+     *   the default language's content.
+     * @param authorId The id of the author of the article. For multilingual articles, this will be
+     *   the id of the author of the default language's content. Must be a teammate on the help
+     *   center's workspace.
+     * @param description The description of the article. For multilingual articles, this will be
+     *   the description of the default language's content.
+     * @param body The content of the article in HTML. For multilingual articles, this will be the
+     *   body of the default language's content. Mutually exclusive with `body_markdown`.
+     * @param bodyMarkdown The content of the article in markdown. For multilingual articles, this
+     *   will be the body of the default language's content. An alternative to `body` — you can
+     *   provide content as markdown instead of HTML. Mutually exclusive with `body`.
+     * @param state Whether the article will be `published` or will be a `draft`. Defaults to draft.
+     *   For multilingual articles, this will be the state of the default language's content.
+     * @param parentId The id of the article's parent collection or section. An article without this
+     *   field stands alone.
+     * @param parentType The type of parent, which can either be a `collection` or `section`.
+     * @param translatedContent The Translated Content of an Article. The keys are the locale codes
+     *   and the values are the translated content of the article.
+     * @param folderId The ID of the folder to place this article in, or null to leave it without a
+     *   folder.
+     * @param audienceIds The list of audience IDs to assign to this article for Fin AI Agent
+     *   targeting. Sending a top-level `audience_ids` broadcasts the same set to every locale. For
+     *   per-locale targeting, use `translated_content.<locale>.audience_ids` instead. Sending both
+     *   top-level and per-locale in the same request causes top-level to win. Unknown audience IDs
      *   return a 404 error. No partial commit occurs.
-     * @param aiChatbotAvailability Whether the article should be available for AI
-     *   Chatbot (Fin). For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiCopilotAvailability Whether the article should be available for AI
-     *   Copilot. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiSalesAgentAvailability Whether the article should be available for AI
-     *   Sales Agent. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future
-     *   publish of the article. When set together with `state: "published"`, the
-     *   article is scheduled instead of published immediately. Setting `null` cancels
-     *   a pending publish schedule. Timestamps in the past or equal to the current
-     *   time are rejected with 400 `parameter_invalid` — the value must be strictly in
-     *   the future. Combining with `state: "draft"` returns 400 `parameter_invalid`.
-     *   Sending in the same request as…
-     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future
-     *   unpublish of the article. Setting `null` cancels a pending unpublish schedule.
-     *   Timestamps in the past or equal to the current time are rejected with 400
-     *   `parameter_invalid` — the value must be strictly in the future. Rejected with
-     *   400 `parameter_invalid` if the article has never been published. Sending in
-     *   the same request as `scheduled_publish_at` returns 400 — only one pending
-     *   schedule per article. Empty string returns 400…
+     * @param aiChatbotAvailability Whether the article should be available for AI Chatbot (Fin).
+     *   For multilingual articles, this sets the default language's availability.
+     * @param aiCopilotAvailability Whether the article should be available for AI Copilot. For
+     *   multilingual articles, this sets the default language's availability.
+     * @param aiSalesAgentAvailability Whether the article should be available for AI Sales Agent.
+     *   For multilingual articles, this sets the default language's availability.
+     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future publish of the
+     *   article. When set together with `state: "published"`, the article is scheduled instead of
+     *   published immediately. Setting `null` cancels a pending publish schedule. Timestamps in the
+     *   past or equal to the current time are rejected with 400 `parameter_invalid` — the value
+     *   must be strictly in the future. Combining with `state: "draft"` returns 400
+     *   `parameter_invalid`. Sending in the same request as…
+     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future unpublish of the
+     *   article. Setting `null` cancels a pending unpublish schedule. Timestamps in the past or
+     *   equal to the current time are rejected with 400 `parameter_invalid` — the value must be
+     *   strictly in the future. Rejected with 400 `parameter_invalid` if the article has never been
+     *   published. Sending in the same request as `scheduled_publish_at` returns 400 — only one
+     *   pending schedule per article. Empty string returns 400…
      */
     suspend fun createArticle(
         clientConfig: ClientConfig,
@@ -146,32 +144,36 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
         return createArticleWithRawResponse(
-            clientConfig,
-            title,
-            authorId,
-            intercomVersion,
-            description,
-            body,
-            bodyMarkdown,
-            state,
-            parentId,
-            parentType,
-            translatedContent,
-            folderId,
-            audienceIds,
-            aiChatbotAvailability,
-            aiCopilotAvailability,
-            aiSalesAgentAvailability,
-            scheduledPublishAt,
-            scheduledUnpublishAt,
-            options
-        ).data
+                clientConfig,
+                title,
+                authorId,
+                intercomVersion,
+                description,
+                body,
+                bodyMarkdown,
+                state,
+                parentId,
+                parentType,
+                translatedContent,
+                folderId,
+                audienceIds,
+                aiChatbotAvailability,
+                aiCopilotAvailability,
+                aiSalesAgentAvailability,
+                scheduledPublishAt,
+                scheduledUnpublishAt,
+                options,
+            )
+            .data
     }
 
-    /** [createArticle], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createArticle], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createArticleWithRawResponse(
         clientConfig: ClientConfig,
         title: String,
@@ -191,7 +193,7 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         if (scheduledPublishAt != null) {
             Validation.validateDateTime("scheduled_publish_at", scheduledPublishAt)
@@ -206,57 +208,64 @@ object Articles {
                 "POST",
                 "/articles",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to title,
-                    "author_id" to authorId,
-                    "description" to SdkClient.omitIfNull(description),
-                    "body" to SdkClient.omitIfNull(body),
-                    "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
-                    "state" to SdkClient.omitIfNull(state),
-                    "parent_id" to SdkClient.omitIfNull(parentId),
-                    "parent_type" to SdkClient.omitIfNull(parentType),
-                    "translated_content" to
-                            SdkClient.omitIfNull(translatedContent),
-                            "folder_id" to SdkClient.omitIfNull(folderId),
-                            "audience_ids" to SdkClient.omitIfNull(audienceIds),
-                            "ai_chatbot_availability" to
-                            SdkClient.omitIfNull(aiChatbotAvailability), "ai_copilot_availability" to
-                            SdkClient.omitIfNull(aiCopilotAvailability), "ai_sales_agent_availability" to
-                            SdkClient.omitIfNull(aiSalesAgentAvailability), "scheduled_publish_at" to
-                            SdkClient.omitIfNull(scheduledPublishAt), "scheduled_unpublish_at" to
-                            SdkClient.omitIfNull(scheduledUnpublishAt)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to title,
+                        "author_id" to authorId,
+                        "description" to SdkClient.omitIfNull(description),
+                        "body" to SdkClient.omitIfNull(body),
+                        "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
+                        "state" to SdkClient.omitIfNull(state),
+                        "parent_id" to SdkClient.omitIfNull(parentId),
+                        "parent_type" to SdkClient.omitIfNull(parentType),
+                        "translated_content" to SdkClient.omitIfNull(translatedContent),
+                        "folder_id" to SdkClient.omitIfNull(folderId),
+                        "audience_ids" to SdkClient.omitIfNull(audienceIds),
+                        "ai_chatbot_availability" to SdkClient.omitIfNull(aiChatbotAvailability),
+                        "ai_copilot_availability" to SdkClient.omitIfNull(aiCopilotAvailability),
+                        "ai_sales_agent_availability" to
+                            SdkClient.omitIfNull(aiSalesAgentAvailability),
+                        "scheduled_publish_at" to SdkClient.omitIfNull(scheduledPublishAt),
+                        "scheduled_unpublish_at" to SdkClient.omitIfNull(scheduledUnpublishAt),
+                    ),
                 operationId = "createArticle",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a single article from the help center. Use `article_id` to identify the article whose details you need.
-     * The response includes article data and its statistics.
+     * Retrieves a single article from the help center. Use `article_id` to identify the article
+     * whose details you need. The response includes article data and its statistics.
      *
      * You can fetch the details of a single article by making a GET request to `api.intercom.io
      *
-     * @param articleId The unique identifier for the article which is given by
-     *   Intercom.
+     * @param articleId The unique identifier for the article which is given by Intercom.
      */
     suspend fun retrieveArticle(
         clientConfig: ClientConfig,
         articleId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
-        return retrieveArticleWithRawResponse(clientConfig, articleId, intercomVersion, options).data
+        return retrieveArticleWithRawResponse(clientConfig, articleId, intercomVersion, options)
+            .data
     }
 
-    /** [retrieveArticle], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveArticle], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveArticleWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         return SdkClient.request<Article>(
             SdkClient.RequestSpec(
@@ -264,83 +273,75 @@ object Articles {
                 "/articles/${SdkClient.encodePathSegment(articleId, name = "article_id")}",
                 config = clientConfig,
                 operationId = "retrieveArticle",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates the details of a specific article in the help center. Identify the article with `article_id` and provide
-     * the fields to change; `state` can be used to set the article to `published` or `draft`. Article tags are
-     * read-only through this operation.
+     * Updates the details of a specific article in the help center. Identify the article with
+     * `article_id` and provide the fields to change; `state` can be used to set the article to
+     * `published` or `draft`. Article tags are read-only through this operation.
      *
-     * You can update the details of a single article by making a PUT request to `api.intercom.io > 📘 Tags cannot be
-     * managed via the Articles API > > Article tags are read-only in responses. To create, update, or delete tags, use
-     * the Intercom UI or the Tags API endpoints.
+     * You can update the details of a single article by making a PUT request to `api.intercom.io >
+     * 📘 Tags cannot be managed via the Articles API > > Article tags are read-only in responses.
+     * To create, update, or delete tags, use the Intercom UI or the Tags API endpoints.
      *
-     * @param articleId The unique identifier for the article which is given by
-     *   Intercom.
-     * @param title The title of the article.For multilingual articles, this will be
-     *   the title of the default language's content.
-     * @param description The description of the article. For multilingual articles,
-     *   this will be the description of the default language's content.
-     * @param body The content of the article in HTML. For multilingual articles,
-     *   this will be the body of the default language's content. Mutually exclusive
-     *   with `body_markdown`.
-     * @param bodyMarkdown The content of the article in markdown. For multilingual
-     *   articles, this will be the body of the default language's content. An
-     *   alternative to `body` — you can provide content as markdown instead of HTML.
-     *   Mutually exclusive with `body`.
-     * @param authorId The id of the author of the article. For multilingual
-     *   articles, this will be the id of the author of the default language's content.
-     *   Must be a teammate on the help center's workspace.
-     * @param state Whether the article will be `published` or will be a `draft`.
-     *   Omitting this field leaves the publish state unchanged, so a draft stays a
-     *   draft and an edit to a published article goes live immediately unless that
-     *   article already has a pending draft or a scheduled publish time is set in the
-     *   same request. The `PUT /articles/{id}/draft` endpoint ignores this field and
-     *   always stages a draft. For multilingual articles, this will be the state of
+     * @param articleId The unique identifier for the article which is given by Intercom.
+     * @param title The title of the article.For multilingual articles, this will be the title of
      *   the default language's content.
-     * @param parentId The id of the article's parent collection or section. An
-     *   article without this field stands alone.
-     * @param parentType The type of parent, which can either be a `collection` or
-     *   `section`.
-     * @param translatedContent The Translated Content of an Article. The keys are
-     *   the locale codes and the values are the translated content of the article.
-     * @param folderId The ID of the folder to place this article in, or null to
-     *   remove it from its folder.
-     * @param audienceIds The list of audience IDs to assign to this article for Fin
-     *   AI Agent targeting. Sending a top-level `audience_ids` broadcasts the same set
-     *   to every locale. Sending `audience_ids: \[\]` clears all audience memberships
-     *   from every locale. For per-locale targeting, use
-     *   `translated_content.<locale>.audience_ids` instead. Sending both top-level and
-     *   per-locale in the same request causes top-level to win. Unknown audience IDs
+     * @param description The description of the article. For multilingual articles, this will be
+     *   the description of the default language's content.
+     * @param body The content of the article in HTML. For multilingual articles, this will be the
+     *   body of the default language's content. Mutually exclusive with `body_markdown`.
+     * @param bodyMarkdown The content of the article in markdown. For multilingual articles, this
+     *   will be the body of the default language's content. An alternative to `body` — you can
+     *   provide content as markdown instead of HTML. Mutually exclusive with `body`.
+     * @param authorId The id of the author of the article. For multilingual articles, this will be
+     *   the id of the author of the default language's content. Must be a teammate on the help
+     *   center's workspace.
+     * @param state Whether the article will be `published` or will be a `draft`. Omitting this
+     *   field leaves the publish state unchanged, so a draft stays a draft and an edit to a
+     *   published article goes live immediately unless that article already has a pending draft or
+     *   a scheduled publish time is set in the same request. The `PUT /articles/{id}/draft`
+     *   endpoint ignores this field and always stages a draft. For multilingual articles, this will
+     *   be the state of the default language's content.
+     * @param parentId The id of the article's parent collection or section. An article without this
+     *   field stands alone.
+     * @param parentType The type of parent, which can either be a `collection` or `section`.
+     * @param translatedContent The Translated Content of an Article. The keys are the locale codes
+     *   and the values are the translated content of the article.
+     * @param folderId The ID of the folder to place this article in, or null to remove it from its
+     *   folder.
+     * @param audienceIds The list of audience IDs to assign to this article for Fin AI Agent
+     *   targeting. Sending a top-level `audience_ids` broadcasts the same set to every locale.
+     *   Sending `audience_ids: \[\]` clears all audience memberships from every locale. For
+     *   per-locale targeting, use `translated_content.<locale>.audience_ids` instead. Sending both
+     *   top-level and per-locale in the same request causes top-level to win. Unknown audience IDs
      *   return a 404 error. No partial commit occurs.
-     * @param aiChatbotAvailability Whether the article should be available for AI
-     *   Chatbot (Fin). For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiCopilotAvailability Whether the article should be available for AI
-     *   Copilot. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiSalesAgentAvailability Whether the article should be available for AI
-     *   Sales Agent. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future
-     *   publish of the article. When set together with `state: "published"`, the
-     *   article is scheduled instead of published immediately. Setting `null` cancels
-     *   a pending publish schedule. Timestamps in the past or equal to the current
-     *   time are rejected with 400 `parameter_invalid` — the value must be strictly in
-     *   the future. Combining with `state: "draft"` returns 400 `parameter_invalid`.
-     *   Sending in the same request as…
-     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future
-     *   unpublish of the article. Setting `null` cancels a pending unpublish schedule.
-     *   Timestamps in the past or equal to the current time are rejected with 400
-     *   `parameter_invalid` — the value must be strictly in the future. Rejected with
-     *   400 `parameter_invalid` if the article has never been published. Sending in
-     *   the same request as `scheduled_publish_at` returns 400 — only one pending
-     *   schedule per article. Empty string returns 400…
+     * @param aiChatbotAvailability Whether the article should be available for AI Chatbot (Fin).
+     *   For multilingual articles, this sets the default language's availability.
+     * @param aiCopilotAvailability Whether the article should be available for AI Copilot. For
+     *   multilingual articles, this sets the default language's availability.
+     * @param aiSalesAgentAvailability Whether the article should be available for AI Sales Agent.
+     *   For multilingual articles, this sets the default language's availability.
+     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future publish of the
+     *   article. When set together with `state: "published"`, the article is scheduled instead of
+     *   published immediately. Setting `null` cancels a pending publish schedule. Timestamps in the
+     *   past or equal to the current time are rejected with 400 `parameter_invalid` — the value
+     *   must be strictly in the future. Combining with `state: "draft"` returns 400
+     *   `parameter_invalid`. Sending in the same request as…
+     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future unpublish of the
+     *   article. Setting `null` cancels a pending unpublish schedule. Timestamps in the past or
+     *   equal to the current time are rejected with 400 `parameter_invalid` — the value must be
+     *   strictly in the future. Rejected with 400 `parameter_invalid` if the article has never been
+     *   published. Sending in the same request as `scheduled_publish_at` returns 400 — only one
+     *   pending schedule per article. Empty string returns 400…
      */
     suspend fun updateArticle(
         clientConfig: ClientConfig,
@@ -362,33 +363,37 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
         return updateArticleWithRawResponse(
-            clientConfig,
-            articleId,
-            intercomVersion,
-            title,
-            description,
-            body,
-            bodyMarkdown,
-            authorId,
-            state,
-            parentId,
-            parentType,
-            translatedContent,
-            folderId,
-            audienceIds,
-            aiChatbotAvailability,
-            aiCopilotAvailability,
-            aiSalesAgentAvailability,
-            scheduledPublishAt,
-            scheduledUnpublishAt,
-            options
-        ).data
+                clientConfig,
+                articleId,
+                intercomVersion,
+                title,
+                description,
+                body,
+                bodyMarkdown,
+                authorId,
+                state,
+                parentId,
+                parentType,
+                translatedContent,
+                folderId,
+                audienceIds,
+                aiChatbotAvailability,
+                aiCopilotAvailability,
+                aiSalesAgentAvailability,
+                scheduledPublishAt,
+                scheduledUnpublishAt,
+                options,
+            )
+            .data
     }
 
-    /** [updateArticle], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateArticle], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateArticleWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
@@ -409,7 +414,7 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         if (scheduledPublishAt != null) {
             Validation.validateDateTime("scheduled_publish_at", scheduledPublishAt)
@@ -424,57 +429,64 @@ object Articles {
                 "PUT",
                 "/articles/${SdkClient.encodePathSegment(articleId, name = "article_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "description" to SdkClient.omitIfNull(description),
-                    "body" to SdkClient.omitIfNull(body),
-                    "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
-                    "author_id" to SdkClient.omitIfNull(authorId),
-                    "state" to SdkClient.omitIfNull(state),
-                    "parent_id" to SdkClient.omitIfNull(parentId),
-                    "parent_type" to SdkClient.omitIfNull(parentType),
-                    "translated_content" to
-                            SdkClient.omitIfNull(translatedContent),
-                            "folder_id" to SdkClient.omitIfNull(folderId),
-                            "audience_ids" to SdkClient.omitIfNull(audienceIds),
-                            "ai_chatbot_availability" to
-                            SdkClient.omitIfNull(aiChatbotAvailability), "ai_copilot_availability" to
-                            SdkClient.omitIfNull(aiCopilotAvailability), "ai_sales_agent_availability" to
-                            SdkClient.omitIfNull(aiSalesAgentAvailability), "scheduled_publish_at" to
-                            SdkClient.omitIfNull(scheduledPublishAt), "scheduled_unpublish_at" to
-                            SdkClient.omitIfNull(scheduledUnpublishAt)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "description" to SdkClient.omitIfNull(description),
+                        "body" to SdkClient.omitIfNull(body),
+                        "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
+                        "author_id" to SdkClient.omitIfNull(authorId),
+                        "state" to SdkClient.omitIfNull(state),
+                        "parent_id" to SdkClient.omitIfNull(parentId),
+                        "parent_type" to SdkClient.omitIfNull(parentType),
+                        "translated_content" to SdkClient.omitIfNull(translatedContent),
+                        "folder_id" to SdkClient.omitIfNull(folderId),
+                        "audience_ids" to SdkClient.omitIfNull(audienceIds),
+                        "ai_chatbot_availability" to SdkClient.omitIfNull(aiChatbotAvailability),
+                        "ai_copilot_availability" to SdkClient.omitIfNull(aiCopilotAvailability),
+                        "ai_sales_agent_availability" to
+                            SdkClient.omitIfNull(aiSalesAgentAvailability),
+                        "scheduled_publish_at" to SdkClient.omitIfNull(scheduledPublishAt),
+                        "scheduled_unpublish_at" to SdkClient.omitIfNull(scheduledUnpublishAt),
+                    ),
                 operationId = "updateArticle",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a specific article from the help center. Use the article's unique `article_id` to identify the article to
-     * remove. A successful response confirms whether the article was deleted.
+     * Deletes a specific article from the help center. Use the article's unique `article_id` to
+     * identify the article to remove. A successful response confirms whether the article was
+     * deleted.
      *
      * You can delete a single article by making a DELETE request to `api.intercom.io
      *
-     * @param articleId The unique identifier for the article which is given by
-     *   Intercom.
+     * @param articleId The unique identifier for the article which is given by Intercom.
      */
     suspend fun deleteArticle(
         clientConfig: ClientConfig,
         articleId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedArticleObject {
         return deleteArticleWithRawResponse(clientConfig, articleId, intercomVersion, options).data
     }
 
-    /** [deleteArticle], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteArticle], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteArticleWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedArticleObject> {
         return SdkClient.request<DeletedArticleObject>(
             SdkClient.RequestSpec(
@@ -482,22 +494,26 @@ object Articles {
                 "/articles/${SdkClient.encodePathSegment(articleId, name = "article_id")}",
                 config = clientConfig,
                 operationId = "deleteArticle",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the staged draft content for a published article without changing the live article. Use this operation
-     * to inspect unpublished changes before publishing them. A staged draft exists only when unpublished changes have
-     * been saved for a published article.
+     * Retrieves the staged draft content for a published article without changing the live article.
+     * Use this operation to inspect unpublished changes before publishing them. A staged draft
+     * exists only when unpublished changes have been saved for a published article.
      *
-     * Fetch the staged draft of a published article by making a GET request to `api.intercom.io The response is the
-     * article rendered with its draft content, leaving the live article untouched. A draft exists only when a published
-     * article has unpublished changes staged on top of it. Returns `404` when the article has no staged draft. Requires
-     * the `read_articles_scope` OAuth scope.
+     * Fetch the staged draft of a published article by making a GET request to `api.intercom.io The
+     * response is the article rendered with its draft content, leaving the live article untouched.
+     * A draft exists only when a published article has unpublished changes staged on top of it.
+     * Returns `404` when the article has no staged draft. Requires the `read_articles_scope` OAuth
+     * scope.
      *
      * @param id The unique identifier for the article which is given by Intercom.
      */
@@ -505,17 +521,20 @@ object Articles {
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
         return retrieveArticleDraftWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [retrieveArticleDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveArticleDraft], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveArticleDraftWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         return SdkClient.request<Article>(
             SdkClient.RequestSpec(
@@ -523,84 +542,78 @@ object Articles {
                 "/articles/${SdkClient.encodePathSegment(id, name = "id")}/draft",
                 config = clientConfig,
                 operationId = "retrieveArticleDraft",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Stages changes to a published article as a draft, leaving the live article unchanged until publication. Supply
-     * versioned content such as `title` or `body`; non-versioned fields, including AI availability settings, are
-     * ignored. The article must already be published.
+     * Stages changes to a published article as a draft, leaving the live article unchanged until
+     * publication. Supply versioned content such as `title` or `body`; non-versioned fields,
+     * including AI availability settings, are ignored. The article must already be published.
      *
-     * Stage changes to a published article as a draft by making a PUT request to `api.intercom.io The live article
-     * remains unchanged until the draft is published. The article must already be published; staging a draft on an
-     * article that has never been published returns `422`. Only versioned text content (such as `title` and `body`) is
-     * staged. Non-versioned fields like AI availability are ignored, leaving the live values untouched. Requires the
+     * Stage changes to a published article as a draft by making a PUT request to `api.intercom.io
+     * The live article remains unchanged until the draft is published. The article must already be
+     * published; staging a draft on an article that has never been published returns `422`. Only
+     * versioned text content (such as `title` and `body`) is staged. Non-versioned fields like AI
+     * availability are ignored, leaving the live values untouched. Requires the
      * `read_write_articles_scope` OAuth…
      *
      * @param id The unique identifier for the article which is given by Intercom.
-     * @param title The title of the article.For multilingual articles, this will be
-     *   the title of the default language's content.
-     * @param description The description of the article. For multilingual articles,
-     *   this will be the description of the default language's content.
-     * @param body The content of the article in HTML. For multilingual articles,
-     *   this will be the body of the default language's content. Mutually exclusive
-     *   with `body_markdown`.
-     * @param bodyMarkdown The content of the article in markdown. For multilingual
-     *   articles, this will be the body of the default language's content. An
-     *   alternative to `body` — you can provide content as markdown instead of HTML.
-     *   Mutually exclusive with `body`.
-     * @param authorId The id of the author of the article. For multilingual
-     *   articles, this will be the id of the author of the default language's content.
-     *   Must be a teammate on the help center's workspace.
-     * @param state Whether the article will be `published` or will be a `draft`.
-     *   Omitting this field leaves the publish state unchanged, so a draft stays a
-     *   draft and an edit to a published article goes live immediately unless that
-     *   article already has a pending draft or a scheduled publish time is set in the
-     *   same request. The `PUT /articles/{id}/draft` endpoint ignores this field and
-     *   always stages a draft. For multilingual articles, this will be the state of
+     * @param title The title of the article.For multilingual articles, this will be the title of
      *   the default language's content.
-     * @param parentId The id of the article's parent collection or section. An
-     *   article without this field stands alone.
-     * @param parentType The type of parent, which can either be a `collection` or
-     *   `section`.
-     * @param translatedContent The Translated Content of an Article. The keys are
-     *   the locale codes and the values are the translated content of the article.
-     * @param folderId The ID of the folder to place this article in, or null to
-     *   remove it from its folder.
-     * @param audienceIds The list of audience IDs to assign to this article for Fin
-     *   AI Agent targeting. Sending a top-level `audience_ids` broadcasts the same set
-     *   to every locale. Sending `audience_ids: \[\]` clears all audience memberships
-     *   from every locale. For per-locale targeting, use
-     *   `translated_content.<locale>.audience_ids` instead. Sending both top-level and
-     *   per-locale in the same request causes top-level to win. Unknown audience IDs
+     * @param description The description of the article. For multilingual articles, this will be
+     *   the description of the default language's content.
+     * @param body The content of the article in HTML. For multilingual articles, this will be the
+     *   body of the default language's content. Mutually exclusive with `body_markdown`.
+     * @param bodyMarkdown The content of the article in markdown. For multilingual articles, this
+     *   will be the body of the default language's content. An alternative to `body` — you can
+     *   provide content as markdown instead of HTML. Mutually exclusive with `body`.
+     * @param authorId The id of the author of the article. For multilingual articles, this will be
+     *   the id of the author of the default language's content. Must be a teammate on the help
+     *   center's workspace.
+     * @param state Whether the article will be `published` or will be a `draft`. Omitting this
+     *   field leaves the publish state unchanged, so a draft stays a draft and an edit to a
+     *   published article goes live immediately unless that article already has a pending draft or
+     *   a scheduled publish time is set in the same request. The `PUT /articles/{id}/draft`
+     *   endpoint ignores this field and always stages a draft. For multilingual articles, this will
+     *   be the state of the default language's content.
+     * @param parentId The id of the article's parent collection or section. An article without this
+     *   field stands alone.
+     * @param parentType The type of parent, which can either be a `collection` or `section`.
+     * @param translatedContent The Translated Content of an Article. The keys are the locale codes
+     *   and the values are the translated content of the article.
+     * @param folderId The ID of the folder to place this article in, or null to remove it from its
+     *   folder.
+     * @param audienceIds The list of audience IDs to assign to this article for Fin AI Agent
+     *   targeting. Sending a top-level `audience_ids` broadcasts the same set to every locale.
+     *   Sending `audience_ids: \[\]` clears all audience memberships from every locale. For
+     *   per-locale targeting, use `translated_content.<locale>.audience_ids` instead. Sending both
+     *   top-level and per-locale in the same request causes top-level to win. Unknown audience IDs
      *   return a 404 error. No partial commit occurs.
-     * @param aiChatbotAvailability Whether the article should be available for AI
-     *   Chatbot (Fin). For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiCopilotAvailability Whether the article should be available for AI
-     *   Copilot. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param aiSalesAgentAvailability Whether the article should be available for AI
-     *   Sales Agent. For multilingual articles, this sets the default language's
-     *   availability.
-     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future
-     *   publish of the article. When set together with `state: "published"`, the
-     *   article is scheduled instead of published immediately. Setting `null` cancels
-     *   a pending publish schedule. Timestamps in the past or equal to the current
-     *   time are rejected with 400 `parameter_invalid` — the value must be strictly in
-     *   the future. Combining with `state: "draft"` returns 400 `parameter_invalid`.
-     *   Sending in the same request as…
-     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future
-     *   unpublish of the article. Setting `null` cancels a pending unpublish schedule.
-     *   Timestamps in the past or equal to the current time are rejected with 400
-     *   `parameter_invalid` — the value must be strictly in the future. Rejected with
-     *   400 `parameter_invalid` if the article has never been published. Sending in
-     *   the same request as `scheduled_publish_at` returns 400 — only one pending
-     *   schedule per article. Empty string returns 400…
+     * @param aiChatbotAvailability Whether the article should be available for AI Chatbot (Fin).
+     *   For multilingual articles, this sets the default language's availability.
+     * @param aiCopilotAvailability Whether the article should be available for AI Copilot. For
+     *   multilingual articles, this sets the default language's availability.
+     * @param aiSalesAgentAvailability Whether the article should be available for AI Sales Agent.
+     *   For multilingual articles, this sets the default language's availability.
+     * @param scheduledPublishAt ISO 8601 timestamp at which to schedule a future publish of the
+     *   article. When set together with `state: "published"`, the article is scheduled instead of
+     *   published immediately. Setting `null` cancels a pending publish schedule. Timestamps in the
+     *   past or equal to the current time are rejected with 400 `parameter_invalid` — the value
+     *   must be strictly in the future. Combining with `state: "draft"` returns 400
+     *   `parameter_invalid`. Sending in the same request as…
+     * @param scheduledUnpublishAt ISO 8601 timestamp at which to schedule a future unpublish of the
+     *   article. Setting `null` cancels a pending unpublish schedule. Timestamps in the past or
+     *   equal to the current time are rejected with 400 `parameter_invalid` — the value must be
+     *   strictly in the future. Rejected with 400 `parameter_invalid` if the article has never been
+     *   published. Sending in the same request as `scheduled_publish_at` returns 400 — only one
+     *   pending schedule per article. Empty string returns 400…
      */
     suspend fun stageArticleDraft(
         clientConfig: ClientConfig,
@@ -622,33 +635,37 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
         return stageArticleDraftWithRawResponse(
-            clientConfig,
-            id,
-            intercomVersion,
-            title,
-            description,
-            body,
-            bodyMarkdown,
-            authorId,
-            state,
-            parentId,
-            parentType,
-            translatedContent,
-            folderId,
-            audienceIds,
-            aiChatbotAvailability,
-            aiCopilotAvailability,
-            aiSalesAgentAvailability,
-            scheduledPublishAt,
-            scheduledUnpublishAt,
-            options
-        ).data
+                clientConfig,
+                id,
+                intercomVersion,
+                title,
+                description,
+                body,
+                bodyMarkdown,
+                authorId,
+                state,
+                parentId,
+                parentType,
+                translatedContent,
+                folderId,
+                audienceIds,
+                aiChatbotAvailability,
+                aiCopilotAvailability,
+                aiSalesAgentAvailability,
+                scheduledPublishAt,
+                scheduledUnpublishAt,
+                options,
+            )
+            .data
     }
 
-    /** [stageArticleDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [stageArticleDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun stageArticleDraftWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
@@ -669,7 +686,7 @@ object Articles {
         aiSalesAgentAvailability: Boolean? = null,
         scheduledPublishAt: OffsetDateTime? = null,
         scheduledUnpublishAt: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         if (scheduledPublishAt != null) {
             Validation.validateDateTime("scheduled_publish_at", scheduledPublishAt)
@@ -684,68 +701,84 @@ object Articles {
                 "PUT",
                 "/articles/${SdkClient.encodePathSegment(id, name = "id")}/draft",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "title" to SdkClient.omitIfNull(title),
-                    "description" to SdkClient.omitIfNull(description),
-                    "body" to SdkClient.omitIfNull(body),
-                    "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
-                    "author_id" to SdkClient.omitIfNull(authorId),
-                    "state" to SdkClient.omitIfNull(state),
-                    "parent_id" to SdkClient.omitIfNull(parentId),
-                    "parent_type" to SdkClient.omitIfNull(parentType),
-                    "translated_content" to
-                            SdkClient.omitIfNull(translatedContent),
-                            "folder_id" to SdkClient.omitIfNull(folderId),
-                            "audience_ids" to SdkClient.omitIfNull(audienceIds),
-                            "ai_chatbot_availability" to
-                            SdkClient.omitIfNull(aiChatbotAvailability), "ai_copilot_availability" to
-                            SdkClient.omitIfNull(aiCopilotAvailability), "ai_sales_agent_availability" to
-                            SdkClient.omitIfNull(aiSalesAgentAvailability), "scheduled_publish_at" to
-                            SdkClient.omitIfNull(scheduledPublishAt), "scheduled_unpublish_at" to
-                            SdkClient.omitIfNull(scheduledUnpublishAt)),
+                body =
+                    SdkClient.bodyMap(
+                        "title" to SdkClient.omitIfNull(title),
+                        "description" to SdkClient.omitIfNull(description),
+                        "body" to SdkClient.omitIfNull(body),
+                        "body_markdown" to SdkClient.omitIfNull(bodyMarkdown),
+                        "author_id" to SdkClient.omitIfNull(authorId),
+                        "state" to SdkClient.omitIfNull(state),
+                        "parent_id" to SdkClient.omitIfNull(parentId),
+                        "parent_type" to SdkClient.omitIfNull(parentType),
+                        "translated_content" to SdkClient.omitIfNull(translatedContent),
+                        "folder_id" to SdkClient.omitIfNull(folderId),
+                        "audience_ids" to SdkClient.omitIfNull(audienceIds),
+                        "ai_chatbot_availability" to SdkClient.omitIfNull(aiChatbotAvailability),
+                        "ai_copilot_availability" to SdkClient.omitIfNull(aiCopilotAvailability),
+                        "ai_sales_agent_availability" to
+                            SdkClient.omitIfNull(aiSalesAgentAvailability),
+                        "scheduled_publish_at" to SdkClient.omitIfNull(scheduledPublishAt),
+                        "scheduled_unpublish_at" to SdkClient.omitIfNull(scheduledUnpublishAt),
+                    ),
                 operationId = "stageArticleDraft",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Publishes the staged draft for an article, promoting its draft content to live. On a single-language workspace,
-     * you can omit the request body; on a multilingual workspace, specify the locales to publish in `locales`. Each
-     * requested locale must have pending changes.
+     * Publishes the staged draft for an article, promoting its draft content to live. On a
+     * single-language workspace, you can omit the request body; on a multilingual workspace,
+     * specify the locales to publish in `locales`. Each requested locale must have pending changes.
      *
-     * Publish a staged draft by making a POST request to `api.intercom.io promoting the draft content to live. On a
-     * single-language workspace no body is required. On a multilingual workspace you must list which locales to publish
-     * via the `locales` array; omitting it returns `422`. Returns `422` when there is no staged draft to publish, or
-     * when a requested locale has no pending changes. Requires the `read_write_articles_scope` OAuth scope.
+     * Publish a staged draft by making a POST request to `api.intercom.io promoting the draft
+     * content to live. On a single-language workspace no body is required. On a multilingual
+     * workspace you must list which locales to publish via the `locales` array; omitting it returns
+     * `422`. Returns `422` when there is no staged draft to publish, or when a requested locale has
+     * no pending changes. Requires the `read_write_articles_scope` OAuth scope.
      *
      * @param id The unique identifier for the article which is given by Intercom.
-     * @param locales The locales whose staged drafts should be published. Required
-     *   on multilingual workspaces; each locale must have a pending draft.
+     * @param locales The locales whose staged drafts should be published. Required on multilingual
+     *   workspaces; each locale must have a pending draft.
      */
     suspend fun publishArticleDraft(
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
         locales: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Article {
-        return publishArticleDraftWithRawResponse(clientConfig, id, intercomVersion, locales, options).data
+        return publishArticleDraftWithRawResponse(
+                clientConfig,
+                id,
+                intercomVersion,
+                locales,
+                options,
+            )
+            .data
     }
 
-    /** [publishArticleDraft], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [publishArticleDraft], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun publishArticleDraftWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
         locales: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Article> {
         return SdkClient.request<Article>(
             SdkClient.RequestSpec(
@@ -754,31 +787,35 @@ object Articles {
                 config = clientConfig,
                 body = SdkClient.bodyMap("locales" to SdkClient.omitIfNull(locales)),
                 operationId = "publishArticleDraft",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Applies an existing tag to an article. Supply the tag ID in the request body, and the authenticating teammate
-     * must have the `manage_knowledge_base_content` permission. The operation requires the `read_write_articles_scope`
+     * Applies an existing tag to an article. Supply the tag ID in the request body, and the
+     * authenticating teammate must have the `manage_knowledge_base_content` permission. The
+     * operation requires the `read_write_articles_scope` OAuth scope.
+     *
+     * Apply an existing tag to an article. Returns the tag that was applied. The tag must already
+     * exist in the workspace (create tags with the Tags API), and the authenticating teammate must
+     * have the `manage_knowledge_base_content` permission. Requires the `read_write_articles_scope`
      * OAuth scope.
      *
-     * Apply an existing tag to an article. Returns the tag that was applied. The tag must already exist in the
-     * workspace (create tags with the Tags API), and the authenticating teammate must have the
-     * `manage_knowledge_base_content` permission. Requires the `read_write_articles_scope` OAuth scope.
-     *
-     * @param articleId The unique identifier for the article which is given by
-     *   Intercom.
+     * @param articleId The unique identifier for the article which is given by Intercom.
      * @param id The unique identifier of the tag to apply, as given by Intercom.
-     * @param adminId Optional id of the teammate to attribute the tagging to.
-     *   Defaults to the authenticating teammate. Does not affect authorization.
+     * @param adminId Optional id of the teammate to attribute the tagging to. Defaults to the
+     *   authenticating teammate. Does not affect authorization.
      */
     suspend fun attachArticlesTag(
         clientConfig: ClientConfig,
@@ -786,19 +823,30 @@ object Articles {
         id: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
-        return attachArticlesTagWithRawResponse(clientConfig, articleId, id, intercomVersion, adminId, options).data
+        return attachArticlesTagWithRawResponse(
+                clientConfig,
+                articleId,
+                id,
+                intercomVersion,
+                adminId,
+                options,
+            )
+            .data
     }
 
-    /** [attachArticlesTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [attachArticlesTag], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun attachArticlesTagWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
         id: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Tag> {
         return SdkClient.request<Tag>(
             SdkClient.RequestSpec(
@@ -807,28 +855,31 @@ object Articles {
                 config = clientConfig,
                 body = SdkClient.bodyMap("id" to id, "admin_id" to SdkClient.omitIfNull(adminId)),
                 operationId = "attachArticlesTag",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Removes a tag from an article. Use `article_id` and `id` to identify the article and tag to detach. The
-     * authenticating teammate must have the `manage_knowledge_base_content` permission, and the operation requires the
-     * `read_write_articles_scope` OAuth scope.
+     * Removes a tag from an article. Use `article_id` and `id` to identify the article and tag to
+     * detach. The authenticating teammate must have the `manage_knowledge_base_content` permission,
+     * and the operation requires the `read_write_articles_scope` OAuth scope.
      *
-     * Remove a tag from an article. Returns the tag that was removed, with null `applied_at` and `applied_by`. The
-     * authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
-     * `read_write_articles_scope` OAuth scope.
+     * Remove a tag from an article. Returns the tag that was removed, with null `applied_at` and
+     * `applied_by`. The authenticating teammate must have the `manage_knowledge_base_content`
+     * permission. Requires the `read_write_articles_scope` OAuth scope.
      *
-     * @param articleId The unique identifier for the article which is given by
-     *   Intercom.
+     * @param articleId The unique identifier for the article which is given by Intercom.
      * @param id The unique identifier of the tag to remove, as given by Intercom.
      */
     suspend fun detachArticlesTag(
@@ -836,18 +887,28 @@ object Articles {
         articleId: Long,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
-        return detachArticlesTagWithRawResponse(clientConfig, articleId, id, intercomVersion, options).data
+        return detachArticlesTagWithRawResponse(
+                clientConfig,
+                articleId,
+                id,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [detachArticlesTag], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [detachArticlesTag], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun detachArticlesTagWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Tag> {
         return SdkClient.request<Tag>(
             SdkClient.RequestSpec(
@@ -856,33 +917,36 @@ object Articles {
                     "/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "detachArticlesTag",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists version history for an article as paginated metadata, with the newest versions first. Use `locale` to
-     * filter the history to a workspace locale, and `page` and `per_page` to navigate the results. Retrieve an
-     * individual version to access its full content.
+     * Lists version history for an article as paginated metadata, with the newest versions first.
+     * Use `locale` to filter the history to a workspace locale, and `page` and `per_page` to
+     * navigate the results. Retrieve an individual version to access its full content.
      *
-     * Fetch the version history of an article by making a GET request to `api.intercom.io Versions are returned
-     * newest-first as a paginated list of metadata. Use `GET /articles/{article_id}/versions/{id}` to retrieve a single
-     * version with its full content. Requires the `read_articles_scope` OAuth scope.
+     * Fetch the version history of an article by making a GET request to `api.intercom.io Versions
+     * are returned newest-first as a paginated list of metadata. Use `GET
+     * /articles/{article_id}/versions/{id}` to retrieve a single version with its full content.
+     * Requires the `read_articles_scope` OAuth scope.
      *
-     * @param articleId The unique identifier for the article whose versions you are
-     *   listing.
+     * @param articleId The unique identifier for the article whose versions you are listing.
      * @param page The page of results to fetch. Defaults to the first page.
      * @param perPage The number of results to return per page.
-     * @param locale Filter versions to a specific locale. Use the locale identifier
-     *   (for example `en`, `fr`). If the locale is not configured for the workspace, a
-     *   `400` is returned.
+     * @param locale Filter versions to a specific locale. Use the locale identifier (for example
+     *   `en`, `fr`). If the locale is not configured for the workspace, a `400` is returned.
      */
     suspend fun listArticleVersions(
         clientConfig: ClientConfig,
@@ -891,20 +955,24 @@ object Articles {
         perPage: Long? = null,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ArticleVersionList {
         return listArticleVersionsWithRawResponse(
-            clientConfig,
-            articleId,
-            page,
-            perPage,
-            locale,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                articleId,
+                page,
+                perPage,
+                locale,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listArticleVersions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listArticleVersions], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listArticleVersionsWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
@@ -912,7 +980,7 @@ object Articles {
         perPage: Long? = null,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ArticleVersionList> {
         return SdkClient.request<ArticleVersionList>(
             SdkClient.RequestSpec(
@@ -920,39 +988,43 @@ object Articles {
                 "/articles/${SdkClient.encodePathSegment(articleId, name = "article_id")}" +
                     "/versions",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "locale" to SdkClient.queryValue(locale)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "locale" to SdkClient.queryValue(locale),
+                    ),
                 operationId = "listArticleVersions",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists version history for an article as paginated metadata, with the newest versions first. Use `locale` to
-     * filter the history to a workspace locale, and `page` and `per_page` to navigate the results. Retrieve an
-     * individual version to access its full content.
+     * Lists version history for an article as paginated metadata, with the newest versions first.
+     * Use `locale` to filter the history to a workspace locale, and `page` and `per_page` to
+     * navigate the results. Retrieve an individual version to access its full content.
      *
-     * Fetch the version history of an article by making a GET request to `api.intercom.io Versions are returned
-     * newest-first as a paginated list of metadata. Use `GET /articles/{article_id}/versions/{id}` to retrieve a single
-     * version with its full content. Requires the `read_articles_scope` OAuth scope.
+     * Fetch the version history of an article by making a GET request to `api.intercom.io Versions
+     * are returned newest-first as a paginated list of metadata. Use `GET
+     * /articles/{article_id}/versions/{id}` to retrieve a single version with its full content.
+     * Requires the `read_articles_scope` OAuth scope.
      *
-     * @param articleId The unique identifier for the article whose versions you are
-     *   listing.
+     * @param articleId The unique identifier for the article whose versions you are listing.
      * @param page The page of results to fetch. Defaults to the first page.
      * @param perPage The number of results to return per page.
-     * @param locale Filter versions to a specific locale. Use the locale identifier
-     *   (for example `en`, `fr`). If the locale is not configured for the workspace, a
-     *   `400` is returned.
+     * @param locale Filter versions to a specific locale. Use the locale identifier (for example
+     *   `en`, `fr`). If the locale is not configured for the workspace, a `400` is returned.
      */
     fun listArticleVersionsPaginated(
         clientConfig: ClientConfig,
@@ -961,9 +1033,19 @@ object Articles {
         perPage: Long? = null,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ArticleVersionSummary> =
-        sdkItems(listArticleVersionsPages(clientConfig, articleId, page, perPage, locale, intercomVersion, options))
+        sdkItems(
+            listArticleVersionsPages(
+                clientConfig,
+                articleId,
+                page,
+                perPage,
+                locale,
+                intercomVersion,
+                options,
+            )
+        )
 
     /** The pages of [listArticleVersionsPaginated], each with the answer it came in. */
     fun listArticleVersionsPages(
@@ -973,29 +1055,41 @@ object Articles {
         perPage: Long? = null,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ArticleVersionList, ArticleVersionSummary>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listArticleVersions(clientConfig, articleId, count, perPage, locale, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ArticleVersionList, ArticleVersionSummary>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                listArticleVersions(
+                    clientConfig,
+                    articleId,
+                    count,
+                    perPage,
+                    locale,
+                    intercomVersion,
+                    options,
+                )
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Retrieves a prior version of an article, including the content saved in that version. Use `article_id` and `id`
-     * to select the article and version, and `locale` to request content for a specific locale. The live article
-     * remains unchanged, and access requires the `read_articles_scope` OAuth scope.
-     *
-     * Fetch a single prior version of an article, including its body content, by making a GET request to
-     * `api.intercom.io Returns the version's full content; the live article remains untouched. Requires the
+     * Retrieves a prior version of an article, including the content saved in that version. Use
+     * `article_id` and `id` to select the article and version, and `locale` to request content for
+     * a specific locale. The live article remains unchanged, and access requires the
      * `read_articles_scope` OAuth scope.
+     *
+     * Fetch a single prior version of an article, including its body content, by making a GET
+     * request to `api.intercom.io Returns the version's full content; the live article remains
+     * untouched. Requires the `read_articles_scope` OAuth scope.
      *
      * @param articleId The unique identifier for the article.
      * @param id The unique identifier for the version.
-     * @param locale Return the version's content for a specific locale. If the
-     *   locale is not configured for the workspace, a `400` is returned.
+     * @param locale Return the version's content for a specific locale. If the locale is not
+     *   configured for the workspace, a `400` is returned.
      */
     suspend fun retrieveArticleVersion(
         clientConfig: ClientConfig,
@@ -1003,19 +1097,30 @@ object Articles {
         id: String,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ArticleVersion {
-        return retrieveArticleVersionWithRawResponse(clientConfig, articleId, id, locale, intercomVersion, options).data
+        return retrieveArticleVersionWithRawResponse(
+                clientConfig,
+                articleId,
+                id,
+                locale,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [retrieveArticleVersion], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveArticleVersion], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveArticleVersionWithRawResponse(
         clientConfig: ClientConfig,
         articleId: Long,
         id: String,
         locale: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ArticleVersion> {
         return SdkClient.request<ArticleVersion>(
             SdkClient.RequestSpec(
@@ -1025,29 +1130,33 @@ object Articles {
                 config = clientConfig,
                 query = mapOf("locale" to SdkClient.queryValue(locale)),
                 operationId = "retrieveArticleVersion",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Searches articles by phrase, with optional filters for article state and Help Center. Use `highlight` to request
-     * highlighted matching content; results include pagination details and the total number of matching articles.
+     * Searches articles by phrase, with optional filters for article state and Help Center. Use
+     * `highlight` to request highlighted matching content; results include pagination details and
+     * the total number of matching articles.
      *
      * You can search for articles by making a GET request to `api.intercom.io
      *
      * @param phrase The phrase within your articles to search for.
-     * @param state The state of the Articles returned. One of `published`, `draft`
-     *   or `all`.
+     * @param state The state of the Articles returned. One of `published`, `draft` or `all`.
      * @param helpCenterId The ID of the Help Center to search in.
-     * @param highlight Return a highlighted version of the matching content within
-     *   your articles. Refer to the response schema for more details.
+     * @param highlight Return a highlighted version of the matching content within your articles.
+     *   Refer to the response schema for more details.
      */
     suspend fun searchArticles(
         clientConfig: ClientConfig,
@@ -1056,20 +1165,24 @@ object Articles {
         helpCenterId: Long? = null,
         highlight: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ArticleSearchResponse {
         return searchArticlesWithRawResponse(
-            clientConfig,
-            phrase,
-            state,
-            helpCenterId,
-            highlight,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                phrase,
+                state,
+                helpCenterId,
+                highlight,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [searchArticles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchArticles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun searchArticlesWithRawResponse(
         clientConfig: ClientConfig,
         phrase: String? = null,
@@ -1077,25 +1190,28 @@ object Articles {
         helpCenterId: Long? = null,
         highlight: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ArticleSearchResponse> {
         return SdkClient.request<ArticleSearchResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/articles/search",
                 config = clientConfig,
-                query = mapOf(
-                    "phrase" to SdkClient.queryValue(phrase),
-                    "state" to SdkClient.queryValue(state),
-                    "help_center_id" to SdkClient.queryValue(helpCenterId),
-                    "highlight" to SdkClient.queryValue(highlight)
-                ),
+                query =
+                    mapOf(
+                        "phrase" to SdkClient.queryValue(phrase),
+                        "state" to SdkClient.queryValue(state),
+                        "help_center_id" to SdkClient.queryValue(helpCenterId),
+                        "highlight" to SdkClient.queryValue(highlight),
+                    ),
                 operationId = "searchArticles",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
-
 }

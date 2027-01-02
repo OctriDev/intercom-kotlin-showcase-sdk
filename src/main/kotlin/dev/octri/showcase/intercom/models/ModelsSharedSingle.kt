@@ -14,9 +14,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 
-/**
- * The value that you want to search on.
- */
+/** The value that you want to search on. */
 @JsonDeserialize(using = SingleFilterSearchRequestValue.Deserializer::class)
 sealed interface SingleFilterSearchRequestValue {
     /** Chooses the branch this payload is shaped like. */
@@ -28,39 +26,55 @@ sealed interface SingleFilterSearchRequestValue {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                node.isBoolean -> BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
-                node.isArray -> ListValue(
-                    mapper.convertValue(node, object : TypeReference<List<SingleFilterSearchRequestValueItem>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SingleFilterSearchRequestValue::class.java,
-                    "no SingleFilterSearchRequestValue branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                node.isBoolean ->
+                    BooleanValue(mapper.convertValue(node, object : TypeReference<Boolean>() {}))
+                node.isArray ->
+                    ListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<SingleFilterSearchRequestValueItem>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SingleFilterSearchRequestValue::class.java,
+                        "no SingleFilterSearchRequestValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SingleFilterSearchRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : SingleFilterSearchRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class BooleanValue(@get:JsonValue val value: Boolean) : SingleFilterSearchRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(
-        @get:JsonValue val value: List<SingleFilterSearchRequestValueItem>
-    ) : SingleFilterSearchRequestValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<SingleFilterSearchRequestValueItem>) :
+        SingleFilterSearchRequestValue
 
     companion object {
         fun of(value: String): SingleFilterSearchRequestValue = StringValue(value)
+
         fun of(value: Long): SingleFilterSearchRequestValue = LongValue(value)
+
         fun of(value: Boolean): SingleFilterSearchRequestValue = BooleanValue(value)
-        fun of(value: List<SingleFilterSearchRequestValueItem>): SingleFilterSearchRequestValue = ListValue(value)
+
+        fun of(value: List<SingleFilterSearchRequestValueItem>): SingleFilterSearchRequestValue =
+            ListValue(value)
     }
 }
 
@@ -75,24 +89,31 @@ sealed interface SingleFilterSearchRequestValueItem {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
             return when {
-                node.isTextual -> StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
-                node.isIntegralNumber -> LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    SingleFilterSearchRequestValueItem::class.java,
-                    "no SingleFilterSearchRequestValueItem branch accepts this payload")
+                node.isTextual ->
+                    StringValue(mapper.convertValue(node, object : TypeReference<String>() {}))
+                node.isIntegralNumber ->
+                    LongValue(mapper.convertValue(node, object : TypeReference<Long>() {}))
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SingleFilterSearchRequestValueItem::class.java,
+                        "no SingleFilterSearchRequestValueItem branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class StringValue(@get:JsonValue val value: String) : SingleFilterSearchRequestValueItem
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class LongValue(@get:JsonValue val value: Long) : SingleFilterSearchRequestValueItem
 
     companion object {
         fun of(value: String): SingleFilterSearchRequestValueItem = StringValue(value)
+
         fun of(value: Long): SingleFilterSearchRequestValueItem = LongValue(value)
     }
 }

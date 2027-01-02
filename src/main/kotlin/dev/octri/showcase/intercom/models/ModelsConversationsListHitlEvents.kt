@@ -9,104 +9,77 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * Fields specific to this event. Which are present depends on `event_type` — see the endpoint description for the full
- * mapping.
+ * Fields specific to this event. Which are present depends on `event_type` — see the endpoint
+ * description for the full mapping.
  */
 data class HitlEventData(
-    /**
-     * The channel the conversation was on when Fin consulted a teammate.
-     */
+    /** The channel the conversation was on when Fin consulted a teammate. */
     val channel: HitlEventDataChannelEnum? = null,
-    /**
-     * The confidence threshold the rule required, as a percentage.
-     */
+    /** The confidence threshold the rule required, as a percentage. */
     @JsonProperty("rule_threshold_percent") val ruleThresholdPercent: Long? = null,
     /**
-     * How confident Fin was in its answer, as a percentage. Compare against `rule_threshold_percent`.
+     * How confident Fin was in its answer, as a percentage. Compare against
+     * `rule_threshold_percent`.
      */
     @JsonProperty("confidence_percent") val confidencePercent: Long? = null,
-    /**
-     * The question Fin put to the teammate.
-     */
+    /** The question Fin put to the teammate. */
     @JsonProperty("sharp_ask") val sharpAsk: String? = null,
-    /**
-     * Why Fin needed to ask.
-     */
+    /** Why Fin needed to ask. */
     @JsonProperty("ask_rationale") val askRationale: String? = null,
-    /**
-     * Fin's summary of what the customer needs.
-     */
+    /** Fin's summary of what the customer needs. */
     @JsonProperty("issue_summary") val issueSummary: String? = null,
-    /**
-     * The customer's message that prompted the consultation.
-     */
+    /** The customer's message that prompted the consultation. */
     @JsonProperty("customer_question") val customerQuestion: String? = null,
-    /**
-     * The reply Fin proposed to the teammate.
-     */
+    /** The reply Fin proposed to the teammate. */
     val draft: String? = null,
-    /**
-     * Which round of teammate feedback this event belongs to, starting at 1.
-     */
+    /** Which round of teammate feedback this event belongs to, starting at 1. */
     @JsonProperty("round_index") val roundIndex: Long? = null,
-    /**
-     * The feedback the teammate gave Fin.
-     */
+    /** The feedback the teammate gave Fin. */
     @JsonProperty("teammate_input") val teammateInput: String? = null,
     /**
-     * The teammate involved in this event — who gave the feedback, or who approved the draft or took over.
+     * The teammate involved in this event — who gave the feedback, or who approved the draft or
+     * took over.
      */
     @JsonProperty("reviewer_admin_id") val reviewerAdminId: String? = null,
     /**
-     * How Fin responded to the feedback. `answer` means it produced a revised draft, and is the only value accompanied
-     * by a `fin_draft_revised` event. `no_answer` means it had nothing to send, `failed` that regeneration failed,
-     * `consult_teammate` that it asked the teammate again, and `pending` that the consultation ended before Fin
-     * responded.
+     * How Fin responded to the feedback. `answer` means it produced a revised draft, and is the
+     * only value accompanied by a `fin_draft_revised` event. `no_answer` means it had nothing to
+     * send, `failed` that regeneration failed, `consult_teammate` that it asked the teammate again,
+     * and `pending` that the consultation ended before Fin responded.
      */
     @JsonProperty("regeneration_outcome") val regenerationOutcome: String? = null,
-    /**
-     * The reply Fin produced after the teammate's feedback.
-     */
+    /** The reply Fin produced after the teammate's feedback. */
     @JsonProperty("revised_draft") val revisedDraft: String? = null,
-    /**
-     * How the consultation ended.
-     */
+    /** How the consultation ended. */
     val outcome: HitlEventDataOutcomeEnum? = null,
     /**
-     * Whether the teammate approved Fin's original draft or the one it revised after their feedback.
+     * Whether the teammate approved Fin's original draft or the one it revised after their
+     * feedback.
      */
-    @JsonProperty("approved_draft_type") val approvedDraftType: HitlEventDataApprovedDraftTypeEnum? = null,
-    /**
-     * The reply as it stood when the consultation ended.
-     */
+    @JsonProperty("approved_draft_type")
+    val approvedDraftType: HitlEventDataApprovedDraftTypeEnum? = null,
+    /** The reply as it stood when the consultation ended. */
     @JsonProperty("final_draft") val finalDraft: String? = null,
-    /**
-     * What was sent to the customer. Null when nothing was sent.
-     */
+    /** What was sent to the customer. Null when nothing was sent. */
     @JsonProperty("sent_text") val sentText: String? = null,
-    /**
-     * How long the consultation took, in seconds.
-     */
+    /** How long the consultation took, in seconds. */
     @JsonProperty("duration_seconds") val durationSeconds: Long? = null,
     /**
-     * How many rounds of teammate feedback the consultation had. Only the ten most recent are returned as events, so
-     * this can exceed the number of `fin_teammate_input_received` events.
+     * How many rounds of teammate feedback the consultation had. Only the ten most recent are
+     * returned as events, so this can exceed the number of `fin_teammate_input_received` events.
      */
     @JsonProperty("rounds_count") val roundsCount: Long? = null,
-    /**
-     * Whether any text on this consultation was too long to store in full and was cut.
-     */
-    @JsonProperty("payload_truncated") val payloadTruncated: Boolean? = null
+    /** Whether any text on this consultation was too long to store in full and was cut. */
+    @JsonProperty("payload_truncated") val payloadTruncated: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The channel the conversation was on when Fin consulted a teammate.
- */
-class HitlEventDataChannelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HitlEventDataChannelEnum && value == other.value
+/** The channel the conversation was on when Fin consulted a teammate. */
+class HitlEventDataChannelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HitlEventDataChannelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -117,18 +90,18 @@ class HitlEventDataChannelEnum private constructor(
         @JvmField val UNKNOWN = HitlEventDataChannelEnum("unknown")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HitlEventDataChannelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HitlEventDataChannelEnum(value)
     }
 }
 
-/**
- * How the consultation ended.
- */
-class HitlEventDataOutcomeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HitlEventDataOutcomeEnum && value == other.value
+/** How the consultation ended. */
+class HitlEventDataOutcomeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HitlEventDataOutcomeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,18 +113,20 @@ class HitlEventDataOutcomeEnum private constructor(
         @JvmField val SUPERSEDED = HitlEventDataOutcomeEnum("superseded")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HitlEventDataOutcomeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HitlEventDataOutcomeEnum(value)
     }
 }
 
 /**
  * Whether the teammate approved Fin's original draft or the one it revised after their feedback.
  */
-class HitlEventDataApprovedDraftTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HitlEventDataApprovedDraftTypeEnum && value == other.value
+class HitlEventDataApprovedDraftTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HitlEventDataApprovedDraftTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -160,91 +135,81 @@ class HitlEventDataApprovedDraftTypeEnum private constructor(
         @JvmField val REVISED = HitlEventDataApprovedDraftTypeEnum("revised")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HitlEventDataApprovedDraftTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HitlEventDataApprovedDraftTypeEnum(value)
     }
 }
 
-/**
- * A single event in a Fin human-in-the-loop consultation on a conversation.
- */
+/** A single event in a Fin human-in-the-loop consultation on a conversation. */
 data class HitlEvent(
     /**
-     * Identifies the consultation this event belongs to. The same on every event of one consultation, so it is not
-     * unique per event.
+     * Identifies the consultation this event belongs to. The same on every event of one
+     * consultation, so it is not unique per event.
      */
     @JsonProperty("hitl_cycle_id") val hitlCycleId: String? = null,
-    /**
-     * What happened.
-     */
+    /** What happened. */
     @JsonProperty("event_type") val eventType: HitlEventEventTypeEnum? = null,
-    /**
-     * The conversation part this event relates to, where one exists.
-     */
+    /** The conversation part this event relates to, where one exists. */
     @JsonProperty("conversation_part_id") val conversationPartId: String? = null,
     /**
-     * The escalation rule that triggered the consultation, as recorded when it began. Null if no rule triggered it.
+     * The escalation rule that triggered the consultation, as recorded when it began. Null if no
+     * rule triggered it.
      */
     @JsonProperty("rule_id") val ruleId: String? = null,
     /**
-     * The rule's name as recorded when the consultation began, which may differ from its current name.
+     * The rule's name as recorded when the consultation began, which may differ from its current
+     * name.
      */
     @JsonProperty("rule_name") val ruleName: String? = null,
-    /**
-     * Unix timestamp for when the event occurred. Approximate on `fin_draft_proposed`.
-     */
+    /** Unix timestamp for when the event occurred. Approximate on `fin_draft_proposed`. */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * Fields specific to this event. Which are present depends on `event_type` — see the endpoint description for the
-     * full mapping.
+     * Fields specific to this event. Which are present depends on `event_type` — see the endpoint
+     * description for the full mapping.
      */
-    val data: HitlEventData? = null
+    val data: HitlEventData? = null,
 ) : SdkResource()
 
-/**
- * What happened.
- */
-class HitlEventEventTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HitlEventEventTypeEnum && value == other.value
+/** What happened. */
+class HitlEventEventTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HitlEventEventTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val FIN_CONSULTATION_STARTED = HitlEventEventTypeEnum("fin_consultation_started")
         @JvmField val FIN_DRAFT_PROPOSED = HitlEventEventTypeEnum("fin_draft_proposed")
-        @JvmField val FIN_TEAMMATE_INPUT_RECEIVED = HitlEventEventTypeEnum("fin_teammate_input_received")
+        @JvmField
+        val FIN_TEAMMATE_INPUT_RECEIVED = HitlEventEventTypeEnum("fin_teammate_input_received")
         @JvmField val FIN_DRAFT_REVISED = HitlEventEventTypeEnum("fin_draft_revised")
-        @JvmField val FIN_CONSULTATION_FINISHED = HitlEventEventTypeEnum("fin_consultation_finished")
+        @JvmField
+        val FIN_CONSULTATION_FINISHED = HitlEventEventTypeEnum("fin_consultation_finished")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HitlEventEventTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HitlEventEventTypeEnum(value)
     }
 }
 
-/**
- * A list of human-in-the-loop events for a conversation, oldest first.
- */
+/** A list of human-in-the-loop events for a conversation, oldest first. */
 data class HitlEventList(
-    /**
-     * The type of the object.
-     */
+    /** The type of the object. */
     val type: HitlEventListTypeEnum? = null,
-    /**
-     * An array of HITL event objects.
-     */
-    val data: List<HitlEvent>? = null
+    /** An array of HITL event objects. */
+    val data: List<HitlEvent>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object.
- */
-class HitlEventListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HitlEventListTypeEnum && value == other.value
+/** The type of the object. */
+class HitlEventListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HitlEventListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -252,6 +217,7 @@ class HitlEventListTypeEnum private constructor(
         @JvmField val LIST = HitlEventListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HitlEventListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HitlEventListTypeEnum(value)
     }
 }

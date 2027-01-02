@@ -16,18 +16,16 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Search using Intercoms Search APIs.
- */
+/** Search using Intercoms Search APIs. */
 data class SearchRequest(
     val query: SearchRequestQuery,
     val pagination: StartingAfterPaging? = null,
-    /** The fields to send as null, such as `SearchRequest::pagination`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<SearchRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `SearchRequest::pagination`. Any other null is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<SearchRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = SearchRequestQuery.Deserializer::class)
@@ -40,24 +38,34 @@ sealed interface SearchRequestQuery {
         ): SearchRequestQuery {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = SearchRequestQueryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out SearchRequestQuery>> = listOf(
-                SingleFilterSearchRequest::class.java,
-                MultipleFilterSearchRequest::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                SearchRequestQueryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out SearchRequestQuery>> =
+                listOf(
+                    SingleFilterSearchRequest::class.java,
+                    MultipleFilterSearchRequest::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, SearchRequestQuery::class.java, "no SearchRequestQuery branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        SearchRequestQuery::class.java,
+                        "no SearchRequestQuery branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val SearchRequestQueryOwnedTypes: List<Pair<List<String>, Class<out SearchRequestQuery>>> = listOf(
-    listOf("field") to SingleFilterSearchRequest::class.java,
-)
+internal val SearchRequestQueryOwnedTypes: List<Pair<List<String>, Class<out SearchRequestQuery>>> =
+    listOf(listOf("field") to SingleFilterSearchRequest::class.java)

@@ -19,81 +19,85 @@ import dev.octri.showcase.intercom.models.tickets.Ticket
 
 class TicketsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
-     * `message_type` and provide the author details for the corresponding reply type. Include `body` for comments and
-     * notes, or `reply_options` for quick replies.
+     * Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note.
+     * Choose a supported `message_type` and provide the author details for the corresponding reply
+     * type. Include `body` for comments and notes, or `reply_options` for quick replies.
      *
-     * You can reply to a ticket with a message from an admin or on behalf of a contact, or with a note for admins.
+     * You can reply to a ticket with a message from an admin or on behalf of a contact, or with a
+     * note for admins.
      */
     suspend fun reply(
         ticketId: String,
         intercomVersion: IntercomVersion? = null,
         skipNotifications: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketReply {
         return dev.octri.showcase.intercom.methods.Tickets.replyTicket(
             clientConfig,
             ticketId,
             intercomVersion,
             skipNotifications,
-            options
+            options,
         )
     }
 
     /**
-     * Links a conversation or customer ticket to an existing tracker ticket. Use this when a related conversation
-     * surfaces after the tracker ticket has been created, and provide its identifier in `conversation_id`. A tracker
-     * ticket can have up to 2,500 linked conversations, and the request requires the `write_tickets` OAuth scope.
+     * Links a conversation or customer ticket to an existing tracker ticket. Use this when a
+     * related conversation surfaces after the tracker ticket has been created, and provide its
+     * identifier in `conversation_id`. A tracker ticket can have up to 2,500 linked conversations,
+     * and the request requires the `write_tickets` OAuth scope.
      *
-     * Link a conversation to an existing tracker ticket. The conversation can be a regular conversation or one that has
-     * been converted into a customer ticket. Use this when related conversations surface after a tracker ticket has
-     * already been created. The ticket in the path must be a tracker ticket, and `conversation_id` in the body is the
-     * conversation (or customer ticket) to link to it. This returns the linked conversation. A tracker ticket can have
-     * up to 2,500 linked…
+     * Link a conversation to an existing tracker ticket. The conversation can be a regular
+     * conversation or one that has been converted into a customer ticket. Use this when related
+     * conversations surface after a tracker ticket has already been created. The ticket in the path
+     * must be a tracker ticket, and `conversation_id` in the body is the conversation (or customer
+     * ticket) to link to it. This returns the linked conversation. A tracker ticket can have up to
+     * 2,500 linked…
      */
     suspend fun linkConversation(
         ticketId: String,
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Tickets.linkTicketsConversation(
             clientConfig,
             ticketId,
             conversationId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Unlinks a conversation or converted customer ticket from the tracker ticket it is currently linked to. Use the
-     * identifiers in the path to select the tracker ticket and linked item. The request requires the `write_tickets`
-     * OAuth scope.
+     * Unlinks a conversation or converted customer ticket from the tracker ticket it is currently
+     * linked to. Use the identifiers in the path to select the tracker ticket and linked item. The
+     * request requires the `write_tickets` OAuth scope.
      *
-     * Unlink a conversation (or converted customer ticket) from a tracker ticket it is currently linked to. The ticket
-     * in the path must be a tracker ticket. This returns the conversation that was unlinked. Requires the
-     * `write_tickets` OAuth scope.
+     * Unlink a conversation (or converted customer ticket) from a tracker ticket it is currently
+     * linked to. The ticket in the path must be a tracker ticket. This returns the conversation
+     * that was unlinked. Requires the `write_tickets` OAuth scope.
      */
     suspend fun unlinkConversation(
         ticketId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Tickets.unlinkTicketConversation(
             clientConfig,
             ticketId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a ticket using a ticket type and one or more affected contacts. Provide `ticket_type_id` and `contacts`,
-     * and optionally set assignment, ticket attributes, or a conversation to link. The channel is available only for
-     * customer ticket types and defaults to messenger when omitted.
+     * Creates a ticket using a ticket type and one or more affected contacts. Provide
+     * `ticket_type_id` and `contacts`, and optionally set assignment, ticket attributes, or a
+     * conversation to link. The channel is available only for customer ticket types and defaults to
+     * messenger when omitted.
      *
      * You can create a new ticket.
      */
@@ -108,7 +112,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
         assignment: dev.octri.showcase.intercom.methods.Tickets.CreateTicketAssignment? = null,
         channel: CreateTicketChannelEnum? = null,
         skipNotifications: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
         return dev.octri.showcase.intercom.methods.Tickets.createTicket(
             clientConfig,
@@ -122,18 +126,19 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             assignment,
             channel,
             skipNotifications,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and `contacts`; the API
-     * validates inputs on a best-effort basis and does not enqueue the job when they are incorrect. Use the returned
-     * job details to check processing status and retrieve the created ticket.
+     * Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and
+     * `contacts`; the API validates inputs on a best-effort basis and does not enqueue the job when
+     * they are incorrect. Use the returned job details to check processing status and retrieve the
+     * created ticket.
      *
-     * Enqueues ticket creation for asynchronous processing, returning if the job was enqueued successfully to be
-     * processed. We attempt to perform a best-effort validation on inputs before tasks are enqueued. If the given
-     * parameters are incorrect, we won't enqueue the job.
+     * Enqueues ticket creation for asynchronous processing, returning if the job was enqueued
+     * successfully to be processed. We attempt to perform a best-effort validation on inputs before
+     * tasks are enqueued. If the given parameters are incorrect, we won't enqueue the job.
      */
     suspend fun enqueueCreate(
         ticketTypeId: String,
@@ -143,10 +148,11 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
         companyId: String? = null,
         createdAt: Long? = null,
         ticketAttributes: TicketRequestCustomAttributes? = null,
-        assignment: dev.octri.showcase.intercom.methods.Tickets.EnqueueCreateTicketAssignment? = null,
+        assignment: dev.octri.showcase.intercom.methods.Tickets.EnqueueCreateTicketAssignment? =
+            null,
         channel: EnqueueCreateTicketChannelEnum? = null,
         skipNotifications: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Jobs {
         return dev.octri.showcase.intercom.methods.Tickets.enqueueCreateTicket(
             clientConfig,
@@ -160,14 +166,14 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             assignment,
             channel,
             skipNotifications,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the supplied fields on an existing ticket. Send the fields you want to change, such as `open`,
-     * `assignee_id`, or `ticket_attributes`; setting `open` to false also unsnoozes the ticket. Use
-     * `skip_notifications` to disable notifications for the update.
+     * Replaces the supplied fields on an existing ticket. Send the fields you want to change, such
+     * as `open`, `assignee_id`, or `ticket_attributes`; setting `open` to false also unsnoozes the
+     * ticket. Use `skip_notifications` to disable notifications for the update.
      *
      * You can update a ticket.
      */
@@ -183,7 +189,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
         adminId: Long? = null,
         assigneeId: String? = null,
         skipNotifications: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
         return dev.octri.showcase.intercom.methods.Tickets.updateTicket(
             clientConfig,
@@ -198,56 +204,64 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             adminId,
             assigneeId,
             skipNotifications,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather than
-     * the ticket number displayed in the Inbox. The response includes ticket status, assignments, attributes, and
-     * ticket parts.
+     * Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal
+     * API ID, rather than the ticket number displayed in the Inbox. The response includes ticket
+     * status, assignments, attributes, and ticket parts.
      *
      * You can fetch the details of a single ticket.
      */
     suspend fun get(
         ticketId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
-        return dev.octri.showcase.intercom.methods.Tickets.getTicket(clientConfig, ticketId, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.Tickets.getTicket(
+            clientConfig,
+            ticketId,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and related content. Use
-     * `ticket_id` to identify the ticket by its internal API ID, not the number displayed in the Inbox. Deletion cannot
-     * be reversed, and the ticket may still appear in reporting with incomplete data.
+     * Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and
+     * related content. Use `ticket_id` to identify the ticket by its internal API ID, not the
+     * number displayed in the Inbox. Deletion cannot be reversed, and the ticket may still appear
+     * in reporting with incomplete data.
      *
-     * {% admonition type="warning" name="Irreversible operation" %} Deleting a ticket is permanent and cannot be
-     * reversed. {% /admonition %} Deleting a ticket permanently removes it from the inbox. All sensitive data is
-     * deleted, including admin and user replies, ticket attributes, uploads, and related content. The ticket will still
-     * appear in reporting, though some data may be incomplete due to the deletion.
+     * {% admonition type="warning" name="Irreversible operation" %} Deleting a ticket is permanent
+     * and cannot be reversed. {% /admonition %} Deleting a ticket permanently removes it from the
+     * inbox. All sensitive data is deleted, including admin and user replies, ticket attributes,
+     * uploads, and related content. The ticket will still appear in reporting, though some data may
+     * be incomplete due to the deletion.
      */
     suspend fun delete(
         ticketId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketDeleted {
         return dev.octri.showcase.intercom.methods.Tickets.deleteTicket(
             clientConfig,
             ticketId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and `ticket_state_id`;
-     * the new type must be in the same category as the current type. Attributes with matching names and types transfer
-     * automatically, and supplied `ticket_attributes` override transferred values.
+     * Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and
+     * `ticket_state_id`; the new type must be in the same category as the current type. Attributes
+     * with matching names and types transfer automatically, and supplied `ticket_attributes`
+     * override transferred values.
      *
-     * You can change the type of a ticket. The new ticket type must be in the same category as the current type.
-     * Attributes matching by name and type are automatically transferred from the old type; values provided in
-     * ticket_attributes override transferred values.
+     * You can change the type of a ticket. The new ticket type must be in the same category as the
+     * current type. Attributes matching by name and type are automatically transferred from the old
+     * type; values provided in ticket_attributes override transferred values.
      */
     suspend fun changeType(
         ticketId: String,
@@ -255,7 +269,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
         ticketStateId: String,
         intercomVersion: IntercomVersion? = null,
         ticketAttributes: Map<String, Any>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
         return dev.octri.showcase.intercom.methods.Tickets.changeTicketType(
             clientConfig,
@@ -264,119 +278,131 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             ticketStateId,
             intercomVersion,
             ticketAttributes,
-            options
+            options,
         )
     }
 
     /**
-     * Searches tickets by their attributes and other searchable fields. Supply a `query` filter using values and
-     * operators compatible with the selected field, and combine filters with `AND` or `OR` within the documented
-     * nesting and group limits. Use `pagination.starting_after` to retrieve subsequent result pages; the default page
-     * size is 20.
+     * Searches tickets by their attributes and other searchable fields. Supply a `query` filter
+     * using values and operators compatible with the selected field, and combine filters with `AND`
+     * or `OR` within the documented nesting and group limits. Use `pagination.starting_after` to
+     * retrieve subsequent result pages; the default page size is 20.
      *
-     * You can search for multiple tickets by the value of their attributes in order to fetch exactly which ones you
-     * want. To search for tickets, you send a `POST` request to `api.intercom.io This will accept a query object in the
-     * body which will define your filters. {% admonition type="warning" name="Optimizing search queries" %} Search
-     * queries can be complex, so optimizing them can help the performance of your search. Use the `AND` and `OR`
+     * You can search for multiple tickets by the value of their attributes in order to fetch
+     * exactly which ones you want. To search for tickets, you send a `POST` request to
+     * `api.intercom.io This will accept a query object in the body which will define your filters.
+     * {% admonition type="warning" name="Optimizing search queries" %} Search queries can be
+     * complex, so optimizing them can help the performance of your search. Use the `AND` and `OR`
      * operators to combine multiple filters…
      */
     suspend fun search(
         query: SearchRequestQuery,
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketList {
         return dev.octri.showcase.intercom.methods.Tickets.searchTickets(
             clientConfig,
             query,
             intercomVersion,
             pagination,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [TicketsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [TicketsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note. Choose a supported
-         * `message_type` and provide the author details for the corresponding reply type. Include `body` for comments
-         * and notes, or `reply_options` for quick replies.
+         * Submits a reply to a ticket as an admin or on behalf of a contact, or adds an admin note.
+         * Choose a supported `message_type` and provide the author details for the corresponding
+         * reply type. Include `body` for comments and notes, or `reply_options` for quick replies.
          *
-         * You can reply to a ticket with a message from an admin or on behalf of a contact, or with a note for admins.
+         * You can reply to a ticket with a message from an admin or on behalf of a contact, or with
+         * a note for admins.
          */
         suspend fun reply(
             ticketId: String,
             intercomVersion: IntercomVersion? = null,
             skipNotifications: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketReply> {
             return dev.octri.showcase.intercom.methods.Tickets.replyTicketWithRawResponse(
                 clientConfig,
                 ticketId,
                 intercomVersion,
                 skipNotifications,
-                options
+                options,
             )
         }
 
         /**
-         * Links a conversation or customer ticket to an existing tracker ticket. Use this when a related conversation
-         * surfaces after the tracker ticket has been created, and provide its identifier in `conversation_id`. A
-         * tracker ticket can have up to 2,500 linked conversations, and the request requires the `write_tickets` OAuth
-         * scope.
+         * Links a conversation or customer ticket to an existing tracker ticket. Use this when a
+         * related conversation surfaces after the tracker ticket has been created, and provide its
+         * identifier in `conversation_id`. A tracker ticket can have up to 2,500 linked
+         * conversations, and the request requires the `write_tickets` OAuth scope.
          *
-         * Link a conversation to an existing tracker ticket. The conversation can be a regular conversation or one that
-         * has been converted into a customer ticket. Use this when related conversations surface after a tracker ticket
-         * has already been created. The ticket in the path must be a tracker ticket, and `conversation_id` in the body
-         * is the conversation (or customer ticket) to link to it. This returns the linked conversation. A tracker
-         * ticket can have up to 2,500 linked…
+         * Link a conversation to an existing tracker ticket. The conversation can be a regular
+         * conversation or one that has been converted into a customer ticket. Use this when related
+         * conversations surface after a tracker ticket has already been created. The ticket in the
+         * path must be a tracker ticket, and `conversation_id` in the body is the conversation (or
+         * customer ticket) to link to it. This returns the linked conversation. A tracker ticket
+         * can have up to 2,500 linked…
          */
         suspend fun linkConversation(
             ticketId: String,
             conversationId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Tickets.linkTicketsConversationWithRawResponse(
-                clientConfig,
-                ticketId,
-                conversationId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Tickets
+                .linkTicketsConversationWithRawResponse(
+                    clientConfig,
+                    ticketId,
+                    conversationId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Unlinks a conversation or converted customer ticket from the tracker ticket it is currently linked to. Use
-         * the identifiers in the path to select the tracker ticket and linked item. The request requires the
-         * `write_tickets` OAuth scope.
+         * Unlinks a conversation or converted customer ticket from the tracker ticket it is
+         * currently linked to. Use the identifiers in the path to select the tracker ticket and
+         * linked item. The request requires the `write_tickets` OAuth scope.
          *
-         * Unlink a conversation (or converted customer ticket) from a tracker ticket it is currently linked to. The
-         * ticket in the path must be a tracker ticket. This returns the conversation that was unlinked. Requires the
-         * `write_tickets` OAuth scope.
+         * Unlink a conversation (or converted customer ticket) from a tracker ticket it is
+         * currently linked to. The ticket in the path must be a tracker ticket. This returns the
+         * conversation that was unlinked. Requires the `write_tickets` OAuth scope.
          */
         suspend fun unlinkConversation(
             ticketId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Tickets.unlinkTicketConversationWithRawResponse(
-                clientConfig,
-                ticketId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Tickets
+                .unlinkTicketConversationWithRawResponse(
+                    clientConfig,
+                    ticketId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a ticket using a ticket type and one or more affected contacts. Provide `ticket_type_id` and
-         * `contacts`, and optionally set assignment, ticket attributes, or a conversation to link. The channel is
-         * available only for customer ticket types and defaults to messenger when omitted.
+         * Creates a ticket using a ticket type and one or more affected contacts. Provide
+         * `ticket_type_id` and `contacts`, and optionally set assignment, ticket attributes, or a
+         * conversation to link. The channel is available only for customer ticket types and
+         * defaults to messenger when omitted.
          *
          * You can create a new ticket.
          */
@@ -391,7 +417,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             assignment: dev.octri.showcase.intercom.methods.Tickets.CreateTicketAssignment? = null,
             channel: CreateTicketChannelEnum? = null,
             skipNotifications: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Ticket> {
             return dev.octri.showcase.intercom.methods.Tickets.createTicketWithRawResponse(
                 clientConfig,
@@ -405,18 +431,20 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
                 assignment,
                 channel,
                 skipNotifications,
-                options
+                options,
             )
         }
 
         /**
-         * Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and `contacts`; the API
-         * validates inputs on a best-effort basis and does not enqueue the job when they are incorrect. Use the
-         * returned job details to check processing status and retrieve the created ticket.
+         * Submits a ticket creation job for asynchronous processing. Provide `ticket_type_id` and
+         * `contacts`; the API validates inputs on a best-effort basis and does not enqueue the job
+         * when they are incorrect. Use the returned job details to check processing status and
+         * retrieve the created ticket.
          *
-         * Enqueues ticket creation for asynchronous processing, returning if the job was enqueued successfully to be
-         * processed. We attempt to perform a best-effort validation on inputs before tasks are enqueued. If the given
-         * parameters are incorrect, we won't enqueue the job.
+         * Enqueues ticket creation for asynchronous processing, returning if the job was enqueued
+         * successfully to be processed. We attempt to perform a best-effort validation on inputs
+         * before tasks are enqueued. If the given parameters are incorrect, we won't enqueue the
+         * job.
          */
         suspend fun enqueueCreate(
             ticketTypeId: String,
@@ -426,10 +454,11 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             companyId: String? = null,
             createdAt: Long? = null,
             ticketAttributes: TicketRequestCustomAttributes? = null,
-            assignment: dev.octri.showcase.intercom.methods.Tickets.EnqueueCreateTicketAssignment? = null,
+            assignment: dev.octri.showcase.intercom.methods.Tickets.EnqueueCreateTicketAssignment? =
+                null,
             channel: EnqueueCreateTicketChannelEnum? = null,
             skipNotifications: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Jobs> {
             return dev.octri.showcase.intercom.methods.Tickets.enqueueCreateTicketWithRawResponse(
                 clientConfig,
@@ -443,14 +472,14 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
                 assignment,
                 channel,
                 skipNotifications,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces the supplied fields on an existing ticket. Send the fields you want to change, such as `open`,
-         * `assignee_id`, or `ticket_attributes`; setting `open` to false also unsnoozes the ticket. Use
-         * `skip_notifications` to disable notifications for the update.
+         * Replaces the supplied fields on an existing ticket. Send the fields you want to change,
+         * such as `open`, `assignee_id`, or `ticket_attributes`; setting `open` to false also
+         * unsnoozes the ticket. Use `skip_notifications` to disable notifications for the update.
          *
          * You can update a ticket.
          */
@@ -466,7 +495,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             adminId: Long? = null,
             assigneeId: String? = null,
             skipNotifications: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Ticket> {
             return dev.octri.showcase.intercom.methods.Tickets.updateTicketWithRawResponse(
                 clientConfig,
@@ -481,61 +510,64 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
                 adminId,
                 assigneeId,
                 skipNotifications,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its internal API ID, rather
-         * than the ticket number displayed in the Inbox. The response includes ticket status, assignments, attributes,
-         * and ticket parts.
+         * Retrieves the details of a single ticket. Use `ticket_id` to look up a ticket by its
+         * internal API ID, rather than the ticket number displayed in the Inbox. The response
+         * includes ticket status, assignments, attributes, and ticket parts.
          *
          * You can fetch the details of a single ticket.
          */
         suspend fun get(
             ticketId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Ticket> {
             return dev.octri.showcase.intercom.methods.Tickets.getTicketWithRawResponse(
                 clientConfig,
                 ticketId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a ticket permanently from the inbox, including its replies, attributes, uploads, and related content.
-         * Use `ticket_id` to identify the ticket by its internal API ID, not the number displayed in the Inbox.
-         * Deletion cannot be reversed, and the ticket may still appear in reporting with incomplete data.
+         * Deletes a ticket permanently from the inbox, including its replies, attributes, uploads,
+         * and related content. Use `ticket_id` to identify the ticket by its internal API ID, not
+         * the number displayed in the Inbox. Deletion cannot be reversed, and the ticket may still
+         * appear in reporting with incomplete data.
          *
-         * {% admonition type="warning" name="Irreversible operation" %} Deleting a ticket is permanent and cannot be
-         * reversed. {% /admonition %} Deleting a ticket permanently removes it from the inbox. All sensitive data is
-         * deleted, including admin and user replies, ticket attributes, uploads, and related content. The ticket will
-         * still appear in reporting, though some data may be incomplete due to the deletion.
+         * {% admonition type="warning" name="Irreversible operation" %} Deleting a ticket is
+         * permanent and cannot be reversed. {% /admonition %} Deleting a ticket permanently removes
+         * it from the inbox. All sensitive data is deleted, including admin and user replies,
+         * ticket attributes, uploads, and related content. The ticket will still appear in
+         * reporting, though some data may be incomplete due to the deletion.
          */
         suspend fun delete(
             ticketId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketDeleted> {
             return dev.octri.showcase.intercom.methods.Tickets.deleteTicketWithRawResponse(
                 clientConfig,
                 ticketId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id` and
-         * `ticket_state_id`; the new type must be in the same category as the current type. Attributes with matching
-         * names and types transfer automatically, and supplied `ticket_attributes` override transferred values.
+         * Changes the type of a ticket and sets its state for the new type. Supply `ticket_type_id`
+         * and `ticket_state_id`; the new type must be in the same category as the current type.
+         * Attributes with matching names and types transfer automatically, and supplied
+         * `ticket_attributes` override transferred values.
          *
-         * You can change the type of a ticket. The new ticket type must be in the same category as the current type.
-         * Attributes matching by name and type are automatically transferred from the old type; values provided in
-         * ticket_attributes override transferred values.
+         * You can change the type of a ticket. The new ticket type must be in the same category as
+         * the current type. Attributes matching by name and type are automatically transferred from
+         * the old type; values provided in ticket_attributes override transferred values.
          */
         suspend fun changeType(
             ticketId: String,
@@ -543,7 +575,7 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
             ticketStateId: String,
             intercomVersion: IntercomVersion? = null,
             ticketAttributes: Map<String, Any>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Ticket> {
             return dev.octri.showcase.intercom.methods.Tickets.changeTicketTypeWithRawResponse(
                 clientConfig,
@@ -552,36 +584,37 @@ class TicketsNamespace(private val clientConfig: ClientConfig) {
                 ticketStateId,
                 intercomVersion,
                 ticketAttributes,
-                options
+                options,
             )
         }
 
         /**
-         * Searches tickets by their attributes and other searchable fields. Supply a `query` filter using values and
-         * operators compatible with the selected field, and combine filters with `AND` or `OR` within the documented
-         * nesting and group limits. Use `pagination.starting_after` to retrieve subsequent result pages; the default
-         * page size is 20.
+         * Searches tickets by their attributes and other searchable fields. Supply a `query` filter
+         * using values and operators compatible with the selected field, and combine filters with
+         * `AND` or `OR` within the documented nesting and group limits. Use
+         * `pagination.starting_after` to retrieve subsequent result pages; the default page size
+         * is 20.
          *
-         * You can search for multiple tickets by the value of their attributes in order to fetch exactly which ones you
-         * want. To search for tickets, you send a `POST` request to `api.intercom.io This will accept a query object in
-         * the body which will define your filters. {% admonition type="warning" name="Optimizing search queries" %}
-         * Search queries can be complex, so optimizing them can help the performance of your search. Use the `AND` and
-         * `OR` operators to combine multiple filters…
+         * You can search for multiple tickets by the value of their attributes in order to fetch
+         * exactly which ones you want. To search for tickets, you send a `POST` request to
+         * `api.intercom.io This will accept a query object in the body which will define your
+         * filters. {% admonition type="warning" name="Optimizing search queries" %} Search queries
+         * can be complex, so optimizing them can help the performance of your search. Use the `AND`
+         * and `OR` operators to combine multiple filters…
          */
         suspend fun search(
             query: SearchRequestQuery,
             intercomVersion: IntercomVersion? = null,
             pagination: StartingAfterPaging? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<TicketList> {
             return dev.octri.showcase.intercom.methods.Tickets.searchTicketsWithRawResponse(
                 clientConfig,
                 query,
                 intercomVersion,
                 pagination,
-                options
+                options,
             )
         }
-
     }
 }

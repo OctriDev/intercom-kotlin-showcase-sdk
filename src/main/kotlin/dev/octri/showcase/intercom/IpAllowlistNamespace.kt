@@ -8,34 +8,40 @@ import dev.octri.showcase.intercom.models.IpAllowlist
 
 class IpAllowlistNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves the current IP allowlist configuration for the workspace. Use the returned `enabled` value and
-     * `ip_allowlist` entries to inspect whether the allowlist is active and which IP addresses or ranges are allowed.
+     * Retrieves the current IP allowlist configuration for the workspace. Use the returned
+     * `enabled` value and `ip_allowlist` entries to inspect whether the allowlist is active and
+     * which IP addresses or ranges are allowed.
      *
      * Retrieve the current IP allowlist configuration for the workspace.
      */
-    suspend fun get(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): IpAllowlist {
+    suspend fun get(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): IpAllowlist {
         return dev.octri.showcase.intercom.methods.IpAllowlistMethods.getIpAllowlist(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the allowlist is active and
-     * provide allowed addresses or ranges in `ip_allowlist` using CIDR notation where needed. Include the caller's
-     * current IP address before enabling the feature to avoid being locked out.
+     * Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the
+     * allowlist is active and provide allowed addresses or ranges in `ip_allowlist` using CIDR
+     * notation where needed. Include the caller's current IP address before enabling the feature to
+     * avoid being locked out.
      *
-     * Update the IP allowlist configuration for the workspace. {% admonition type="warning" name="Lockout Protection"
-     * %} The API will reject updates that would lock out the caller's IP address. Ensure your current IP is included in
-     * the allowlist when enabling the feature. {% /admonition %}
+     * Update the IP allowlist configuration for the workspace. {% admonition type="warning"
+     * name="Lockout Protection" %} The API will reject updates that would lock out the caller's IP
+     * address. Ensure your current IP is included in the allowlist when enabling the feature. {%
+     * /admonition %}
      */
     suspend fun update(
         intercomVersion: IntercomVersion? = null,
         type: String? = null,
         enabled: Boolean? = null,
         ipAllowlist: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): IpAllowlist {
         return dev.octri.showcase.intercom.methods.IpAllowlistMethods.updateIpAllowlist(
             clientConfig,
@@ -43,58 +49,67 @@ class IpAllowlistNamespace(private val clientConfig: ClientConfig) {
             type,
             enabled,
             ipAllowlist,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [IpAllowlistNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [IpAllowlistNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves the current IP allowlist configuration for the workspace. Use the returned `enabled` value and
-         * `ip_allowlist` entries to inspect whether the allowlist is active and which IP addresses or ranges are
-         * allowed.
+         * Retrieves the current IP allowlist configuration for the workspace. Use the returned
+         * `enabled` value and `ip_allowlist` entries to inspect whether the allowlist is active and
+         * which IP addresses or ranges are allowed.
          *
          * Retrieve the current IP allowlist configuration for the workspace.
          */
         suspend fun get(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<IpAllowlist> {
-            return dev.octri.showcase.intercom.methods.IpAllowlistMethods.getIpAllowlistWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.IpAllowlistMethods
+                .getIpAllowlistWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the allowlist is active
-         * and provide allowed addresses or ranges in `ip_allowlist` using CIDR notation where needed. Include the
-         * caller's current IP address before enabling the feature to avoid being locked out.
+         * Updates the workspace's IP allowlist configuration. Set `enabled` to control whether the
+         * allowlist is active and provide allowed addresses or ranges in `ip_allowlist` using CIDR
+         * notation where needed. Include the caller's current IP address before enabling the
+         * feature to avoid being locked out.
          *
-         * Update the IP allowlist configuration for the workspace. {% admonition type="warning" name="Lockout
-         * Protection" %} The API will reject updates that would lock out the caller's IP address. Ensure your current
-         * IP is included in the allowlist when enabling the feature. {% /admonition %}
+         * Update the IP allowlist configuration for the workspace. {% admonition type="warning"
+         * name="Lockout Protection" %} The API will reject updates that would lock out the caller's
+         * IP address. Ensure your current IP is included in the allowlist when enabling the
+         * feature. {% /admonition %}
          */
         suspend fun update(
             intercomVersion: IntercomVersion? = null,
             type: String? = null,
             enabled: Boolean? = null,
             ipAllowlist: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<IpAllowlist> {
-            return dev.octri.showcase.intercom.methods.IpAllowlistMethods.updateIpAllowlistWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                type,
-                enabled,
-                ipAllowlist,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.IpAllowlistMethods
+                .updateIpAllowlistWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    type,
+                    enabled,
+                    ipAllowlist,
+                    options,
+                )
         }
-
     }
 }

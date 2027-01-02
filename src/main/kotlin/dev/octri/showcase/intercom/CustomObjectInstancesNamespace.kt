@@ -11,9 +11,9 @@ import kotlinx.coroutines.flow.Flow
 
 class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
-     * instance's external identifier and external-system timestamps. The response contains the instance's
-     * Intercom-defined identifier and its custom attributes.
+     * Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when
+     * available, the instance's external identifier and external-system timestamps. The response
+     * contains the instance's Intercom-defined identifier and its custom attributes.
      *
      * Create or update a custom object instance
      */
@@ -24,29 +24,32 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         externalCreatedAt: Long? = null,
         externalUpdatedAt: Long? = null,
         customAttributes: Map<String, String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstance {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.createCustomObjectInstances(
-            clientConfig,
-            customObjectTypeIdentifier,
-            intercomVersion,
-            externalId,
-            externalCreatedAt,
-            externalUpdatedAt,
-            customAttributes,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .createCustomObjectInstances(
+                clientConfig,
+                customObjectTypeIdentifier,
+                intercomVersion,
+                externalId,
+                externalCreatedAt,
+                externalUpdatedAt,
+                customAttributes,
+                options,
+            )
     }
 
     /**
-     * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-     * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-     * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+     * Lists instances of a custom object type, with optional filtering by contact or conversation.
+     * Supply `references_contact_id` or `references_conversation_id` to return associated
+     * instances, or `external_id` to retrieve one matching instance instead of a list. Use `page`
+     * and `per_page` to paginate the results.
      *
-     * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
-     * the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-     * **`references_conversation_id`** — returns instances associated with the given conversation. When
-     * **`external_id`** is provided, returns a single matching instance (not a list).
+     * List instances of a custom object type. Three modes are supported: - **No filter** — returns
+     * all instances for the type. - **`references_contact_id`** — returns instances associated with
+     * the given contact. - **`references_conversation_id`** — returns instances associated with the
+     * given conversation. When **`external_id`** is provided, returns a single matching instance
+     * (not a list).
      */
     suspend fun list(
         customObjectTypeIdentifier: String,
@@ -56,7 +59,7 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstancesPaginatedList {
         return dev.octri.showcase.intercom.methods.CustomObjectInstances.listCustomObjectInstances(
             clientConfig,
@@ -67,19 +70,21 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-     * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-     * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+     * Lists instances of a custom object type, with optional filtering by contact or conversation.
+     * Supply `references_contact_id` or `references_conversation_id` to return associated
+     * instances, or `external_id` to retrieve one matching instance instead of a list. Use `page`
+     * and `per_page` to paginate the results.
      *
-     * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
-     * the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-     * **`references_conversation_id`** — returns instances associated with the given conversation. When
-     * **`external_id`** is provided, returns a single matching instance (not a list).
+     * List instances of a custom object type. Three modes are supported: - **No filter** — returns
+     * all instances for the type. - **`references_contact_id`** — returns instances associated with
+     * the given contact. - **`references_conversation_id`** — returns instances associated with the
+     * given conversation. When **`external_id`** is provided, returns a single matching instance
+     * (not a list).
      */
     fun listPaginated(
         customObjectTypeIdentifier: String,
@@ -89,30 +94,33 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<CustomObjectInstance?> {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.listCustomObjectInstancesPaginated(
-            clientConfig,
-            customObjectTypeIdentifier,
-            referencesContactId,
-            referencesConversationId,
-            externalId,
-            page,
-            perPage,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .listCustomObjectInstancesPaginated(
+                clientConfig,
+                customObjectTypeIdentifier,
+                referencesContactId,
+                referencesConversationId,
+                externalId,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-     * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-     * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+     * Lists instances of a custom object type, with optional filtering by contact or conversation.
+     * Supply `references_contact_id` or `references_conversation_id` to return associated
+     * instances, or `external_id` to retrieve one matching instance instead of a list. Use `page`
+     * and `per_page` to paginate the results.
      *
-     * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances for
-     * the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-     * **`references_conversation_id`** — returns instances associated with the given conversation. When
-     * **`external_id`** is provided, returns a single matching instance (not a list).
+     * List instances of a custom object type. Three modes are supported: - **No filter** — returns
+     * all instances for the type. - **`references_contact_id`** — returns instances associated with
+     * the given contact. - **`references_conversation_id`** — returns instances associated with the
+     * given conversation. When **`external_id`** is provided, returns a single matching instance
+     * (not a list).
      */
     fun listPages(
         customObjectTypeIdentifier: String,
@@ -122,24 +130,26 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<CustomObjectInstancesPaginatedList, CustomObjectInstance?>> {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.listCustomObjectInstancesPages(
-            clientConfig,
-            customObjectTypeIdentifier,
-            referencesContactId,
-            referencesConversationId,
-            externalId,
-            page,
-            perPage,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .listCustomObjectInstancesPages(
+                clientConfig,
+                customObjectTypeIdentifier,
+                referencesContactId,
+                referencesConversationId,
+                externalId,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Deletes a custom object instance using its external identifier. Supply the custom object type identifier and the
-     * instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
+     * Deletes a custom object instance using its external identifier. Supply the custom object type
+     * identifier and the instance's `external_id` to select the instance. The response confirms
+     * whether the instance was deleted.
      *
      * Delete a single Custom Object instance by external_id.
      */
@@ -147,20 +157,22 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         customObjectTypeIdentifier: String,
         externalId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstanceDeleted {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.deleteCustomObjectInstancesById(
-            clientConfig,
-            customObjectTypeIdentifier,
-            externalId,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .deleteCustomObjectInstancesById(
+                clientConfig,
+                customObjectTypeIdentifier,
+                externalId,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Retrieves a custom object instance by ID. Supply the custom object type identifier and an instance identifier to
-     * select the record. The instance identifier can be either the Intercom-defined ID or the external ID.
+     * Retrieves a custom object instance by ID. Supply the custom object type identifier and an
+     * instance identifier to select the record. The instance identifier can be either the
+     * Intercom-defined ID or the external ID.
      *
      * Fetch a Custom Object Instance by id.
      */
@@ -168,20 +180,22 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstance {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.getCustomObjectInstancesById(
-            clientConfig,
-            customObjectTypeIdentifier,
-            customObjectInstanceId,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .getCustomObjectInstancesById(
+                clientConfig,
+                customObjectTypeIdentifier,
+                customObjectInstanceId,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and
-     * instance ID to identify the record to remove. The response confirms whether the instance was deleted.
+     * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type
+     * identifier and instance ID to identify the record to remove. The response confirms whether
+     * the instance was deleted.
      *
      * Delete a single Custom Object instance using the Intercom defined id.
      */
@@ -189,26 +203,33 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
         customObjectTypeIdentifier: String,
         customObjectInstanceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomObjectInstanceDeleted {
-        return dev.octri.showcase.intercom.methods.CustomObjectInstances.deleteCustomObjectInstancesByExternalId(
-            clientConfig,
-            customObjectTypeIdentifier,
-            customObjectInstanceId,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.CustomObjectInstances
+            .deleteCustomObjectInstancesByExternalId(
+                clientConfig,
+                customObjectTypeIdentifier,
+                customObjectInstanceId,
+                intercomVersion,
+                options,
+            )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [CustomObjectInstancesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [CustomObjectInstancesNamespace], returning the [SdkResponse] envelope
+     * around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates or updates an instance of a custom object type. Supply `custom_attributes` and, when available, the
-         * instance's external identifier and external-system timestamps. The response contains the instance's
-         * Intercom-defined identifier and its custom attributes.
+         * Creates or updates an instance of a custom object type. Supply `custom_attributes` and,
+         * when available, the instance's external identifier and external-system timestamps. The
+         * response contains the instance's Intercom-defined identifier and its custom attributes.
          *
          * Create or update a custom object instance
          */
@@ -219,29 +240,32 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             externalCreatedAt: Long? = null,
             externalUpdatedAt: Long? = null,
             customAttributes: Map<String, String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CustomObjectInstance> {
-            return dev.octri.showcase.intercom.methods.CustomObjectInstances.createCustomObjectInstancesWithRawResponse(
-                clientConfig,
-                customObjectTypeIdentifier,
-                intercomVersion,
-                externalId,
-                externalCreatedAt,
-                externalUpdatedAt,
-                customAttributes,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.CustomObjectInstances
+                .createCustomObjectInstancesWithRawResponse(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    intercomVersion,
+                    externalId,
+                    externalCreatedAt,
+                    externalUpdatedAt,
+                    customAttributes,
+                    options,
+                )
         }
 
         /**
-         * Lists instances of a custom object type, with optional filtering by contact or conversation. Supply
-         * `references_contact_id` or `references_conversation_id` to return associated instances, or `external_id` to
-         * retrieve one matching instance instead of a list. Use `page` and `per_page` to paginate the results.
+         * Lists instances of a custom object type, with optional filtering by contact or
+         * conversation. Supply `references_contact_id` or `references_conversation_id` to return
+         * associated instances, or `external_id` to retrieve one matching instance instead of a
+         * list. Use `page` and `per_page` to paginate the results.
          *
-         * List instances of a custom object type. Three modes are supported: - **No filter** — returns all instances
-         * for the type. - **`references_contact_id`** — returns instances associated with the given contact. -
-         * **`references_conversation_id`** — returns instances associated with the given conversation. When
-         * **`external_id`** is provided, returns a single matching instance (not a list).
+         * List instances of a custom object type. Three modes are supported: - **No filter** —
+         * returns all instances for the type. - **`references_contact_id`** — returns instances
+         * associated with the given contact. - **`references_conversation_id`** — returns instances
+         * associated with the given conversation. When **`external_id`** is provided, returns a
+         * single matching instance (not a list).
          */
         suspend fun list(
             customObjectTypeIdentifier: String,
@@ -251,24 +275,26 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CustomObjectInstancesPaginatedList> {
-            return dev.octri.showcase.intercom.methods.CustomObjectInstances.listCustomObjectInstancesWithRawResponse(
-                clientConfig,
-                customObjectTypeIdentifier,
-                referencesContactId,
-                referencesConversationId,
-                externalId,
-                page,
-                perPage,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.CustomObjectInstances
+                .listCustomObjectInstancesWithRawResponse(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    referencesContactId,
+                    referencesConversationId,
+                    externalId,
+                    page,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Deletes a custom object instance using its external identifier. Supply the custom object type identifier and
-         * the instance's `external_id` to select the instance. The response confirms whether the instance was deleted.
+         * Deletes a custom object instance using its external identifier. Supply the custom object
+         * type identifier and the instance's `external_id` to select the instance. The response
+         * confirms whether the instance was deleted.
          *
          * Delete a single Custom Object instance by external_id.
          */
@@ -276,20 +302,22 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             customObjectTypeIdentifier: String,
             externalId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CustomObjectInstanceDeleted> {
-            return dev.octri.showcase.intercom.methods.CustomObjectInstances.deleteCustomObjectInstancesByIdWithRawResponse(
-                clientConfig,
-                customObjectTypeIdentifier,
-                externalId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.CustomObjectInstances
+                .deleteCustomObjectInstancesByIdWithRawResponse(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    externalId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a custom object instance by ID. Supply the custom object type identifier and an instance identifier
-         * to select the record. The instance identifier can be either the Intercom-defined ID or the external ID.
+         * Retrieves a custom object instance by ID. Supply the custom object type identifier and an
+         * instance identifier to select the record. The instance identifier can be either the
+         * Intercom-defined ID or the external ID.
          *
          * Fetch a Custom Object Instance by id.
          */
@@ -297,20 +325,22 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             customObjectTypeIdentifier: String,
             customObjectInstanceId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CustomObjectInstance> {
-            return dev.octri.showcase.intercom.methods.CustomObjectInstances.getCustomObjectInstancesByIdWithRawResponse(
-                clientConfig,
-                customObjectTypeIdentifier,
-                customObjectInstanceId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.CustomObjectInstances
+                .getCustomObjectInstancesByIdWithRawResponse(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    customObjectInstanceId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object type identifier and
-         * instance ID to identify the record to remove. The response confirms whether the instance was deleted.
+         * Deletes a custom object instance by its Intercom-defined ID. Supply the custom object
+         * type identifier and instance ID to identify the record to remove. The response confirms
+         * whether the instance was deleted.
          *
          * Delete a single Custom Object instance using the Intercom defined id.
          */
@@ -318,16 +348,16 @@ class CustomObjectInstancesNamespace(private val clientConfig: ClientConfig) {
             customObjectTypeIdentifier: String,
             customObjectInstanceId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CustomObjectInstanceDeleted> {
-            return dev.octri.showcase.intercom.methods.CustomObjectInstances.deleteCustomObjectInstancesByExternalIdWithRawResponse(
-                clientConfig,
-                customObjectTypeIdentifier,
-                customObjectInstanceId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.CustomObjectInstances
+                .deleteCustomObjectInstancesByExternalIdWithRawResponse(
+                    clientConfig,
+                    customObjectTypeIdentifier,
+                    customObjectInstanceId,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

@@ -15,24 +15,27 @@ import dev.octri.showcase.intercom.models.emails.EmailSetting
 object Emails {
 
     /**
-     * Lists sender email address settings for the workspace. Use this operation to review configured sender addresses
-     * and their verification, domain, and forwarding details.
+     * Lists sender email address settings for the workspace. Use this operation to review
+     * configured sender addresses and their verification, domain, and forwarding details.
      *
      * Lists all sender email address settings for the workspace
      */
     suspend fun listEmails(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailList {
         return listEmailsWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listEmails], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listEmails], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listEmailsWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailList> {
         return SdkClient.request<EmailList>(
             SdkClient.RequestSpec(
@@ -40,16 +43,20 @@ object Emails {
                 "/emails",
                 config = clientConfig,
                 operationId = "listEmails",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to inspect its configured
-     * sender address, domain, verification state, forwarding settings, and associated brand.
+     * Retrieves a sender email setting by its unique identifier. Use the `id` path parameter to
+     * inspect its configured sender address, domain, verification state, forwarding settings, and
+     * associated brand.
      *
      * Fetches a specific email setting by its unique identifier
      *
@@ -59,17 +66,20 @@ object Emails {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmailSetting {
         return retrieveEmailWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [retrieveEmail], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveEmail], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveEmailWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmailSetting> {
         return SdkClient.request<EmailSetting>(
             SdkClient.RequestSpec(
@@ -77,11 +87,13 @@ object Emails {
                 "/emails/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "retrieveEmail",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

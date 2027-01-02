@@ -14,304 +14,233 @@ import java.time.OffsetDateTime
 import kotlin.reflect.KProperty1
 
 /**
- * The Translated Content of an Article. The keys are the locale codes and the values are the translated content of the
- * article.
+ * The Translated Content of an Article. The keys are the locale codes and the values are the
+ * translated content of the article.
  */
 class ArticleTranslatedContentRequest(
-    /**
-     * The type of object - article_translated_content.
-     */
+    /** The type of object - article_translated_content. */
     val type: ArticleTranslatedContentRequestTypeEnum? = null,
-    /**
-     * The content of the article in Arabic
-     */
+    /** The content of the article in Arabic */
     val ar: ArticleContentRequest? = null,
-    /**
-     * The content of the article in Bulgarian
-     */
+    /** The content of the article in Bulgarian */
     val bg: ArticleContent? = null,
-    /**
-     * The content of the article in Bosnian
-     */
+    /** The content of the article in Bosnian */
     val bs: ArticleContent? = null,
-    /**
-     * The content of the article in Catalan
-     */
+    /** The content of the article in Catalan */
     val ca: ArticleContent? = null,
-    /**
-     * The content of the article in Czech
-     */
+    /** The content of the article in Czech */
     val cs: ArticleContent? = null,
-    /**
-     * The content of the article in Danish
-     */
+    /** The content of the article in Danish */
     val da: ArticleContent? = null,
-    /**
-     * The content of the article in German
-     */
+    /** The content of the article in German */
     val de: ArticleContent? = null,
-    /**
-     * The content of the article in Greek
-     */
+    /** The content of the article in Greek */
     val el: ArticleContent? = null,
-    /**
-     * The content of the article in English
-     */
+    /** The content of the article in English */
     val en: ArticleContent? = null,
-    /**
-     * The content of the article in Spanish
-     */
+    /** The content of the article in Spanish */
     val es: ArticleContent? = null,
-    /**
-     * The content of the article in Estonian
-     */
+    /** The content of the article in Estonian */
     val et: ArticleContent? = null,
-    /**
-     * The content of the article in Finnish
-     */
+    /** The content of the article in Finnish */
     val fi: ArticleContent? = null,
-    /**
-     * The content of the article in French
-     */
+    /** The content of the article in French */
     val fr: ArticleContent? = null,
-    /**
-     * The content of the article in Hebrew
-     */
+    /** The content of the article in Hebrew */
     val he: ArticleContent? = null,
-    /**
-     * The content of the article in Croatian
-     */
+    /** The content of the article in Croatian */
     val hr: ArticleContent? = null,
-    /**
-     * The content of the article in Hungarian
-     */
+    /** The content of the article in Hungarian */
     val hu: ArticleContent? = null,
-    /**
-     * The content of the article in Indonesian
-     */
+    /** The content of the article in Indonesian */
     val id: ArticleContent? = null,
-    /**
-     * The content of the article in Italian
-     */
+    /** The content of the article in Italian */
     val it: ArticleContent? = null,
-    /**
-     * The content of the article in Japanese
-     */
+    /** The content of the article in Japanese */
     val ja: ArticleContent? = null,
-    /**
-     * The content of the article in Korean
-     */
+    /** The content of the article in Korean */
     val ko: ArticleContent? = null,
-    /**
-     * The content of the article in Lithuanian
-     */
+    /** The content of the article in Lithuanian */
     val lt: ArticleContent? = null,
-    /**
-     * The content of the article in Latvian
-     */
+    /** The content of the article in Latvian */
     val lv: ArticleContent? = null,
-    /**
-     * The content of the article in Mongolian
-     */
+    /** The content of the article in Mongolian */
     val mn: ArticleContent? = null,
-    /**
-     * The content of the article in Norwegian
-     */
+    /** The content of the article in Norwegian */
     val nb: ArticleContent? = null,
-    /**
-     * The content of the article in Dutch
-     */
+    /** The content of the article in Dutch */
     val nl: ArticleContent? = null,
-    /**
-     * The content of the article in Polish
-     */
+    /** The content of the article in Polish */
     val pl: ArticleContent? = null,
-    /**
-     * The content of the article in Portuguese (Portugal)
-     */
+    /** The content of the article in Portuguese (Portugal) */
     val pt: ArticleContent? = null,
-    /**
-     * The content of the article in Romanian
-     */
+    /** The content of the article in Romanian */
     val ro: ArticleContent? = null,
-    /**
-     * The content of the article in Russian
-     */
+    /** The content of the article in Russian */
     val ru: ArticleContent? = null,
-    /**
-     * The content of the article in Slovenian
-     */
+    /** The content of the article in Slovenian */
     val sl: ArticleContent? = null,
-    /**
-     * The content of the article in Serbian
-     */
+    /** The content of the article in Serbian */
     val sr: ArticleContent? = null,
-    /**
-     * The content of the article in Swedish
-     */
+    /** The content of the article in Swedish */
     val sv: ArticleContent? = null,
-    /**
-     * The content of the article in Turkish
-     */
+    /** The content of the article in Turkish */
     val tr: ArticleContent? = null,
-    /**
-     * The content of the article in Vietnamese
-     */
+    /** The content of the article in Vietnamese */
     val vi: ArticleContent? = null,
-    /**
-     * The content of the article in Portuguese (Brazil)
-     */
+    /** The content of the article in Portuguese (Brazil) */
     @JsonProperty("pt-BR") val ptBr: ArticleContent? = null,
-    /**
-     * The content of the article in Chinese (China)
-     */
+    /** The content of the article in Chinese (China) */
     @JsonProperty("zh-CN") val zhCn: ArticleContent? = null,
-    /**
-     * The content of the article in Chinese (Taiwan)
-     */
+    /** The content of the article in Chinese (Taiwan) */
     @JsonProperty("zh-TW") val zhTw: ArticleContent? = null,
-    /** The fields to send as null, such as `ArticleTranslatedContentRequest::type`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ArticleTranslatedContentRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ArticleTranslatedContentRequest::type`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ArticleTranslatedContentRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * The type of object - article_translated_content.
- */
-class ArticleTranslatedContentRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleTranslatedContentRequestTypeEnum && value == other.value
+/** The type of object - article_translated_content. */
+class ArticleTranslatedContentRequestTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleTranslatedContentRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val ARTICLE_TRANSLATED_CONTENT = ArticleTranslatedContentRequestTypeEnum("article_translated_content")
+        @JvmField
+        val ARTICLE_TRANSLATED_CONTENT =
+            ArticleTranslatedContentRequestTypeEnum("article_translated_content")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleTranslatedContentRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleTranslatedContentRequestTypeEnum(value)
     }
 }
 
-/**
- * You can Update an Article
- */
+/** You can Update an Article */
 data class UpdateArticleRequestRequest(
     /**
-     * The title of the article.For multilingual articles, this will be the title of the default language's content.
+     * The title of the article.For multilingual articles, this will be the title of the default
+     * language's content.
      */
     val title: String? = null,
     /**
-     * The description of the article. For multilingual articles, this will be the description of the default language's
-     * content.
+     * The description of the article. For multilingual articles, this will be the description of
+     * the default language's content.
      */
     val description: String? = null,
     /**
-     * The content of the article in HTML. For multilingual articles, this will be the body of the default language's
-     * content. Mutually exclusive with `body_markdown`.
+     * The content of the article in HTML. For multilingual articles, this will be the body of the
+     * default language's content. Mutually exclusive with `body_markdown`.
      */
     val body: String? = null,
     /**
-     * The content of the article in markdown. For multilingual articles, this will be the body of the default
-     * language's content. An alternative to `body` — you can provide content as markdown instead of HTML. Mutually
-     * exclusive with `body`.
+     * The content of the article in markdown. For multilingual articles, this will be the body of
+     * the default language's content. An alternative to `body` — you can provide content as
+     * markdown instead of HTML. Mutually exclusive with `body`.
      */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
     /**
-     * The id of the author of the article. For multilingual articles, this will be the id of the author of the default
-     * language's content. Must be a teammate on the help center's workspace.
+     * The id of the author of the article. For multilingual articles, this will be the id of the
+     * author of the default language's content. Must be a teammate on the help center's workspace.
      */
     @JsonProperty("author_id") val authorId: Long? = null,
     /**
-     * Whether the article will be `published` or will be a `draft`. Omitting this field leaves the publish state
-     * unchanged, so a draft stays a draft and an edit to a published article goes live immediately unless that article
-     * already has a pending draft or a scheduled publish time is set in the same request. The `PUT
-     * /articles/{id}/draft` endpoint ignores this field and always stages a draft. For multilingual articles, this will
-     * be the state of the default language's content.
+     * Whether the article will be `published` or will be a `draft`. Omitting this field leaves the
+     * publish state unchanged, so a draft stays a draft and an edit to a published article goes
+     * live immediately unless that article already has a pending draft or a scheduled publish time
+     * is set in the same request. The `PUT /articles/{id}/draft` endpoint ignores this field and
+     * always stages a draft. For multilingual articles, this will be the state of the default
+     * language's content.
      */
     val state: UpdateArticleRequestRequestStateEnum? = null,
     /**
-     * The id of the article's parent collection or section. An article without this field stands alone.
+     * The id of the article's parent collection or section. An article without this field stands
+     * alone.
      */
     @JsonProperty("parent_id") val parentId: String? = null,
-    /**
-     * The type of parent, which can either be a `collection` or `section`.
-     */
+    /** The type of parent, which can either be a `collection` or `section`. */
     @JsonProperty("parent_type") val parentType: String? = null,
     /**
-     * The Translated Content of an Article. The keys are the locale codes and the values are the translated content of
-     * the article.
+     * The Translated Content of an Article. The keys are the locale codes and the values are the
+     * translated content of the article.
      */
-    @JsonProperty("translated_content") val translatedContent: ArticleTranslatedContentRequest? = null,
-    /**
-     * The ID of the folder to place this article in, or null to remove it from its folder.
-     */
+    @JsonProperty("translated_content")
+    val translatedContent: ArticleTranslatedContentRequest? = null,
+    /** The ID of the folder to place this article in, or null to remove it from its folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
     /**
-     * The list of audience IDs to assign to this article for Fin AI Agent targeting. Sending a top-level `audience_ids`
-     * broadcasts the same set to every locale. Sending `audience_ids: []` clears all audience memberships from every
-     * locale. For per-locale targeting, use `translated_content.<locale>.audience_ids` instead. Sending both top-level
-     * and per-locale in the same request causes top-level to win. Unknown audience IDs return a 404 error. No partial
+     * The list of audience IDs to assign to this article for Fin AI Agent targeting. Sending a
+     * top-level `audience_ids` broadcasts the same set to every locale. Sending `audience_ids: []`
+     * clears all audience memberships from every locale. For per-locale targeting, use
+     * `translated_content.<locale>.audience_ids` instead. Sending both top-level and per-locale in
+     * the same request causes top-level to win. Unknown audience IDs return a 404 error. No partial
      * commit occurs.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
     /**
-     * Whether the article should be available for AI Chatbot (Fin). For multilingual articles, this sets the default
-     * language's availability.
+     * Whether the article should be available for AI Chatbot (Fin). For multilingual articles, this
+     * sets the default language's availability.
      */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
     /**
-     * Whether the article should be available for AI Copilot. For multilingual articles, this sets the default
-     * language's availability.
+     * Whether the article should be available for AI Copilot. For multilingual articles, this sets
+     * the default language's availability.
      */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
     /**
-     * Whether the article should be available for AI Sales Agent. For multilingual articles, this sets the default
-     * language's availability.
+     * Whether the article should be available for AI Sales Agent. For multilingual articles, this
+     * sets the default language's availability.
      */
     @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
     /**
-     * ISO 8601 timestamp at which to schedule a future publish of the article. When set together with `state:
-     * "published"`, the article is scheduled instead of published immediately. Setting `null` cancels a pending publish
-     * schedule. Timestamps in the past or equal to the current time are rejected with 400 `parameter_invalid` — the
-     * value must be strictly in the future. Combining with `state: "draft"` returns 400 `parameter_invalid`. Sending in
-     * the same request as…
+     * ISO 8601 timestamp at which to schedule a future publish of the article. When set together
+     * with `state: "published"`, the article is scheduled instead of published immediately. Setting
+     * `null` cancels a pending publish schedule. Timestamps in the past or equal to the current
+     * time are rejected with 400 `parameter_invalid` — the value must be strictly in the future.
+     * Combining with `state: "draft"` returns 400 `parameter_invalid`. Sending in the same request
+     * as…
      */
     @JsonProperty("scheduled_publish_at") val scheduledPublishAt: OffsetDateTime? = null,
     /**
-     * ISO 8601 timestamp at which to schedule a future unpublish of the article. Setting `null` cancels a pending
-     * unpublish schedule. Timestamps in the past or equal to the current time are rejected with 400 `parameter_invalid`
-     * — the value must be strictly in the future. Rejected with 400 `parameter_invalid` if the article has never been
-     * published. Sending in the same request as `scheduled_publish_at` returns 400 — only one pending schedule per
-     * article. Empty string returns 400…
+     * ISO 8601 timestamp at which to schedule a future unpublish of the article. Setting `null`
+     * cancels a pending unpublish schedule. Timestamps in the past or equal to the current time are
+     * rejected with 400 `parameter_invalid` — the value must be strictly in the future. Rejected
+     * with 400 `parameter_invalid` if the article has never been published. Sending in the same
+     * request as `scheduled_publish_at` returns 400 — only one pending schedule per article. Empty
+     * string returns 400…
      */
     @JsonProperty("scheduled_unpublish_at") val scheduledUnpublishAt: OffsetDateTime? = null,
     /**
-     * The fields to send as null, such as `UpdateArticleRequestRequest::translatedContent`. Any other null is left out.
+     * The fields to send as null, such as `UpdateArticleRequestRequest::translatedContent`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateArticleRequestRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateArticleRequestRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * Whether the article will be `published` or will be a `draft`. Omitting this field leaves the publish state unchanged,
- * so a draft stays a draft and an edit to a published article goes live immediately unless that article already has a
- * pending draft or a scheduled publish time is set in the same request. The `PUT /articles/{id}/draft` endpoint ignores
- * this field and always stages a draft. For multilingual articles, this will be the state of the default language's
- * content.
+ * Whether the article will be `published` or will be a `draft`. Omitting this field leaves the
+ * publish state unchanged, so a draft stays a draft and an edit to a published article goes live
+ * immediately unless that article already has a pending draft or a scheduled publish time is set in
+ * the same request. The `PUT /articles/{id}/draft` endpoint ignores this field and always stages a
+ * draft. For multilingual articles, this will be the state of the default language's content.
  */
-class UpdateArticleRequestRequestStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateArticleRequestRequestStateEnum && value == other.value
+class UpdateArticleRequestRequestStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateArticleRequestRequestStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -320,6 +249,7 @@ class UpdateArticleRequestRequestStateEnum private constructor(
         @JvmField val DRAFT = UpdateArticleRequestRequestStateEnum("draft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateArticleRequestRequestStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateArticleRequestRequestStateEnum(value)
     }
 }

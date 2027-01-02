@@ -10,49 +10,37 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.Translation
 
 /**
- * A subscription type lets customers easily opt out of non-essential communications without missing what's important to
- * them.
+ * A subscription type lets customers easily opt out of non-essential communications without missing
+ * what's important to them.
  */
 data class SubscriptionType(
-    /**
-     * The type of the object - subscription
-     */
+    /** The type of the object - subscription */
     val type: String? = null,
-    /**
-     * The unique identifier representing the subscription type.
-     */
+    /** The unique identifier representing the subscription type. */
     val id: String? = null,
-    /**
-     * The state of the subscription type.
-     */
+    /** The state of the subscription type. */
     val state: SubscriptionTypeStateEnum? = null,
-    /**
-     * A translation object contains the localised details of a subscription type.
-     */
+    /** A translation object contains the localised details of a subscription type. */
     @JsonProperty("default_translation") val defaultTranslation: Translation? = null,
     /**
-     * An array of translations objects with the localised version of the subscription type in each available locale
-     * within your translation settings.
+     * An array of translations objects with the localised version of the subscription type in each
+     * available locale within your translation settings.
      */
     val translations: List<Translation>? = null,
-    /**
-     * Describes the type of consent.
-     */
+    /** Describes the type of consent. */
     @JsonProperty("consent_type") val consentType: SubscriptionTypeConsentTypeEnum? = null,
-    /**
-     * The message types that this subscription supports - can contain `email` or `sms_message`.
-     */
-    @JsonProperty("content_types") val contentTypes: List<SubscriptionTypeContentTypesItemEnum>? = null
+    /** The message types that this subscription supports - can contain `email` or `sms_message`. */
+    @JsonProperty("content_types")
+    val contentTypes: List<SubscriptionTypeContentTypesItemEnum>? = null,
 ) : SdkResource()
 
-/**
- * The state of the subscription type.
- */
-class SubscriptionTypeStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubscriptionTypeStateEnum && value == other.value
+/** The state of the subscription type. */
+class SubscriptionTypeStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubscriptionTypeStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,18 +50,18 @@ class SubscriptionTypeStateEnum private constructor(
         @JvmField val ARCHIVED = SubscriptionTypeStateEnum("archived")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubscriptionTypeStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubscriptionTypeStateEnum(value)
     }
 }
 
-/**
- * Describes the type of consent.
- */
-class SubscriptionTypeConsentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubscriptionTypeConsentTypeEnum && value == other.value
+/** Describes the type of consent. */
+class SubscriptionTypeConsentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubscriptionTypeConsentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -82,15 +70,17 @@ class SubscriptionTypeConsentTypeEnum private constructor(
         @JvmField val OPT_IN = SubscriptionTypeConsentTypeEnum("opt_in")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubscriptionTypeConsentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubscriptionTypeConsentTypeEnum(value)
     }
 }
 
-class SubscriptionTypeContentTypesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SubscriptionTypeContentTypesItemEnum && value == other.value
+class SubscriptionTypeContentTypesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SubscriptionTypeContentTypesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -99,6 +89,7 @@ class SubscriptionTypeContentTypesItemEnum private constructor(
         @JvmField val SMS_MESSAGE = SubscriptionTypeContentTypesItemEnum("sms_message")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SubscriptionTypeContentTypesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SubscriptionTypeContentTypesItemEnum(value)
     }
 }

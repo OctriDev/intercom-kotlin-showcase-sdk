@@ -16,14 +16,14 @@ import dev.octri.showcase.intercom.models.ConversationAttributeBaseTypeEnum
 import dev.octri.showcase.intercom.models.ConversationAttributeOption
 
 /**
- * Conversation Attributes represent custom metadata fields for conversations. They support type-specific properties:
- * strings (multiline), lists (options), and relationships (reference).
+ * Conversation Attributes represent custom metadata fields for conversations. They support
+ * type-specific properties: strings (multiline), lists (options), and relationships (reference).
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "data_type",
     visible = true,
-    defaultImpl = ConversationAttribute.Unknown::class
+    defaultImpl = ConversationAttribute.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = ConversationAttributeStringType::class, name = "string"),
@@ -33,62 +33,47 @@ import dev.octri.showcase.intercom.models.ConversationAttributeOption
     JsonSubTypes.Type(value = ConversationAttributeBooleanType::class, name = "boolean"),
     JsonSubTypes.Type(value = ConversationAttributeDatetimeType::class, name = "datetime"),
     JsonSubTypes.Type(value = ConversationAttributeRelationshipType::class, name = "relationship"),
-    JsonSubTypes.Type(value = ConversationAttributeFilesType::class, name = "files")
+    JsonSubTypes.Type(value = ConversationAttributeFilesType::class, name = "files"),
 )
 sealed interface ConversationAttribute {
-    /** A [ConversationAttribute] whose `data_type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ConversationAttribute {
+    /**
+     * A [ConversationAttribute] whose `data_type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ConversationAttribute {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("data_type").asText()
+        val tag: String
+            get() = raw.path("data_type").asText()
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeBooleanType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeBooleanTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** ID of the admin who created the attribute. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeBooleanTypeDataTypeEnum(@JsonValue val value: String) {
@@ -99,54 +84,36 @@ enum class ConversationAttributeBooleanTypeDataTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeDatetimeType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeDatetimeTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** ID of the admin who created the attribute. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeDatetimeTypeDataTypeEnum(@JsonValue val value: String) {
@@ -157,54 +124,36 @@ enum class ConversationAttributeDatetimeTypeDataTypeEnum(@JsonValue val value: S
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeDecimalType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeDecimalTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** ID of the admin who created the attribute. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeDecimalTypeDataTypeEnum(@JsonValue val value: String) {
@@ -215,54 +164,36 @@ enum class ConversationAttributeDecimalTypeDataTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeFilesType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeFilesTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** ID of the admin who created the attribute. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeFilesTypeDataTypeEnum(@JsonValue val value: String) {
@@ -273,54 +204,36 @@ enum class ConversationAttributeFilesTypeDataTypeEnum(@JsonValue val value: Stri
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeIntegerType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeIntegerTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
-    @JsonProperty("admin_id") val adminId: String? = null
+    /** ID of the admin who created the attribute. */
+    @JsonProperty("admin_id") val adminId: String? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeIntegerTypeDataTypeEnum(@JsonValue val value: String) {
@@ -331,59 +244,41 @@ enum class ConversationAttributeIntegerTypeDataTypeEnum(@JsonValue val value: St
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeListType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeListTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
+    /** ID of the admin who created the attribute. */
     @JsonProperty("admin_id") val adminId: String? = null,
     /**
-     * Predefined options for this attribute. Each option has a unique UUID used to identify it in the options
-     * management endpoints.
+     * Predefined options for this attribute. Each option has a unique UUID used to identify it in
+     * the options management endpoints.
      */
-    val options: List<ConversationAttributeOption>? = null
+    val options: List<ConversationAttributeOption>? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeListTypeDataTypeEnum(@JsonValue val value: String) {
@@ -394,34 +289,28 @@ enum class ConversationAttributeListTypeDataTypeEnum(@JsonValue val value: Strin
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Reference configuration for related objects.
- */
+/** Reference configuration for related objects. */
 data class ConversationAttributeRelationshipTypeReference(
-    /**
-     * The cardinality of the relationship: `one` or `many`.
-     */
+    /** The cardinality of the relationship: `one` or `many`. */
     val type: ConversationAttributeRelationshipTypeReferenceTypeEnum? = null,
-    /**
-     * The ID of the related custom object type.
-     */
-    @JsonProperty("object_type_id") val objectTypeId: String? = null
+    /** The ID of the related custom object type. */
+    @JsonProperty("object_type_id") val objectTypeId: String? = null,
 ) : SdkResource()
 
-/**
- * The cardinality of the relationship: `one` or `many`.
- */
-class ConversationAttributeRelationshipTypeReferenceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The cardinality of the relationship: `one` or `many`. */
+class ConversationAttributeRelationshipTypeReferenceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ConversationAttributeRelationshipTypeReferenceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -430,57 +319,38 @@ class ConversationAttributeRelationshipTypeReferenceTypeEnum private constructor
         @JvmField val MANY = ConversationAttributeRelationshipTypeReferenceTypeEnum("many")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConversationAttributeRelationshipTypeReferenceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConversationAttributeRelationshipTypeReferenceTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeRelationshipType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
-    @JsonProperty("data_type") val dataType: ConversationAttributeRelationshipTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    @JsonProperty("data_type")
+    val dataType: ConversationAttributeRelationshipTypeDataTypeEnum? = null,
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
+    /** ID of the admin who created the attribute. */
     @JsonProperty("admin_id") val adminId: String? = null,
-    /**
-     * Reference configuration for related objects.
-     */
-    val reference: ConversationAttributeRelationshipTypeReference? = null
+    /** Reference configuration for related objects. */
+    val reference: ConversationAttributeRelationshipTypeReference? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeRelationshipTypeDataTypeEnum(@JsonValue val value: String) {
@@ -491,58 +361,38 @@ enum class ConversationAttributeRelationshipTypeDataTypeEnum(@JsonValue val valu
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeStringType(
-    /**
-     * Value is `conversation_attribute`.
-     */
+    /** Value is `conversation_attribute`. */
     val type: ConversationAttributeBaseTypeEnum? = null,
-    /**
-     * The unique identifier for the conversation attribute.
-     */
+    /** The unique identifier for the conversation attribute. */
     val id: Long? = null,
-    /**
-     * Name of the attribute.
-     */
+    /** Name of the attribute. */
     val name: String? = null,
-    /**
-     * Readable description of the attribute.
-     */
+    /** Readable description of the attribute. */
     val description: String? = null,
     @JsonProperty("data_type") val dataType: ConversationAttributeStringTypeDataTypeEnum? = null,
-    /**
-     * Whether this attribute is required.
-     */
+    /** Whether this attribute is required. */
     val required: Boolean? = null,
-    /**
-     * Team IDs that can see this attribute. Empty array means all teams.
-     */
+    /** Team IDs that can see this attribute. Empty array means all teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Whether this attribute is archived.
-     */
+    /** Whether this attribute is archived. */
     val archived: Boolean? = null,
-    /**
-     * The time the attribute was created as a UTC Unix timestamp.
-     */
+    /** The time the attribute was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the attribute was last updated as a UTC Unix timestamp.
-     */
+    /** The time the attribute was last updated as a UTC Unix timestamp. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * ID of the admin who created the attribute.
-     */
+    /** ID of the admin who created the attribute. */
     @JsonProperty("admin_id") val adminId: String? = null,
-    /**
-     * Whether this string attribute is multiline.
-     */
-    val multiline: Boolean? = null
+    /** Whether this string attribute is multiline. */
+    val multiline: Boolean? = null,
 ) : SdkResource(), ConversationAttribute
 
 enum class ConversationAttributeStringTypeDataTypeEnum(@JsonValue val value: String) {
@@ -553,7 +403,8 @@ enum class ConversationAttributeStringTypeDataTypeEnum(@JsonValue val value: Str
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

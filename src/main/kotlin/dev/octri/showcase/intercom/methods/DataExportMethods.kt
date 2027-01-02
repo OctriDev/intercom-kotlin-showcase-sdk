@@ -13,68 +13,82 @@ import dev.octri.showcase.intercom.models.dataexport.DataExport
 object DataExportMethods {
 
     /**
-     * Creates an asynchronous export job for message delivery and engagement data about outbound content. Provide
-     * `created_at_after` and `created_at_before` as Unix timestamps; the inclusive date range selects messages by when
-     * they were sent, not when they were updated. Only one export job can be active per workspace.
+     * Creates an asynchronous export job for message delivery and engagement data about outbound
+     * content. Provide `created_at_after` and `created_at_before` as Unix timestamps; the inclusive
+     * date range selects messages by when they were sent, not when they were updated. Only one
+     * export job can be active per workspace.
      *
-     * To create your export job, you need to send a `POST` request to the export endpoint `api.intercom.io This
-     * endpoint exports **message delivery and engagement data** for outbound content (Emails, Posts, Custom Bots,
-     * Surveys, Tours, Series, and more). The exported data includes who received each message, when they received it,
-     * and how they engaged with it (opens, clicks, replies, completions, dismissals, unsubscribes, and bounces). It
-     * does not export raw message or conversation…
+     * To create your export job, you need to send a `POST` request to the export endpoint
+     * `api.intercom.io This endpoint exports **message delivery and engagement data** for outbound
+     * content (Emails, Posts, Custom Bots, Surveys, Tours, Series, and more). The exported data
+     * includes who received each message, when they received it, and how they engaged with it
+     * (opens, clicks, replies, completions, dismissals, unsubscribes, and bounces). It does not
+     * export raw message or conversation…
      *
-     * @param createdAtAfter The start date that you request data for. It must be
-     *   formatted as a unix timestamp.
-     * @param createdAtBefore The end date that you request data for. It must be
-     *   formatted as a unix timestamp.
+     * @param createdAtAfter The start date that you request data for. It must be formatted as a
+     *   unix timestamp.
+     * @param createdAtBefore The end date that you request data for. It must be formatted as a unix
+     *   timestamp.
      */
     suspend fun createDataExport(
         clientConfig: ClientConfig,
         createdAtAfter: Long,
         createdAtBefore: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataExport {
         return createDataExportWithRawResponse(
-            clientConfig,
-            createdAtAfter,
-            createdAtBefore,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                createdAtAfter,
+                createdAtBefore,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [createDataExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createDataExport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createDataExportWithRawResponse(
         clientConfig: ClientConfig,
         createdAtAfter: Long,
         createdAtBefore: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataExport> {
         return SdkClient.request<DataExport>(
             SdkClient.RequestSpec(
                 "POST",
                 "/export/content/data",
                 config = clientConfig,
-                body = SdkClient.bodyMap("created_at_after" to createdAtAfter, "created_at_before" to createdAtBefore),
+                body =
+                    SdkClient.bodyMap(
+                        "created_at_after" to createdAtAfter,
+                        "created_at_before" to createdAtBefore,
+                    ),
                 operationId = "createDataExport",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Retrieves the status and download details for a content data export job. Use the `job_identifier` returned when
-     * you created the job to check its progress. Completed export data is available for two days after processing
-     * finishes.
+     * Retrieves the status and download details for a content data export job. Use the
+     * `job_identifier` returned when you created the job to check its progress. Completed export
+     * data is available for two days after processing finishes.
      *
-     * You can view the status of your job by sending a `GET` request to the URL `api.intercom.io - the
-     * `{job_identifier}` is the value returned in the response when you first created the export job. More on it can be
-     * seen in the Export Job Model. > 🚧 Jobs expire after two days > All jobs that have completed processing (and are
-     * thus available to download from the provided URL) will have an expiry limit of two days from when the export ob
-     * completed. After this, the data will no…
+     * You can view the status of your job by sending a `GET` request to the URL `api.intercom.io -
+     * the `{job_identifier}` is the value returned in the response when you first created the
+     * export job. More on it can be seen in the Export Job Model. > 🚧 Jobs expire after two days >
+     * All jobs that have completed processing (and are thus available to download from the provided
+     * URL) will have an expiry limit of two days from when the export ob completed. After this, the
+     * data will no…
      *
      * @param jobIdentifier job_identifier
      */
@@ -82,17 +96,21 @@ object DataExportMethods {
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataExport {
-        return getDataExportWithRawResponse(clientConfig, jobIdentifier, intercomVersion, options).data
+        return getDataExportWithRawResponse(clientConfig, jobIdentifier, intercomVersion, options)
+            .data
     }
 
-    /** [getDataExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDataExport], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getDataExportWithRawResponse(
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataExport> {
         return SdkClient.request<DataExport>(
             SdkClient.RequestSpec(
@@ -101,15 +119,19 @@ object DataExportMethods {
                     "/${SdkClient.encodePathSegment(jobIdentifier, name = "job_identifier")}",
                 config = clientConfig,
                 operationId = "getDataExport",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Cancels a content data export job. Use the `job_identifier` returned when you created the job to identify which
-     * export to cancel. You can check the job's status afterward to see its current state.
+     * Cancels a content data export job. Use the `job_identifier` returned when you created the job
+     * to identify which export to cancel. You can check the job's status afterward to see its
+     * current state.
      *
      * You can cancel your job
      *
@@ -119,17 +141,26 @@ object DataExportMethods {
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataExport {
-        return cancelDataExportWithRawResponse(clientConfig, jobIdentifier, intercomVersion, options).data
+        return cancelDataExportWithRawResponse(
+                clientConfig,
+                jobIdentifier,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [cancelDataExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [cancelDataExport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun cancelDataExportWithRawResponse(
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataExport> {
         return SdkClient.request<DataExport>(
             SdkClient.RequestSpec(
@@ -138,21 +169,25 @@ object DataExportMethods {
                     "/${SdkClient.encodePathSegment(jobIdentifier, name = "job_identifier")}",
                 config = clientConfig,
                 operationId = "cancelDataExport",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Downloads the data for a completed content export job as a continuously streamed, gzipped CSV file. Use the
-     * `job_identifier` for a job with a completed status and send the `Accept: application/octet-stream` header.
-     * Download the file within two days of the job completing.
+     * Downloads the data for a completed content export job as a continuously streamed, gzipped CSV
+     * file. Use the `job_identifier` for a job with a completed status and send the `Accept:
+     * application/octet-stream` header. Download the file within two days of the job completing.
      *
-     * When a job has a status of complete, and thus a filled download_url, you can download your data by hitting that
-     * provided URL, formatted like so: api.intercom.io Your exported message data will be streamed continuously back
-     * down to you in a gzipped CSV format. > 📘 Octet header required > > You will have to specify the header Accept:
-     * `application/octet-stream` when hitting this endpoint.
+     * When a job has a status of complete, and thus a filled download_url, you can download your
+     * data by hitting that provided URL, formatted like so: api.intercom.io Your exported message
+     * data will be streamed continuously back down to you in a gzipped CSV format. > 📘 Octet
+     * header required > > You will have to specify the header Accept: `application/octet-stream`
+     * when hitting this endpoint.
      *
      * @param jobIdentifier job_identifier
      */
@@ -160,17 +195,26 @@ object DataExportMethods {
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return downloadDataExportWithRawResponse(clientConfig, jobIdentifier, intercomVersion, options).data
+        return downloadDataExportWithRawResponse(
+                clientConfig,
+                jobIdentifier,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [downloadDataExport], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [downloadDataExport], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun downloadDataExportWithRawResponse(
         clientConfig: ClientConfig,
         jobIdentifier: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -180,10 +224,12 @@ object DataExportMethods {
                 config = clientConfig,
                 operationId = "downloadDataExport",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
-
 }

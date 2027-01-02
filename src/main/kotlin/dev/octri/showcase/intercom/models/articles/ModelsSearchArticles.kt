@@ -9,29 +9,22 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.CursorPages
 
-/**
- * A highlighted article title.
- */
+/** A highlighted article title. */
 data class ArticleSearchHighlightsHighlightedTitleItem(
-    /**
-     * The type of text - `highlight` or `plain`.
-     */
+    /** The type of text - `highlight` or `plain`. */
     val type: ArticleSearchHighlightsHighlightedTitleItemTypeEnum? = null,
-    /**
-     * The text of the title.
-     */
-    val text: String? = null
+    /** The text of the title. */
+    val text: String? = null,
 ) : SdkResource()
 
-/**
- * The type of text - `highlight` or `plain`.
- */
-class ArticleSearchHighlightsHighlightedTitleItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of text - `highlight` or `plain`. */
+class ArticleSearchHighlightsHighlightedTitleItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ArticleSearchHighlightsHighlightedTitleItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,110 +33,88 @@ class ArticleSearchHighlightsHighlightedTitleItemTypeEnum private constructor(
         @JvmField val PLAIN = ArticleSearchHighlightsHighlightedTitleItemTypeEnum("plain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleSearchHighlightsHighlightedTitleItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleSearchHighlightsHighlightedTitleItemTypeEnum(value)
     }
 }
 
-/**
- * An instance of highlighted summary text.
- */
+/** An instance of highlighted summary text. */
 data class ArticleSearchHighlightsHighlightedSummaryItemItem(
-    /**
-     * The type of text - `highlight` or `plain`.
-     */
+    /** The type of text - `highlight` or `plain`. */
     val type: ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum? = null,
-    /**
-     * The text of the title.
-     */
-    val text: String? = null
+    /** The text of the title. */
+    val text: String? = null,
 ) : SdkResource()
 
-/**
- * The type of text - `highlight` or `plain`.
- */
-class ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of text - `highlight` or `plain`. */
+class ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val HIGHLIGHT = ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum("highlight")
+        @JvmField
+        val HIGHLIGHT = ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum("highlight")
         @JvmField val PLAIN = ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum("plain")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            ArticleSearchHighlightsHighlightedSummaryItemItemTypeEnum(value)
     }
 }
 
 /**
- * The highlighted results of an Article search. In the examples provided my search query is always "my query".
+ * The highlighted results of an Article search. In the examples provided my search query is always
+ * "my query".
  */
 data class ArticleSearchHighlights(
-    /**
-     * The ID of the corresponding article.
-     */
+    /** The ID of the corresponding article. */
     @JsonProperty("article_id") val articleId: String? = null,
-    /**
-     * An Article title highlighted.
-     */
-    @JsonProperty("highlighted_title") val highlightedTitle: List<ArticleSearchHighlightsHighlightedTitleItem>? = null,
-    /**
-     * An Article description and body text highlighted.
-     */
+    /** An Article title highlighted. */
+    @JsonProperty("highlighted_title")
+    val highlightedTitle: List<ArticleSearchHighlightsHighlightedTitleItem>? = null,
+    /** An Article description and body text highlighted. */
     @JsonProperty("highlighted_summary")
-    val highlightedSummary: List<List<ArticleSearchHighlightsHighlightedSummaryItemItem>>? = null
+    val highlightedSummary: List<List<ArticleSearchHighlightsHighlightedSummaryItemItem>>? = null,
 ) : SdkResource()
 
-/**
- * An object containing the results of the search.
- */
+/** An object containing the results of the search. */
 data class ArticleSearchResponseData(
-    /**
-     * An array of Article objects
-     */
+    /** An array of Article objects */
     val articles: List<Article>? = null,
-    /**
-     * A corresponding array of highlighted Article content
-     */
-    val highlights: List<ArticleSearchHighlights>? = null
+    /** A corresponding array of highlighted Article content */
+    val highlights: List<ArticleSearchHighlights>? = null,
 ) : SdkResource()
 
-/**
- * The results of an Article search
- */
+/** The results of an Article search */
 data class ArticleSearchResponse(
-    /**
-     * The type of the object - `list`.
-     */
+    /** The type of the object - `list`. */
     val type: ArticleSearchResponseTypeEnum? = null,
-    /**
-     * The total number of Articles matching the search query
-     */
+    /** The total number of Articles matching the search query */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * An object containing the results of the search.
-     */
+    /** An object containing the results of the search. */
     val data: ArticleSearchResponseData? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
-    val pages: CursorPages? = null
+    val pages: CursorPages? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `list`.
- */
-class ArticleSearchResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleSearchResponseTypeEnum && value == other.value
+/** The type of the object - `list`. */
+class ArticleSearchResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleSearchResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -151,6 +122,7 @@ class ArticleSearchResponseTypeEnum private constructor(
         @JvmField val LIST = ArticleSearchResponseTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleSearchResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleSearchResponseTypeEnum(value)
     }
 }

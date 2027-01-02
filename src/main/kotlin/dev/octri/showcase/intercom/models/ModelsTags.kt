@@ -14,20 +14,17 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * You can create or update an existing tag.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** You can create or update an existing tag. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateOrUpdateTagRequest(
     /**
-     * The name of the tag, which will be created if not found, or the new name for the tag if this is an update
-     * request. Names are case insensitive.
+     * The name of the tag, which will be created if not found, or the new name for the tag if this
+     * is an update request. Names are case insensitive.
      */
     val name: String,
-    /**
-     * The id of tag to updates.
-     */
-    val id: String? = null
+    /** The id of tag to updates. */
+    val id: String? = null,
 ) : SdkResource(), CreateTagBody
 
 @JsonDeserialize(using = CreateTagBody.Deserializer::class)
@@ -40,150 +37,118 @@ sealed interface CreateTagBody {
         ): CreateTagBody {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateTagBodyOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out CreateTagBody>> = listOf(
-                CreateOrUpdateTagRequest::class.java,
-                TagCompanyRequest::class.java,
-                UntagCompanyRequest::class.java,
-                TagMultipleUsersRequest::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateTagBodyOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out CreateTagBody>> =
+                listOf(
+                    CreateOrUpdateTagRequest::class.java,
+                    TagCompanyRequest::class.java,
+                    UntagCompanyRequest::class.java,
+                    TagMultipleUsersRequest::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, CreateTagBody::class.java, "no CreateTagBody branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateTagBody::class.java,
+                        "no CreateTagBody branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateTagBodyOwnedTypes: List<Pair<List<String>, Class<out CreateTagBody>>> = listOf(
-    listOf("id") to CreateOrUpdateTagRequest::class.java,
-    listOf("users") to TagMultipleUsersRequest::class.java,
-)
+internal val CreateTagBodyOwnedTypes: List<Pair<List<String>, Class<out CreateTagBody>>> =
+    listOf(
+        listOf("id") to CreateOrUpdateTagRequest::class.java,
+        listOf("users") to TagMultipleUsersRequest::class.java,
+    )
 
 data class TagCompanyRequestCompaniesItem(
-    /**
-     * The Intercom defined id representing the company.
-     */
+    /** The Intercom defined id representing the company. */
     val id: String? = null,
-    /**
-     * The company id you have defined for the company.
-     */
-    @JsonProperty("company_id") val companyId: String? = null
+    /** The company id you have defined for the company. */
+    @JsonProperty("company_id") val companyId: String? = null,
 ) : SdkResource()
 
-/**
- * You can tag a single company or a list of companies.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** You can tag a single company or a list of companies. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TagCompanyRequest(
-    /**
-     * The name of the tag, which will be created if not found.
-     */
+    /** The name of the tag, which will be created if not found. */
     val name: String,
-    /**
-     * The id or company_id of the company can be passed as input parameters.
-     */
-    val companies: List<TagCompanyRequestCompaniesItem>
+    /** The id or company_id of the company can be passed as input parameters. */
+    val companies: List<TagCompanyRequestCompaniesItem>,
 ) : SdkResource(), CreateTagBody
 
 data class TagCreateResponseUsersItem(
-    /**
-     * The Intercom ID of the user.
-     */
+    /** The Intercom ID of the user. */
     val id: String? = null,
-    /**
-     * Whether the user was tagged (true) or untagged (false).
-     */
-    val tagged: Boolean? = null
+    /** Whether the user was tagged (true) or untagged (false). */
+    val tagged: Boolean? = null,
 ) : SdkResource()
 
 data class TagCreateResponseCompaniesItem(
-    /**
-     * The Intercom ID of the company.
-     */
+    /** The Intercom ID of the company. */
     val id: String? = null,
-    /**
-     * Whether the company was tagged (true) or untagged (false).
-     */
-    val tagged: Boolean? = null
+    /** Whether the company was tagged (true) or untagged (false). */
+    val tagged: Boolean? = null,
 ) : SdkResource()
 
 /**
  * The response for creating or updating a tag, including the entities that were tagged or untagged.
  */
 data class TagCreateResponse(
-    /**
-     * value is "tag"
-     */
+    /** value is "tag" */
     val type: String? = null,
-    /**
-     * The id of the tag
-     */
+    /** The id of the tag */
     val id: String? = null,
-    /**
-     * The name of the tag
-     */
+    /** The name of the tag */
     val name: String? = null,
-    /**
-     * The users that were tagged or untagged.
-     */
+    /** The users that were tagged or untagged. */
     val users: List<TagCreateResponseUsersItem>? = null,
-    /**
-     * The companies that were tagged or untagged.
-     */
-    val companies: List<TagCreateResponseCompaniesItem>? = null
+    /** The companies that were tagged or untagged. */
+    val companies: List<TagCreateResponseCompaniesItem>? = null,
 ) : SdkResource()
 
 data class TagMultipleUsersRequestUsersItem(
-    /**
-     * The Intercom defined id representing the user.
-     */
+    /** The Intercom defined id representing the user. */
     val id: String? = null
 ) : SdkResource()
 
-/**
- * You can tag a list of users.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** You can tag a list of users. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class TagMultipleUsersRequest(
-    /**
-     * The name of the tag, which will be created if not found.
-     */
+    /** The name of the tag, which will be created if not found. */
     val name: String,
-    val users: List<TagMultipleUsersRequestUsersItem>
+    val users: List<TagMultipleUsersRequestUsersItem>,
 ) : SdkResource(), CreateTagBody
 
 data class UntagCompanyRequestCompaniesItem(
-    /**
-     * The Intercom defined id representing the company.
-     */
+    /** The Intercom defined id representing the company. */
     val id: String? = null,
-    /**
-     * The company id you have defined for the company.
-     */
+    /** The company id you have defined for the company. */
     @JsonProperty("company_id") val companyId: String? = null,
-    /**
-     * Always set to true
-     */
-    val untag: Boolean? = null
+    /** Always set to true */
+    val untag: Boolean? = null,
 ) : SdkResource()
 
-/**
- * You can tag a single company or a list of companies.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** You can tag a single company or a list of companies. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UntagCompanyRequest(
-    /**
-     * The name of the tag which will be untagged from the company
-     */
+    /** The name of the tag which will be untagged from the company */
     val name: String,
-    /**
-     * The id or company_id of the company can be passed as input parameters.
-     */
-    val companies: List<UntagCompanyRequestCompaniesItem>
+    /** The id or company_id of the company can be passed as input parameters. */
+    val companies: List<UntagCompanyRequestCompaniesItem>,
 ) : SdkResource(), CreateTagBody

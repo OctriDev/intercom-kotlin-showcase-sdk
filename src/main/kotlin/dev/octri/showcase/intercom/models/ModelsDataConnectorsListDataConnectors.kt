@@ -9,36 +9,27 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.dataconnectors.DataConnector
 
-/**
- * Cursor for the next page of results.
- */
+/** Cursor for the next page of results. */
 data class DataConnectorListPagesNext(
-    /**
-     * The cursor value to use for the next page.
-     */
+    /** The cursor value to use for the next page. */
     @JsonProperty("starting_after") val startingAfter: String? = null
 ) : SdkResource()
 
-/**
- * Pagination information.
- */
+/** Pagination information. */
 data class DataConnectorListPages(
     val type: DataConnectorListPagesTypeEnum? = null,
-    /**
-     * The number of results per page.
-     */
+    /** The number of results per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Cursor for the next page of results.
-     */
-    val next: DataConnectorListPagesNext? = null
+    /** Cursor for the next page of results. */
+    val next: DataConnectorListPagesNext? = null,
 ) : SdkResource()
 
-class DataConnectorListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorListPagesTypeEnum && value == other.value
+class DataConnectorListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,36 +37,28 @@ class DataConnectorListPagesTypeEnum private constructor(
         @JvmField val PAGES = DataConnectorListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of data connectors.
- */
+/** A paginated list of data connectors. */
 data class DataConnectorList(
-    /**
-     * The type of object - `list`.
-     */
+    /** The type of object - `list`. */
     val type: DataConnectorListTypeEnum? = null,
-    /**
-     * An array of data connector objects.
-     */
+    /** An array of data connector objects. */
     val data: List<DataConnector>? = null,
-    /**
-     * Pagination information.
-     */
-    val pages: DataConnectorListPages? = null
+    /** Pagination information. */
+    val pages: DataConnectorListPages? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `list`.
- */
-class DataConnectorListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorListTypeEnum && value == other.value
+/** The type of object - `list`. */
+class DataConnectorListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -83,6 +66,7 @@ class DataConnectorListTypeEnum private constructor(
         @JvmField val LIST = DataConnectorListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorListTypeEnum(value)
     }
 }

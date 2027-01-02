@@ -19,30 +19,27 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * An optional object to sort the results by.
- */
+/** An optional object to sort the results by. */
 data class ContactSearchRequestSort(
-    /**
-     * The field to sort the results on.
-     */
+    /** The field to sort the results on. */
     @JsonProperty("field") val `field`: String? = null,
     /**
-     * The order to sort the results in. Defaults to `descending` when omitted. Values other than `ascending` or
-     * `descending` return a `400` error with code `invalid_sort_order`.
+     * The order to sort the results in. Defaults to `descending` when omitted. Values other than
+     * `ascending` or `descending` return a `400` error with code `invalid_sort_order`.
      */
-    val order: ContactSearchRequestSortOrderEnum? = null
+    val order: ContactSearchRequestSortOrderEnum? = null,
 ) : SdkResource()
 
 /**
- * The order to sort the results in. Defaults to `descending` when omitted. Values other than `ascending` or
- * `descending` return a `400` error with code `invalid_sort_order`.
+ * The order to sort the results in. Defaults to `descending` when omitted. Values other than
+ * `ascending` or `descending` return a `400` error with code `invalid_sort_order`.
  */
-class ContactSearchRequestSortOrderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactSearchRequestSortOrderEnum && value == other.value
+class ContactSearchRequestSortOrderEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactSearchRequestSortOrderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -51,26 +48,24 @@ class ContactSearchRequestSortOrderEnum private constructor(
         @JvmField val DESCENDING = ContactSearchRequestSortOrderEnum("descending")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactSearchRequestSortOrderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactSearchRequestSortOrderEnum(value)
     }
 }
 
-/**
- * Search for contacts using Intercom's Search API.
- */
+/** Search for contacts using Intercom's Search API. */
 data class ContactSearchRequest(
     val query: ContactSearchRequestQuery,
     val pagination: StartingAfterPaging? = null,
-    /**
-     * An optional object to sort the results by.
-     */
+    /** An optional object to sort the results by. */
     val sort: ContactSearchRequestSort? = null,
-    /** The fields to send as null, such as `ContactSearchRequest::pagination`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<ContactSearchRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `ContactSearchRequest::pagination`. Any other null is
+     * left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<ContactSearchRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonDeserialize(using = ContactSearchRequestQuery.Deserializer::class)
@@ -83,27 +78,35 @@ sealed interface ContactSearchRequestQuery {
         ): ContactSearchRequestQuery {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = ContactSearchRequestQueryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out ContactSearchRequestQuery>> = listOf(
-                SingleFilterSearchRequest::class.java,
-                MultipleFilterSearchRequest::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                ContactSearchRequestQueryOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }
+                    ?.second
+            val objectTypes: List<Class<out ContactSearchRequestQuery>> =
+                listOf(
+                    SingleFilterSearchRequest::class.java,
+                    MultipleFilterSearchRequest::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    ContactSearchRequestQuery::class.java,
-                    "no ContactSearchRequestQuery branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        ContactSearchRequestQuery::class.java,
+                        "no ContactSearchRequestQuery branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val ContactSearchRequestQueryOwnedTypes: List<Pair<List<String>, Class<out ContactSearchRequestQuery>>> =
-    listOf(
-    listOf("field") to SingleFilterSearchRequest::class.java,
-)
+internal val ContactSearchRequestQueryOwnedTypes:
+    List<Pair<List<String>, Class<out ContactSearchRequestQuery>>> =
+    listOf(listOf("field") to SingleFilterSearchRequest::class.java)

@@ -9,31 +9,24 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.segments.Segment
 
 /**
- * This will return a list of Segment Objects. The result may also have a pages object if the response is paginated.
+ * This will return a list of Segment Objects. The result may also have a pages object if the
+ * response is paginated.
  */
 data class SegmentList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: SegmentListTypeEnum? = null,
-    /**
-     * A list of Segment objects
-     */
+    /** A list of Segment objects */
     val segments: List<Segment>? = null,
-    /**
-     * A pagination object, which may be empty, indicating no further pages to fetch.
-     */
-    val pages: Map<String, Any>? = null
+    /** A pagination object, which may be empty, indicating no further pages to fetch. */
+    val pages: Map<String, Any>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class SegmentListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class SegmentListTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SegmentListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +34,7 @@ class SegmentListTypeEnum private constructor(
         @JvmField val SEGMENT_LIST = SegmentListTypeEnum("segment.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SegmentListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SegmentListTypeEnum(value)
     }
 }

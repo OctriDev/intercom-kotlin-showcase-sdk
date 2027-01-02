@@ -10,48 +10,33 @@ import dev.octri.showcase.intercom.SdkResource
 import java.time.OffsetDateTime
 
 data class DataConnectorDetailHeadersItem(
-    /**
-     * The header name.
-     */
+    /** The header name. */
     val name: String? = null,
-    /**
-     * Always `"****"` in responses.
-     */
-    val value: String? = null
+    /** Always `"****"` in responses. */
+    val value: String? = null,
 ) : SdkResource()
 
 data class DataConnectorDetailDataInputsItem(
-    /**
-     * The name of the input parameter.
-     */
+    /** The name of the input parameter. */
     val name: String? = null,
-    /**
-     * The data type of the input.
-     */
+    /** The data type of the input. */
     val type: DataConnectorDetailDataInputsItemTypeEnum? = null,
-    /**
-     * A description of the input parameter.
-     */
+    /** A description of the input parameter. */
     val description: String? = null,
-    /**
-     * Whether this input is required.
-     */
+    /** Whether this input is required. */
     val required: Boolean? = null,
-    /**
-     * The default value for this input, if any.
-     */
-    @JsonProperty("default_value") val defaultValue: String? = null
+    /** The default value for this input, if any. */
+    @JsonProperty("default_value") val defaultValue: String? = null,
 ) : SdkResource()
 
-/**
- * The data type of the input.
- */
-class DataConnectorDetailDataInputsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the input. */
+class DataConnectorDetailDataInputsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailDataInputsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -62,38 +47,30 @@ class DataConnectorDetailDataInputsItemTypeEnum private constructor(
         @JvmField val BOOLEAN = DataConnectorDetailDataInputsItemTypeEnum("boolean")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailDataInputsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailDataInputsItemTypeEnum(value)
     }
 }
 
 data class DataConnectorDetailResponseFieldsItem(
-    /**
-     * The JSON path of the response field.
-     */
+    /** The JSON path of the response field. */
     val path: String? = null,
-    /**
-     * The data type of the response field.
-     */
+    /** The data type of the response field. */
     val type: DataConnectorDetailResponseFieldsItemTypeEnum? = null,
-    /**
-     * An example value for this field.
-     */
+    /** An example value for this field. */
     @JsonProperty("example_value") val exampleValue: Any? = null,
-    /**
-     * Whether this field is redacted in logs.
-     */
-    val redacted: Boolean? = null
+    /** Whether this field is redacted in logs. */
+    val redacted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The data type of the response field.
- */
-class DataConnectorDetailResponseFieldsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The data type of the response field. */
+class DataConnectorDetailResponseFieldsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailResponseFieldsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -106,7 +83,8 @@ class DataConnectorDetailResponseFieldsItemTypeEnum private constructor(
         @JvmField val BOOLEAN = DataConnectorDetailResponseFieldsItemTypeEnum("boolean")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailResponseFieldsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailResponseFieldsItemTypeEnum(value)
     }
 }
 
@@ -114,54 +92,73 @@ data class DataConnectorDetailObjectMappingsItemAttributeMappingsItem(
     @JsonProperty("response_attribute_path") val responseAttributePath: String? = null,
     @JsonProperty("intercom_attribute_identifier") val intercomAttributeIdentifier: String? = null,
     @JsonProperty("mapping_type")
-    val mappingType: DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum? = null
+    val mappingType: DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum? =
+        null,
 ) : SdkResource()
 
-class DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
-        other is DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum && value == other.value
+        other is DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum &&
+            value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val PRIMITIVE_MAPPING = DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum("primitive_mapping")
+        val PRIMITIVE_MAPPING =
+            DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum(
+                "primitive_mapping"
+            )
         @JvmField
-        val CONTEXT_MAPPING = DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum("context_mapping")
+        val CONTEXT_MAPPING =
+            DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum(
+                "context_mapping"
+            )
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum(value)
+        fun fromValue(value: String) =
+            DataConnectorDetailObjectMappingsItemAttributeMappingsItemMappingTypeEnum(value)
     }
 }
 
 data class DataConnectorDetailObjectMappingsItemReferenceMappingsItem(
     @JsonProperty("intercom_object_type")
-    val intercomObjectType: DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum? = null,
-    @JsonProperty("intercom_attribute_identifier") val intercomAttributeIdentifier: String? = null
+    val intercomObjectType:
+        DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum? =
+        null,
+    @JsonProperty("intercom_attribute_identifier") val intercomAttributeIdentifier: String? = null,
 ) : SdkResource()
 
-class DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum &&
             value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val CONVERSATION = DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum("conversation")
-        @JvmField val USER = DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum("user")
+        val CONVERSATION =
+            DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum(
+                "conversation"
+            )
+        @JvmField
+        val USER =
+            DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         @JvmStatic
-        fun fromValue(value: String) = DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum(value)
+        fun fromValue(value: String) =
+            DataConnectorDetailObjectMappingsItemReferenceMappingsItemIntercomObjectTypeEnum(value)
     }
 }
 
@@ -172,156 +169,106 @@ data class DataConnectorDetailObjectMappingsItem(
     @JsonProperty("attribute_mappings")
     val attributeMappings: List<DataConnectorDetailObjectMappingsItemAttributeMappingsItem>? = null,
     @JsonProperty("reference_mappings")
-    val referenceMappings: List<DataConnectorDetailObjectMappingsItemReferenceMappingsItem>? = null
+    val referenceMappings: List<DataConnectorDetailObjectMappingsItemReferenceMappingsItem>? = null,
 ) : SdkResource()
 
-class DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val CONVERSATION = DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum("conversation")
+        @JvmField
+        val CONVERSATION =
+            DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum("conversation")
         @JvmField val USER = DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) =
+            DataConnectorDetailObjectMappingsItemIntercomObjectTypeEnum(value)
     }
 }
 
 /**
- * Full detail view of a data connector, returned by `GET /data_connectors/{id}`. Includes configuration, data inputs,
- * response fields, and object mappings.
+ * Full detail view of a data connector, returned by `GET /data_connectors/{id}`. Includes
+ * configuration, data inputs, response fields, and object mappings.
  */
 data class DataConnectorDetail(
-    /**
-     * The type of object - `data_connector`.
-     */
+    /** The type of object - `data_connector`. */
     val type: DataConnectorDetailTypeEnum? = null,
-    /**
-     * The unique identifier for the data connector.
-     */
+    /** The unique identifier for the data connector. */
     val id: String? = null,
-    /**
-     * The name of the data connector.
-     */
+    /** The name of the data connector. */
     val name: String? = null,
-    /**
-     * A description of what this data connector does.
-     */
+    /** A description of what this data connector does. */
     val description: String? = null,
-    /**
-     * The current state of the data connector.
-     */
+    /** The current state of the data connector. */
     val state: DataConnectorDetailStateEnum? = null,
-    /**
-     * The URL of the external API endpoint. Supports template variables like `{{order_id}}`.
-     */
+    /** The URL of the external API endpoint. Supports template variables like `{{order_id}}`. */
     val url: String? = null,
-    /**
-     * The request body template. Supports template variables.
-     */
+    /** The request body template. Supports template variables. */
     val body: String? = null,
-    /**
-     * HTTP headers for the request. Header values are always redacted as `"****"` in responses.
-     */
+    /** HTTP headers for the request. Header values are always redacted as `"****"` in responses. */
     val headers: List<DataConnectorDetailHeadersItem>? = null,
-    /**
-     * The HTTP method used by the data connector.
-     */
+    /** The HTTP method used by the data connector. */
     @JsonProperty("http_method") val httpMethod: DataConnectorDetailHttpMethodEnum? = null,
-    /**
-     * Whether this connector is used directly by Fin.
-     */
+    /** Whether this connector is used directly by Fin. */
     @JsonProperty("direct_fin_usage") val directFinUsage: Boolean? = null,
-    /**
-     * The audience types this connector targets.
-     */
+    /** The audience types this connector targets. */
     val audiences: List<DataConnectorDetailAudiencesItemEnum>? = null,
-    /**
-     * How the connector executes.
-     */
+    /** How the connector executes. */
     @JsonProperty("execution_type") val executionType: DataConnectorDetailExecutionTypeEnum? = null,
-    /**
-     * The expected response format from the connector.
-     */
+    /** The expected response format from the connector. */
     @JsonProperty("configuration_response_type")
     val configurationResponseType: DataConnectorDetailConfigurationResponseTypeEnum? = null,
-    /**
-     * The type of data transformation applied to the response.
-     */
+    /** The type of data transformation applied to the response. */
     @JsonProperty("data_transformation_type")
     val dataTransformationType: DataConnectorDetailDataTransformationTypeEnum? = null,
-    /**
-     * The name of the client-side function, if applicable.
-     */
+    /** The name of the client-side function, if applicable. */
     @JsonProperty("client_function_name") val clientFunctionName: String? = null,
-    /**
-     * Timeout in milliseconds for the client function, if applicable.
-     */
+    /** Timeout in milliseconds for the client function, if applicable. */
     @JsonProperty("client_function_timeout_ms") val clientFunctionTimeoutMs: Long? = null,
-    /**
-     * The input parameters accepted by this data connector.
-     */
+    /** The input parameters accepted by this data connector. */
     @JsonProperty("data_inputs") val dataInputs: List<DataConnectorDetailDataInputsItem>? = null,
-    /**
-     * The fields returned in the connector response.
-     */
-    @JsonProperty("response_fields") val responseFields: List<DataConnectorDetailResponseFieldsItem>? = null,
-    /**
-     * Mappings from connector response objects to Intercom objects.
-     */
-    @JsonProperty("object_mappings") val objectMappings: List<DataConnectorDetailObjectMappingsItem>? = null,
-    /**
-     * IDs of authentication tokens associated with this connector.
-     */
+    /** The fields returned in the connector response. */
+    @JsonProperty("response_fields")
+    val responseFields: List<DataConnectorDetailResponseFieldsItem>? = null,
+    /** Mappings from connector response objects to Intercom objects. */
+    @JsonProperty("object_mappings")
+    val objectMappings: List<DataConnectorDetailObjectMappingsItem>? = null,
+    /** IDs of authentication tokens associated with this connector. */
     @JsonProperty("token_ids") val tokenIds: List<String>? = null,
-    /**
-     * Whether OTP authentication is enabled for this connector.
-     */
+    /** Whether OTP authentication is enabled for this connector. */
     @JsonProperty("customer_authentication") val customerAuthentication: Boolean? = null,
-    /**
-     * Whether authentication is bypassed for this connector.
-     */
+    /** Whether authentication is bypassed for this connector. */
     @JsonProperty("bypass_authentication") val bypassAuthentication: Boolean? = null,
-    /**
-     * Whether to validate missing attributes before execution.
-     */
+    /** Whether to validate missing attributes before execution. */
     @JsonProperty("validate_missing_attributes") val validateMissingAttributes: Boolean? = null,
-    /**
-     * The ID of the admin who created this connector.
-     */
+    /** The ID of the admin who created this connector. */
     @JsonProperty("created_by_admin_id") val createdByAdminId: String? = null,
-    /**
-     * The ID of the admin who last updated this connector.
-     */
+    /** The ID of the admin who last updated this connector. */
     @JsonProperty("updated_by_admin_id") val updatedByAdminId: String? = null,
-    /**
-     * The time the data connector was created.
-     */
+    /** The time the data connector was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the data connector was last updated.
-     */
+    /** The time the data connector was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The URL path to fetch execution results for this connector.
-     */
-    @JsonProperty("execution_results_url") val executionResultsUrl: String? = null
+    /** The URL path to fetch execution results for this connector. */
+    @JsonProperty("execution_results_url") val executionResultsUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `data_connector`.
- */
-class DataConnectorDetailTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorDetailTypeEnum && value == other.value
+/** The type of object - `data_connector`. */
+class DataConnectorDetailTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorDetailTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -329,18 +276,18 @@ class DataConnectorDetailTypeEnum private constructor(
         @JvmField val DATA_CONNECTOR = DataConnectorDetailTypeEnum("data_connector")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailTypeEnum(value)
     }
 }
 
-/**
- * The current state of the data connector.
- */
-class DataConnectorDetailStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorDetailStateEnum && value == other.value
+/** The current state of the data connector. */
+class DataConnectorDetailStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorDetailStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -349,18 +296,18 @@ class DataConnectorDetailStateEnum private constructor(
         @JvmField val LIVE = DataConnectorDetailStateEnum("live")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailStateEnum(value)
     }
 }
 
-/**
- * The HTTP method used by the data connector.
- */
-class DataConnectorDetailHttpMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorDetailHttpMethodEnum && value == other.value
+/** The HTTP method used by the data connector. */
+class DataConnectorDetailHttpMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorDetailHttpMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -372,15 +319,17 @@ class DataConnectorDetailHttpMethodEnum private constructor(
         @JvmField val PATCH = DataConnectorDetailHttpMethodEnum("patch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailHttpMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailHttpMethodEnum(value)
     }
 }
 
-class DataConnectorDetailAudiencesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorDetailAudiencesItemEnum && value == other.value
+class DataConnectorDetailAudiencesItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorDetailAudiencesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -390,18 +339,18 @@ class DataConnectorDetailAudiencesItemEnum private constructor(
         @JvmField val VISITORS = DataConnectorDetailAudiencesItemEnum("visitors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailAudiencesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailAudiencesItemEnum(value)
     }
 }
 
-/**
- * How the connector executes.
- */
-class DataConnectorDetailExecutionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorDetailExecutionTypeEnum && value == other.value
+/** How the connector executes. */
+class DataConnectorDetailExecutionTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorDetailExecutionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -410,156 +359,131 @@ class DataConnectorDetailExecutionTypeEnum private constructor(
         @JvmField val CLIENT_SIDE = DataConnectorDetailExecutionTypeEnum("client_side")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailExecutionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailExecutionTypeEnum(value)
     }
 }
 
-/**
- * The expected response format from the connector.
- */
-class DataConnectorDetailConfigurationResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The expected response format from the connector. */
+class DataConnectorDetailConfigurationResponseTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailConfigurationResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TEST_RESPONSE_TYPE = DataConnectorDetailConfigurationResponseTypeEnum("test_response_type")
-        @JvmField val MOCK_RESPONSE_TYPE = DataConnectorDetailConfigurationResponseTypeEnum("mock_response_type")
+        @JvmField
+        val TEST_RESPONSE_TYPE =
+            DataConnectorDetailConfigurationResponseTypeEnum("test_response_type")
+        @JvmField
+        val MOCK_RESPONSE_TYPE =
+            DataConnectorDetailConfigurationResponseTypeEnum("mock_response_type")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailConfigurationResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailConfigurationResponseTypeEnum(value)
     }
 }
 
-/**
- * The type of data transformation applied to the response.
- */
-class DataConnectorDetailDataTransformationTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of data transformation applied to the response. */
+class DataConnectorDetailDataTransformationTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorDetailDataTransformationTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val FULL_ACCESS = DataConnectorDetailDataTransformationTypeEnum("full_access")
-        @JvmField val REDACTED_ACCESS = DataConnectorDetailDataTransformationTypeEnum("redacted_access")
         @JvmField
-        val CODE_BLOCK_TRANSFORMATION = DataConnectorDetailDataTransformationTypeEnum("code_block_transformation")
+        val REDACTED_ACCESS = DataConnectorDetailDataTransformationTypeEnum("redacted_access")
+        @JvmField
+        val CODE_BLOCK_TRANSFORMATION =
+            DataConnectorDetailDataTransformationTypeEnum("code_block_transformation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorDetailDataTransformationTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorDetailDataTransformationTypeEnum(value)
     }
 }
 
-/**
- * An execution result from a data connector HTTP request.
- */
+/** An execution result from a data connector HTTP request. */
 data class DataConnectorExecutionResult(
-    /**
-     * The type of object - `data_connector.execution`.
-     */
+    /** The type of object - `data_connector.execution`. */
     val type: DataConnectorExecutionResultTypeEnum? = null,
-    /**
-     * The unique identifier for the execution result.
-     */
+    /** The unique identifier for the execution result. */
     val id: String? = null,
-    /**
-     * The unique identifier of the data connector that produced this result.
-     */
+    /** The unique identifier of the data connector that produced this result. */
     @JsonProperty("data_connector_id") val dataConnectorId: String? = null,
-    /**
-     * Whether the execution was successful.
-     */
+    /** Whether the execution was successful. */
     val success: Boolean? = null,
-    /**
-     * The HTTP status code returned by the external API.
-     */
+    /** The HTTP status code returned by the external API. */
     @JsonProperty("http_status") val httpStatus: Long? = null,
-    /**
-     * The HTTP method used for the request.
-     */
+    /** The HTTP method used for the request. */
     @JsonProperty("http_method") val httpMethod: DataConnectorExecutionResultHttpMethodEnum? = null,
-    /**
-     * The type of error that occurred, if any.
-     */
+    /** The type of error that occurred, if any. */
     @JsonProperty("error_type") val errorType: DataConnectorExecutionResultErrorTypeEnum? = null,
     /**
-     * A human-readable error message. Query parameters, userinfo, and fragments in URLs are redacted.
+     * A human-readable error message. Query parameters, userinfo, and fragments in URLs are
+     * redacted.
      */
     @JsonProperty("error_message") val errorMessage: String? = null,
-    /**
-     * The execution time in milliseconds.
-     */
+    /** The execution time in milliseconds. */
     @JsonProperty("execution_time_ms") val executionTimeMs: Long? = null,
-    /**
-     * The type of source that triggered this execution.
-     */
+    /** The type of source that triggered this execution. */
     @JsonProperty("source_type") val sourceType: DataConnectorExecutionResultSourceTypeEnum? = null,
-    /**
-     * The identifier of the source that triggered this execution.
-     */
+    /** The identifier of the source that triggered this execution. */
     @JsonProperty("source_id") val sourceId: String? = null,
-    /**
-     * The conversation associated with this execution, if any.
-     */
+    /** The conversation associated with this execution, if any. */
     @JsonProperty("conversation_id") val conversationId: String? = null,
-    /**
-     * The time the execution occurred.
-     */
+    /** The time the execution occurred. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The request URL. Query parameters, userinfo, and fragments are redacted.
-     */
+    /** The request URL. Query parameters, userinfo, and fragments are redacted. */
     @JsonProperty("request_url") val requestUrl: String? = null,
-    /**
-     * The request body sent to the external API.
-     */
+    /** The request body sent to the external API. */
     @JsonProperty("request_body") val requestBody: String? = null,
-    /**
-     * The response body from the external API.
-     */
+    /** The response body from the external API. */
     @JsonProperty("response_body") val responseBody: String? = null,
-    /**
-     * The raw (unmapped) response body.
-     */
-    @JsonProperty("raw_response_body") val rawResponseBody: String? = null
+    /** The raw (unmapped) response body. */
+    @JsonProperty("raw_response_body") val rawResponseBody: String? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `data_connector.execution`.
- */
-class DataConnectorExecutionResultTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorExecutionResultTypeEnum && value == other.value
+/** The type of object - `data_connector.execution`. */
+class DataConnectorExecutionResultTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorExecutionResultTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val DATA_CONNECTOR_EXECUTION = DataConnectorExecutionResultTypeEnum("data_connector.execution")
+        @JvmField
+        val DATA_CONNECTOR_EXECUTION =
+            DataConnectorExecutionResultTypeEnum("data_connector.execution")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorExecutionResultTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorExecutionResultTypeEnum(value)
     }
 }
 
-/**
- * The HTTP method used for the request.
- */
-class DataConnectorExecutionResultHttpMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method used for the request. */
+class DataConnectorExecutionResultHttpMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorExecutionResultHttpMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -571,73 +495,89 @@ class DataConnectorExecutionResultHttpMethodEnum private constructor(
         @JvmField val PATCH = DataConnectorExecutionResultHttpMethodEnum("patch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorExecutionResultHttpMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorExecutionResultHttpMethodEnum(value)
     }
 }
 
-/**
- * The type of error that occurred, if any.
- */
-class DataConnectorExecutionResultErrorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of error that occurred, if any. */
+class DataConnectorExecutionResultErrorTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorExecutionResultErrorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val REQUEST_CONFIGURATION_ERROR = DataConnectorExecutionResultErrorTypeEnum("request_configuration_error")
+        val REQUEST_CONFIGURATION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("request_configuration_error")
         @JvmField val FARADAY_ERROR = DataConnectorExecutionResultErrorTypeEnum("faraday_error")
-        @JvmField val V3RD_PARTY_ERROR = DataConnectorExecutionResultErrorTypeEnum("3rd_party_error")
-        @JvmField val RESPONSE_MAPPING_ERROR = DataConnectorExecutionResultErrorTypeEnum("response_mapping_error")
-        @JvmField val TOKEN_REFRESH_ERROR = DataConnectorExecutionResultErrorTypeEnum("token_refresh_error")
+        @JvmField
+        val V3RD_PARTY_ERROR = DataConnectorExecutionResultErrorTypeEnum("3rd_party_error")
+        @JvmField
+        val RESPONSE_MAPPING_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("response_mapping_error")
+        @JvmField
+        val TOKEN_REFRESH_ERROR = DataConnectorExecutionResultErrorTypeEnum("token_refresh_error")
         @JvmField
         val FIN_ACTION_RESPONSE_FORMATTING_ERROR =
             DataConnectorExecutionResultErrorTypeEnum("fin_action_response_formatting_error")
         @JvmField
-        val FIN_ACTION_IDENTITY_VERIFICATION_ERROR = DataConnectorExecutionResultErrorTypeEnum(
-            "fin_action_identity_verification_error"
-        )
-        @JvmField val EMAIL_VERIFICATION_ERROR = DataConnectorExecutionResultErrorTypeEnum("email_verification_error")
+        val FIN_ACTION_IDENTITY_VERIFICATION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("fin_action_identity_verification_error")
         @JvmField
-        val NON_FIN_STANDALONE_ACTION_IDENTITY_VERIFICATION_ERROR = DataConnectorExecutionResultErrorTypeEnum(
-            "non_fin_standalone_action_identity_verification_error"
-        )
-        @JvmField val REQUEST_VALIDATION_ERROR = DataConnectorExecutionResultErrorTypeEnum("request_validation_error")
-        @JvmField val CLIENT_SIDE_ACTION_ERROR = DataConnectorExecutionResultErrorTypeEnum("client_side_action_error")
+        val EMAIL_VERIFICATION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("email_verification_error")
+        @JvmField
+        val NON_FIN_STANDALONE_ACTION_IDENTITY_VERIFICATION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum(
+                "non_fin_standalone_action_identity_verification_error"
+            )
+        @JvmField
+        val REQUEST_VALIDATION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("request_validation_error")
+        @JvmField
+        val CLIENT_SIDE_ACTION_ERROR =
+            DataConnectorExecutionResultErrorTypeEnum("client_side_action_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorExecutionResultErrorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorExecutionResultErrorTypeEnum(value)
     }
 }
 
-/**
- * The type of source that triggered this execution.
- */
-class DataConnectorExecutionResultSourceTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of source that triggered this execution. */
+class DataConnectorExecutionResultSourceTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is DataConnectorExecutionResultSourceTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("custom_bot")
-        @JvmField val INBOUND_CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("inbound_custom_bot")
-        @JvmField val BUTTON_CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("button_custom_bot")
+        @JvmField
+        val INBOUND_CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("inbound_custom_bot")
+        @JvmField
+        val BUTTON_CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("button_custom_bot")
         @JvmField val ANSWER = DataConnectorExecutionResultSourceTypeEnum("answer")
         @JvmField val WORKFLOW = DataConnectorExecutionResultSourceTypeEnum("workflow")
         @JvmField val SAVED_REPLY = DataConnectorExecutionResultSourceTypeEnum("saved_reply")
-        @JvmField val TRIGGERABLE_CUSTOM_BOT = DataConnectorExecutionResultSourceTypeEnum("triggerable_custom_bot")
+        @JvmField
+        val TRIGGERABLE_CUSTOM_BOT =
+            DataConnectorExecutionResultSourceTypeEnum("triggerable_custom_bot")
         @JvmField val INBOX = DataConnectorExecutionResultSourceTypeEnum("inbox")
         @JvmField val FIN = DataConnectorExecutionResultSourceTypeEnum("fin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorExecutionResultSourceTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorExecutionResultSourceTypeEnum(value)
     }
 }

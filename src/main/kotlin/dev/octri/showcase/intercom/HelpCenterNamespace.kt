@@ -18,20 +18,20 @@ import kotlinx.coroutines.flow.Flow
 
 class HelpCenterNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
-     * `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth
-     * scope.
+     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in
+     * descending order. Use `page` and `per_page` to paginate the results. Access requires the
+     * `read_help_center_redirects_scope` OAuth scope.
      *
-     * You can fetch a list of all URL redirects for a help center by making a GET request to `api.intercom.io Redirects
-     * are returned in descending order on the `updated_at` attribute. Requires the `read_help_center_redirects_scope`
-     * OAuth scope.
+     * You can fetch a list of all URL redirects for a help center by making a GET request to
+     * `api.intercom.io Redirects are returned in descending order on the `updated_at` attribute.
+     * Requires the `read_help_center_redirects_scope` OAuth scope.
      */
     suspend fun listRedirects(
         helpCenterId: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HelpCenterRedirectList {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCenterRedirects(
             clientConfig,
@@ -39,51 +39,52 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
-     * `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth
-     * scope.
+     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in
+     * descending order. Use `page` and `per_page` to paginate the results. Access requires the
+     * `read_help_center_redirects_scope` OAuth scope.
      *
-     * You can fetch a list of all URL redirects for a help center by making a GET request to `api.intercom.io Redirects
-     * are returned in descending order on the `updated_at` attribute. Requires the `read_help_center_redirects_scope`
-     * OAuth scope.
+     * You can fetch a list of all URL redirects for a help center by making a GET request to
+     * `api.intercom.io Redirects are returned in descending order on the `updated_at` attribute.
+     * Requires the `read_help_center_redirects_scope` OAuth scope.
      */
     fun listRedirectsPaginated(
         helpCenterId: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<HelpCenterRedirect> {
-        return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCenterRedirectsPaginated(
-            clientConfig,
-            helpCenterId,
-            page,
-            perPage,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.HelpCenterMethods
+            .listHelpCenterRedirectsPaginated(
+                clientConfig,
+                helpCenterId,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order. Use
-     * `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope` OAuth
-     * scope.
+     * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in
+     * descending order. Use `page` and `per_page` to paginate the results. Access requires the
+     * `read_help_center_redirects_scope` OAuth scope.
      *
-     * You can fetch a list of all URL redirects for a help center by making a GET request to `api.intercom.io Redirects
-     * are returned in descending order on the `updated_at` attribute. Requires the `read_help_center_redirects_scope`
-     * OAuth scope.
+     * You can fetch a list of all URL redirects for a help center by making a GET request to
+     * `api.intercom.io Redirects are returned in descending order on the `updated_at` attribute.
+     * Requires the `read_help_center_redirects_scope` OAuth scope.
      */
     fun listRedirectsPages(
         helpCenterId: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<HelpCenterRedirectList, HelpCenterRedirect>> {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCenterRedirectsPages(
             clientConfig,
@@ -91,14 +92,14 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a redirect that maps a source URL to an article or collection in a help center. Supply `from_url`,
-     * `locale`, `target_type`, and `target_id`; the target must belong to the help center. The operation requires the
-     * `read_write_help_center_redirects_scope` OAuth scope.
+     * Creates a redirect that maps a source URL to an article or collection in a help center.
+     * Supply `from_url`, `locale`, `target_type`, and `target_id`; the target must belong to the
+     * help center. The operation requires the `read_write_help_center_redirects_scope` OAuth scope.
      *
      * You can create a new URL redirect by making a POST request to `api.intercom.io Requires the
      * `read_write_help_center_redirects_scope` OAuth scope.
@@ -110,7 +111,7 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
         targetType: CreateHelpCenterRedirectRequestTargetTypeEnum,
         targetId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HelpCenterRedirect {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.createHelpCenterRedirect(
             clientConfig,
@@ -120,35 +121,37 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             targetType,
             targetId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the help center and
-     * redirect whose details you need. The operation requires the `read_help_center_redirects_scope` OAuth scope.
-     *
-     * You can fetch the details of a single redirect by making a GET request to `api.intercom.io Requires the
+     * Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the
+     * help center and redirect whose details you need. The operation requires the
      * `read_help_center_redirects_scope` OAuth scope.
+     *
+     * You can fetch the details of a single redirect by making a GET request to `api.intercom.io
+     * Requires the `read_help_center_redirects_scope` OAuth scope.
      */
     suspend fun retrieveRedirect(
         helpCenterId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HelpCenterRedirect {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveHelpCenterRedirect(
             clientConfig,
             helpCenterId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a specific redirect from a help center. Identify the help center and redirect with `help_center_id` and
-     * `id`. The operation requires the `read_write_help_center_redirects_scope` OAuth scope.
+     * Deletes a specific redirect from a help center. Identify the help center and redirect with
+     * `help_center_id` and `id`. The operation requires the
+     * `read_write_help_center_redirects_scope` OAuth scope.
      *
      * You can delete a single redirect by making a DELETE request to `api.intercom.io Requires the
      * `read_write_help_center_redirects_scope` OAuth scope.
@@ -157,40 +160,43 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
         helpCenterId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedHelpCenterRedirectObject {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.deleteHelpCenterRedirect(
             clientConfig,
             helpCenterId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists collections available in the Help Center. Results are ordered by `updated_at` in descending order, with the
-     * most recently updated collections first. The response includes pagination metadata for navigating the results.
+     * Lists collections available in the Help Center. Results are ordered by `updated_at` in
+     * descending order, with the most recently updated collections first. The response includes
+     * pagination metadata for navigating the results.
      *
-     * You can fetch a list of all collections by making a GET request to `api.intercom.io Collections will be returned
-     * in descending order on the `updated_at` attribute. This means if you need to iterate through results then we'll
-     * show the most recently updated collections first.
+     * You can fetch a list of all collections by making a GET request to `api.intercom.io
+     * Collections will be returned in descending order on the `updated_at` attribute. This means if
+     * you need to iterate through results then we'll show the most recently updated collections
+     * first.
      */
     suspend fun listAllCollections(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CollectionList {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.listAllCollections(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a collection in a Help Center. Supply `name`; you can also set its description, parent collection, Help
-     * Center, and translated content. If `help_center_id` is null, the collection is created in the default Help
-     * Center, and if `parent_id` is null, it is created at the top level.
+     * Creates a collection in a Help Center. Supply `name`; you can also set its description,
+     * parent collection, Help Center, and translated content. If `help_center_id` is null, the
+     * collection is created in the default Help Center, and if `parent_id` is null, it is created
+     * at the top level.
      *
      * You can create a new collection by making a POST request to `api.intercom.io
      */
@@ -201,7 +207,7 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
         translatedContent: GroupTranslatedContent? = null,
         parentId: String? = null,
         helpCenterId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CollectionModel {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.createCollection(
             clientConfig,
@@ -211,33 +217,34 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             translatedContent,
             parentId,
             helpCenterId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a collection from the Help Center. Use `collection_id` to identify the collection whose details you
-     * need. The response includes collection details such as its name, description, parent, translations, and URL.
+     * Retrieves a collection from the Help Center. Use `collection_id` to identify the collection
+     * whose details you need. The response includes collection details such as its name,
+     * description, parent, translations, and URL.
      *
      * You can fetch the details of a single collection by making a GET request to `api.intercom.io
      */
     suspend fun retrieveCollection(
         collectionId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CollectionModel {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveCollection(
             clientConfig,
             collectionId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces collection details in the Help Center. Use `collection_id` to select the collection, and provide the
-     * fields you want to change, such as its name, description, parent, or translated content. The operation requires
-     * authorization to update the collection.
+     * Replaces collection details in the Help Center. Use `collection_id` to select the collection,
+     * and provide the fields you want to change, such as its name, description, parent, or
+     * translated content. The operation requires authorization to update the collection.
      *
      * You can update the details of a single collection by making a PUT request to `api.intercom.io
      */
@@ -248,7 +255,7 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
         description: String? = null,
         translatedContent: GroupTranslatedContent? = null,
         parentId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CollectionModel {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.updateCollection(
             clientConfig,
@@ -258,101 +265,113 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             description,
             translatedContent,
             parentId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation when
-     * you need to remove the collection rather than change its details.
+     * Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use
+     * this operation when you need to remove the collection rather than change its details.
      *
      * You can delete a single collection by making a DELETE request to `api.intercom.io
      */
     suspend fun deleteCollection(
         collectionId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedCollectionObject {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.deleteCollection(
             clientConfig,
             collectionId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose settings and
-     * public-facing details you need. The response includes its identifier, locales, URL, custom domain, and whether it
-     * is enabled.
+     * Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose
+     * settings and public-facing details you need. The response includes its identifier, locales,
+     * URL, custom domain, and whether it is enabled.
      *
      * You can fetch the details of a single Help Center by making a GET request to `api.intercom.io
      */
     suspend fun retrieve(
         helpCenterId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HelpCenter {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveHelpCenter(
             clientConfig,
             helpCenterId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the help centers belonging to the app. Use the results to review each help center's identifier, URL,
-     * display name, configured locales, and availability. The response contains a list of help center objects.
+     * Lists the help centers belonging to the app. Use the results to review each help center's
+     * identifier, URL, display name, configured locales, and availability. The response contains a
+     * list of help center objects.
      *
      * You can list all Help Centers by making a GET request to `api.intercom.io
      */
-    suspend fun list(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): HelpCenterList {
+    suspend fun list(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): HelpCenterList {
         return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCenters(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [HelpCenterNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [HelpCenterNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute in descending order.
-         * Use `page` and `per_page` to paginate the results. Access requires the `read_help_center_redirects_scope`
-         * OAuth scope.
+         * Lists URL redirects configured for a help center, ordered by the `updated_at` attribute
+         * in descending order. Use `page` and `per_page` to paginate the results. Access requires
+         * the `read_help_center_redirects_scope` OAuth scope.
          *
-         * You can fetch a list of all URL redirects for a help center by making a GET request to `api.intercom.io
-         * Redirects are returned in descending order on the `updated_at` attribute. Requires the
-         * `read_help_center_redirects_scope` OAuth scope.
+         * You can fetch a list of all URL redirects for a help center by making a GET request to
+         * `api.intercom.io Redirects are returned in descending order on the `updated_at`
+         * attribute. Requires the `read_help_center_redirects_scope` OAuth scope.
          */
         suspend fun listRedirects(
             helpCenterId: String,
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HelpCenterRedirectList> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCenterRedirectsWithRawResponse(
-                clientConfig,
-                helpCenterId,
-                page,
-                perPage,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .listHelpCenterRedirectsWithRawResponse(
+                    clientConfig,
+                    helpCenterId,
+                    page,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a redirect that maps a source URL to an article or collection in a help center. Supply `from_url`,
-         * `locale`, `target_type`, and `target_id`; the target must belong to the help center. The operation requires
-         * the `read_write_help_center_redirects_scope` OAuth scope.
+         * Creates a redirect that maps a source URL to an article or collection in a help center.
+         * Supply `from_url`, `locale`, `target_type`, and `target_id`; the target must belong to
+         * the help center. The operation requires the `read_write_help_center_redirects_scope`
+         * OAuth scope.
          *
-         * You can create a new URL redirect by making a POST request to `api.intercom.io Requires the
-         * `read_write_help_center_redirects_scope` OAuth scope.
+         * You can create a new URL redirect by making a POST request to `api.intercom.io Requires
+         * the `read_write_help_center_redirects_scope` OAuth scope.
          */
         suspend fun createRedirect(
             helpCenterId: String,
@@ -361,88 +380,96 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             targetType: CreateHelpCenterRedirectRequestTargetTypeEnum,
             targetId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HelpCenterRedirect> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.createHelpCenterRedirectWithRawResponse(
-                clientConfig,
-                helpCenterId,
-                fromUrl,
-                locale,
-                targetType,
-                targetId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .createHelpCenterRedirectWithRawResponse(
+                    clientConfig,
+                    helpCenterId,
+                    fromUrl,
+                    locale,
+                    targetType,
+                    targetId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify the help center and
-         * redirect whose details you need. The operation requires the `read_help_center_redirects_scope` OAuth scope.
-         *
-         * You can fetch the details of a single redirect by making a GET request to `api.intercom.io Requires the
+         * Retrieves a single redirect from a help center. Use `help_center_id` and `id` to identify
+         * the help center and redirect whose details you need. The operation requires the
          * `read_help_center_redirects_scope` OAuth scope.
+         *
+         * You can fetch the details of a single redirect by making a GET request to
+         * `api.intercom.io Requires the `read_help_center_redirects_scope` OAuth scope.
          */
         suspend fun retrieveRedirect(
             helpCenterId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HelpCenterRedirect> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveHelpCenterRedirectWithRawResponse(
-                clientConfig,
-                helpCenterId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .retrieveHelpCenterRedirectWithRawResponse(
+                    clientConfig,
+                    helpCenterId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Deletes a specific redirect from a help center. Identify the help center and redirect with `help_center_id`
-         * and `id`. The operation requires the `read_write_help_center_redirects_scope` OAuth scope.
-         *
-         * You can delete a single redirect by making a DELETE request to `api.intercom.io Requires the
+         * Deletes a specific redirect from a help center. Identify the help center and redirect
+         * with `help_center_id` and `id`. The operation requires the
          * `read_write_help_center_redirects_scope` OAuth scope.
+         *
+         * You can delete a single redirect by making a DELETE request to `api.intercom.io Requires
+         * the `read_write_help_center_redirects_scope` OAuth scope.
          */
         suspend fun deleteRedirect(
             helpCenterId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedHelpCenterRedirectObject> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.deleteHelpCenterRedirectWithRawResponse(
-                clientConfig,
-                helpCenterId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .deleteHelpCenterRedirectWithRawResponse(
+                    clientConfig,
+                    helpCenterId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists collections available in the Help Center. Results are ordered by `updated_at` in descending order, with
-         * the most recently updated collections first. The response includes pagination metadata for navigating the
-         * results.
+         * Lists collections available in the Help Center. Results are ordered by `updated_at` in
+         * descending order, with the most recently updated collections first. The response includes
+         * pagination metadata for navigating the results.
          *
-         * You can fetch a list of all collections by making a GET request to `api.intercom.io Collections will be
-         * returned in descending order on the `updated_at` attribute. This means if you need to iterate through results
-         * then we'll show the most recently updated collections first.
+         * You can fetch a list of all collections by making a GET request to `api.intercom.io
+         * Collections will be returned in descending order on the `updated_at` attribute. This
+         * means if you need to iterate through results then we'll show the most recently updated
+         * collections first.
          */
         suspend fun listAllCollections(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CollectionList> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.listAllCollectionsWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .listAllCollectionsWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a collection in a Help Center. Supply `name`; you can also set its description, parent collection,
-         * Help Center, and translated content. If `help_center_id` is null, the collection is created in the default
-         * Help Center, and if `parent_id` is null, it is created at the top level.
+         * Creates a collection in a Help Center. Supply `name`; you can also set its description,
+         * parent collection, Help Center, and translated content. If `help_center_id` is null, the
+         * collection is created in the default Help Center, and if `parent_id` is null, it is
+         * created at the top level.
          *
          * You can create a new collection by making a POST request to `api.intercom.io
          */
@@ -453,45 +480,51 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             translatedContent: GroupTranslatedContent? = null,
             parentId: String? = null,
             helpCenterId: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CollectionModel> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.createCollectionWithRawResponse(
-                clientConfig,
-                name,
-                intercomVersion,
-                description,
-                translatedContent,
-                parentId,
-                helpCenterId,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .createCollectionWithRawResponse(
+                    clientConfig,
+                    name,
+                    intercomVersion,
+                    description,
+                    translatedContent,
+                    parentId,
+                    helpCenterId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a collection from the Help Center. Use `collection_id` to identify the collection whose details you
-         * need. The response includes collection details such as its name, description, parent, translations, and URL.
+         * Retrieves a collection from the Help Center. Use `collection_id` to identify the
+         * collection whose details you need. The response includes collection details such as its
+         * name, description, parent, translations, and URL.
          *
-         * You can fetch the details of a single collection by making a GET request to `api.intercom.io
+         * You can fetch the details of a single collection by making a GET request to
+         * `api.intercom.io
          */
         suspend fun retrieveCollection(
             collectionId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CollectionModel> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveCollectionWithRawResponse(
-                clientConfig,
-                collectionId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .retrieveCollectionWithRawResponse(
+                    clientConfig,
+                    collectionId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Replaces collection details in the Help Center. Use `collection_id` to select the collection, and provide the
-         * fields you want to change, such as its name, description, parent, or translated content. The operation
-         * requires authorization to update the collection.
+         * Replaces collection details in the Help Center. Use `collection_id` to select the
+         * collection, and provide the fields you want to change, such as its name, description,
+         * parent, or translated content. The operation requires authorization to update the
+         * collection.
          *
-         * You can update the details of a single collection by making a PUT request to `api.intercom.io
+         * You can update the details of a single collection by making a PUT request to
+         * `api.intercom.io
          */
         suspend fun updateCollection(
             collectionId: Long,
@@ -500,75 +533,80 @@ class HelpCenterNamespace(private val clientConfig: ClientConfig) {
             description: String? = null,
             translatedContent: GroupTranslatedContent? = null,
             parentId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<CollectionModel> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.updateCollectionWithRawResponse(
-                clientConfig,
-                collectionId,
-                intercomVersion,
-                name,
-                description,
-                translatedContent,
-                parentId,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .updateCollectionWithRawResponse(
+                    clientConfig,
+                    collectionId,
+                    intercomVersion,
+                    name,
+                    description,
+                    translatedContent,
+                    parentId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a collection from the Help Center. Identify the collection with `collection_id`. Use this operation
-         * when you need to remove the collection rather than change its details.
+         * Deletes a collection from the Help Center. Identify the collection with `collection_id`.
+         * Use this operation when you need to remove the collection rather than change its details.
          *
          * You can delete a single collection by making a DELETE request to `api.intercom.io
          */
         suspend fun deleteCollection(
             collectionId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedCollectionObject> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.deleteCollectionWithRawResponse(
-                clientConfig,
-                collectionId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .deleteCollectionWithRawResponse(
+                    clientConfig,
+                    collectionId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose settings and
-         * public-facing details you need. The response includes its identifier, locales, URL, custom domain, and
-         * whether it is enabled.
+         * Retrieves details for a Help Center. Use `help_center_id` to select the Help Center whose
+         * settings and public-facing details you need. The response includes its identifier,
+         * locales, URL, custom domain, and whether it is enabled.
          *
-         * You can fetch the details of a single Help Center by making a GET request to `api.intercom.io
+         * You can fetch the details of a single Help Center by making a GET request to
+         * `api.intercom.io
          */
         suspend fun retrieve(
             helpCenterId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HelpCenter> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.retrieveHelpCenterWithRawResponse(
-                clientConfig,
-                helpCenterId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .retrieveHelpCenterWithRawResponse(
+                    clientConfig,
+                    helpCenterId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists the help centers belonging to the app. Use the results to review each help center's identifier, URL,
-         * display name, configured locales, and availability. The response contains a list of help center objects.
+         * Lists the help centers belonging to the app. Use the results to review each help center's
+         * identifier, URL, display name, configured locales, and availability. The response
+         * contains a list of help center objects.
          *
          * You can list all Help Centers by making a GET request to `api.intercom.io
          */
         suspend fun list(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HelpCenterList> {
-            return dev.octri.showcase.intercom.methods.HelpCenterMethods.listHelpCentersWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.HelpCenterMethods
+                .listHelpCentersWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

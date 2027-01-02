@@ -13,86 +13,61 @@ import dev.octri.showcase.intercom.models.internalarticles.InternalArticleListIt
 import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * You can create an Internal Article
- */
+/** You can create an Internal Article */
 data class CreateInternalArticleRequest(
-    /**
-     * The title of the article.
-     */
+    /** The title of the article. */
     val title: String,
-    /**
-     * The id of the author of the article.
-     */
+    /** The id of the author of the article. */
     @JsonProperty("author_id") val authorId: Long,
-    /**
-     * The id of the owner of the article.
-     */
+    /** The id of the owner of the article. */
     @JsonProperty("owner_id") val ownerId: Long,
-    /**
-     * The content of the article in HTML. Mutually exclusive with `body_markdown`.
-     */
+    /** The content of the article in HTML. Mutually exclusive with `body_markdown`. */
     val body: String? = null,
     /**
-     * The content of the article in markdown. An alternative to `body` — you can provide content as markdown instead of
-     * HTML. Mutually exclusive with `body`.
+     * The content of the article in markdown. An alternative to `body` — you can provide content as
+     * markdown instead of HTML. Mutually exclusive with `body`.
      */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
-    /**
-     * The ID of the folder to place this article in, or null to leave it without a folder.
-     */
+    /** The ID of the folder to place this article in, or null to leave it without a folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
     /**
-     * The list of audience IDs to target this internal article to for Fin AI Agent. Pass an empty array or omit the
-     * field for no audience targeting. Unknown audience IDs return a `404` error with no partial commit.
+     * The list of audience IDs to target this internal article to for Fin AI Agent. Pass an empty
+     * array or omit the field for no audience targeting. Unknown audience IDs return a `404` error
+     * with no partial commit.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /**
-     * Whether the internal article should be available for AI Chatbot (Fin). Defaults to false.
-     */
+    /** Whether the internal article should be available for AI Chatbot (Fin). Defaults to false. */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article should be available for AI Copilot. Defaults to false.
-     */
+    /** Whether the internal article should be available for AI Copilot. Defaults to false. */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article should be available for AI Sales Agent. Defaults to false.
-     */
+    /** Whether the internal article should be available for AI Sales Agent. Defaults to false. */
     @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
-    /** The fields to send as null, such as `CreateInternalArticleRequest::folderId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateInternalArticleRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateInternalArticleRequest::folderId`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateInternalArticleRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Response returned when an object is deleted
- */
+/** Response returned when an object is deleted */
 data class DeletedInternalArticleObject(
-    /**
-     * The unique identifier for the internal article which you provided in the URL.
-     */
+    /** The unique identifier for the internal article which you provided in the URL. */
     val id: String? = null,
-    /**
-     * The type of object which was deleted. - internal_article
-     */
+    /** The type of object which was deleted. - internal_article */
     @JsonProperty("object") val `object`: DeletedInternalArticleObjectObjectEnum? = null,
-    /**
-     * Whether the internal article was deleted successfully or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the internal article was deleted successfully or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object which was deleted. - internal_article
- */
-class DeletedInternalArticleObjectObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedInternalArticleObjectObjectEnum && value == other.value
+/** The type of object which was deleted. - internal_article */
+class DeletedInternalArticleObjectObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedInternalArticleObjectObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,42 +75,34 @@ class DeletedInternalArticleObjectObjectEnum private constructor(
         @JvmField val INTERNAL_ARTICLE = DeletedInternalArticleObjectObjectEnum("internal_article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedInternalArticleObjectObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedInternalArticleObjectObjectEnum(value)
     }
 }
 
-/**
- * This will return a list of internal articles for the App.
- */
+/** This will return a list of internal articles for the App. */
 data class InternalArticleList(
-    /**
-     * The type of the object - `list`.
-     */
+    /** The type of the object - `list`. */
     val type: InternalArticleListTypeEnum? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
     val pages: CursorPages? = null,
-    /**
-     * A count of the total number of internal articles.
-     */
+    /** A count of the total number of internal articles. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * An array of Internal Article objects
-     */
-    val data: List<InternalArticleListItem>? = null
+    /** An array of Internal Article objects */
+    val data: List<InternalArticleListItem>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `list`.
- */
-class InternalArticleListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InternalArticleListTypeEnum && value == other.value
+/** The type of the object - `list`. */
+class InternalArticleListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InternalArticleListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,61 +110,45 @@ class InternalArticleListTypeEnum private constructor(
         @JvmField val LIST = InternalArticleListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InternalArticleListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InternalArticleListTypeEnum(value)
     }
 }
 
-/**
- * You can Update an Internal Article
- */
+/** You can Update an Internal Article */
 data class UpdateInternalArticleRequest(
-    /**
-     * The title of the article.
-     */
+    /** The title of the article. */
     val title: String? = null,
-    /**
-     * The content of the article in HTML. Mutually exclusive with `body_markdown`.
-     */
+    /** The content of the article in HTML. Mutually exclusive with `body_markdown`. */
     val body: String? = null,
     /**
-     * The content of the article in markdown. An alternative to `body` — you can provide content as markdown instead of
-     * HTML. Mutually exclusive with `body`.
+     * The content of the article in markdown. An alternative to `body` — you can provide content as
+     * markdown instead of HTML. Mutually exclusive with `body`.
      */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
-    /**
-     * The id of the author of the article.
-     */
+    /** The id of the author of the article. */
     @JsonProperty("author_id") val authorId: Long? = null,
-    /**
-     * The id of the author of the article.
-     */
+    /** The id of the author of the article. */
     @JsonProperty("owner_id") val ownerId: Long? = null,
-    /**
-     * The ID of the folder to place this article in, or null to remove it from its folder.
-     */
+    /** The ID of the folder to place this article in, or null to remove it from its folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
     /**
-     * The list of audience IDs to target this internal article to for Fin AI Agent. Omitting the field leaves existing
-     * audience memberships unchanged (PATCH semantics). Pass `[]` to clear all audience memberships. Unknown audience
-     * IDs return a `404` error with no partial commit.
+     * The list of audience IDs to target this internal article to for Fin AI Agent. Omitting the
+     * field leaves existing audience memberships unchanged (PATCH semantics). Pass `[]` to clear
+     * all audience memberships. Unknown audience IDs return a `404` error with no partial commit.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /**
-     * Whether the internal article should be available for AI Chatbot (Fin).
-     */
+    /** Whether the internal article should be available for AI Chatbot (Fin). */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article should be available for AI Copilot.
-     */
+    /** Whether the internal article should be available for AI Copilot. */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article should be available for AI Sales Agent.
-     */
+    /** Whether the internal article should be available for AI Sales Agent. */
     @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
-    /** The fields to send as null, such as `UpdateInternalArticleRequest::folderId`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateInternalArticleRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UpdateInternalArticleRequest::folderId`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateInternalArticleRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }

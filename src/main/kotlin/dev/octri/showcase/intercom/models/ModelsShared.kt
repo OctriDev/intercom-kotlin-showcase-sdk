@@ -17,147 +17,108 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.aicontentsource.ContentSource
 
-/**
- * A list used to access other resources from a parent model.
- */
+/** A list used to access other resources from a parent model. */
 data class AddressableList(
-    /**
-     * The addressable object type
-     */
+    /** The addressable object type */
     val type: String? = null,
-    /**
-     * The id of the addressable object
-     */
+    /** The id of the addressable object */
     val id: String? = null,
-    /**
-     * Url to get more company resources for this contact
-     */
-    val url: String? = null
+    /** Url to get more company resources for this contact */
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * Details of the failed verification
- */
+/** Details of the failed verification */
 data class AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed(
     /**
-     * Why the one-time passcode email could not verify the contact. Treat this as a free-form string and fall back to
-     * value for a reason you do not recognise. no_email means the contact has no email address on record.
+     * Why the one-time passcode email could not verify the contact. Treat this as a free-form
+     * string and fall back to value for a reason you do not recognise. no_email means the contact
+     * has no email address on record.
      */
     val reason: String? = null
 ) : SdkResource()
 
-/**
- * Data recorded with the event. Empty when the failure was recorded without a reason.
- */
+/** Data recorded with the event. Empty when the failure was recorded without a reason. */
 data class AiAgentEventOtpEmailVerificationFailedEventData(
-    /**
-     * Details of the failed verification
-     */
+    /** Details of the failed verification */
     @JsonProperty("otp_email_verification_failed")
-    val otpEmailVerificationFailed: AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed? = null
+    val otpEmailVerificationFailed:
+        AiAgentEventOtpEmailVerificationFailedEventDataOtpEmailVerificationFailed? =
+        null
 ) : SdkResource()
 
-/**
- * The event the part records
- */
+/** The event the part records */
 data class AiAgentEventOtpEmailVerificationFailedEvent(
-    /**
-     * The event type
-     */
+    /** The event type */
     val type: String? = null,
-    /**
-     * A readable label for the event
-     */
+    /** A readable label for the event */
     val value: String? = null,
-    /**
-     * Data recorded with the event. Empty when the failure was recorded without a reason.
-     */
-    val data: AiAgentEventOtpEmailVerificationFailedEventData? = null
+    /** Data recorded with the event. Empty when the failure was recorded without a reason. */
+    val data: AiAgentEventOtpEmailVerificationFailedEventData? = null,
 ) : SdkResource()
 
 /**
- * Contains the reason Fin could not verify a contact by one-time passcode email, for conversation part type
- * ai_agent_event when the event type is otp_email_verification_failed . Other ai_agent_event event types are not
- * described here.
+ * Contains the reason Fin could not verify a contact by one-time passcode email, for conversation
+ * part type ai_agent_event when the event type is otp_email_verification_failed . Other
+ * ai_agent_event event types are not described here.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AiAgentEventOtpEmailVerificationFailed(
-    /**
-     * The event the part records
-     */
+    /** The event the part records */
     val event: AiAgentEventOtpEmailVerificationFailedEvent? = null
 ) : SdkResource(), EventDetails
 
 data class ApiErrorErrorsItem(
-    /**
-     * A string indicating the kind of error, used to further qualify the HTTP response code
-     */
+    /** A string indicating the kind of error, used to further qualify the HTTP response code */
     val code: String,
-    /**
-     * Optional. Human readable description of the error.
-     */
+    /** Optional. Human readable description of the error. */
     val message: String? = null,
-    /**
-     * Optional. Used to identify a particular field or query parameter that was in error.
-     */
-    @JsonProperty("field") val `field`: String? = null
+    /** Optional. Used to identify a particular field or query parameter that was in error. */
+    @JsonProperty("field") val `field`: String? = null,
 ) : SdkResource()
 
 /**
- * The API will return an Error List for a failed request, which will contain one or more Error objects.
+ * The API will return an Error List for a failed request, which will contain one or more Error
+ * objects.
  */
 data class ApiError(
-    /**
-     * The type is error.list
-     */
+    /** The type is error.list */
     val type: String,
-    /**
-     * An array of one or more error objects
-     */
+    /** An array of one or more error objects */
     val errors: List<ApiErrorErrorsItem>,
-    @JsonProperty("request_id") val requestId: String? = null
+    @JsonProperty("request_id") val requestId: String? = null,
 ) : SdkResource(), dev.octri.showcase.intercom.ErrorBody
 
 /**
- * Contains the id of the call the summary describes, for conversation part type call_summary . A conversation can
- * contain several calls, and therefore several call summaries, so this identifies which call each summary belongs to.
- * The id matches the id returned by the Calls API and by the call.started , call.ended , call.recording_available and
- * call.transcription_available webhook topics.
+ * Contains the id of the call the summary describes, for conversation part type call_summary . A
+ * conversation can contain several calls, and therefore several call summaries, so this identifies
+ * which call each summary belongs to. The id matches the id returned by the Calls API and by the
+ * call.started , call.ended , call.recording_available and call.transcription_available webhook
+ * topics.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CallSummary(
-    /**
-     * The id of the call the summary describes
-     */
+    /** The id of the call the summary describes */
     @JsonProperty("call_id") val callId: String? = null
 ) : SdkResource(), EventDetails
 
-/**
- * An object containing data about the companies that a contact is associated with.
- */
+/** An object containing data about the companies that a contact is associated with. */
 data class CompanyData(
-    /**
-     * The unique identifier for the company which is given by Intercom.
-     */
+    /** The unique identifier for the company which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The type of the object. Always company.
-     */
+    /** The type of the object. Always company. */
     val type: CompanyDataTypeEnum? = null,
-    /**
-     * The relative URL of the company.
-     */
-    val url: String? = null
+    /** The relative URL of the company. */
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the object. Always company.
- */
-class CompanyDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object. Always company. */
+class CompanyDataTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CompanyDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -165,27 +126,25 @@ class CompanyDataTypeEnum private constructor(
         @JvmField val COMPANY = CompanyDataTypeEnum("company")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CompanyDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CompanyDataTypeEnum(value)
     }
 }
 
 data class ContentSourcesList(
     val type: ContentSourcesListTypeEnum? = null,
-    /**
-     * The total number of content sources used by AI Agent in the conversation.
-     */
+    /** The total number of content sources used by AI Agent in the conversation. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * The content sources used by AI Agent in the conversation.
-     */
-    @JsonProperty("content_sources") val contentSources: List<ContentSource>? = null
+    /** The content sources used by AI Agent in the conversation. */
+    @JsonProperty("content_sources") val contentSources: List<ContentSource>? = null,
 ) : SdkResource()
 
-class ContentSourcesListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentSourcesListTypeEnum && value == other.value
+class ContentSourcesListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentSourcesListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -193,131 +152,108 @@ class ContentSourcesListTypeEnum private constructor(
         @JvmField val CONTENT_SOURCE_LIST = ContentSourcesListTypeEnum("content_source.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentSourcesListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentSourcesListTypeEnum(value)
     }
 }
 
 data class ConversationAttributeUpdatedByAdminAttribute(
-    /**
-     * Name of the CDA updated
-     */
+    /** Name of the CDA updated */
     val name: String? = null
 ) : SdkResource()
 
 data class ConversationAttributeUpdatedByAdminValue(
-    /**
-     * Current value of the CDA updated
-     */
+    /** Current value of the CDA updated */
     val name: String? = null,
-    /**
-     * Previous value of the CDA
-     */
-    val previous: String? = null
+    /** Previous value of the CDA */
+    val previous: String? = null,
 ) : SdkResource()
 
 /**
- * Contains details about Custom Data Attributes (CDAs) that were modified by an admin (operator) for conversation part
- * type conversation_attribute_updated_by_admin .
+ * Contains details about Custom Data Attributes (CDAs) that were modified by an admin (operator)
+ * for conversation part type conversation_attribute_updated_by_admin .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeUpdatedByAdmin(
     val attribute: ConversationAttributeUpdatedByAdminAttribute? = null,
-    val value: ConversationAttributeUpdatedByAdminValue? = null
+    val value: ConversationAttributeUpdatedByAdminValue? = null,
 ) : SdkResource(), EventDetails
 
 data class ConversationAttributeUpdatedByUserAttribute(
-    /**
-     * Name of the CDA updated
-     */
+    /** Name of the CDA updated */
     val name: String? = null
 ) : SdkResource()
 
 data class ConversationAttributeUpdatedByUserValue(
-    /**
-     * Current value of the CDA updated
-     */
+    /** Current value of the CDA updated */
     val name: String? = null,
-    /**
-     * Previous value of the CDA (null for older events)
-     */
-    val previous: String? = null
+    /** Previous value of the CDA (null for older events) */
+    val previous: String? = null,
 ) : SdkResource()
 
 /**
- * Contains details about Custom Data Attributes (CDAs) that were modified by a user for conversation part type
- * conversation_attribute_updated_by_user .
+ * Contains details about Custom Data Attributes (CDAs) that were modified by a user for
+ * conversation part type conversation_attribute_updated_by_user .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeUpdatedByUser(
     val attribute: ConversationAttributeUpdatedByUserAttribute? = null,
-    val value: ConversationAttributeUpdatedByUserValue? = null
+    val value: ConversationAttributeUpdatedByUserValue? = null,
 ) : SdkResource(), EventDetails
 
 data class ConversationAttributeUpdatedByWorkflowWorkflow(
-    /**
-     * Name of the workflow
-     */
+    /** Name of the workflow */
     val name: String? = null
 ) : SdkResource()
 
 data class ConversationAttributeUpdatedByWorkflowAttribute(
-    /**
-     * Name of the CDA updated
-     */
+    /** Name of the CDA updated */
     val name: String? = null
 ) : SdkResource()
 
 data class ConversationAttributeUpdatedByWorkflowValue(
-    /**
-     * Value of the CDA updated
-     */
+    /** Value of the CDA updated */
     val name: String? = null
 ) : SdkResource()
 
 /**
- * Contains details about the workflow that was triggered and any Custom Data Attributes (CDAs) that were modified
- * during the workflow execution for conversation part type conversation_attribute_updated_by_workflow .
+ * Contains details about the workflow that was triggered and any Custom Data Attributes (CDAs) that
+ * were modified during the workflow execution for conversation part type
+ * conversation_attribute_updated_by_workflow .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ConversationAttributeUpdatedByWorkflow(
     val workflow: ConversationAttributeUpdatedByWorkflowWorkflow? = null,
     val attribute: ConversationAttributeUpdatedByWorkflowAttribute? = null,
-    val value: ConversationAttributeUpdatedByWorkflowValue? = null
+    val value: ConversationAttributeUpdatedByWorkflowValue? = null,
 ) : SdkResource(), EventDetails
 
 /**
- * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A "cursor"
- * or pointer is used to keep track of the current position in the result set, allowing the API to return the data in
- * small chunks or "pages" as needed.
+ * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts
+ * of data. A "cursor" or pointer is used to keep track of the current position in the result set,
+ * allowing the API to return the data in small chunks or "pages" as needed.
  */
 data class CursorPages(
-    /**
-     * the type of object `pages`.
-     */
+    /** the type of object `pages`. */
     val type: CursorPagesTypeEnum? = null,
-    /**
-     * The current page
-     */
+    /** The current page */
     val page: Long? = null,
     val next: StartingAfterPaging? = null,
-    /**
-     * Number of results per page
-     */
+    /** Number of results per page */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Total number of pages
-     */
-    @JsonProperty("total_pages") val totalPages: Long? = null
+    /** Total number of pages */
+    @JsonProperty("total_pages") val totalPages: Long? = null,
 ) : SdkResource()
 
-/**
- * the type of object `pages`.
- */
-class CursorPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** the type of object `pages`. */
+class CursorPagesTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CursorPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -325,29 +261,25 @@ class CursorPagesTypeEnum private constructor(
         @JvmField val PAGES = CursorPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CursorPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CursorPagesTypeEnum(value)
     }
 }
 
 data class CustomActionFinishedAction(
-    /**
-     * Name of the action
-     */
+    /** Name of the action */
     val name: String? = null,
-    /**
-     * Status of the action
-     */
-    val result: CustomActionFinishedActionResultEnum? = null
+    /** Status of the action */
+    val result: CustomActionFinishedActionResultEnum? = null,
 ) : SdkResource()
 
-/**
- * Status of the action
- */
-class CustomActionFinishedActionResultEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CustomActionFinishedActionResultEnum && value == other.value
+/** Status of the action */
+class CustomActionFinishedActionResultEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CustomActionFinishedActionResultEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -356,32 +288,33 @@ class CustomActionFinishedActionResultEnum private constructor(
         @JvmField val FAILED = CustomActionFinishedActionResultEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CustomActionFinishedActionResultEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CustomActionFinishedActionResultEnum(value)
     }
 }
 
 /**
- * Contains details about final status of the completed action for conversation part type custom_action_finished .
+ * Contains details about final status of the completed action for conversation part type
+ * custom_action_finished .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CustomActionFinished(
-    val action: CustomActionFinishedAction? = null
-) : SdkResource(), EventDetails
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CustomActionFinished(val action: CustomActionFinishedAction? = null) :
+    SdkResource(), EventDetails
 
 data class CustomActionStartedAction(
-    /**
-     * Name of the action
-     */
+    /** Name of the action */
     val name: String? = null
 ) : SdkResource()
 
 /**
- * Contains details about name of the action that was initiated for conversation part type custom_action_started .
+ * Contains details about name of the action that was initiated for conversation part type
+ * custom_action_started .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-data class CustomActionStarted(
-    val action: CustomActionStartedAction? = null
-) : SdkResource(), EventDetails
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+data class CustomActionStarted(val action: CustomActionStartedAction? = null) :
+    SdkResource(), EventDetails
 
 @JsonDeserialize(using = EventDetails.Deserializer::class)
 sealed interface EventDetails {
@@ -393,64 +326,63 @@ sealed interface EventDetails {
         ): EventDetails {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = EventDetailsOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
-            val objectTypes: List<Class<out EventDetails>> = listOf(
-                ConversationAttributeUpdatedByWorkflow::class.java,
-                ConversationAttributeUpdatedByAdmin::class.java,
-                ConversationAttributeUpdatedByUser::class.java,
-                CustomActionStarted::class.java,
-                CustomActionFinished::class.java,
-                OperatorWorkflowEvent::class.java,
-                CallSummary::class.java,
-                AiAgentEventOtpEmailVerificationFailed::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                EventDetailsOwnedTypes.firstOrNull { (keys, _) -> keys.any(node::has) }?.second
+            val objectTypes: List<Class<out EventDetails>> =
+                listOf(
+                    ConversationAttributeUpdatedByWorkflow::class.java,
+                    ConversationAttributeUpdatedByAdmin::class.java,
+                    ConversationAttributeUpdatedByUser::class.java,
+                    CustomActionStarted::class.java,
+                    CustomActionFinished::class.java,
+                    OperatorWorkflowEvent::class.java,
+                    CallSummary::class.java,
+                    AiAgentEventOtpEmailVerificationFailed::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser, EventDetails::class.java, "no EventDetails branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        EventDetails::class.java,
+                        "no EventDetails branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val EventDetailsOwnedTypes: List<Pair<List<String>, Class<out EventDetails>>> = listOf(
-    listOf("call_id") to CallSummary::class.java,
-)
+internal val EventDetailsOwnedTypes: List<Pair<List<String>, Class<out EventDetails>>> =
+    listOf(listOf("call_id") to CallSummary::class.java)
 
-/**
- * A record of a contact that was merged into another contact.
- */
+/** A record of a contact that was merged into another contact. */
 data class MergeHistoryItem(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     val type: String? = null,
-    /**
-     * The Intercom ID of the contact that was merged into this contact.
-     */
+    /** The Intercom ID of the contact that was merged into this contact. */
     @JsonProperty("source_contact_id") val sourceContactId: String? = null,
-    /**
-     * The role of the contact that was merged in.
-     */
-    @JsonProperty("source_contact_role") val sourceContactRole: MergeHistoryItemSourceContactRoleEnum? = null,
-    /**
-     * (Unix timestamp in seconds) The time when the merge occurred.
-     */
-    @JsonProperty("merged_at") val mergedAt: Long? = null
+    /** The role of the contact that was merged in. */
+    @JsonProperty("source_contact_role")
+    val sourceContactRole: MergeHistoryItemSourceContactRoleEnum? = null,
+    /** (Unix timestamp in seconds) The time when the merge occurred. */
+    @JsonProperty("merged_at") val mergedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The role of the contact that was merged in.
- */
-class MergeHistoryItemSourceContactRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MergeHistoryItemSourceContactRoleEnum && value == other.value
+/** The role of the contact that was merged in. */
+class MergeHistoryItemSourceContactRoleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MergeHistoryItemSourceContactRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -459,59 +391,56 @@ class MergeHistoryItemSourceContactRoleEnum private constructor(
         @JvmField val USER = MergeHistoryItemSourceContactRoleEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MergeHistoryItemSourceContactRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MergeHistoryItemSourceContactRoleEnum(value)
     }
 }
 
 data class OperatorWorkflowEventWorkflow(
-    /**
-     * The name of the workflow
-     */
+    /** The name of the workflow */
     val name: String? = null
 ) : SdkResource()
 
 data class OperatorWorkflowEventEvent(
-    /**
-     * Type of the workflow event initiated
-     */
+    /** Type of the workflow event initiated */
     val type: String? = null,
-    /**
-     * Result of the workflow event
-     */
-    val result: String? = null
+    /** Result of the workflow event */
+    val result: String? = null,
 ) : SdkResource()
 
 /**
  * Contains details about name of the workflow for conversation part type operator_workflow_event .
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class OperatorWorkflowEvent(
     val workflow: OperatorWorkflowEventWorkflow? = null,
-    val event: OperatorWorkflowEventEvent? = null
+    val event: OperatorWorkflowEventEvent? = null,
 ) : SdkResource(), EventDetails
 
 /**
- * The majority of list resources in the API are paginated to allow clients to traverse data over multiple requests.
- * Their responses are likely to contain a pages object that hosts pagination links which a client can use to paginate
- * through the data without having to construct a query. The link relations for the pages field are as follows.
+ * The majority of list resources in the API are paginated to allow clients to traverse data over
+ * multiple requests. Their responses are likely to contain a pages object that hosts pagination
+ * links which a client can use to paginate through the data without having to construct a query.
+ * The link relations for the pages field are as follows.
  */
 data class PagesLink(
     val type: PagesLinkTypeEnum? = null,
     val page: Long? = null,
     /**
-     * A link to the next page of results. A response that does not contain a next link does not have further data to
-     * fetch.
+     * A link to the next page of results. A response that does not contain a next link does not
+     * have further data to fetch.
      */
     val next: String? = null,
     @JsonProperty("per_page") val perPage: Long? = null,
-    @JsonProperty("total_pages") val totalPages: Long? = null
+    @JsonProperty("total_pages") val totalPages: Long? = null,
 ) : SdkResource()
 
-class PagesLinkTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class PagesLinkTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is PagesLinkTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -519,88 +448,70 @@ class PagesLinkTypeEnum private constructor(
         @JvmField val PAGES = PagesLinkTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PagesLinkTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PagesLinkTypeEnum(value)
     }
 }
 
-/**
- * The file attached to a part
- */
+/** The file attached to a part */
 data class PartAttachment(
-    /**
-     * The type of attachment
-     */
+    /** The type of attachment */
     val type: String? = null,
-    /**
-     * The name of the attachment
-     */
+    /** The name of the attachment */
     val name: String? = null,
-    /**
-     * The URL of the attachment
-     */
+    /** The URL of the attachment */
     val url: String? = null,
-    /**
-     * The content type of the attachment
-     */
+    /** The content type of the attachment */
     @JsonProperty("content_type") val contentType: String? = null,
-    /**
-     * The size of the attachment
-     */
+    /** The size of the attachment */
     val filesize: Long? = null,
-    /**
-     * The width of the attachment
-     */
+    /** The width of the attachment */
     val width: Long? = null,
-    /**
-     * The height of the attachment
-     */
-    val height: Long? = null
+    /** The height of the attachment */
+    val height: Long? = null,
 ) : SdkResource()
 
-/**
- * reference to another object
- */
+/** reference to another object */
 data class Reference(
     val type: String? = null,
-    val id: String? = null
+    val id: String? = null,
 ) : SdkResource()
 
 /**
- * The SLA Applied object contains the details for which SLA has been applied to this conversation. Important: if there
- * are any canceled sla_events for the conversation - meaning an SLA has been manually removed from a conversation, the
- * sla_status will always be returned as null.
+ * The SLA Applied object contains the details for which SLA has been applied to this conversation.
+ * Important: if there are any canceled sla_events for the conversation - meaning an SLA has been
+ * manually removed from a conversation, the sla_status will always be returned as null.
  */
 data class SlaApplied(
-    /**
-     * object type
-     */
+    /** object type */
     val type: String? = null,
-    /**
-     * The name of the SLA as given by the teammate when it was created.
-     */
+    /** The name of the SLA as given by the teammate when it was created. */
     @JsonProperty("sla_name") val slaName: String? = null,
     /**
-     * SLA statuses: - `hit`: If there’s at least one hit event in the underlying sla_events table, and no “missed” or
-     * “canceled” events for the conversation. - `missed`: If there are any missed sla_events for the conversation and
-     * no canceled events. If there’s even a single missed sla event, the status will always be missed. A missed status
-     * is not applied when the SLA expires, only the next time a teammate replies. - `active`: An SLA has been applied
-     * to a conversation, but has not…
+     * SLA statuses: - `hit`: If there’s at least one hit event in the underlying sla_events table,
+     * and no “missed” or “canceled” events for the conversation. - `missed`: If there are any
+     * missed sla_events for the conversation and no canceled events. If there’s even a single
+     * missed sla event, the status will always be missed. A missed status is not applied when the
+     * SLA expires, only the next time a teammate replies. - `active`: An SLA has been applied to a
+     * conversation, but has not…
      */
-    @JsonProperty("sla_status") val slaStatus: SlaAppliedSlaStatusEnum? = null
+    @JsonProperty("sla_status") val slaStatus: SlaAppliedSlaStatusEnum? = null,
 ) : SdkResource()
 
 /**
- * SLA statuses: - `hit`: If there’s at least one hit event in the underlying sla_events table, and no “missed” or
- * “canceled” events for the conversation. - `missed`: If there are any missed sla_events for the conversation and no
- * canceled events. If there’s even a single missed sla event, the status will always be missed. A missed status is not
- * applied when the SLA expires, only the next time a teammate replies. - `active`: An SLA has been applied to a
- * conversation, but has not…
+ * SLA statuses: - `hit`: If there’s at least one hit event in the underlying sla_events table, and
+ * no “missed” or “canceled” events for the conversation. - `missed`: If there are any missed
+ * sla_events for the conversation and no canceled events. If there’s even a single missed sla
+ * event, the status will always be missed. A missed status is not applied when the SLA expires,
+ * only the next time a teammate replies. - `active`: An SLA has been applied to a conversation, but
+ * has not…
  */
-class SlaAppliedSlaStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SlaAppliedSlaStatusEnum && value == other.value
+class SlaAppliedSlaStatusEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SlaAppliedSlaStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -611,47 +522,35 @@ class SlaAppliedSlaStatusEnum private constructor(
         @JvmField val ACTIVE = SlaAppliedSlaStatusEnum("active")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SlaAppliedSlaStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = SlaAppliedSlaStatusEnum(value)
     }
 }
 
 /**
- * A Social Profile allows you to label your contacts, companies, and conversations and list them using that Social
- * Profile.
+ * A Social Profile allows you to label your contacts, companies, and conversations and list them
+ * using that Social Profile.
  */
 data class SocialProfile(
-    /**
-     * value is "social_profile"
-     */
+    /** value is "social_profile" */
     val type: String? = null,
-    /**
-     * The name of the Social media profile
-     */
+    /** The name of the Social media profile */
     val name: String? = null,
-    /**
-     * The name of the Social media profile
-     */
-    val url: String? = null
+    /** The name of the Social media profile */
+    val url: String? = null,
 ) : SdkResource()
 
-/**
- * Contains metadata if the message was sent as an email
- */
+/** Contains metadata if the message was sent as an email */
 data class SourceEmailMessageMetadata(
-    /**
-     * The unique identifier for the email message as specified in the Message-ID header
-     */
+    /** The unique identifier for the email message as specified in the Message-ID header */
     @JsonProperty("message_id") val messageId: String? = null,
-    /**
-     * The subject of the email
-     */
+    /** The subject of the email */
     val subject: String? = null,
-    /**
-     * A list of an email address headers.
-     */
-    @JsonProperty("email_address_headers") val emailAddressHeaders: List<EmailAddressHeader>? = null,
+    /** A list of an email address headers. */
+    @JsonProperty("email_address_headers")
+    val emailAddressHeaders: List<EmailAddressHeader>? = null,
     /**
      * The HTML content of any quoted or forwarded email history from the initial inbound message
      */
-    val history: String? = null
+    val history: String? = null,
 ) : SdkResource()

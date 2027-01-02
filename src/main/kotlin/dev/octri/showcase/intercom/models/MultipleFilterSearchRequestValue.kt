@@ -27,34 +27,48 @@ sealed interface MultipleFilterSearchRequestValue {
             if (node.isArray) {
                 try {
                     return ListValue(
-                        mapper.convertValue(node, object : TypeReference<List<MultipleFilterSearchRequest>>() {})
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<MultipleFilterSearchRequest>>() {},
+                        )
                     )
                 } catch (ignored: IllegalArgumentException) {
                     // Not this branch.
                 }
             }
             return when {
-                node.isArray -> SingleFilterSearchRequestListValue(
-                    mapper.convertValue(node, object : TypeReference<List<SingleFilterSearchRequest>>() {})
-                )
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    MultipleFilterSearchRequestValue::class.java,
-                    "no MultipleFilterSearchRequestValue branch accepts this payload")
+                node.isArray ->
+                    SingleFilterSearchRequestListValue(
+                        mapper.convertValue(
+                            node,
+                            object : TypeReference<List<SingleFilterSearchRequest>>() {},
+                        )
+                    )
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        MultipleFilterSearchRequestValue::class.java,
+                        "no MultipleFilterSearchRequestValue branch accepts this payload",
+                    )
             }
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class ListValue(@get:JsonValue val value: List<MultipleFilterSearchRequest>) : MultipleFilterSearchRequestValue
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class ListValue(@get:JsonValue val value: List<MultipleFilterSearchRequest>) :
+        MultipleFilterSearchRequestValue
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class SingleFilterSearchRequestListValue(
         @get:JsonValue val value: List<SingleFilterSearchRequest>
     ) : MultipleFilterSearchRequestValue
 
     companion object {
-        fun of(value: List<MultipleFilterSearchRequest>): MultipleFilterSearchRequestValue = ListValue(value)
+        fun of(value: List<MultipleFilterSearchRequest>): MultipleFilterSearchRequestValue =
+            ListValue(value)
+
         @JvmName("ofSingleFilterSearchRequestListValue")
         fun of(value: List<SingleFilterSearchRequest>): MultipleFilterSearchRequestValue =
             SingleFilterSearchRequestListValue(value)

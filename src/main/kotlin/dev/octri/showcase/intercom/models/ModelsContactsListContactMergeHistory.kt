@@ -8,37 +8,28 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * A paginated list of merge history entries for a contact.
- */
+/** A paginated list of merge history entries for a contact. */
 data class MergeHistoryList(
-    /**
-     * The type of object.
-     */
+    /** The type of object. */
     val type: MergeHistoryListTypeEnum? = null,
-    /**
-     * An array of merge history entries.
-     */
+    /** An array of merge history entries. */
     val data: List<MergeHistoryItem>? = null,
     /**
-     * A cursor to pass as the `cursor` query parameter to fetch the next page of results. Absent when there are no more
-     * pages.
+     * A cursor to pass as the `cursor` query parameter to fetch the next page of results. Absent
+     * when there are no more pages.
      */
     @JsonProperty("next_cursor") val nextCursor: String? = null,
-    /**
-     * Whether there are more results to fetch.
-     */
-    @JsonProperty("has_more") val hasMore: Boolean? = null
+    /** Whether there are more results to fetch. */
+    @JsonProperty("has_more") val hasMore: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object.
- */
-class MergeHistoryListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MergeHistoryListTypeEnum && value == other.value
+/** The type of object. */
+class MergeHistoryListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MergeHistoryListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,6 +37,7 @@ class MergeHistoryListTypeEnum private constructor(
         @JvmField val LIST = MergeHistoryListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MergeHistoryListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MergeHistoryListTypeEnum(value)
     }
 }

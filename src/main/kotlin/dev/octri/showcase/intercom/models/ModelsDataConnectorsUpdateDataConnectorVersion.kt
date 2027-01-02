@@ -6,12 +6,11 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonInclude
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Payload for updating a data connector version.
- */
+/** Payload for updating a data connector version. */
 data class UpdateDataConnectorVersionRequest(
     /**
-     * The new note for the version. Sending `null`, an empty string, or a whitespace-only string clears the note.
+     * The new note for the version. Sending `null`, an empty string, or a whitespace-only string
+     * clears the note.
      */
     @get:JsonInclude val note: String?
 ) : SdkResource()

@@ -11,115 +11,72 @@ import dev.octri.showcase.intercom.models.CursorPages
 import dev.octri.showcase.intercom.models.articles.InternalArticle
 import dev.octri.showcase.intercom.models.articles.InternalArticleListItemTypeEnum
 
-/**
- * The data returned about your internal articles when you list them.
- */
+/** The data returned about your internal articles when you list them. */
 data class InternalArticleListItem(
-    /**
-     * The type of object - `internal_article`.
-     */
+    /** The type of object - `internal_article`. */
     val type: InternalArticleListItemTypeEnum? = null,
-    /**
-     * The unique identifier for the article which is given by Intercom.
-     */
+    /** The unique identifier for the article which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The title of the article.
-     */
+    /** The title of the article. */
     val title: String? = null,
-    /**
-     * The body of the article in HTML.
-     */
+    /** The body of the article in HTML. */
     val body: String? = null,
-    /**
-     * The body of the article in markdown.
-     */
+    /** The body of the article in markdown. */
     @JsonProperty("body_markdown") val bodyMarkdown: String? = null,
-    /**
-     * The id of the owner of the article.
-     */
+    /** The id of the owner of the article. */
     @JsonProperty("owner_id") val ownerId: Long? = null,
-    /**
-     * The id of the author of the article.
-     */
+    /** The id of the author of the article. */
     @JsonProperty("author_id") val authorId: Long? = null,
-    /**
-     * The time when the article was created.
-     */
+    /** The time when the article was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time when the article was last updated.
-     */
+    /** The time when the article was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The default locale of the article.
-     */
+    /** The default locale of the article. */
     val locale: String? = null,
-    /**
-     * The ID of the folder this article belongs to, or null if not in a folder.
-     */
+    /** The ID of the folder this article belongs to, or null if not in a folder. */
     @JsonProperty("folder_id") val folderId: Long? = null,
     /**
-     * The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array means no audience
-     * targeting is set.
+     * The list of audience IDs this internal article is targeted to for Fin AI Agent. Empty array
+     * means no audience targeting is set.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /**
-     * Whether the internal article is available for AI Chatbot (Fin).
-     */
+    /** Whether the internal article is available for AI Chatbot (Fin). */
     @JsonProperty("ai_chatbot_availability") val aiChatbotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article is available for AI Copilot.
-     */
+    /** Whether the internal article is available for AI Copilot. */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
-    /**
-     * Whether the internal article is available for AI Sales Agent.
-     */
-    @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null
+    /** Whether the internal article is available for AI Sales Agent. */
+    @JsonProperty("ai_sales_agent_availability") val aiSalesAgentAvailability: Boolean? = null,
 ) : SdkResource()
 
-/**
- * An object containing the results of the search.
- */
+/** An object containing the results of the search. */
 data class InternalArticleSearchResponseData(
-    /**
-     * An array of Internal Article objects
-     */
+    /** An array of Internal Article objects */
     @JsonProperty("internal_articles") val internalArticles: List<InternalArticle>? = null
 ) : SdkResource()
 
-/**
- * The results of an Internal Article search
- */
+/** The results of an Internal Article search */
 data class InternalArticleSearchResponse(
-    /**
-     * The type of the object - `list`.
-     */
+    /** The type of the object - `list`. */
     val type: InternalArticleSearchResponseTypeEnum? = null,
-    /**
-     * The total number of Internal Articles matching the search query
-     */
+    /** The total number of Internal Articles matching the search query */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * An object containing the results of the search.
-     */
+    /** An object containing the results of the search. */
     val data: InternalArticleSearchResponseData? = null,
     /**
-     * Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data. A
-     * "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return
-     * the data in small chunks or "pages" as needed.
+     * Cursor-based pagination is a technique used in the Intercom API to navigate through large
+     * amounts of data. A "cursor" or pointer is used to keep track of the current position in the
+     * result set, allowing the API to return the data in small chunks or "pages" as needed.
      */
-    val pages: CursorPages? = null
+    val pages: CursorPages? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `list`.
- */
-class InternalArticleSearchResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is InternalArticleSearchResponseTypeEnum && value == other.value
+/** The type of the object - `list`. */
+class InternalArticleSearchResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is InternalArticleSearchResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -127,6 +84,7 @@ class InternalArticleSearchResponseTypeEnum private constructor(
         @JvmField val LIST = InternalArticleSearchResponseTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = InternalArticleSearchResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = InternalArticleSearchResponseTypeEnum(value)
     }
 }

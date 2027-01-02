@@ -10,67 +10,43 @@ import dev.octri.showcase.intercom.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * A data connector allows you to make HTTP requests to external APIs from Intercom workflows and AI agents.
+ * A data connector allows you to make HTTP requests to external APIs from Intercom workflows and AI
+ * agents.
  */
 data class DataConnector(
-    /**
-     * The type of object - `data_connector`.
-     */
+    /** The type of object - `data_connector`. */
     val type: DataConnectorTypeEnum? = null,
-    /**
-     * The unique identifier for the data connector.
-     */
+    /** The unique identifier for the data connector. */
     val id: String? = null,
-    /**
-     * The name of the data connector.
-     */
+    /** The name of the data connector. */
     val name: String? = null,
-    /**
-     * A description of what this data connector does.
-     */
+    /** A description of what this data connector does. */
     val description: String? = null,
-    /**
-     * The current state of the data connector.
-     */
+    /** The current state of the data connector. */
     val state: DataConnectorStateEnum? = null,
-    /**
-     * The HTTP method used by the data connector.
-     */
+    /** The HTTP method used by the data connector. */
     @JsonProperty("http_method") val httpMethod: DataConnectorHttpMethodEnum? = null,
-    /**
-     * Whether this data connector is assigned to Fin for direct usage.
-     */
+    /** Whether this data connector is assigned to Fin for direct usage. */
     @JsonProperty("direct_fin_usage") val directFinUsage: Boolean? = null,
-    /**
-     * The ID of the admin who created this data connector.
-     */
+    /** The ID of the admin who created this data connector. */
     @JsonProperty("created_by_admin_id") val createdByAdminId: String? = null,
-    /**
-     * The ID of the admin who last updated this data connector.
-     */
+    /** The ID of the admin who last updated this data connector. */
     @JsonProperty("updated_by_admin_id") val updatedByAdminId: String? = null,
-    /**
-     * The time the data connector was created.
-     */
+    /** The time the data connector was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the data connector was last updated.
-     */
+    /** The time the data connector was last updated. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * The URL path to fetch execution results for this connector.
-     */
-    @JsonProperty("execution_results_url") val executionResultsUrl: String? = null
+    /** The URL path to fetch execution results for this connector. */
+    @JsonProperty("execution_results_url") val executionResultsUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The type of object - `data_connector`.
- */
-class DataConnectorTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorTypeEnum && value == other.value
+/** The type of object - `data_connector`. */
+class DataConnectorTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,18 +54,18 @@ class DataConnectorTypeEnum private constructor(
         @JvmField val DATA_CONNECTOR = DataConnectorTypeEnum("data_connector")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorTypeEnum(value)
     }
 }
 
-/**
- * The current state of the data connector.
- */
-class DataConnectorStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorStateEnum && value == other.value
+/** The current state of the data connector. */
+class DataConnectorStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,18 +74,18 @@ class DataConnectorStateEnum private constructor(
         @JvmField val LIVE = DataConnectorStateEnum("live")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorStateEnum(value)
     }
 }
 
-/**
- * The HTTP method used by the data connector.
- */
-class DataConnectorHttpMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataConnectorHttpMethodEnum && value == other.value
+/** The HTTP method used by the data connector. */
+class DataConnectorHttpMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataConnectorHttpMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -121,6 +97,7 @@ class DataConnectorHttpMethodEnum private constructor(
         @JvmField val PATCH = DataConnectorHttpMethodEnum("patch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataConnectorHttpMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataConnectorHttpMethodEnum(value)
     }
 }

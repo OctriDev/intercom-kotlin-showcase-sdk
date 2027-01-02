@@ -17,25 +17,27 @@ import dev.octri.showcase.intercom.models.aicontent.ExternalPagesList
 
 class AiContentNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the content import sources configured for the workspace. Use the pagination links in the response to
-     * navigate through the source list. Each source represents an external source added to the Fin Content Library.
+     * Lists the content import sources configured for the workspace. Use the pagination links in
+     * the response to navigate through the source list. Each source represents an external source
+     * added to the Fin Content Library.
      *
      * You can retrieve a list of all content import sources for a workspace.
      */
     suspend fun listContentImportSources(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentImportSourcesList {
         return dev.octri.showcase.intercom.methods.AiContent.listContentImportSources(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a content import source for external pages in your Fin Content Library. Supply `sync_behavior` as `api`
-     * and provide the source `url`; you can also set its status and associate audiences.
+     * Creates a content import source for external pages in your Fin Content Library. Supply
+     * `sync_behavior` as `api` and provide the source `url`; you can also set its status and
+     * associate audiences.
      *
      * You can create a new content import source by sending a POST request to this endpoint.
      */
@@ -45,7 +47,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
         intercomVersion: IntercomVersion? = null,
         status: CreateContentImportSourceRequestStatusEnum? = null,
         audienceIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentImportSource {
         return dev.octri.showcase.intercom.methods.AiContent.createContentImportSource(
             clientConfig,
@@ -54,50 +56,52 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             status,
             audienceIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a content import source from your Fin Content Library. Deleting the source also deletes all external
-     * pages imported from it, so consider the effect on those pages before proceeding.
+     * Deletes a content import source from your Fin Content Library. Deleting the source also
+     * deletes all external pages imported from it, so consider the effect on those pages before
+     * proceeding.
      *
-     * You can delete a content import source by making a DELETE request this endpoint. This will also delete all
-     * external pages that were imported from this source.
+     * You can delete a content import source by making a DELETE request this endpoint. This will
+     * also delete all external pages that were imported from this source.
      */
     suspend fun deleteContentImportSource(
         sourceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.intercom.methods.AiContent.deleteContentImportSource(
             clientConfig,
             sourceId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a content import source from your Fin Content Library by its identifier. Use the source ID to inspect
-     * its URL, status, sync behavior, and associated audiences.
+     * Retrieves a content import source from your Fin Content Library by its identifier. Use the
+     * source ID to inspect its URL, status, sync behavior, and associated audiences.
      */
     suspend fun getContentImportSource(
         sourceId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentImportSource {
         return dev.octri.showcase.intercom.methods.AiContent.getContentImportSource(
             clientConfig,
             sourceId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the settings for a content import source in your Fin Content Library. Provide `sync_behavior` and `url`;
-     * you can also change its status, update its audiences, and apply an audience to existing external pages.
+     * Replaces the settings for a content import source in your Fin Content Library. Provide
+     * `sync_behavior` and `url`; you can also change its status, update its audiences, and apply an
+     * audience to existing external pages.
      *
      * You can update an existing content import source.
      */
@@ -109,7 +113,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
         status: UpdateContentImportSourceRequestStatusEnum? = null,
         audienceIds: List<Long>? = null,
         applyAudienceToExistingContent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentImportSource {
         return dev.octri.showcase.intercom.methods.AiContent.updateContentImportSource(
             clientConfig,
@@ -120,29 +124,35 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             status,
             audienceIds,
             applyAudienceToExistingContent,
-            options
+            options,
         )
     }
 
     /**
-     * Lists external pages in your workspace's Fin Content Library. Use the returned page data to review each page and
-     * its source, while the pagination object provides links and details for navigating the results.
+     * Lists external pages in your workspace's Fin Content Library. Use the returned page data to
+     * review each page and its source, while the pagination object provides links and details for
+     * navigating the results.
      *
      * You can retrieve a list of all external pages for a workspace.
      */
     suspend fun listExternalPages(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalPagesList {
-        return dev.octri.showcase.intercom.methods.AiContent.listExternalPages(clientConfig, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.AiContent.listExternalPages(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Creates an external page in your Fin Content Library, or updates the existing page with the same source and
-     * external identifiers. Provide the page title, HTML body, locale, source ID, and source-assigned external ID.
+     * Creates an external page in your Fin Content Library, or updates the existing page with the
+     * same source and external identifiers. Provide the page title, HTML body, locale, source ID,
+     * and source-assigned external ID.
      *
-     * You can create a new external page by sending a POST request to this endpoint. If an external page already exists
-     * with the specified source_id and external_id, it will be updated instead.
+     * You can create a new external page by sending a POST request to this endpoint. If an external
+     * page already exists with the specified source_id and external_id, it will be updated instead.
      */
     suspend fun createExternalPage(
         title: String,
@@ -155,7 +165,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
         aiAgentAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         audienceIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalPage {
         return dev.octri.showcase.intercom.methods.AiContent.createExternalPage(
             clientConfig,
@@ -169,53 +179,54 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             aiAgentAvailability,
             aiCopilotAvailability,
             audienceIds,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes an external page from your Fin Content Library and removes it from use in AI answers. Use the page
-     * identifier to select the external page to remove.
+     * Deletes an external page from your Fin Content Library and removes it from use in AI answers.
+     * Use the page identifier to select the external page to remove.
      *
-     * Sending a DELETE request for an external page will remove it from the content library UI and from being used for
-     * AI answers.
+     * Sending a DELETE request for an external page will remove it from the content library UI and
+     * from being used for AI answers.
      */
     suspend fun deleteExternalPage(
         pageId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalPage {
         return dev.octri.showcase.intercom.methods.AiContent.deleteExternalPage(
             clientConfig,
             pageId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves an external page from your Fin Content Library by its page identifier. Use this operation to inspect
-     * the page content, source association, availability settings, and audience targeting.
+     * Retrieves an external page from your Fin Content Library by its page identifier. Use this
+     * operation to inspect the page content, source association, availability settings, and
+     * audience targeting.
      *
      * You can retrieve an external page.
      */
     suspend fun getExternalPage(
         pageId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalPage {
         return dev.octri.showcase.intercom.methods.AiContent.getExternalPage(
             clientConfig,
             pageId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the specified external page's details in your Fin Content Library; this operation applies to pages
-     * created through the API. Provide `title`, `html`, `url`, `locale`, and `source_id`, and include `audience_ids` to
-     * replace the existing audience memberships.
+     * Replaces the specified external page's details in your Fin Content Library; this operation
+     * applies to pages created through the API. Provide `title`, `html`, `url`, `locale`, and
+     * `source_id`, and include `audience_ids` to replace the existing audience memberships.
      *
      * You can update an existing external page (if it was created via the API).
      */
@@ -230,7 +241,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
         finAvailability: Boolean? = null,
         externalId: String? = null,
         audienceIds: List<Long>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ExternalPage {
         return dev.octri.showcase.intercom.methods.AiContent.updateExternalPage(
             clientConfig,
@@ -244,35 +255,44 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             finAvailability,
             externalId,
             audienceIds,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AiContentNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AiContentNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the content import sources configured for the workspace. Use the pagination links in the response to
-         * navigate through the source list. Each source represents an external source added to the Fin Content Library.
+         * Lists the content import sources configured for the workspace. Use the pagination links
+         * in the response to navigate through the source list. Each source represents an external
+         * source added to the Fin Content Library.
          *
          * You can retrieve a list of all content import sources for a workspace.
          */
         suspend fun listContentImportSources(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentImportSourcesList> {
-            return dev.octri.showcase.intercom.methods.AiContent.listContentImportSourcesWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AiContent
+                .listContentImportSourcesWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a content import source for external pages in your Fin Content Library. Supply `sync_behavior` as
-         * `api` and provide the source `url`; you can also set its status and associate audiences.
+         * Creates a content import source for external pages in your Fin Content Library. Supply
+         * `sync_behavior` as `api` and provide the source `url`; you can also set its status and
+         * associate audiences.
          *
          * You can create a new content import source by sending a POST request to this endpoint.
          */
@@ -282,60 +302,64 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             intercomVersion: IntercomVersion? = null,
             status: CreateContentImportSourceRequestStatusEnum? = null,
             audienceIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentImportSource> {
-            return dev.octri.showcase.intercom.methods.AiContent.createContentImportSourceWithRawResponse(
-                clientConfig,
-                syncBehavior,
-                url,
-                intercomVersion,
-                status,
-                audienceIds,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AiContent
+                .createContentImportSourceWithRawResponse(
+                    clientConfig,
+                    syncBehavior,
+                    url,
+                    intercomVersion,
+                    status,
+                    audienceIds,
+                    options,
+                )
         }
 
         /**
-         * Deletes a content import source from your Fin Content Library. Deleting the source also deletes all external
-         * pages imported from it, so consider the effect on those pages before proceeding.
+         * Deletes a content import source from your Fin Content Library. Deleting the source also
+         * deletes all external pages imported from it, so consider the effect on those pages before
+         * proceeding.
          *
-         * You can delete a content import source by making a DELETE request this endpoint. This will also delete all
-         * external pages that were imported from this source.
+         * You can delete a content import source by making a DELETE request this endpoint. This
+         * will also delete all external pages that were imported from this source.
          */
         suspend fun deleteContentImportSource(
             sourceId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.intercom.methods.AiContent.deleteContentImportSourceWithRawResponse(
-                clientConfig,
-                sourceId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AiContent
+                .deleteContentImportSourceWithRawResponse(
+                    clientConfig,
+                    sourceId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a content import source from your Fin Content Library by its identifier. Use the source ID to
-         * inspect its URL, status, sync behavior, and associated audiences.
+         * Retrieves a content import source from your Fin Content Library by its identifier. Use
+         * the source ID to inspect its URL, status, sync behavior, and associated audiences.
          */
         suspend fun getContentImportSource(
             sourceId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentImportSource> {
-            return dev.octri.showcase.intercom.methods.AiContent.getContentImportSourceWithRawResponse(
-                clientConfig,
-                sourceId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AiContent
+                .getContentImportSourceWithRawResponse(
+                    clientConfig,
+                    sourceId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Replaces the settings for a content import source in your Fin Content Library. Provide `sync_behavior` and
-         * `url`; you can also change its status, update its audiences, and apply an audience to existing external
-         * pages.
+         * Replaces the settings for a content import source in your Fin Content Library. Provide
+         * `sync_behavior` and `url`; you can also change its status, update its audiences, and
+         * apply an audience to existing external pages.
          *
          * You can update an existing content import source.
          */
@@ -347,44 +371,48 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             status: UpdateContentImportSourceRequestStatusEnum? = null,
             audienceIds: List<Long>? = null,
             applyAudienceToExistingContent: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentImportSource> {
-            return dev.octri.showcase.intercom.methods.AiContent.updateContentImportSourceWithRawResponse(
-                clientConfig,
-                sourceId,
-                syncBehavior,
-                url,
-                intercomVersion,
-                status,
-                audienceIds,
-                applyAudienceToExistingContent,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AiContent
+                .updateContentImportSourceWithRawResponse(
+                    clientConfig,
+                    sourceId,
+                    syncBehavior,
+                    url,
+                    intercomVersion,
+                    status,
+                    audienceIds,
+                    applyAudienceToExistingContent,
+                    options,
+                )
         }
 
         /**
-         * Lists external pages in your workspace's Fin Content Library. Use the returned page data to review each page
-         * and its source, while the pagination object provides links and details for navigating the results.
+         * Lists external pages in your workspace's Fin Content Library. Use the returned page data
+         * to review each page and its source, while the pagination object provides links and
+         * details for navigating the results.
          *
          * You can retrieve a list of all external pages for a workspace.
          */
         suspend fun listExternalPages(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalPagesList> {
             return dev.octri.showcase.intercom.methods.AiContent.listExternalPagesWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Creates an external page in your Fin Content Library, or updates the existing page with the same source and
-         * external identifiers. Provide the page title, HTML body, locale, source ID, and source-assigned external ID.
+         * Creates an external page in your Fin Content Library, or updates the existing page with
+         * the same source and external identifiers. Provide the page title, HTML body, locale,
+         * source ID, and source-assigned external ID.
          *
-         * You can create a new external page by sending a POST request to this endpoint. If an external page already
-         * exists with the specified source_id and external_id, it will be updated instead.
+         * You can create a new external page by sending a POST request to this endpoint. If an
+         * external page already exists with the specified source_id and external_id, it will be
+         * updated instead.
          */
         suspend fun createExternalPage(
             title: String,
@@ -397,7 +425,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             aiAgentAvailability: Boolean? = null,
             aiCopilotAvailability: Boolean? = null,
             audienceIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalPage> {
             return dev.octri.showcase.intercom.methods.AiContent.createExternalPageWithRawResponse(
                 clientConfig,
@@ -411,53 +439,55 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
                 aiAgentAvailability,
                 aiCopilotAvailability,
                 audienceIds,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes an external page from your Fin Content Library and removes it from use in AI answers. Use the page
-         * identifier to select the external page to remove.
+         * Deletes an external page from your Fin Content Library and removes it from use in AI
+         * answers. Use the page identifier to select the external page to remove.
          *
-         * Sending a DELETE request for an external page will remove it from the content library UI and from being used
-         * for AI answers.
+         * Sending a DELETE request for an external page will remove it from the content library UI
+         * and from being used for AI answers.
          */
         suspend fun deleteExternalPage(
             pageId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalPage> {
             return dev.octri.showcase.intercom.methods.AiContent.deleteExternalPageWithRawResponse(
                 clientConfig,
                 pageId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves an external page from your Fin Content Library by its page identifier. Use this operation to
-         * inspect the page content, source association, availability settings, and audience targeting.
+         * Retrieves an external page from your Fin Content Library by its page identifier. Use this
+         * operation to inspect the page content, source association, availability settings, and
+         * audience targeting.
          *
          * You can retrieve an external page.
          */
         suspend fun getExternalPage(
             pageId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalPage> {
             return dev.octri.showcase.intercom.methods.AiContent.getExternalPageWithRawResponse(
                 clientConfig,
                 pageId,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Replaces the specified external page's details in your Fin Content Library; this operation applies to pages
-         * created through the API. Provide `title`, `html`, `url`, `locale`, and `source_id`, and include
-         * `audience_ids` to replace the existing audience memberships.
+         * Replaces the specified external page's details in your Fin Content Library; this
+         * operation applies to pages created through the API. Provide `title`, `html`, `url`,
+         * `locale`, and `source_id`, and include `audience_ids` to replace the existing audience
+         * memberships.
          *
          * You can update an existing external page (if it was created via the API).
          */
@@ -472,7 +502,7 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
             finAvailability: Boolean? = null,
             externalId: String? = null,
             audienceIds: List<Long>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ExternalPage> {
             return dev.octri.showcase.intercom.methods.AiContent.updateExternalPageWithRawResponse(
                 clientConfig,
@@ -486,9 +516,8 @@ class AiContentNamespace(private val clientConfig: ClientConfig) {
                 finAvailability,
                 externalId,
                 audienceIds,
-                options
+                options,
             )
         }
-
     }
 }

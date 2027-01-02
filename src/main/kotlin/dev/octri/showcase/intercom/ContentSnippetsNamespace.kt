@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.Flow
 
 class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-     * snippet objects and pagination metadata.
+     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+     * each page includes snippet objects and pagination metadata.
      *
      * You can fetch a list of all content snippets for a workspace.
      */
@@ -20,20 +20,20 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippetList {
         return dev.octri.showcase.intercom.methods.ContentSnippets.listContentSnippets(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-     * snippet objects and pagination metadata.
+     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+     * each page includes snippet objects and pagination metadata.
      *
      * You can fetch a list of all content snippets for a workspace.
      */
@@ -41,20 +41,20 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContentSnippet> {
         return dev.octri.showcase.intercom.methods.ContentSnippets.listContentSnippetsPaginated(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-     * snippet objects and pagination metadata.
+     * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+     * each page includes snippet objects and pagination metadata.
      *
      * You can fetch a list of all content snippets for a workspace.
      */
@@ -62,21 +62,21 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ContentSnippetList, ContentSnippet>> {
         return dev.octri.showcase.intercom.methods.ContentSnippets.listContentSnippetsPages(
             clientConfig,
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either `json_blocks` or
-     * `body_markdown` for the snippet content; those content fields are mutually exclusive. You can optionally set the
-     * snippet's locale, availability, and audience targeting.
+     * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either
+     * `json_blocks` or `body_markdown` for the snippet content; those content fields are mutually
+     * exclusive. You can optionally set the snippet's locale, availability, and audience targeting.
      *
      * You can create a new content snippet.
      */
@@ -90,7 +90,7 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return dev.octri.showcase.intercom.methods.ContentSnippets.createContentSnippet(
             clientConfig,
@@ -103,32 +103,33 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             aiChatbotAvailability,
             aiCopilotAvailability,
             aiSalesAgentAvailability,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
-     * locale, availability settings, or audience targeting.
+     * Retrieves a content snippet by its unique identifier. Use this operation when you need the
+     * snippet's content, locale, availability settings, or audience targeting.
      *
      * You can fetch a single content snippet by its id.
      */
     suspend fun get(
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return dev.octri.showcase.intercom.methods.ContentSnippets.getContentSnippet(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Replaces the specified fields on an existing content snippet. Send only the fields you want to change; omitted
-     * fields remain unchanged. Provide either `json_blocks` or `body_markdown` to change the content, but not both.
+     * Replaces the specified fields on an existing content snippet. Send only the fields you want
+     * to change; omitted fields remain unchanged. Provide either `json_blocks` or `body_markdown`
+     * to change the content, but not both.
      *
      * You can update an existing content snippet.
      */
@@ -143,7 +144,7 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
         aiChatbotAvailability: Boolean? = null,
         aiCopilotAvailability: Boolean? = null,
         aiSalesAgentAvailability: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSnippet {
         return dev.octri.showcase.intercom.methods.ContentSnippets.updateContentSnippet(
             clientConfig,
@@ -157,40 +158,45 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             aiChatbotAvailability,
             aiCopilotAvailability,
             aiSalesAgentAvailability,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet;
-     * deletion is blocked if the snippet has procedure dependencies.
+     * Deletes a content snippet by its unique identifier. Use this operation when you no longer
+     * need the snippet; deletion is blocked if the snippet has procedure dependencies.
      *
      * You can delete a single content snippet by its id.
      */
-    suspend fun delete(id: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Unit {
+    suspend fun delete(
+        id: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.intercom.methods.ContentSnippets.deleteContentSnippet(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the workspace,
-     * and the authenticated user must have the `manage_knowledge_base_content` permission and
-     * `read_write_content_snippets` OAuth scope.
+     * Applies an existing tag to a content snippet and returns the tag. The tag must already exist
+     * in the workspace, and the authenticated user must have the `manage_knowledge_base_content`
+     * permission and `read_write_content_snippets` OAuth scope.
      *
-     * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must already exist in the
-     * workspace (create tags with the Tags API), and the authenticating teammate must have the
-     * `manage_knowledge_base_content` permission. Requires the `read_write_content_snippets` OAuth scope.
+     * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must
+     * already exist in the workspace (create tags with the Tags API), and the authenticating
+     * teammate must have the `manage_knowledge_base_content` permission. Requires the
+     * `read_write_content_snippets` OAuth scope.
      */
     suspend fun attachTag(
         contentSnippetId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.ContentSnippets.attachContentSnippetsTag(
             clientConfig,
@@ -198,41 +204,48 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             id,
             intercomVersion,
             adminId,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a tag from a content snippet and returns the removed tag. The authenticated user must have the
-     * `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
+     * Removes a tag from a content snippet and returns the removed tag. The authenticated user must
+     * have the `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth
+     * scope.
      *
-     * Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at` and `applied_by`.
-     * The authenticating teammate must have the `manage_knowledge_base_content` permission. Requires the
-     * `read_write_content_snippets` OAuth scope.
+     * Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at`
+     * and `applied_by`. The authenticating teammate must have the `manage_knowledge_base_content`
+     * permission. Requires the `read_write_content_snippets` OAuth scope.
      */
     suspend fun detachTag(
         contentSnippetId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Tag {
         return dev.octri.showcase.intercom.methods.ContentSnippets.detachContentSnippetsTag(
             clientConfig,
             contentSnippetId,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ContentSnippetsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ContentSnippetsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results; each page includes
-         * snippet objects and pagination metadata.
+         * Lists content snippets in a workspace. Use `page` and `per_page` to paginate the results;
+         * each page includes snippet objects and pagination metadata.
          *
          * You can fetch a list of all content snippets for a workspace.
          */
@@ -240,21 +253,23 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentSnippetList> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.listContentSnippetsWithRawResponse(
-                clientConfig,
-                page,
-                perPage,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .listContentSnippetsWithRawResponse(
+                    clientConfig,
+                    page,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and either `json_blocks` or
-         * `body_markdown` for the snippet content; those content fields are mutually exclusive. You can optionally set
-         * the snippet's locale, availability, and audience targeting.
+         * Creates a reusable content snippet for AI agents and Copilot. Provide a `title` and
+         * either `json_blocks` or `body_markdown` for the snippet content; those content fields are
+         * mutually exclusive. You can optionally set the snippet's locale, availability, and
+         * audience targeting.
          *
          * You can create a new content snippet.
          */
@@ -268,46 +283,48 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             aiChatbotAvailability: Boolean? = null,
             aiCopilotAvailability: Boolean? = null,
             aiSalesAgentAvailability: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentSnippet> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.createContentSnippetWithRawResponse(
-                clientConfig,
-                title,
-                intercomVersion,
-                jsonBlocks,
-                bodyMarkdown,
-                locale,
-                audienceIds,
-                aiChatbotAvailability,
-                aiCopilotAvailability,
-                aiSalesAgentAvailability,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .createContentSnippetWithRawResponse(
+                    clientConfig,
+                    title,
+                    intercomVersion,
+                    jsonBlocks,
+                    bodyMarkdown,
+                    locale,
+                    audienceIds,
+                    aiChatbotAvailability,
+                    aiCopilotAvailability,
+                    aiSalesAgentAvailability,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a content snippet by its unique identifier. Use this operation when you need the snippet's content,
-         * locale, availability settings, or audience targeting.
+         * Retrieves a content snippet by its unique identifier. Use this operation when you need
+         * the snippet's content, locale, availability settings, or audience targeting.
          *
          * You can fetch a single content snippet by its id.
          */
         suspend fun get(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentSnippet> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.getContentSnippetWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .getContentSnippetWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Replaces the specified fields on an existing content snippet. Send only the fields you want to change;
-         * omitted fields remain unchanged. Provide either `json_blocks` or `body_markdown` to change the content, but
-         * not both.
+         * Replaces the specified fields on an existing content snippet. Send only the fields you
+         * want to change; omitted fields remain unchanged. Provide either `json_blocks` or
+         * `body_markdown` to change the content, but not both.
          *
          * You can update an existing content snippet.
          */
@@ -322,91 +339,97 @@ class ContentSnippetsNamespace(private val clientConfig: ClientConfig) {
             aiChatbotAvailability: Boolean? = null,
             aiCopilotAvailability: Boolean? = null,
             aiSalesAgentAvailability: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentSnippet> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.updateContentSnippetWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                title,
-                jsonBlocks,
-                bodyMarkdown,
-                locale,
-                audienceIds,
-                aiChatbotAvailability,
-                aiCopilotAvailability,
-                aiSalesAgentAvailability,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .updateContentSnippetWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    title,
+                    jsonBlocks,
+                    bodyMarkdown,
+                    locale,
+                    audienceIds,
+                    aiChatbotAvailability,
+                    aiCopilotAvailability,
+                    aiSalesAgentAvailability,
+                    options,
+                )
         }
 
         /**
-         * Deletes a content snippet by its unique identifier. Use this operation when you no longer need the snippet;
-         * deletion is blocked if the snippet has procedure dependencies.
+         * Deletes a content snippet by its unique identifier. Use this operation when you no longer
+         * need the snippet; deletion is blocked if the snippet has procedure dependencies.
          *
          * You can delete a single content snippet by its id.
          */
         suspend fun delete(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.deleteContentSnippetWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .deleteContentSnippetWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Applies an existing tag to a content snippet and returns the tag. The tag must already exist in the
-         * workspace, and the authenticated user must have the `manage_knowledge_base_content` permission and
-         * `read_write_content_snippets` OAuth scope.
+         * Applies an existing tag to a content snippet and returns the tag. The tag must already
+         * exist in the workspace, and the authenticated user must have the
+         * `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
          *
-         * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag must already exist in
-         * the workspace (create tags with the Tags API), and the authenticating teammate must have the
-         * `manage_knowledge_base_content` permission. Requires the `read_write_content_snippets` OAuth scope.
+         * Apply an existing tag to a content snippet. Returns the tag that was applied. The tag
+         * must already exist in the workspace (create tags with the Tags API), and the
+         * authenticating teammate must have the `manage_knowledge_base_content` permission.
+         * Requires the `read_write_content_snippets` OAuth scope.
          */
         suspend fun attachTag(
             contentSnippetId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
             adminId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.attachContentSnippetsTagWithRawResponse(
-                clientConfig,
-                contentSnippetId,
-                id,
-                intercomVersion,
-                adminId,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .attachContentSnippetsTagWithRawResponse(
+                    clientConfig,
+                    contentSnippetId,
+                    id,
+                    intercomVersion,
+                    adminId,
+                    options,
+                )
         }
 
         /**
-         * Removes a tag from a content snippet and returns the removed tag. The authenticated user must have the
-         * `manage_knowledge_base_content` permission and `read_write_content_snippets` OAuth scope.
+         * Removes a tag from a content snippet and returns the removed tag. The authenticated user
+         * must have the `manage_knowledge_base_content` permission and
+         * `read_write_content_snippets` OAuth scope.
          *
-         * Remove a tag from a content snippet. Returns the tag that was removed, with null `applied_at` and
-         * `applied_by`. The authenticating teammate must have the `manage_knowledge_base_content` permission. Requires
-         * the `read_write_content_snippets` OAuth scope.
+         * Remove a tag from a content snippet. Returns the tag that was removed, with null
+         * `applied_at` and `applied_by`. The authenticating teammate must have the
+         * `manage_knowledge_base_content` permission. Requires the `read_write_content_snippets`
+         * OAuth scope.
          */
         suspend fun detachTag(
             contentSnippetId: String,
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Tag> {
-            return dev.octri.showcase.intercom.methods.ContentSnippets.detachContentSnippetsTagWithRawResponse(
-                clientConfig,
-                contentSnippetId,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.ContentSnippets
+                .detachContentSnippetsTagWithRawResponse(
+                    clientConfig,
+                    contentSnippetId,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

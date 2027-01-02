@@ -8,36 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * The content source used by AI Agent in the conversation.
- */
+/** The content source used by AI Agent in the conversation. */
 data class ContentSource(
-    /**
-     * The type of the content source.
-     */
+    /** The type of the content source. */
     @JsonProperty("content_type") val contentType: ContentSourceContentTypeEnum? = null,
-    /**
-     * The internal URL linking to the content source for teammates.
-     */
+    /** The internal URL linking to the content source for teammates. */
     val url: String? = null,
-    /**
-     * The title of the content source.
-     */
+    /** The title of the content source. */
     val title: String? = null,
-    /**
-     * The ISO 639 language code of the content source.
-     */
-    val locale: String? = null
+    /** The ISO 639 language code of the content source. */
+    val locale: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the content source.
- */
-class ContentSourceContentTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentSourceContentTypeEnum && value == other.value
+/** The type of the content source. */
+class ContentSourceContentTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentSourceContentTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -46,10 +35,12 @@ class ContentSourceContentTypeEnum private constructor(
         @JvmField val ARTICLE = ContentSourceContentTypeEnum("article")
         @JvmField val EXTERNAL_CONTENT = ContentSourceContentTypeEnum("external_content")
         @JvmField val CONTENT_SNIPPET = ContentSourceContentTypeEnum("content_snippet")
-        @JvmField val WORKFLOW_CONNECTOR_ACTION = ContentSourceContentTypeEnum("workflow_connector_action")
+        @JvmField
+        val WORKFLOW_CONNECTOR_ACTION = ContentSourceContentTypeEnum("workflow_connector_action")
         @JvmField val INTERNAL_ARTICLE = ContentSourceContentTypeEnum("internal_article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentSourceContentTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentSourceContentTypeEnum(value)
     }
 }

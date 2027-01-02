@@ -8,40 +8,53 @@ import dev.octri.showcase.intercom.models.IntercomVersion
 
 class AwayStatusReasonsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this
-     * endpoint to retrieve reason labels and their associated identifiers, ordering, and status information.
+     * Lists the away status reasons configured for the workspace, including reasons marked as
+     * deleted. Use this endpoint to retrieve reason labels and their associated identifiers,
+     * ordering, and status information.
      *
-     * Returns a list of all away status reasons configured for the workspace, including deleted ones.
+     * Returns a list of all away status reasons configured for the workspace, including deleted
+     * ones.
      */
-    suspend fun list(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): AwayStatusReasonList {
+    suspend fun list(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): AwayStatusReasonList {
         return dev.octri.showcase.intercom.methods.AwayStatusReasons.listAwayStatusReasons(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AwayStatusReasonsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AwayStatusReasonsNamespace], returning the [SdkResponse] envelope around
+     * each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists the away status reasons configured for the workspace, including reasons marked as deleted. Use this
-         * endpoint to retrieve reason labels and their associated identifiers, ordering, and status information.
+         * Lists the away status reasons configured for the workspace, including reasons marked as
+         * deleted. Use this endpoint to retrieve reason labels and their associated identifiers,
+         * ordering, and status information.
          *
-         * Returns a list of all away status reasons configured for the workspace, including deleted ones.
+         * Returns a list of all away status reasons configured for the workspace, including deleted
+         * ones.
          */
         suspend fun list(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AwayStatusReasonList> {
-            return dev.octri.showcase.intercom.methods.AwayStatusReasons.listAwayStatusReasonsWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.AwayStatusReasons
+                .listAwayStatusReasonsWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

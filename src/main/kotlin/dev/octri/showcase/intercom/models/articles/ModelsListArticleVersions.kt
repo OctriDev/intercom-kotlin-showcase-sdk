@@ -9,65 +9,46 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * A metadata summary of an article version, as returned by the version-history list endpoint. Omits the version's body
- * content - fetch a single version to retrieve its `body` and `body_markdown`.
+ * A metadata summary of an article version, as returned by the version-history list endpoint. Omits
+ * the version's body content - fetch a single version to retrieve its `body` and `body_markdown`.
  */
 data class ArticleVersionSummary(
-    /**
-     * String representing the object's type. Always has the value `article_version`.
-     */
+    /** String representing the object's type. Always has the value `article_version`. */
     val type: ArticleVersionSummaryTypeEnum? = null,
-    /**
-     * The unique identifier for the version.
-     */
+    /** The unique identifier for the version. */
     val id: String? = null,
-    /**
-     * The unique identifier of the article this version belongs to.
-     */
+    /** The unique identifier of the article this version belongs to. */
     @JsonProperty("article_id") val articleId: String? = null,
-    /**
-     * The title of the article at this version.
-     */
+    /** The title of the article at this version. */
     val title: String? = null,
-    /**
-     * The description of the article at this version.
-     */
+    /** The description of the article at this version. */
     val description: String? = null,
-    /**
-     * The id of the teammate listed as the article's author at this version.
-     */
+    /** The id of the teammate listed as the article's author at this version. */
     @JsonProperty("author_id") val authorId: String? = null,
-    /**
-     * The id of the teammate who created this version.
-     */
+    /** The id of the teammate who created this version. */
     @JsonProperty("created_by_id") val createdById: String? = null,
-    /**
-     * How this version was created (for example `web`, `api`).
-     */
+    /** How this version was created (for example `web`, `api`). */
     @JsonProperty("created_via") val createdVia: String? = null,
     /**
      * The id of the version this version was created from, or `null` if this is the first version.
      */
     @JsonProperty("from_version_id") val fromVersionId: String? = null,
     /**
-     * Whether this version is the currently published version of the article (`published`) or an earlier non-live
-     * version (`draft`).
+     * Whether this version is the currently published version of the article (`published`) or an
+     * earlier non-live version (`draft`).
      */
     val state: ArticleVersionSummaryStateEnum? = null,
-    /**
-     * The time the version was created, as a UTC Unix timestamp.
-     */
-    @JsonProperty("created_at") val createdAt: Long? = null
+    /** The time the version was created, as a UTC Unix timestamp. */
+    @JsonProperty("created_at") val createdAt: Long? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Always has the value `article_version`.
- */
-class ArticleVersionSummaryTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleVersionSummaryTypeEnum && value == other.value
+/** String representing the object's type. Always has the value `article_version`. */
+class ArticleVersionSummaryTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleVersionSummaryTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -75,19 +56,21 @@ class ArticleVersionSummaryTypeEnum private constructor(
         @JvmField val ARTICLE_VERSION = ArticleVersionSummaryTypeEnum("article_version")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleVersionSummaryTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleVersionSummaryTypeEnum(value)
     }
 }
 
 /**
- * Whether this version is the currently published version of the article (`published`) or an earlier non-live version
- * (`draft`).
+ * Whether this version is the currently published version of the article (`published`) or an
+ * earlier non-live version (`draft`).
  */
-class ArticleVersionSummaryStateEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ArticleVersionSummaryStateEnum && value == other.value
+class ArticleVersionSummaryStateEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ArticleVersionSummaryStateEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,6 +79,7 @@ class ArticleVersionSummaryStateEnum private constructor(
         @JvmField val DRAFT = ArticleVersionSummaryStateEnum("draft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ArticleVersionSummaryStateEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ArticleVersionSummaryStateEnum(value)
     }
 }

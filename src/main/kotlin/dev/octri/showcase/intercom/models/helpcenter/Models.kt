@@ -9,143 +9,106 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.GroupTranslatedContent
 
-/**
- * Collections are top level containers for Articles within the Help Center.
- */
+/** Collections are top level containers for Articles within the Help Center. */
 data class CollectionModel(
-    /**
-     * The unique identifier for the collection which is given by Intercom.
-     */
+    /** The unique identifier for the collection which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The id of the workspace which the collection belongs to.
-     */
+    /** The id of the workspace which the collection belongs to. */
     @JsonProperty("workspace_id") val workspaceId: String? = null,
     /**
-     * The name of the collection. For multilingual collections, this will be the name of the default language's
-     * content.
+     * The name of the collection. For multilingual collections, this will be the name of the
+     * default language's content.
      */
     val name: String? = null,
     /**
-     * The description of the collection. For multilingual help centers, this will be the description of the collection
-     * for the default language.
+     * The description of the collection. For multilingual help centers, this will be the
+     * description of the collection for the default language.
      */
     val description: String? = null,
     /**
-     * The time when the article was created (seconds). For multilingual articles, this will be the timestamp of
-     * creation of the default language's content.
+     * The time when the article was created (seconds). For multilingual articles, this will be the
+     * timestamp of creation of the default language's content.
      */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * The time when the article was last updated (seconds). For multilingual articles, this will be the timestamp of
-     * last update of the default language's content.
+     * The time when the article was last updated (seconds). For multilingual articles, this will be
+     * the timestamp of last update of the default language's content.
      */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
     /**
-     * The URL of the collection. For multilingual help centers, this will be the URL of the collection for the default
-     * language.
+     * The URL of the collection. For multilingual help centers, this will be the URL of the
+     * collection for the default language.
      */
     val url: String? = null,
-    /**
-     * The icon of the collection.
-     */
+    /** The icon of the collection. */
     val icon: String? = null,
     /**
-     * The order of the section in relation to others sections within a collection. Values go from `0` upwards. `0` is
-     * the default if there's no order.
+     * The order of the section in relation to others sections within a collection. Values go from
+     * `0` upwards. `0` is the default if there's no order.
      */
     val order: Long? = null,
     /**
-     * The default locale of the help center. This field is only returned for multilingual help centers.
+     * The default locale of the help center. This field is only returned for multilingual help
+     * centers.
      */
     @JsonProperty("default_locale") val defaultLocale: String? = null,
     /**
-     * The Translated Content of an Group. The keys are the locale codes and the values are the translated content of
-     * the Group.
+     * The Translated Content of an Group. The keys are the locale codes and the values are the
+     * translated content of the Group.
      */
     @JsonProperty("translated_content") val translatedContent: GroupTranslatedContent? = null,
-    /**
-     * The id of the parent collection. If `null` then it is the first level collection.
-     */
+    /** The id of the parent collection. If `null` then it is the first level collection. */
     @JsonProperty("parent_id") val parentId: String? = null,
-    /**
-     * The id of the help center the collection is in.
-     */
-    @JsonProperty("help_center_id") val helpCenterId: Long? = null
+    /** The id of the help center the collection is in. */
+    @JsonProperty("help_center_id") val helpCenterId: Long? = null,
 ) : SdkResource()
 
-/**
- * Help Centers contain collections
- */
+/** Help Centers contain collections */
 data class HelpCenter(
-    /**
-     * The unique identifier for the Help Center which is given by Intercom.
-     */
+    /** The unique identifier for the Help Center which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The id of the workspace which the Help Center belongs to.
-     */
+    /** The id of the workspace which the Help Center belongs to. */
     @JsonProperty("workspace_id") val workspaceId: String? = null,
-    /**
-     * The time when the Help Center was created.
-     */
+    /** The time when the Help Center was created. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time when the Help Center was last updated.
-     */
+    /** The time when the Help Center was last updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The identifier of the Help Center. This is used in the URL of the Help Center.
-     */
+    /** The identifier of the Help Center. This is used in the URL of the Help Center. */
     val identifier: String? = null,
     /**
      * Whether the Help Center is turned on or not. This is controlled in your Help Center settings.
      */
     @JsonProperty("website_turned_on") val websiteTurnedOn: Boolean? = null,
-    /**
-     * The display name of the Help Center only seen by teammates.
-     */
+    /** The display name of the Help Center only seen by teammates. */
     @JsonProperty("display_name") val displayName: String? = null,
     /**
-     * The URL for the help center, if you have a custom domain then this will show the URL using the custom domain.
+     * The URL for the help center, if you have a custom domain then this will show the URL using
+     * the custom domain.
      */
     val url: String? = null,
-    /**
-     * Custom domain configured for the help center
-     */
+    /** Custom domain configured for the help center */
     @JsonProperty("custom_domain") val customDomain: String? = null,
-    /**
-     * Whether this help center is the default for the workspace.
-     */
+    /** Whether this help center is the default for the workspace. */
     val default: Boolean? = null,
-    /**
-     * The locales in which the help center is available.
-     */
-    val locales: List<String>? = null
+    /** The locales in which the help center is available. */
+    val locales: List<String>? = null,
 ) : SdkResource()
 
-/**
- * A list of Help Centers belonging to the App
- */
+/** A list of Help Centers belonging to the App */
 data class HelpCenterList(
-    /**
-     * The type of the object - `list`.
-     */
+    /** The type of the object - `list`. */
     val type: HelpCenterListTypeEnum? = null,
-    /**
-     * An array of Help Center objects
-     */
-    val data: List<HelpCenter>? = null
+    /** An array of Help Center objects */
+    val data: List<HelpCenter>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `list`.
- */
-class HelpCenterListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HelpCenterListTypeEnum && value == other.value
+/** The type of the object - `list`. */
+class HelpCenterListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HelpCenterListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -153,62 +116,49 @@ class HelpCenterListTypeEnum private constructor(
         @JvmField val LIST = HelpCenterListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HelpCenterListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HelpCenterListTypeEnum(value)
     }
 }
 
 /**
- * A redirect maps a source URL (`from_url`) to an article or collection within a help center, so that links to old or
- * external URLs resolve to live content.
+ * A redirect maps a source URL (`from_url`) to an article or collection within a help center, so
+ * that links to old or external URLs resolve to live content.
  */
 data class HelpCenterRedirect(
-    /**
-     * The unique identifier for the redirect.
-     */
+    /** The unique identifier for the redirect. */
     val id: String? = null,
-    /**
-     * The type of the object - `help_center_redirect`.
-     */
+    /** The type of the object - `help_center_redirect`. */
     val type: HelpCenterRedirectTypeEnum? = null,
-    /**
-     * The source URL that is redirected. An absolute URL within the help center's URL space.
-     */
+    /** The source URL that is redirected. An absolute URL within the help center's URL space. */
     @JsonProperty("from_url") val fromUrl: String? = null,
     /**
-     * The locale of the redirect's target. For article targets this is the bound translation's locale, which may differ
-     * from the requested locale if no translation exists in that locale.
+     * The locale of the redirect's target. For article targets this is the bound translation's
+     * locale, which may differ from the requested locale if no translation exists in that locale.
      */
     val locale: String? = null,
-    /**
-     * The unique identifier for the help center the redirect belongs to.
-     */
+    /** The unique identifier for the help center the redirect belongs to. */
     @JsonProperty("help_center_id") val helpCenterId: String? = null,
-    /**
-     * The type of the redirect target.
-     */
+    /** The type of the redirect target. */
     @JsonProperty("target_type") val targetType: HelpCenterRedirectTargetTypeEnum? = null,
     /**
-     * The unique identifier of the target article or collection. For article targets this is the Article ID.
+     * The unique identifier of the target article or collection. For article targets this is the
+     * Article ID.
      */
     @JsonProperty("target_id") val targetId: String? = null,
-    /**
-     * The time the redirect was created as a UTC Unix timestamp.
-     */
+    /** The time the redirect was created as a UTC Unix timestamp. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the redirect was last updated as a UTC Unix timestamp.
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** The time the redirect was last updated as a UTC Unix timestamp. */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()
 
-/**
- * The type of the object - `help_center_redirect`.
- */
-class HelpCenterRedirectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HelpCenterRedirectTypeEnum && value == other.value
+/** The type of the object - `help_center_redirect`. */
+class HelpCenterRedirectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HelpCenterRedirectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,18 +166,18 @@ class HelpCenterRedirectTypeEnum private constructor(
         @JvmField val HELP_CENTER_REDIRECT = HelpCenterRedirectTypeEnum("help_center_redirect")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HelpCenterRedirectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HelpCenterRedirectTypeEnum(value)
     }
 }
 
-/**
- * The type of the redirect target.
- */
-class HelpCenterRedirectTargetTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is HelpCenterRedirectTargetTypeEnum && value == other.value
+/** The type of the redirect target. */
+class HelpCenterRedirectTargetTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is HelpCenterRedirectTargetTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -236,6 +186,7 @@ class HelpCenterRedirectTargetTypeEnum private constructor(
         @JvmField val COLLECTION = HelpCenterRedirectTargetTypeEnum("collection")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = HelpCenterRedirectTargetTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = HelpCenterRedirectTargetTypeEnum(value)
     }
 }

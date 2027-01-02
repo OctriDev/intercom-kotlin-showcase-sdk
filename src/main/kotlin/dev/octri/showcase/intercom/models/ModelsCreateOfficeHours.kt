@@ -11,66 +11,56 @@ import dev.octri.showcase.intercom.models.officehours.OfficeHoursTimeInterval
 import java.time.LocalDate
 
 /**
- * The request payload for creating an office hours exception. Omit `time_intervals` when `exception_type` is `closed`.
+ * The request payload for creating an office hours exception. Omit `time_intervals` when
+ * `exception_type` is `closed`.
  */
 data class CreateOfficeHoursExceptionRequest(
-    /**
-     * The date the exception applies to, in `YYYY-MM-DD` format.
-     */
+    /** The date the exception applies to, in `YYYY-MM-DD` format. */
     @JsonProperty("exception_date") val exceptionDate: LocalDate,
-    /**
-     * The type of exception.
-     */
-    @JsonProperty("exception_type") val exceptionType: CreateOfficeHoursExceptionRequestExceptionTypeEnum,
-    /**
-     * An optional name for the exception.
-     */
+    /** The type of exception. */
+    @JsonProperty("exception_type")
+    val exceptionType: CreateOfficeHoursExceptionRequestExceptionTypeEnum,
+    /** An optional name for the exception. */
     val name: String? = null,
     /**
      * The open intervals for the exception date. Required for `custom_hours`; omit for `closed`.
      */
     @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>? = null,
-    /**
-     * Whether the exception repeats every year on the same date.
-     */
-    @JsonProperty("recurring_annually") val recurringAnnually: Boolean? = null
+    /** Whether the exception repeats every year on the same date. */
+    @JsonProperty("recurring_annually") val recurringAnnually: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of exception.
- */
-class CreateOfficeHoursExceptionRequestExceptionTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of exception. */
+class CreateOfficeHoursExceptionRequestExceptionTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateOfficeHoursExceptionRequestExceptionTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val CLOSED = CreateOfficeHoursExceptionRequestExceptionTypeEnum("closed")
-        @JvmField val CUSTOM_HOURS = CreateOfficeHoursExceptionRequestExceptionTypeEnum("custom_hours")
+        @JvmField
+        val CUSTOM_HOURS = CreateOfficeHoursExceptionRequestExceptionTypeEnum("custom_hours")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateOfficeHoursExceptionRequestExceptionTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateOfficeHoursExceptionRequestExceptionTypeEnum(value)
     }
 }
 
-/**
- * The request payload for creating an office hours schedule.
- */
+/** The request payload for creating an office hours schedule. */
 data class CreateOfficeHoursScheduleRequest(
-    /**
-     * The name of the office hours schedule.
-     */
+    /** The name of the office hours schedule. */
     val name: String,
-    /**
-     * The IANA time zone the schedule's hours are evaluated in.
-     */
+    /** The IANA time zone the schedule's hours are evaluated in. */
     @JsonProperty("time_zone_name") val timeZoneName: String,
     /**
-     * The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute boundary.
+     * The open intervals for the schedule. `start_minute` and `end_minute` must be on a 15-minute
+     * boundary.
      */
-    @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>
+    @JsonProperty("time_intervals") val timeIntervals: List<OfficeHoursTimeInterval>,
 ) : SdkResource()

@@ -6,51 +6,29 @@ package dev.octri.showcase.intercom.models.brands
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Represents a branding configuration for the workspace
- */
+/** Represents a branding configuration for the workspace */
 data class Brand(
-    /**
-     * The type of object
-     */
+    /** The type of object */
     val type: String? = null,
-    /**
-     * Unique brand identifier. For default brand, matches the workspace ID
-     */
+    /** Unique brand identifier. For default brand, matches the workspace ID */
     val id: String? = null,
-    /**
-     * Display name of the brand
-     */
+    /** Display name of the brand */
     val name: String? = null,
-    /**
-     * Whether this is the workspace's default brand
-     */
+    /** Whether this is the workspace's default brand */
     @JsonProperty("is_default") val isDefault: Boolean? = null,
-    /**
-     * Unix timestamp of brand creation
-     */
+    /** Unix timestamp of brand creation */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp of last modification
-     */
+    /** Unix timestamp of last modification */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * Associated help center identifier
-     */
+    /** Associated help center identifier */
     @JsonProperty("help_center_id") val helpCenterId: String? = null,
-    /**
-     * Default email settings ID for this brand
-     */
-    @JsonProperty("default_address_settings_id") val defaultAddressSettingsId: String? = null
+    /** Default email settings ID for this brand */
+    @JsonProperty("default_address_settings_id") val defaultAddressSettingsId: String? = null,
 ) : SdkResource()
 
-/**
- * A list of brands
- */
+/** A list of brands */
 data class BrandList(
-    /**
-     * The type of object
-     */
+    /** The type of object */
     val type: String? = null,
-    val data: List<Brand>? = null
+    val data: List<Brand>? = null,
 ) : SdkResource()

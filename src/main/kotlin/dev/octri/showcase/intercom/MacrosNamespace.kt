@@ -10,28 +10,40 @@ import kotlinx.coroutines.flow.Flow
 
 class MacrosNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits access
-     * to the authenticated user, and placeholders in `body` are transformed to an XML-like format.
+     * Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to`
+     * setting permits access to the authenticated user, and placeholders in `body` are transformed
+     * to an XML-like format.
      *
-     * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it is visible to the
-     * authenticated user based on its visibility settings. **Visibility Rules** A macro is returned based on its
-     * `visible_to` setting: - `everyone`: Always visible to all team members - `specific_teams`: Only visible if the
-     * authenticated user belongs to one of the teams specified in `visible_to_team_ids` If a macro exists but is not
-     * visible to the authenticated user, a 404…
+     * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it
+     * is visible to the authenticated user based on its visibility settings. **Visibility Rules** A
+     * macro is returned based on its `visible_to` setting: - `everyone`: Always visible to all team
+     * members - `specific_teams`: Only visible if the authenticated user belongs to one of the
+     * teams specified in `visible_to_team_ids` If a macro exists but is not visible to the
+     * authenticated user, a 404…
      */
-    suspend fun get(id: String, intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): Macro {
-        return dev.octri.showcase.intercom.methods.Macros.getMacro(clientConfig, id, intercomVersion, options)
+    suspend fun get(
+        id: String,
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): Macro {
+        return dev.octri.showcase.intercom.methods.Macros.getMacro(
+            clientConfig,
+            id,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-     * `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
-     * to filter by update time.
+     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest.
+     * Use `starting_after` with the cursor from the previous page to continue through the results,
+     * and use `updated_since` to filter by update time.
      *
-     * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
-     * are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via the
-     * `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last
-     * item from the previous page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
+     * You can fetch a list of all macros (saved replies) in your workspace for use in automating
+     * responses. The macros are returned in descending order by updated_at. **Pagination** This
+     * endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a
+     * Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous
+     * page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
      * standard XML-like format: -…
      */
     suspend fun list(
@@ -39,7 +51,7 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MacroList {
         return dev.octri.showcase.intercom.methods.Macros.listMacros(
             clientConfig,
@@ -47,19 +59,20 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
             startingAfter,
             updatedSince,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-     * `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
-     * to filter by update time.
+     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest.
+     * Use `starting_after` with the cursor from the previous page to continue through the results,
+     * and use `updated_since` to filter by update time.
      *
-     * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
-     * are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via the
-     * `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last
-     * item from the previous page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
+     * You can fetch a list of all macros (saved replies) in your workspace for use in automating
+     * responses. The macros are returned in descending order by updated_at. **Pagination** This
+     * endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a
+     * Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous
+     * page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
      * standard XML-like format: -…
      */
     fun listPaginated(
@@ -67,7 +80,7 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Macro?> {
         return dev.octri.showcase.intercom.methods.Macros.listMacrosPaginated(
             clientConfig,
@@ -75,19 +88,20 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
             startingAfter,
             updatedSince,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-     * `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
-     * to filter by update time.
+     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest.
+     * Use `starting_after` with the cursor from the previous page to continue through the results,
+     * and use `updated_since` to filter by update time.
      *
-     * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
-     * are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via the
-     * `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last
-     * item from the previous page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
+     * You can fetch a list of all macros (saved replies) in your workspace for use in automating
+     * responses. The macros are returned in descending order by updated_at. **Pagination** This
+     * endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a
+     * Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous
+     * page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
      * standard XML-like format: -…
      */
     fun listPages(
@@ -95,7 +109,7 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<MacroList, Macro?>> {
         return dev.octri.showcase.intercom.methods.Macros.listMacrosPages(
             clientConfig,
@@ -103,47 +117,55 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
             startingAfter,
             updatedSince,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [MacrosNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [MacrosNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits
-         * access to the authenticated user, and placeholders in `body` are transformed to an XML-like format.
+         * Retrieves a macro (saved reply) by its ID. The macro is visible only when its
+         * `visible_to` setting permits access to the authenticated user, and placeholders in `body`
+         * are transformed to an XML-like format.
          *
-         * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it is visible to the
-         * authenticated user based on its visibility settings. **Visibility Rules** A macro is returned based on its
-         * `visible_to` setting: - `everyone`: Always visible to all team members - `specific_teams`: Only visible if
-         * the authenticated user belongs to one of the teams specified in `visible_to_team_ids` If a macro exists but
-         * is not visible to the authenticated user, a 404…
+         * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if
+         * it is visible to the authenticated user based on its visibility settings. **Visibility
+         * Rules** A macro is returned based on its `visible_to` setting: - `everyone`: Always
+         * visible to all team members - `specific_teams`: Only visible if the authenticated user
+         * belongs to one of the teams specified in `visible_to_team_ids` If a macro exists but is
+         * not visible to the authenticated user, a 404…
          */
         suspend fun get(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Macro> {
             return dev.octri.showcase.intercom.methods.Macros.getMacroWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-         * `starting_after` with the cursor from the previous page to continue through the results, and use
-         * `updated_since` to filter by update time.
+         * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to
+         * oldest. Use `starting_after` with the cursor from the previous page to continue through
+         * the results, and use `updated_since` to filter by update time.
          *
-         * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The
-         * macros are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based
-         * pagination via the `starting_after` parameter. The cursor is a Base64-encoded JSON array containing
-         * `[updated_at, id]` of the last item from the previous page. **Placeholder Transformation** The API transforms
+         * You can fetch a list of all macros (saved replies) in your workspace for use in
+         * automating responses. The macros are returned in descending order by updated_at.
+         * **Pagination** This endpoint uses cursor-based pagination via the `starting_after`
+         * parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the
+         * last item from the previous page. **Placeholder Transformation** The API transforms
          * Intercom placeholders to a more standard XML-like format: -…
          */
         suspend fun list(
@@ -151,7 +173,7 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
             startingAfter: String? = null,
             updatedSince: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<MacroList> {
             return dev.octri.showcase.intercom.methods.Macros.listMacrosWithRawResponse(
                 clientConfig,
@@ -159,9 +181,8 @@ class MacrosNamespace(private val clientConfig: ClientConfig) {
                 startingAfter,
                 updatedSince,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

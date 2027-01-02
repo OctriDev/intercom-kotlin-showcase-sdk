@@ -8,36 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * deleted contact object
- */
+/** deleted contact object */
 data class ContactDeleted(
-    /**
-     * always contact
-     */
+    /** always contact */
     val type: ContactDeletedTypeEnum? = null,
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The unique identifier for the contact which is provided by the Client.
-     */
+    /** The unique identifier for the contact which is provided by the Client. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * Whether the contact is deleted or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the contact is deleted or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * always contact
- */
-class ContactDeletedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactDeletedTypeEnum && value == other.value
+/** always contact */
+class ContactDeletedTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactDeletedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,6 +34,7 @@ class ContactDeletedTypeEnum private constructor(
         @JvmField val CONTACT = ContactDeletedTypeEnum("contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactDeletedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactDeletedTypeEnum(value)
     }
 }

@@ -18,70 +18,62 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 
 data class AdminReplyTicketRequestReplyOptionsItem(
-    /**
-     * The text to display in this quick reply option.
-     */
+    /** The text to display in this quick reply option. */
     val text: String,
     /**
-     * A unique identifier for this quick reply option. This value will be available within the metadata of the comment
-     * ticket part that is created when a user clicks on this reply option.
+     * A unique identifier for this quick reply option. This value will be available within the
+     * metadata of the comment ticket part that is created when a user clicks on this reply option.
      */
-    val uuid: String
+    val uuid: String,
 ) : SdkResource()
 
-/**
- * Payload of the request to reply on behalf of an admin
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Payload of the request to reply on behalf of an admin */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AdminReplyTicketRequest(
     /**
-     * The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not support
-     * `comment`; use `note` instead.
+     * The type of reply. Tracker tickets and back-office tickets that are not shared with the
+     * customer do not support `comment`; use `note` instead.
      */
     @JsonProperty("message_type") val messageType: AdminReplyTicketRequestMessageTypeEnum,
     val type: AdminReplyTicketRequestTypeEnum,
-    /**
-     * The id of the admin who is authoring the comment.
-     */
+    /** The id of the admin who is authoring the comment. */
     @JsonProperty("admin_id") val adminId: String,
     /**
-     * The text body of the reply. Notes accept some HTML formatting. Must be present for comment and note message
-     * types.
+     * The text body of the reply. Notes accept some HTML formatting. Must be present for comment
+     * and note message types.
      */
     val body: String? = null,
-    /**
-     * The time the reply was created. If not provided, the current time will be used.
-     */
+    /** The time the reply was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The quick reply options to display. Must be present for quick_reply message types.
-     */
-    @JsonProperty("reply_options") val replyOptions: List<AdminReplyTicketRequestReplyOptionsItem>? = null,
-    /**
-     * A list of image URLs that will be added as attachments. You can include up to 10 URLs.
-     */
+    /** The quick reply options to display. Must be present for quick_reply message types. */
+    @JsonProperty("reply_options")
+    val replyOptions: List<AdminReplyTicketRequestReplyOptionsItem>? = null,
+    /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
     @JsonProperty("attachment_urls") val attachmentUrls: List<String>? = null,
     /**
-     * A list of files that will be added as attachments. You can include up to 10 files. If both attachment_files and
-     * attachment_urls are provided, attachment_files takes precedence.
+     * A list of files that will be added as attachments. You can include up to 10 files. If both
+     * attachment_files and attachment_urls are provided, attachment_files takes precedence.
      */
-    @JsonProperty("attachment_files") val attachmentFiles: List<ConversationAttachmentFiles>? = null,
+    @JsonProperty("attachment_files")
+    val attachmentFiles: List<ConversationAttachmentFiles>? = null,
     /**
-     * If set to true, the note will be cross-posted to all linked conversations. Only applicable to note message types
-     * on back-office tickets.
+     * If set to true, the note will be cross-posted to all linked conversations. Only applicable to
+     * note message types on back-office tickets.
      */
-    @JsonProperty("cross_post") val crossPost: Boolean? = null
+    @JsonProperty("cross_post") val crossPost: Boolean? = null,
 ) : SdkResource(), CreateTicketReplyWithCommentRequest
 
 /**
- * The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not support
- * `comment`; use `note` instead.
+ * The type of reply. Tracker tickets and back-office tickets that are not shared with the customer
+ * do not support `comment`; use `note` instead.
  */
-class AdminReplyTicketRequestMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdminReplyTicketRequestMessageTypeEnum && value == other.value
+class AdminReplyTicketRequestMessageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdminReplyTicketRequestMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -91,15 +83,17 @@ class AdminReplyTicketRequestMessageTypeEnum private constructor(
         @JvmField val QUICK_REPLY = AdminReplyTicketRequestMessageTypeEnum("quick_reply")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdminReplyTicketRequestMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdminReplyTicketRequestMessageTypeEnum(value)
     }
 }
 
-class AdminReplyTicketRequestTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdminReplyTicketRequestTypeEnum && value == other.value
+class AdminReplyTicketRequestTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdminReplyTicketRequestTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -107,7 +101,8 @@ class AdminReplyTicketRequestTypeEnum private constructor(
         @JvmField val ADMIN = AdminReplyTicketRequestTypeEnum("admin")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdminReplyTicketRequestTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdminReplyTicketRequestTypeEnum(value)
     }
 }
 
@@ -115,7 +110,7 @@ class AdminReplyTicketRequestTypeEnum private constructor(
 @JsonSubTypes(
     JsonSubTypes.Type(value = ContactReplyTicketIntercomUserIdRequest::class),
     JsonSubTypes.Type(value = ContactReplyTicketUserIdRequest::class),
-    JsonSubTypes.Type(value = ContactReplyTicketEmailRequest::class)
+    JsonSubTypes.Type(value = ContactReplyTicketEmailRequest::class),
 )
 sealed interface ContactReplyTicketRequest : CreateTicketReplyWithCommentRequest
 
@@ -129,16 +124,21 @@ sealed interface CreateTicketReplyWithCommentRequest {
         ): CreateTicketReplyWithCommentRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out CreateTicketReplyWithCommentRequest>> = listOf(
-                AdminReplyTicketRequest::class.java,
-                ContactReplyTicketRequest::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(mapper, node, objectTypes)?.let { return it }
+            val objectTypes: List<Class<out CreateTicketReplyWithCommentRequest>> =
+                listOf(
+                    AdminReplyTicketRequest::class.java,
+                    ContactReplyTicketRequest::class.java,
+                )
+            dev.octri.showcase.intercom.sdkObjectBranch(mapper, node, objectTypes)?.let {
+                return it
+            }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateTicketReplyWithCommentRequest::class.java,
-                    "no CreateTicketReplyWithCommentRequest branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateTicketReplyWithCommentRequest::class.java,
+                        "no CreateTicketReplyWithCommentRequest branch accepts this payload",
+                    )
             }
         }
     }
@@ -146,65 +146,65 @@ sealed interface CreateTicketReplyWithCommentRequest {
 
 data class CreateTicketRequestAssignment(
     /**
-     * The ID of the admin to which the ticket is assigned. If not provided, the ticket will be unassigned.
+     * The ID of the admin to which the ticket is assigned. If not provided, the ticket will be
+     * unassigned.
      */
     @JsonProperty("admin_assignee_id") val adminAssigneeId: String? = null,
     /**
-     * The ID of the team to which the ticket is assigned. If not provided, the ticket will be unassigned.
+     * The ID of the team to which the ticket is assigned. If not provided, the ticket will be
+     * unassigned.
      */
-    @JsonProperty("team_assignee_id") val teamAssigneeId: String? = null
+    @JsonProperty("team_assignee_id") val teamAssigneeId: String? = null,
 ) : SdkResource()
 
-/**
- * You can create a Ticket
- */
+/** You can create a Ticket */
 data class CreateTicketRequest(
-    /**
-     * The ID of the type of ticket you want to create
-     */
+    /** The ID of the type of ticket you want to create */
     @JsonProperty("ticket_type_id") val ticketTypeId: String,
     /**
      * The list of contacts (users or leads) affected by this ticket. Currently only one is allowed
      */
     val contacts: List<CreateTicketRequestContactsItem>,
     /**
-     * The ID of the conversation you want to link to the ticket. Here are the valid ways of linking two tickets: -
-     * conversation | back-office ticket - customer tickets | non-shared back-office ticket - conversation | tracker
-     * ticket - customer ticket | tracker ticket
+     * The ID of the conversation you want to link to the ticket. Here are the valid ways of linking
+     * two tickets: - conversation | back-office ticket - customer tickets | non-shared back-office
+     * ticket - conversation | tracker ticket - customer ticket | tracker ticket
      */
     @JsonProperty("conversation_to_link_id") val conversationToLinkId: String? = null,
     /**
-     * The ID of the company that the ticket is associated with. The unique identifier for the company which is given by
-     * Intercom
+     * The ID of the company that the ticket is associated with. The unique identifier for the
+     * company which is given by Intercom
      */
     @JsonProperty("company_id") val companyId: String? = null,
-    /**
-     * The time the ticket was created. If not provided, the current time will be used.
-     */
+    /** The time the ticket was created. If not provided, the current time will be used. */
     @JsonProperty("created_at") val createdAt: Long? = null,
     /**
-     * The attributes set on the ticket. When setting the default title and description attributes, the attribute keys
-     * that should be used are `_default_title_` and `_default_description_`. When setting ticket type attributes of the
-     * list attribute type, the key should be the attribute name and the value of the attribute should be the list item
-     * id, obtainable by \[listing the ticket type\](ref:get_ticket-types). For example, if the ticket type has an
+     * The attributes set on the ticket. When setting the default title and description attributes,
+     * the attribute keys that should be used are `_default_title_` and `_default_description_`.
+     * When setting ticket type attributes of the list attribute type, the key should be the
+     * attribute name and the value of the attribute should be the list item id, obtainable by
+     * \[listing the ticket type\](ref:get_ticket-types). For example, if the ticket type has an
      * attribute called `priority` of…
      */
     @JsonProperty("ticket_attributes") val ticketAttributes: TicketRequestCustomAttributes? = null,
     val assignment: CreateTicketRequestAssignment? = null,
     /**
-     * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
+     * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger
+     * if not provided.
      */
-    val channel: CreateTicketRequestChannelEnum? = null
+    val channel: CreateTicketRequestChannelEnum? = null,
 ) : SdkResource()
 
 /**
- * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if not provided.
+ * The channel for the ticket. Only supported for customer ticket types. Defaults to messenger if
+ * not provided.
  */
-class CreateTicketRequestChannelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateTicketRequestChannelEnum && value == other.value
+class CreateTicketRequestChannelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateTicketRequestChannelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -212,6 +212,7 @@ class CreateTicketRequestChannelEnum private constructor(
         @JvmField val EMAIL = CreateTicketRequestChannelEnum("email")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateTicketRequestChannelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateTicketRequestChannelEnum(value)
     }
 }

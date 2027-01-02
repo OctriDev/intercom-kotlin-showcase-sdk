@@ -6,59 +6,34 @@ package dev.octri.showcase.intercom.models.emails
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * A list of email settings
- */
+/** A list of email settings */
 data class EmailList(
-    /**
-     * The type of object
-     */
+    /** The type of object */
     val type: String? = null,
-    val data: List<EmailSetting>? = null
+    val data: List<EmailSetting>? = null,
 ) : SdkResource()
 
-/**
- * Represents a sender email address configuration
- */
+/** Represents a sender email address configuration */
 data class EmailSetting(
-    /**
-     * The type of object
-     */
+    /** The type of object */
     val type: String? = null,
-    /**
-     * Unique email setting identifier
-     */
+    /** Unique email setting identifier */
     val id: String? = null,
-    /**
-     * Full sender email address
-     */
+    /** Full sender email address */
     val email: String? = null,
-    /**
-     * Whether the email address has been verified
-     */
+    /** Whether the email address has been verified */
     val verified: Boolean? = null,
-    /**
-     * Domain portion of the email address
-     */
+    /** Domain portion of the email address */
     val domain: String? = null,
-    /**
-     * Associated brand identifier
-     */
+    /** Associated brand identifier */
     @JsonProperty("brand_id") val brandId: String? = null,
-    /**
-     * Whether email forwarding is active
-     */
+    /** Whether email forwarding is active */
     @JsonProperty("forwarding_enabled") val forwardingEnabled: Boolean? = null,
-    /**
-     * Unix timestamp of last forwarded email received (null if never)
-     */
-    @JsonProperty("forwarded_email_last_received_at") val forwardedEmailLastReceivedAt: Long? = null,
-    /**
-     * Unix timestamp of creation
-     */
+    /** Unix timestamp of last forwarded email received (null if never) */
+    @JsonProperty("forwarded_email_last_received_at")
+    val forwardedEmailLastReceivedAt: Long? = null,
+    /** Unix timestamp of creation */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * Unix timestamp of last modification
-     */
-    @JsonProperty("updated_at") val updatedAt: Long? = null
+    /** Unix timestamp of last modification */
+    @JsonProperty("updated_at") val updatedAt: Long? = null,
 ) : SdkResource()

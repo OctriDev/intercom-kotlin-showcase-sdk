@@ -9,48 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * Message are how you reach out to contacts in Intercom. They are created when an admin sends an outbound message to a
- * contact.
+ * Message are how you reach out to contacts in Intercom. They are created when an admin sends an
+ * outbound message to a contact.
  */
 data class Message(
-    /**
-     * The type of the message
-     */
+    /** The type of the message */
     val type: String,
-    /**
-     * The id representing the message.
-     */
+    /** The id representing the message. */
     val id: String,
-    /**
-     * The time the conversation was created.
-     */
+    /** The time the conversation was created. */
     @JsonProperty("created_at") val createdAt: Long,
-    /**
-     * The message body, which may contain HTML.
-     */
+    /** The message body, which may contain HTML. */
     val body: String,
-    /**
-     * The type of message that was sent. Can be email, inapp, facebook or twitter.
-     */
+    /** The type of message that was sent. Can be email, inapp, facebook or twitter. */
     @JsonProperty("message_type") val messageType: MessageMessageTypeEnum,
-    /**
-     * The subject of the message. Only present if message_type: email.
-     */
+    /** The subject of the message. Only present if message_type: email. */
     val subject: String? = null,
-    /**
-     * The associated conversation_id
-     */
-    @JsonProperty("conversation_id") val conversationId: String? = null
+    /** The associated conversation_id */
+    @JsonProperty("conversation_id") val conversationId: String? = null,
 ) : SdkResource()
 
-/**
- * The type of message that was sent. Can be email, inapp, facebook or twitter.
- */
-class MessageMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MessageMessageTypeEnum && value == other.value
+/** The type of message that was sent. Can be email, inapp, facebook or twitter. */
+class MessageMessageTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MessageMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,6 +46,7 @@ class MessageMessageTypeEnum private constructor(
         @JvmField val TWITTER = MessageMessageTypeEnum("twitter")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MessageMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MessageMessageTypeEnum(value)
     }
 }

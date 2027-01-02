@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Response returned when a data connector is deleted.
- */
+/** Response returned when a data connector is deleted. */
 data class DeletedDataConnectorObject(
-    /**
-     * The unique identifier for the data connector.
-     */
+    /** The unique identifier for the data connector. */
     val id: String? = null,
-    /**
-     * The type of object which was deleted.
-     */
+    /** The type of object which was deleted. */
     @JsonProperty("object") val `object`: DeletedDataConnectorObjectObjectEnum? = null,
-    /**
-     * Whether the data connector was deleted successfully.
-     */
-    val deleted: Boolean? = null
+    /** Whether the data connector was deleted successfully. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object which was deleted.
- */
-class DeletedDataConnectorObjectObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedDataConnectorObjectObjectEnum && value == other.value
+/** The type of object which was deleted. */
+class DeletedDataConnectorObjectObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedDataConnectorObjectObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +32,7 @@ class DeletedDataConnectorObjectObjectEnum private constructor(
         @JvmField val DATA_CONNECTOR = DeletedDataConnectorObjectObjectEnum("data_connector")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedDataConnectorObjectObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedDataConnectorObjectObjectEnum(value)
     }
 }

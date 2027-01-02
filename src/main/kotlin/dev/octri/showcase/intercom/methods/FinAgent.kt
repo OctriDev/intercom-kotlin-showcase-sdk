@@ -31,263 +31,201 @@ import java.time.OffsetDateTime
 object FinAgent {
 
     data class StartFinConversationResponse(
-        /**
-         * The ID of the conversation.
-         */
+        /** The ID of the conversation. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
         /**
-         * The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in
-         * Intercom.
+         * The internal Intercom conversation ID, useful for matching this Agent API session to the
+         * conversation in Intercom.
          */
         @JsonProperty("intercom_conversation_id") val intercomConversationId: String? = null,
-        /**
-         * The ID of the user.
-         */
+        /** The ID of the user. */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * Fin's current status in the conversation workflow.
-         */
+        /** Fin's current status in the conversation workflow. */
         val status: StartFinConversationResponseStatusEnum? = null,
-        /**
-         * The timestamp the response was created at, with millisecond precision.
-         */
+        /** The timestamp the response was created at, with millisecond precision. */
         @JsonProperty("created_at_ms") val createdAtMs: OffsetDateTime? = null,
-        /**
-         * Contains error details if any user or conversation attribute updates failed.
-         */
+        /** Contains error details if any user or conversation attribute updates failed. */
         val errors: FinAgentAttributeErrors? = null,
         /**
-         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
-         * token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to
-         * awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
-         * `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
+         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is
+         * enabled. The access token is a JWT with a 3-minute TTL. The token is revoked when Fin
+         * sets the conversation to awaiting_user_reply or complete status. When CSAT is enabled and
+         * a survey will follow the resolution, `complete` revocation is deferred until the
+         * `csat_requested` event is delivered or the token expires.
          */
-        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null
+        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null,
     ) : SdkResource()
 
     data class ReplyToFinResponse(
-        /**
-         * The ID of the conversation.
-         */
+        /** The ID of the conversation. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
         /**
-         * The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in
-         * Intercom.
+         * The internal Intercom conversation ID, useful for matching this Agent API session to the
+         * conversation in Intercom.
          */
         @JsonProperty("intercom_conversation_id") val intercomConversationId: String? = null,
-        /**
-         * The ID of the user.
-         */
+        /** The ID of the user. */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * Fin's current status in the conversation workflow.
-         */
+        /** Fin's current status in the conversation workflow. */
         val status: ReplyToFinResponseStatusEnum? = null,
-        /**
-         * The timestamp the response was created at, with millisecond precision.
-         */
+        /** The timestamp the response was created at, with millisecond precision. */
         @JsonProperty("created_at_ms") val createdAtMs: OffsetDateTime? = null,
-        /**
-         * Contains error details if any user or conversation attribute updates failed.
-         */
+        /** Contains error details if any user or conversation attribute updates failed. */
         val errors: FinAgentAttributeErrors? = null,
         /**
-         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
-         * token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to
-         * awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
-         * `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
+         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is
+         * enabled. The access token is a JWT with a 3-minute TTL. The token is revoked when Fin
+         * sets the conversation to awaiting_user_reply or complete status. When CSAT is enabled and
+         * a survey will follow the resolution, `complete` revocation is deferred until the
+         * `csat_requested` event is delivered or the token expires.
          */
-        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null
+        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null,
     ) : SdkResource()
 
     data class SubmitFinCsatResponse(
-        /**
-         * The external ID of the rated conversation.
-         */
+        /** The external ID of the rated conversation. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
-        /**
-         * The rating now recorded on the conversation.
-         */
+        /** The rating now recorded on the conversation. */
         val rating: SubmitFinCsatResponseRatingEnum? = null,
-        /**
-         * The result of the submission.
-         */
-        val status: SubmitFinCsatResponseStatusEnum? = null
+        /** The result of the submission. */
+        val status: SubmitFinCsatResponseStatusEnum? = null,
     ) : SdkResource()
 
     data class ListFinCapabilitiesResponseCapabilitiesItem(
         /**
-         * The kind of capability — `procedure` for a runnable procedure, or a static action such as `reply`, `ask`, or
-         * `escalate`.
+         * The kind of capability — `procedure` for a runnable procedure, or a static action such as
+         * `reply`, `ask`, or `escalate`.
          */
         val type: String? = null,
-        /**
-         * The procedure ID. Present only when `type` is `procedure`.
-         */
+        /** The procedure ID. Present only when `type` is `procedure`. */
         val id: String? = null,
-        /**
-         * The procedure name. Present only when `type` is `procedure`.
-         */
+        /** The procedure name. Present only when `type` is `procedure`. */
         val name: String? = null,
-        /**
-         * A human-readable description of the capability.
-         */
+        /** A human-readable description of the capability. */
         val description: String? = null,
-        /**
-         * The endpoint path to call to use this capability.
-         */
+        /** The endpoint path to call to use this capability. */
         val endpoint: String? = null,
-        /**
-         * The HTTP method to use.
-         */
-        val method: String? = null
+        /** The HTTP method to use. */
+        val method: String? = null,
     ) : SdkResource()
 
     data class ListFinCapabilitiesResponse(
-        /**
-         * The API version the capabilities document was generated for.
-         */
+        /** The API version the capabilities document was generated for. */
         val version: String? = null,
-        /**
-         * The list of capabilities available to this user.
-         */
-        val capabilities: List<ListFinCapabilitiesResponseCapabilitiesItem>? = null
+        /** The list of capabilities available to this user. */
+        val capabilities: List<ListFinCapabilitiesResponseCapabilitiesItem>? = null,
     ) : SdkResource()
 
     data class AskFinResponse(
-        /**
-         * The external ID of the conversation.
-         */
+        /** The external ID of the conversation. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
         /**
-         * The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in
-         * Intercom.
+         * The internal Intercom conversation ID, useful for matching this Agent API session to the
+         * conversation in Intercom.
          */
         @JsonProperty("intercom_conversation_id") val intercomConversationId: String? = null,
-        /**
-         * The ID of the user.
-         */
+        /** The ID of the user. */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * Fin's current status in the conversation workflow.
-         */
+        /** Fin's current status in the conversation workflow. */
         val status: AskFinResponseStatusEnum? = null,
-        /**
-         * The timestamp the response was created at, with millisecond precision.
-         */
+        /** The timestamp the response was created at, with millisecond precision. */
         @JsonProperty("created_at_ms") val createdAtMs: OffsetDateTime? = null,
-        /**
-         * Contains error details if any user or conversation attribute updates failed.
-         */
+        /** Contains error details if any user or conversation attribute updates failed. */
         val errors: FinAgentAttributeErrors? = null,
         /**
-         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
-         * token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to complete status.
-         * When CSAT is enabled and a survey will follow the resolution, `complete` revocation is deferred until the
-         * `csat_requested` event is delivered or the token expires.
+         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is
+         * enabled. The access token is a JWT with a 3-minute TTL. The token is revoked when Fin
+         * sets the conversation to complete status. When CSAT is enabled and a survey will follow
+         * the resolution, `complete` revocation is deferred until the `csat_requested` event is
+         * delivered or the token expires.
          */
-        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null
+        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null,
     ) : SdkResource()
 
-    /**
-     * Metadata about the conversation. Only attributes are accepted (no history).
-     */
+    /** Metadata about the conversation. Only attributes are accepted (no history). */
     data class RunFinProcedureConversationMetadata(
-        /**
-         * A hash of conversation attributes. Limit to 20 attributes.
-         */
+        /** A hash of conversation attributes. Limit to 20 attributes. */
         val attributes: Map<String, Any>? = null
     ) : SdkResource()
 
     data class RunFinProcedureResponse(
-        /**
-         * The ID of the conversation.
-         */
+        /** The ID of the conversation. */
         @JsonProperty("conversation_id") val conversationId: String? = null,
         /**
-         * The internal Intercom conversation ID, useful for matching this Agent API session to the conversation in
-         * Intercom.
+         * The internal Intercom conversation ID, useful for matching this Agent API session to the
+         * conversation in Intercom.
          */
         @JsonProperty("intercom_conversation_id") val intercomConversationId: String? = null,
-        /**
-         * The ID of the user.
-         */
+        /** The ID of the user. */
         @JsonProperty("user_id") val userId: String? = null,
-        /**
-         * The ID of the procedure that was run.
-         */
+        /** The ID of the procedure that was run. */
         @JsonProperty("procedure_id") val procedureId: String? = null,
-        /**
-         * Fin's current status in the conversation workflow.
-         */
+        /** Fin's current status in the conversation workflow. */
         val status: RunFinProcedureResponseStatusEnum? = null,
-        /**
-         * The timestamp the response was created at, with millisecond precision.
-         */
+        /** The timestamp the response was created at, with millisecond precision. */
         @JsonProperty("created_at_ms") val createdAtMs: OffsetDateTime? = null,
-        /**
-         * Contains error details if any user or conversation attribute updates failed.
-         */
+        /** Contains error details if any user or conversation attribute updates failed. */
         val errors: FinAgentAttributeErrors? = null,
         /**
-         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
-         * token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to
-         * awaiting_user_reply or complete status. When CSAT is enabled and a survey will follow the resolution,
-         * `complete` revocation is deferred until the `csat_requested` event is delivered or the token expires.
+         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is
+         * enabled. The access token is a JWT with a 3-minute TTL. The token is revoked when Fin
+         * sets the conversation to awaiting_user_reply or complete status. When CSAT is enabled and
+         * a survey will follow the resolution, `complete` revocation is deferred until the
+         * `csat_requested` event is delivered or the token expires.
          */
-        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null
+        @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null,
     ) : SdkResource()
 
     data class EscalateFinConversationResponse(
         /**
-         * The external ID of the conversation. Returned when you escalate an existing conversation by `conversation_id`
-         * (echoed back). When you escalate a `user`, a new conversation is created and only `intercom_conversation_id`
-         * is returned.
+         * The external ID of the conversation. Returned when you escalate an existing conversation
+         * by `conversation_id` (echoed back). When you escalate a `user`, a new conversation is
+         * created and only `intercom_conversation_id` is returned.
          */
         @JsonProperty("conversation_id") val conversationId: String? = null,
         /**
-         * The internal Intercom conversation ID. Returned when a new conversation was created for the escalation.
+         * The internal Intercom conversation ID. Returned when a new conversation was created for
+         * the escalation.
          */
         @JsonProperty("intercom_conversation_id") val intercomConversationId: String? = null,
         /**
-         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is enabled. The access
-         * token is a JWT with a 3-minute TTL. The token is revoked when Fin sets the conversation to complete status.
-         * When CSAT is enabled and a survey will follow the resolution, `complete` revocation is deferred until the
-         * `csat_requested` event is delivered or the token expires. Includes a `rewind` window so a subscriber that
-         * connects after the escalation is processed can…
+         * Optional. A URL to subscribe to Server-Sent Events (SSE) for this conversation, if SSE is
+         * enabled. The access token is a JWT with a 3-minute TTL. The token is revoked when Fin
+         * sets the conversation to complete status. When CSAT is enabled and a survey will follow
+         * the resolution, `complete` revocation is deferred until the `csat_requested` event is
+         * delivered or the token expires. Includes a `rewind` window so a subscriber that connects
+         * after the escalation is processed can…
          */
         @JsonProperty("sse_subscription_url") val sseSubscriptionUrl: String? = null,
-        /**
-         * The resulting status of the conversation.
-         */
-        val status: EscalateFinConversationResponseStatusEnum? = null
+        /** The resulting status of the conversation. */
+        val status: EscalateFinConversationResponseStatusEnum? = null,
     ) : SdkResource()
 
     /**
-     * Starts a Fin conversation with a user's message and optional conversation history, metadata, attachments, and
-     * user details. Supply `conversation_id`, `message`, and `user`; Fin then processes the conversation asynchronously
-     * and sends status updates through the configured webhook or event channel. Wait for the `complete` status before
-     * taking control of the conversation.
+     * Starts a Fin conversation with a user's message and optional conversation history, metadata,
+     * attachments, and user details. Supply `conversation_id`, `message`, and `user`; Fin then
+     * processes the conversation asynchronously and sends status updates through the configured
+     * webhook or event channel. Wait for the `complete` status before taking control of the
+     * conversation.
      *
-     * Initialize Fin by passing it the user's message along with conversation history and user details. These
-     * additional pieces of context will be used by Fin to provide a better and more contextual answer to the user. {%
-     * admonition type="warning" %} To request access to the Fin Agent API, go to **Settings > Integrations > Fin Agent
-     * API** in your workspace and tell us about your use case. Once access is granted, **Fin Agent API** appears under
-     * **Fin AI Agent > Deploy**. {%…
+     * Initialize Fin by passing it the user's message along with conversation history and user
+     * details. These additional pieces of context will be used by Fin to provide a better and more
+     * contextual answer to the user. {% admonition type="warning" %} To request access to the Fin
+     * Agent API, go to **Settings > Integrations > Fin Agent API** in your workspace and tell us
+     * about your use case. Once access is granted, **Fin Agent API** appears under **Fin AI Agent >
+     * Deploy**. {%…
      *
-     * @param conversationId The ID of the conversation that is calling Fin via this
-     *   API.
+     * @param conversationId The ID of the conversation that is calling Fin via this API.
      * @param message A message exchanged within a Fin Agent conversation.
      * @param user A user object representing the user in a Fin Agent conversation.
-     * @param attachments An array of attachments to include with the message.
-     *   Maximum of 10 attachments.
-     * @param conversationMetadata Metadata about the conversation, including history
-     *   and attributes.
-     * @param environment The identifier of the environment to start the conversation
-     *   in, if your Fin for Platforms workspace has environments. Use the same value
-     *   as `messenger_environment` in your Messenger installation. Defaults to the
-     *   workspace's default environment; an identifier that matches no environment is
-     *   rejected.
+     * @param attachments An array of attachments to include with the message. Maximum of 10
+     *   attachments.
+     * @param conversationMetadata Metadata about the conversation, including history and
+     *   attributes.
+     * @param environment The identifier of the environment to start the conversation in, if your
+     *   Fin for Platforms workspace has environments. Use the same value as `messenger_environment`
+     *   in your Messenger installation. Defaults to the workspace's default environment; an
+     *   identifier that matches no environment is rejected.
      */
     suspend fun startFinConversation(
         clientConfig: ClientConfig,
@@ -298,22 +236,26 @@ object FinAgent {
         attachments: List<FinAgentAttachment>? = null,
         conversationMetadata: FinAgentConversationMetadata? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): StartFinConversationResponse {
         return startFinConversationWithRawResponse(
-            clientConfig,
-            conversationId,
-            message,
-            user,
-            intercomVersion,
-            attachments,
-            conversationMetadata,
-            environment,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                message,
+                user,
+                intercomVersion,
+                attachments,
+                conversationMetadata,
+                environment,
+                options,
+            )
+            .data
     }
 
-    /** [startFinConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [startFinConversation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun startFinConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
@@ -323,7 +265,7 @@ object FinAgent {
         attachments: List<FinAgentAttachment>? = null,
         conversationMetadata: FinAgentConversationMetadata? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<StartFinConversationResponse> {
         if (attachments != null) {
             Validation.validateItems("attachments", attachments, Validation.LengthOpts(max = 10))
@@ -334,38 +276,43 @@ object FinAgent {
                 "POST",
                 "/fin/start",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to conversationId,
-                    "message" to message,
-                    "user" to user,
-                    "attachments" to SdkClient.omitIfNull(attachments),
-                    "conversation_metadata" to
-                            SdkClient.omitIfNull(conversationMetadata),
-                            "environment" to SdkClient.omitIfNull(environment)),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to conversationId,
+                        "message" to message,
+                        "user" to user,
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                        "conversation_metadata" to SdkClient.omitIfNull(conversationMetadata),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 operationId = "startFinConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Sends a user's reply to an existing Fin conversation after Fin has returned a response and the conversation is
-     * awaiting a user reply. Supply the conversation ID, the new message, and the user details, with optional
-     * attachments for additional context. Fin continues the conversation and reports its status through the configured
-     * event channel.
+     * Sends a user's reply to an existing Fin conversation after Fin has returned a response and
+     * the conversation is awaiting a user reply. Supply the conversation ID, the new message, and
+     * the user details, with optional attachments for additional context. Fin continues the
+     * conversation and reports its status through the configured event channel.
      *
-     * Once Fin has returned a response to a user's message, its status will be `awaiting_user_reply`. If a user
-     * replies, use this endpoint to send this response to Fin. {% admonition type="warning" %} To request access to the
-     * Fin Agent API, go to **Settings > Integrations > Fin Agent API** in your workspace and tell us about your use
-     * case. Once access is granted, **Fin Agent API** appears under **Fin AI Agent > Deploy**. {% /admonition %}
+     * Once Fin has returned a response to a user's message, its status will be
+     * `awaiting_user_reply`. If a user replies, use this endpoint to send this response to Fin. {%
+     * admonition type="warning" %} To request access to the Fin Agent API, go to **Settings >
+     * Integrations > Fin Agent API** in your workspace and tell us about your use case. Once access
+     * is granted, **Fin Agent API** appears under **Fin AI Agent > Deploy**. {% /admonition %}
      *
      * @param conversationId The ID of the conversation.
      * @param message A message exchanged within a Fin Agent conversation.
      * @param user A user object representing the user in a Fin Agent conversation.
-     * @param attachments An array of attachments to include with the message.
-     *   Maximum of 10 attachments.
+     * @param attachments An array of attachments to include with the message. Maximum of 10
+     *   attachments.
      */
     suspend fun replyToFin(
         clientConfig: ClientConfig,
@@ -374,20 +321,24 @@ object FinAgent {
         user: FinAgentUser,
         intercomVersion: IntercomVersion? = null,
         attachments: List<FinAgentAttachment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ReplyToFinResponse {
         return replyToFinWithRawResponse(
-            clientConfig,
-            conversationId,
-            message,
-            user,
-            intercomVersion,
-            attachments,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                message,
+                user,
+                intercomVersion,
+                attachments,
+                options,
+            )
+            .data
     }
 
-    /** [replyToFin], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [replyToFin], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun replyToFinWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
@@ -395,7 +346,7 @@ object FinAgent {
         user: FinAgentUser,
         intercomVersion: IntercomVersion? = null,
         attachments: List<FinAgentAttachment>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ReplyToFinResponse> {
         if (attachments != null) {
             Validation.validateItems("attachments", attachments, Validation.LengthOpts(max = 10))
@@ -406,37 +357,42 @@ object FinAgent {
                 "POST",
                 "/fin/reply",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to conversationId,
-                    "message" to message,
-                    "user" to user,
-                    "attachments" to SdkClient.omitIfNull(attachments)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to conversationId,
+                        "message" to message,
+                        "user" to user,
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                    ),
                 operationId = "replyToFin",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Submits a customer's satisfaction rating for a conversation, with an optional free-text remark. Use the rating
-     * option provided in Fin's `csat_requested` event; submitting a remark locks the rating against further changes.
+     * Submits a customer's satisfaction rating for a conversation, with an optional free-text
+     * remark. Use the rating option provided in Fin's `csat_requested` event; submitting a remark
+     * locks the rating against further changes.
      *
-     * Record a customer's satisfaction rating for a conversation, with an optional free-text remark. Fin decides *when*
-     * to ask for a rating — this reuses the CSAT settings on your Fin workflow, not this API. When Fin asks, it fires a
-     * `csat_requested` event over webhooks or SSE carrying the rating options to show the user. Present those options,
-     * then submit the user's choice here. Submitting the same rating again, with no new remark, is a no-op and stays
+     * Record a customer's satisfaction rating for a conversation, with an optional free-text
+     * remark. Fin decides *when* to ask for a rating — this reuses the CSAT settings on your Fin
+     * workflow, not this API. When Fin asks, it fires a `csat_requested` event over webhooks or SSE
+     * carrying the rating options to show the user. Present those options, then submit the user's
+     * choice here. Submitting the same rating again, with no new remark, is a no-op and stays
      * successful, so an…
      *
-     * @param conversationId Your external conversation ID — the same ID you started
-     *   the conversation with, and the one echoed on the `csat_requested` event.
+     * @param conversationId Your external conversation ID — the same ID you started the
+     *   conversation with, and the one echoed on the `csat_requested` event.
      * @param rating The rating the user selected — one of the `key` values from the
      *   `csat_requested` event's options.
-     * @param remark Optional free-text comment the user left alongside the rating.
-     *   Can be added to an already-rated survey, but only once — the rating locks
-     *   after a remark is recorded.
+     * @param remark Optional free-text comment the user left alongside the rating. Can be added to
+     *   an already-rated survey, but only once — the rating locks after a remark is recorded.
      */
     suspend fun submitFinCsat(
         clientConfig: ClientConfig,
@@ -444,72 +400,92 @@ object FinAgent {
         rating: SubmitFinCsatRatingEnum,
         intercomVersion: IntercomVersion? = null,
         remark: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SubmitFinCsatResponse {
-        return submitFinCsatWithRawResponse(clientConfig, conversationId, rating, intercomVersion, remark, options).data
+        return submitFinCsatWithRawResponse(
+                clientConfig,
+                conversationId,
+                rating,
+                intercomVersion,
+                remark,
+                options,
+            )
+            .data
     }
 
-    /** [submitFinCsat], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [submitFinCsat], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun submitFinCsatWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         rating: SubmitFinCsatRatingEnum,
         intercomVersion: IntercomVersion? = null,
         remark: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SubmitFinCsatResponse> {
         return SdkClient.request<SubmitFinCsatResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/fin/csat",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to conversationId,
-                    "rating" to rating,
-                    "remark" to SdkClient.omitIfNull(remark)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to conversationId,
+                        "rating" to rating,
+                        "remark" to SdkClient.omitIfNull(remark),
+                    ),
                 operationId = "submitFinCsat",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "422" to SubmitFinCsatUnprocessableEntityError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "422" to SubmitFinCsatUnprocessableEntityError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the Fin capabilities available to a specific user so an orchestrating agent can choose which Fin action to
-     * call. Supply the user object with its required `id`; Fin matches available procedures to that user and creates or
-     * updates the user record using the supplied details. Use the returned capabilities to select an appropriate
-     * endpoint for the next action.
+     * Lists the Fin capabilities available to a specific user so an orchestrating agent can choose
+     * which Fin action to call. Supply the user object with its required `id`; Fin matches
+     * available procedures to that user and creates or updates the user record using the supplied
+     * details. Use the returned capabilities to select an appropriate endpoint for the next action.
      *
-     * Return a machine-readable, per-user list of what Fin can do for a given end user, so an orchestrating agent can
-     * decide which endpoint to call. The response is audience-matched to the supplied user: each live, API-triggerable
-     * procedure is checked against that user before being included, alongside the static `reply` and `ask` actions. {%
-     * admonition type="warning" %} To request access to the Fin Agent API, go to **Settings > Integrations > Fin Agent
-     * API** in your workspace and…
+     * Return a machine-readable, per-user list of what Fin can do for a given end user, so an
+     * orchestrating agent can decide which endpoint to call. The response is audience-matched to
+     * the supplied user: each live, API-triggerable procedure is checked against that user before
+     * being included, alongside the static `reply` and `ask` actions. {% admonition type="warning"
+     * %} To request access to the Fin Agent API, go to **Settings > Integrations > Fin Agent API**
+     * in your workspace and…
      *
-     * @param user The user to list capabilities for. If no user exists for the id,
-     *   one is created from the supplied details; if the user already exists, the
-     *   supplied email and attributes update it.
+     * @param user The user to list capabilities for. If no user exists for the id, one is created
+     *   from the supplied details; if the user already exists, the supplied email and attributes
+     *   update it.
      */
     suspend fun listFinCapabilities(
         clientConfig: ClientConfig,
         user: FinAgentUser,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFinCapabilitiesResponse {
         return listFinCapabilitiesWithRawResponse(clientConfig, user, intercomVersion, options).data
     }
 
-    /** [listFinCapabilities], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFinCapabilities], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listFinCapabilitiesWithRawResponse(
         clientConfig: ClientConfig,
         user: FinAgentUser,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFinCapabilitiesResponse> {
         return SdkClient.request<ListFinCapabilitiesResponse>(
             SdkClient.RequestSpec(
@@ -518,39 +494,42 @@ object FinAgent {
                 config = clientConfig,
                 body = SdkClient.bodyMap("user" to user),
                 operationId = "listFinCapabilities",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Submits a single, self-contained question to Fin and starts a one-shot, non-conversational interaction. Provide
-     * `conversation_id`, `message`, and `user`; Fin does not ask follow-up questions or run procedures, and the answer
-     * is delivered asynchronously through the `fin_replied` event. The conversation ends with a `complete` status, with
-     * no awaiting-user-reply cycle.
+     * Submits a single, self-contained question to Fin and starts a one-shot, non-conversational
+     * interaction. Provide `conversation_id`, `message`, and `user`; Fin does not ask follow-up
+     * questions or run procedures, and the answer is delivered asynchronously through the
+     * `fin_replied` event. The conversation ends with a `complete` status, with no
+     * awaiting-user-reply cycle.
      *
-     * Ask Fin a single, self-contained question and receive one informational answer. Unlike a conversation, `/fin/ask`
-     * is non-conversational: Fin will not ask follow-up questions, will not run procedures, and will not escalate to a
-     * human on its own. You can still escalate one yourself with `POST /fin/escalate`; the ask conversation is already
-     * closed after its one-shot answer, and escalation leaves it closed while routing the handoff separately. Fin's
-     * answer is delivered…
+     * Ask Fin a single, self-contained question and receive one informational answer. Unlike a
+     * conversation, `/fin/ask` is non-conversational: Fin will not ask follow-up questions, will
+     * not run procedures, and will not escalate to a human on its own. You can still escalate one
+     * yourself with `POST /fin/escalate`; the ask conversation is already closed after its one-shot
+     * answer, and escalation leaves it closed while routing the handoff separately. Fin's answer is
+     * delivered…
      *
-     * @param conversationId Your external conversation ID. Fin creates a
-     *   conversation for this ID. If a conversation already exists for it, use
-     *   `/fin/reply` instead.
+     * @param conversationId Your external conversation ID. Fin creates a conversation for this ID.
+     *   If a conversation already exists for it, use `/fin/reply` instead.
      * @param message A message exchanged within a Fin Agent conversation.
      * @param user A user object representing the user in a Fin Agent conversation.
-     * @param conversationMetadata Metadata about the conversation, including history
-     *   and attributes.
-     * @param attachments An array of attachments to include with the message.
-     *   Maximum of 10 attachments.
-     * @param environment The identifier of the environment to start the conversation
-     *   in, if your Fin for Platforms workspace has environments. Use the same value
-     *   as `messenger_environment` in your Messenger installation. Defaults to the
-     *   workspace's default environment; an identifier that matches no environment is
-     *   rejected.
+     * @param conversationMetadata Metadata about the conversation, including history and
+     *   attributes.
+     * @param attachments An array of attachments to include with the message. Maximum of 10
+     *   attachments.
+     * @param environment The identifier of the environment to start the conversation in, if your
+     *   Fin for Platforms workspace has environments. Use the same value as `messenger_environment`
+     *   in your Messenger installation. Defaults to the workspace's default environment; an
+     *   identifier that matches no environment is rejected.
      */
     suspend fun askFin(
         clientConfig: ClientConfig,
@@ -561,22 +540,25 @@ object FinAgent {
         conversationMetadata: FinAgentConversationMetadata? = null,
         attachments: List<FinAgentAttachment>? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AskFinResponse {
         return askFinWithRawResponse(
-            clientConfig,
-            conversationId,
-            message,
-            user,
-            intercomVersion,
-            conversationMetadata,
-            attachments,
-            environment,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                message,
+                user,
+                intercomVersion,
+                conversationMetadata,
+                attachments,
+                environment,
+                options,
+            )
+            .data
     }
 
-    /** [askFin], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [askFin], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     */
     suspend fun askFinWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
@@ -586,7 +568,7 @@ object FinAgent {
         conversationMetadata: FinAgentConversationMetadata? = null,
         attachments: List<FinAgentAttachment>? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AskFinResponse> {
         if (attachments != null) {
             Validation.validateItems("attachments", attachments, Validation.LengthOpts(max = 10))
@@ -597,47 +579,51 @@ object FinAgent {
                 "POST",
                 "/fin/ask",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to conversationId,
-                    "message" to message,
-                    "user" to user,
-                    "conversation_metadata" to
-                            SdkClient.omitIfNull(conversationMetadata),
-                            "attachments" to SdkClient.omitIfNull(attachments),
-                            "environment" to SdkClient.omitIfNull(environment)),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to conversationId,
+                        "message" to message,
+                        "user" to user,
+                        "conversation_metadata" to SdkClient.omitIfNull(conversationMetadata),
+                        "attachments" to SdkClient.omitIfNull(attachments),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 operationId = "askFin",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Triggers a specified Fin procedure on a new conversation, guaranteeing that Fin runs the named procedure rather
-     * than routing the request among procedures. Provide `procedure_id`, `conversation_id`, and `user`; the message is
-     * optional. Fin reports progress asynchronously through events or Server-Sent Events, and you can send a user's
-     * reply through `/fin/reply` if the procedure pauses for input.
+     * Triggers a specified Fin procedure on a new conversation, guaranteeing that Fin runs the
+     * named procedure rather than routing the request among procedures. Provide `procedure_id`,
+     * `conversation_id`, and `user`; the message is optional. Fin reports progress asynchronously
+     * through events or Server-Sent Events, and you can send a user's reply through `/fin/reply` if
+     * the procedure pauses for input.
      *
-     * Deterministically run a specific procedure on a new conversation. Calling this endpoint guarantees that the named
-     * procedure runs — there is no non-deterministic routing. Fin's progress is delivered asynchronously via events or
-     * Server-Sent Events. If the procedure pauses for user input, the conversation status becomes `awaiting_user_reply`
-     * — send the user's response with `/fin/reply`. {% admonition type="warning" %} To request access to the Fin Agent
-     * API, go to **Settings >…
+     * Deterministically run a specific procedure on a new conversation. Calling this endpoint
+     * guarantees that the named procedure runs — there is no non-deterministic routing. Fin's
+     * progress is delivered asynchronously via events or Server-Sent Events. If the procedure
+     * pauses for user input, the conversation status becomes `awaiting_user_reply` — send the
+     * user's response with `/fin/reply`. {% admonition type="warning" %} To request access to the
+     * Fin Agent API, go to **Settings >…
      *
      * @param procedureId The ID of the procedure to run.
-     * @param conversationId Your external conversation ID. Fin creates a
-     *   conversation for this ID. If a conversation already exists for it, use
-     *   `/fin/reply` instead.
+     * @param conversationId Your external conversation ID. Fin creates a conversation for this ID.
+     *   If a conversation already exists for it, use `/fin/reply` instead.
      * @param user A user object representing the user in a Fin Agent conversation.
      * @param message A message exchanged within a Fin Agent conversation.
-     * @param conversationMetadata Metadata about the conversation. Only attributes
-     *   are accepted (no history).
-     * @param environment The identifier of the environment to start the conversation
-     *   in, if your Fin for Platforms workspace has environments. Use the same value
-     *   as `messenger_environment` in your Messenger installation. Defaults to the
-     *   workspace's default environment; an identifier that matches no environment is
-     *   rejected.
+     * @param conversationMetadata Metadata about the conversation. Only attributes are accepted (no
+     *   history).
+     * @param environment The identifier of the environment to start the conversation in, if your
+     *   Fin for Platforms workspace has environments. Use the same value as `messenger_environment`
+     *   in your Messenger installation. Defaults to the workspace's default environment; an
+     *   identifier that matches no environment is rejected.
      */
     suspend fun runFinProcedure(
         clientConfig: ClientConfig,
@@ -648,22 +634,26 @@ object FinAgent {
         message: FinAgentMessage? = null,
         conversationMetadata: RunFinProcedureConversationMetadata? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RunFinProcedureResponse {
         return runFinProcedureWithRawResponse(
-            clientConfig,
-            procedureId,
-            conversationId,
-            user,
-            intercomVersion,
-            message,
-            conversationMetadata,
-            environment,
-            options
-        ).data
+                clientConfig,
+                procedureId,
+                conversationId,
+                user,
+                intercomVersion,
+                message,
+                conversationMetadata,
+                environment,
+                options,
+            )
+            .data
     }
 
-    /** [runFinProcedure], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [runFinProcedure], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun runFinProcedureWithRawResponse(
         clientConfig: ClientConfig,
         procedureId: String,
@@ -673,7 +663,7 @@ object FinAgent {
         message: FinAgentMessage? = null,
         conversationMetadata: RunFinProcedureConversationMetadata? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RunFinProcedureResponse> {
         return SdkClient.request<RunFinProcedureResponse>(
             SdkClient.RequestSpec(
@@ -681,43 +671,48 @@ object FinAgent {
                 "/fin/procedures" +
                     "/${SdkClient.encodePathSegment(procedureId, name = "procedure_id")}/run",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to conversationId,
-                    "user" to user,
-                    "message" to SdkClient.omitIfNull(message),
-                    "conversation_metadata" to
-                            SdkClient.omitIfNull(conversationMetadata),
-                            "environment" to SdkClient.omitIfNull(environment)),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to conversationId,
+                        "user" to user,
+                        "message" to SdkClient.omitIfNull(message),
+                        "conversation_metadata" to SdkClient.omitIfNull(conversationMetadata),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 operationId = "runFinProcedure",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Escalates an existing Fin conversation or requests a handoff on behalf of a user to a human teammate. Supply
-     * either `conversation_id` or `user`, and optionally provide `context` for the receiving teammate; on Fin for
-     * Platforms, use `conversation_id` because `user` is not supported. Fin reports the escalation asynchronously with
-     * an `escalated` status followed by `complete`.
+     * Escalates an existing Fin conversation or requests a handoff on behalf of a user to a human
+     * teammate. Supply either `conversation_id` or `user`, and optionally provide `context` for the
+     * receiving teammate; on Fin for Platforms, use `conversation_id` because `user` is not
+     * supported. Fin reports the escalation asynchronously with an `escalated` status followed by
+     * `complete`.
      *
-     * Hand a conversation off to a human teammate. If you use the Intercom Helpdesk, the handoff lands in your team
-     * inbox. Provide either `conversation_id` or `user`: - `conversation_id` — escalate an existing agent conversation,
-     * including one started with `/fin/ask`. On the Intercom Helpdesk, Fin by default summarises the conversation and
-     * opens a new Helpdesk conversation that carries the summary as an internal note. Escalation does not change the
+     * Hand a conversation off to a human teammate. If you use the Intercom Helpdesk, the handoff
+     * lands in your team inbox. Provide either `conversation_id` or `user`: - `conversation_id` —
+     * escalate an existing agent conversation, including one started with `/fin/ask`. On the
+     * Intercom Helpdesk, Fin by default summarises the conversation and opens a new Helpdesk
+     * conversation that carries the summary as an internal note. Escalation does not change the
      * original agent conversation's…
      *
-     * @param conversationId The external ID of the conversation to escalate. Provide
-     *   this or `user`. Required on Fin for Platforms, where `user` is not supported.
-     * @param user The user to escalate on behalf of, creating a new conversation.
-     *   Provide this or `conversation_id`. Not supported on Fin for Platforms.
-     * @param context Optional background for the receiving teammate, valid with
-     *   either `conversation_id` or `user`. On the Intercom Helpdesk, it appears above
-     *   the summary in the internal note of the new conversation the teammate picks
-     *   up, and is never shown to the end user. Not surfaced on Fin for Platforms.
-     *   Avoid including credentials or unnecessary personal data — it is visible to
-     *   any teammate with access to the conversation.
+     * @param conversationId The external ID of the conversation to escalate. Provide this or
+     *   `user`. Required on Fin for Platforms, where `user` is not supported.
+     * @param user The user to escalate on behalf of, creating a new conversation. Provide this or
+     *   `conversation_id`. Not supported on Fin for Platforms.
+     * @param context Optional background for the receiving teammate, valid with either
+     *   `conversation_id` or `user`. On the Intercom Helpdesk, it appears above the summary in the
+     *   internal note of the new conversation the teammate picks up, and is never shown to the end
+     *   user. Not surfaced on Fin for Platforms. Avoid including credentials or unnecessary
+     *   personal data — it is visible to any teammate with access to the conversation.
      */
     suspend fun escalateFinConversation(
         clientConfig: ClientConfig,
@@ -725,20 +720,22 @@ object FinAgent {
         conversationId: String? = null,
         user: FinAgentUser? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EscalateFinConversationResponse {
         return escalateFinConversationWithRawResponse(
-            clientConfig,
-            intercomVersion,
-            conversationId,
-            user,
-            context,
-            options
-        ).data
+                clientConfig,
+                intercomVersion,
+                conversationId,
+                user,
+                context,
+                options,
+            )
+            .data
     }
 
     /**
-     * [escalateFinConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [escalateFinConversation], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun escalateFinConversationWithRawResponse(
         clientConfig: ClientConfig,
@@ -746,7 +743,7 @@ object FinAgent {
         conversationId: String? = null,
         user: FinAgentUser? = null,
         context: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EscalateFinConversationResponse> {
         if (context != null) {
             Validation.validateLength("context", context, Validation.LengthOpts(max = 10000))
@@ -757,17 +754,20 @@ object FinAgent {
                 "POST",
                 "/fin/escalate",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "conversation_id" to SdkClient.omitIfNull(conversationId),
-                    "user" to SdkClient.omitIfNull(user),
-                    "context" to SdkClient.omitIfNull(context)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "conversation_id" to SdkClient.omitIfNull(conversationId),
+                        "user" to SdkClient.omitIfNull(user),
+                        "context" to SdkClient.omitIfNull(context),
+                    ),
                 operationId = "escalateFinConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
-
 }

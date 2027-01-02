@@ -11,33 +11,36 @@ import dev.octri.showcase.intercom.models.dataattributes.DataAttribute
 
 class DataAttributesNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
-     * models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
-     * retrieve them from `GET /conversations/attributes` instead.
+     * Lists data attributes belonging to the workspace for contacts or companies. Use `model` to
+     * select one of those models and `include_archived` to include archived attributes.
+     * Conversation attributes are not returned here; retrieve them from `GET
+     * /conversations/attributes` instead.
      *
-     * You can fetch a list of all data attributes belonging to a workspace for contacts or companies. {% admonition
-     * type="warning" %} Conversation attributes are no longer returned by this endpoint. Calling without a `model`
-     * parameter no longer includes them, and `model=conversation` returns a `422` error. Use `GET
-     * /conversations/attributes` instead. {% /admonition %}
+     * You can fetch a list of all data attributes belonging to a workspace for contacts or
+     * companies. {% admonition type="warning" %} Conversation attributes are no longer returned by
+     * this endpoint. Calling without a `model` parameter no longer includes them, and
+     * `model=conversation` returns a `422` error. Use `GET /conversations/attributes` instead. {%
+     * /admonition %}
      */
     suspend fun list(
         model: ListDataAttributesModel? = null,
         includeArchived: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttributeList {
         return dev.octri.showcase.intercom.methods.DataAttributes.listDataAttributes(
             clientConfig,
             model,
             includeArchived,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a data attribute for a contact or company model. Supply `name`, `model`, and `data_type`, and include
-     * `options` when creating a list attribute. List attributes require at least two options.
+     * Creates a data attribute for a contact or company model. Supply `name`, `model`, and
+     * `data_type`, and include `options` when creating a list attribute. List attributes require at
+     * least two options.
      *
      * You can create a data attributes for a `contact` or a `company`.
      */
@@ -47,7 +50,7 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
         intercomVersion: IntercomVersion? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttribute {
         return dev.octri.showcase.intercom.methods.DataAttributes.createDataAttribute(
             clientConfig,
@@ -56,18 +59,19 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             description,
             messengerWritable,
-            options
+            options,
         )
     }
 
     /**
-     * Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only the
-     * properties you want to change; list attributes require at least two options when options are provided. Changing
-     * an attribute's data type through this API is not supported; change it in the UI.
+     * Updates a data attribute's description, archive state, Messenger write access, or list
+     * options. Supply only the properties you want to change; list attributes require at least two
+     * options when options are provided. Changing an attribute's data type through this API is not
+     * supported; change it in the UI.
      *
-     * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is currently a dangerous
-     * action to execute changing a data attribute's type via the API. You will need to update the type via the UI
-     * instead.
+     * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is
+     * currently a dangerous action to execute changing a data attribute's type via the API. You
+     * will need to update the type via the UI instead.
      */
     suspend fun update(
         dataAttributeId: Long,
@@ -75,7 +79,7 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
         archived: Boolean? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttribute {
         return dev.octri.showcase.intercom.methods.DataAttributes.updateDataAttribute(
             clientConfig,
@@ -84,43 +88,53 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
             archived,
             description,
             messengerWritable,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DataAttributesNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DataAttributesNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of
-         * those models and `include_archived` to include archived attributes. Conversation attributes are not returned
-         * here; retrieve them from `GET /conversations/attributes` instead.
+         * Lists data attributes belonging to the workspace for contacts or companies. Use `model`
+         * to select one of those models and `include_archived` to include archived attributes.
+         * Conversation attributes are not returned here; retrieve them from `GET
+         * /conversations/attributes` instead.
          *
-         * You can fetch a list of all data attributes belonging to a workspace for contacts or companies. {% admonition
-         * type="warning" %} Conversation attributes are no longer returned by this endpoint. Calling without a `model`
-         * parameter no longer includes them, and `model=conversation` returns a `422` error. Use `GET
-         * /conversations/attributes` instead. {% /admonition %}
+         * You can fetch a list of all data attributes belonging to a workspace for contacts or
+         * companies. {% admonition type="warning" %} Conversation attributes are no longer returned
+         * by this endpoint. Calling without a `model` parameter no longer includes them, and
+         * `model=conversation` returns a `422` error. Use `GET /conversations/attributes` instead.
+         * {% /admonition %}
          */
         suspend fun list(
             model: ListDataAttributesModel? = null,
             includeArchived: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataAttributeList> {
-            return dev.octri.showcase.intercom.methods.DataAttributes.listDataAttributesWithRawResponse(
-                clientConfig,
-                model,
-                includeArchived,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DataAttributes
+                .listDataAttributesWithRawResponse(
+                    clientConfig,
+                    model,
+                    includeArchived,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a data attribute for a contact or company model. Supply `name`, `model`, and `data_type`, and include
-         * `options` when creating a list attribute. List attributes require at least two options.
+         * Creates a data attribute for a contact or company model. Supply `name`, `model`, and
+         * `data_type`, and include `options` when creating a list attribute. List attributes
+         * require at least two options.
          *
          * You can create a data attributes for a `contact` or a `company`.
          */
@@ -130,27 +144,29 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
             intercomVersion: IntercomVersion? = null,
             description: String? = null,
             messengerWritable: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataAttribute> {
-            return dev.octri.showcase.intercom.methods.DataAttributes.createDataAttributeWithRawResponse(
-                clientConfig,
-                name,
-                model,
-                intercomVersion,
-                description,
-                messengerWritable,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DataAttributes
+                .createDataAttributeWithRawResponse(
+                    clientConfig,
+                    name,
+                    model,
+                    intercomVersion,
+                    description,
+                    messengerWritable,
+                    options,
+                )
         }
 
         /**
-         * Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only
-         * the properties you want to change; list attributes require at least two options when options are provided.
-         * Changing an attribute's data type through this API is not supported; change it in the UI.
+         * Updates a data attribute's description, archive state, Messenger write access, or list
+         * options. Supply only the properties you want to change; list attributes require at least
+         * two options when options are provided. Changing an attribute's data type through this API
+         * is not supported; change it in the UI.
          *
-         * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is currently a dangerous
-         * action to execute changing a data attribute's type via the API. You will need to update the type via the UI
-         * instead.
+         * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is
+         * currently a dangerous action to execute changing a data attribute's type via the API. You
+         * will need to update the type via the UI instead.
          */
         suspend fun update(
             dataAttributeId: Long,
@@ -158,18 +174,18 @@ class DataAttributesNamespace(private val clientConfig: ClientConfig) {
             archived: Boolean? = null,
             description: String? = null,
             messengerWritable: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataAttribute> {
-            return dev.octri.showcase.intercom.methods.DataAttributes.updateDataAttributeWithRawResponse(
-                clientConfig,
-                dataAttributeId,
-                intercomVersion,
-                archived,
-                description,
-                messengerWritable,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.DataAttributes
+                .updateDataAttributeWithRawResponse(
+                    clientConfig,
+                    dataAttributeId,
+                    intercomVersion,
+                    archived,
+                    description,
+                    messengerWritable,
+                    options,
+                )
         }
-
     }
 }

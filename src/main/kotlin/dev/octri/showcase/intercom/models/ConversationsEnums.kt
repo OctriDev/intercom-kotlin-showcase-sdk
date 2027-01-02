@@ -6,15 +6,14 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The type of message that was sent. Can be email, inapp, facebook or twitter.
- */
-class CreateConversationResponseMessageTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of message that was sent. Can be email, inapp, facebook or twitter. */
+class CreateConversationResponseMessageTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateConversationResponseMessageTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -25,6 +24,7 @@ class CreateConversationResponseMessageTypeEnum private constructor(
         @JvmField val TWITTER = CreateConversationResponseMessageTypeEnum("twitter")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateConversationResponseMessageTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateConversationResponseMessageTypeEnum(value)
     }
 }

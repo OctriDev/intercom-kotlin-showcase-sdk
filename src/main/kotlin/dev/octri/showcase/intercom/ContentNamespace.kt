@@ -19,25 +19,33 @@ import kotlinx.coroutines.flow.Flow
 
 class ContentNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
-     * availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
-     * `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202 response
-     * contains a placeholder envelope rather than per-item results.
+     * Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing,
+     * deleting, changing availability or audiences, and updating tags. Supply `action` and
+     * `content_ids`; include the action-specific `audience`, `availability`, or `tags` object when
+     * required. Work is enqueued asynchronously, and the 202 response contains a placeholder
+     * envelope rather than per-item results.
      *
-     * Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items. Six actions are supported: *
-     * `publish` and `unpublish` — apply to `article_content` only. * `delete` — permanently delete content (excludes
-     * synced sources and `external_content`). * `set_availability` — toggle Fin AI Agent, Copilot, and Sales Agent
-     * availability flags. * `set_audience` — manage segment membership on content. * `update_tags` — apply and/or
-     * remove existing tags on content. Unlike the…
+     * Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items. Six actions
+     * are supported: * `publish` and `unpublish` — apply to `article_content` only. * `delete` —
+     * permanently delete content (excludes synced sources and `external_content`). *
+     * `set_availability` — toggle Fin AI Agent, Copilot, and Sales Agent availability flags. *
+     * `set_audience` — manage segment membership on content. * `update_tags` — apply and/or remove
+     * existing tags on content. Unlike the…
      */
     suspend fun bulkActions(
         action: ContentBulkActionRequestActionEnum,
-        contentIds: List<dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestContentIdsItem>,
+        contentIds:
+            List<
+                dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestContentIdsItem
+            >,
         intercomVersion: IntercomVersion? = null,
-        availability: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAvailability? = null,
-        audience: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAudience? = null,
+        availability:
+            dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAvailability? =
+            null,
+        audience: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAudience? =
+            null,
         tags: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestTags? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentBulkActionResponse {
         return dev.octri.showcase.intercom.methods.Content.bulkContentActions(
             clientConfig,
@@ -47,20 +55,20 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
             availability,
             audience,
             tags,
-            options
+            options,
         )
     }
 
     /**
-     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal
-     * articles. Use `query` to match content text and the available filters to narrow results; when `query` is omitted,
-     * the most recent content items are returned.
+     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files,
+     * and internal articles. Use `query` to match content text and the available filters to narrow
+     * results; when `query` is omitted, the most recent content items are returned.
      *
-     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal articles —
-     * using a keyword query. Each result row has a `type` discriminator. Most types (`content_snippet`,
-     * `external_content`, `file_source_content`, `internal_article`) return a flat `{ type, id, title }` shape. Help
-     * center articles return a nested shape with a `contents[]` array, one entry per locale. Requires the
-     * `read_content` OAuth scope.
+     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and
+     * internal articles — using a keyword query. Each result row has a `type` discriminator. Most
+     * types (`content_snippet`, `external_content`, `file_source_content`, `internal_article`)
+     * return a flat `{ type, id, title }` shape. Help center articles return a nested shape with a
+     * `contents[]` array, one entry per locale. Requires the `read_content` OAuth scope.
      */
     suspend fun search(
         query: String? = null,
@@ -84,7 +92,7 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
         updatedAtAfter: Long? = null,
         updatedAtBefore: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ContentSearchResponse {
         return dev.octri.showcase.intercom.methods.Content.searchContent(
             clientConfig,
@@ -109,20 +117,20 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
             updatedAtAfter,
             updatedAtBefore,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal
-     * articles. Use `query` to match content text and the available filters to narrow results; when `query` is omitted,
-     * the most recent content items are returned.
+     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files,
+     * and internal articles. Use `query` to match content text and the available filters to narrow
+     * results; when `query` is omitted, the most recent content items are returned.
      *
-     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal articles —
-     * using a keyword query. Each result row has a `type` discriminator. Most types (`content_snippet`,
-     * `external_content`, `file_source_content`, `internal_article`) return a flat `{ type, id, title }` shape. Help
-     * center articles return a nested shape with a `contents[]` array, one entry per locale. Requires the
-     * `read_content` OAuth scope.
+     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and
+     * internal articles — using a keyword query. Each result row has a `type` discriminator. Most
+     * types (`content_snippet`, `external_content`, `file_source_content`, `internal_article`)
+     * return a flat `{ type, id, title }` shape. Help center articles return a nested shape with a
+     * `contents[]` array, one entry per locale. Requires the `read_content` OAuth scope.
      */
     fun searchPaginated(
         query: String? = null,
@@ -146,7 +154,7 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
         updatedAtAfter: Long? = null,
         updatedAtBefore: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ContentSearchResult> {
         return dev.octri.showcase.intercom.methods.Content.searchContentPaginated(
             clientConfig,
@@ -171,20 +179,20 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
             updatedAtAfter,
             updatedAtBefore,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal
-     * articles. Use `query` to match content text and the available filters to narrow results; when `query` is omitted,
-     * the most recent content items are returned.
+     * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files,
+     * and internal articles. Use `query` to match content text and the available filters to narrow
+     * results; when `query` is omitted, the most recent content items are returned.
      *
-     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal articles —
-     * using a keyword query. Each result row has a `type` discriminator. Most types (`content_snippet`,
-     * `external_content`, `file_source_content`, `internal_article`) return a flat `{ type, id, title }` shape. Help
-     * center articles return a nested shape with a `contents[]` array, one entry per locale. Requires the
-     * `read_content` OAuth scope.
+     * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and
+     * internal articles — using a keyword query. Each result row has a `type` discriminator. Most
+     * types (`content_snippet`, `external_content`, `file_source_content`, `internal_article`)
+     * return a flat `{ type, id, title }` shape. Help center articles return a nested shape with a
+     * `contents[]` array, one entry per locale. Requires the `read_content` OAuth scope.
      */
     fun searchPages(
         query: String? = null,
@@ -208,7 +216,7 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
         updatedAtAfter: Long? = null,
         updatedAtBefore: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ContentSearchResponse, ContentSearchResult>> {
         return dev.octri.showcase.intercom.methods.Content.searchContentPages(
             clientConfig,
@@ -233,35 +241,50 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
             updatedAtAfter,
             updatedAtBefore,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ContentNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ContentNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing, deleting, changing
-         * availability or audiences, and updating tags. Supply `action` and `content_ids`; include the action-specific
-         * `audience`, `availability`, or `tags` object when required. Work is enqueued asynchronously, and the 202
-         * response contains a placeholder envelope rather than per-item results.
+         * Triggers a bulk action on up to 1,000 Knowledge Hub content items, including publishing,
+         * deleting, changing availability or audiences, and updating tags. Supply `action` and
+         * `content_ids`; include the action-specific `audience`, `availability`, or `tags` object
+         * when required. Work is enqueued asynchronously, and the 202 response contains a
+         * placeholder envelope rather than per-item results.
          *
-         * Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items. Six actions are supported: *
-         * `publish` and `unpublish` — apply to `article_content` only. * `delete` — permanently delete content
-         * (excludes synced sources and `external_content`). * `set_availability` — toggle Fin AI Agent, Copilot, and
-         * Sales Agent availability flags. * `set_audience` — manage segment membership on content. * `update_tags` —
-         * apply and/or remove existing tags on content. Unlike the…
+         * Asynchronously run a bulk action over up to 1,000 Knowledge Hub content items. Six
+         * actions are supported: * `publish` and `unpublish` — apply to `article_content` only. *
+         * `delete` — permanently delete content (excludes synced sources and `external_content`). *
+         * `set_availability` — toggle Fin AI Agent, Copilot, and Sales Agent availability flags. *
+         * `set_audience` — manage segment membership on content. * `update_tags` — apply and/or
+         * remove existing tags on content. Unlike the…
          */
         suspend fun bulkActions(
             action: ContentBulkActionRequestActionEnum,
-            contentIds: List<dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestContentIdsItem>,
+            contentIds:
+                List<
+                    dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestContentIdsItem
+                >,
             intercomVersion: IntercomVersion? = null,
-            availability: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAvailability? = null,
-            audience: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAudience? = null,
+            availability:
+                dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAvailability? =
+                null,
+            audience:
+                dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestAudience? =
+                null,
             tags: dev.octri.showcase.intercom.methods.Content.ContentBulkActionRequestTags? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentBulkActionResponse> {
             return dev.octri.showcase.intercom.methods.Content.bulkContentActionsWithRawResponse(
                 clientConfig,
@@ -271,19 +294,20 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
                 availability,
                 audience,
                 tags,
-                options
+                options,
             )
         }
 
         /**
-         * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded files, and internal
-         * articles. Use `query` to match content text and the available filters to narrow results; when `query` is
-         * omitted, the most recent content items are returned.
+         * Searches Knowledge Hub content, including articles, snippets, external pages, uploaded
+         * files, and internal articles. Use `query` to match content text and the available filters
+         * to narrow results; when `query` is omitted, the most recent content items are returned.
          *
-         * Search the knowledge base contents — articles, snippets, external pages, uploaded files, and internal
-         * articles — using a keyword query. Each result row has a `type` discriminator. Most types (`content_snippet`,
-         * `external_content`, `file_source_content`, `internal_article`) return a flat `{ type, id, title }` shape.
-         * Help center articles return a nested shape with a `contents[]` array, one entry per locale. Requires the
+         * Search the knowledge base contents — articles, snippets, external pages, uploaded files,
+         * and internal articles — using a keyword query. Each result row has a `type`
+         * discriminator. Most types (`content_snippet`, `external_content`, `file_source_content`,
+         * `internal_article`) return a flat `{ type, id, title }` shape. Help center articles
+         * return a nested shape with a `contents[]` array, one entry per locale. Requires the
          * `read_content` OAuth scope.
          */
         suspend fun search(
@@ -308,7 +332,7 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
             updatedAtAfter: Long? = null,
             updatedAtBefore: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ContentSearchResponse> {
             return dev.octri.showcase.intercom.methods.Content.searchContentWithRawResponse(
                 clientConfig,
@@ -333,9 +357,8 @@ class ContentNamespace(private val clientConfig: ClientConfig) {
                 updatedAtAfter,
                 updatedAtBefore,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

@@ -9,48 +9,33 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 data class CreateDataConnectorRequestHeadersItem(
-    /**
-     * The header name.
-     */
+    /** The header name. */
     val name: String? = null,
-    /**
-     * The header value. Supports template variables.
-     */
-    val value: String? = null
+    /** The header value. Supports template variables. */
+    val value: String? = null,
 ) : SdkResource()
 
 data class CreateDataConnectorRequestDataInputsItem(
-    /**
-     * The parameter name.
-     */
+    /** The parameter name. */
     val name: String? = null,
-    /**
-     * The parameter type.
-     */
+    /** The parameter type. */
     val type: CreateDataConnectorRequestDataInputsItemTypeEnum? = null,
-    /**
-     * A description of the parameter.
-     */
+    /** A description of the parameter. */
     val description: String? = null,
-    /**
-     * Whether the parameter is required.
-     */
+    /** Whether the parameter is required. */
     val required: Boolean? = null,
-    /**
-     * The default value for the parameter. Defaults to an empty string if omitted.
-     */
-    @JsonProperty("default_value") val defaultValue: String? = null
+    /** The default value for the parameter. Defaults to an empty string if omitted. */
+    @JsonProperty("default_value") val defaultValue: String? = null,
 ) : SdkResource()
 
-/**
- * The parameter type.
- */
-class CreateDataConnectorRequestDataInputsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The parameter type. */
+class CreateDataConnectorRequestDataInputsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDataConnectorRequestDataInputsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -61,82 +46,60 @@ class CreateDataConnectorRequestDataInputsItemTypeEnum private constructor(
         @JvmField val BOOLEAN = CreateDataConnectorRequestDataInputsItemTypeEnum("boolean")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataConnectorRequestDataInputsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataConnectorRequestDataInputsItemTypeEnum(value)
     }
 }
 
-/**
- * You can create a data connector by providing the required parameters.
- */
+/** You can create a data connector by providing the required parameters. */
 data class CreateDataConnectorRequest(
-    /**
-     * The name of the data connector.
-     */
+    /** The name of the data connector. */
     val name: String,
-    /**
-     * A description of what this data connector does.
-     */
+    /** A description of what this data connector does. */
     val description: String? = null,
-    /**
-     * The HTTP method used when calling the external API.
-     */
+    /** The HTTP method used when calling the external API. */
     @JsonProperty("http_method") val httpMethod: CreateDataConnectorRequestHttpMethodEnum? = null,
-    /**
-     * The URL of the external API endpoint. Supports template variables like `{{order_id}}`.
-     */
+    /** The URL of the external API endpoint. Supports template variables like `{{order_id}}`. */
     val url: String? = null,
-    /**
-     * The request body template. Supports template variables.
-     */
+    /** The request body template. Supports template variables. */
     val body: String? = null,
     /**
-     * Whether the connector is used directly by Fin (true) or only in workflows (false). Defaults to false.
+     * Whether the connector is used directly by Fin (true) or only in workflows (false). Defaults
+     * to false.
      */
     @JsonProperty("direct_fin_usage") val directFinUsage: Boolean? = null,
-    /**
-     * The user types this connector is available for.
-     */
+    /** The user types this connector is available for. */
     val audiences: List<CreateDataConnectorRequestAudiencesItemEnum>? = null,
-    /**
-     * HTTP headers to include in the request.
-     */
+    /** HTTP headers to include in the request. */
     val headers: List<CreateDataConnectorRequestHeadersItem>? = null,
-    /**
-     * Input parameters accepted by the connector.
-     */
-    @JsonProperty("data_inputs") val dataInputs: List<CreateDataConnectorRequestDataInputsItem>? = null,
+    /** Input parameters accepted by the connector. */
+    @JsonProperty("data_inputs")
+    val dataInputs: List<CreateDataConnectorRequestDataInputsItem>? = null,
     /**
      * Whether the connector requires customer authentication before executing. Defaults to false.
      */
     @JsonProperty("customer_authentication") val customerAuthentication: Boolean? = null,
-    /**
-     * Whether authentication is bypassed entirely (public endpoint). Defaults to false.
-     */
+    /** Whether authentication is bypassed entirely (public endpoint). Defaults to false. */
     @JsonProperty("bypass_authentication") val bypassAuthentication: Boolean? = null,
-    /**
-     * Whether to validate that all required data inputs have values before executing.
-     */
+    /** Whether to validate that all required data inputs have values before executing. */
     @JsonProperty("validate_missing_attributes") val validateMissingAttributes: Boolean? = null,
     /**
      * A sample JSON response from the external API. Auto-generates `response_fields` and sets
      * `configuration_response_type` to `mock_response_type`.
      */
     @JsonProperty("mock_response") val mockResponse: Map<String, Any>? = null,
-    /**
-     * IDs of authentication tokens to attach to this data connector.
-     */
-    @JsonProperty("token_ids") val tokenIds: List<String>? = null
+    /** IDs of authentication tokens to attach to this data connector. */
+    @JsonProperty("token_ids") val tokenIds: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The HTTP method used when calling the external API.
- */
-class CreateDataConnectorRequestHttpMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The HTTP method used when calling the external API. */
+class CreateDataConnectorRequestHttpMethodEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDataConnectorRequestHttpMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -148,16 +111,18 @@ class CreateDataConnectorRequestHttpMethodEnum private constructor(
         @JvmField val PATCH = CreateDataConnectorRequestHttpMethodEnum("patch")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataConnectorRequestHttpMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataConnectorRequestHttpMethodEnum(value)
     }
 }
 
-class CreateDataConnectorRequestAudiencesItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDataConnectorRequestAudiencesItemEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDataConnectorRequestAudiencesItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,6 +132,7 @@ class CreateDataConnectorRequestAudiencesItemEnum private constructor(
         @JvmField val VISITORS = CreateDataConnectorRequestAudiencesItemEnum("visitors")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataConnectorRequestAudiencesItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataConnectorRequestAudiencesItemEnum(value)
     }
 }

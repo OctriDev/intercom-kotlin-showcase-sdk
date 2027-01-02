@@ -21,32 +21,35 @@ import kotlinx.coroutines.flow.Flow
 object Audiences {
 
     /**
-     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-     * represents a group of contacts that can be targeted by Fin.
+     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+     * results; each audience represents a group of contacts that can be targeted by Fin.
      *
      * You can fetch a list of all audiences for the workspace.
      *
      * @param page The page of results to fetch. Defaults to first page.
-     * @param perPage The number of results to return per page. Defaults to 50.
-     *   Maximum is 50.
+     * @param perPage The number of results to return per page. Defaults to 50. Maximum is 50.
      */
     suspend fun listAudiences(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AudienceList {
-        return listAudiencesWithRawResponse(clientConfig, page, perPage, intercomVersion, options).data
+        return listAudiencesWithRawResponse(clientConfig, page, perPage, intercomVersion, options)
+            .data
     }
 
-    /** [listAudiences], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAudiences], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listAudiencesWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AudienceList> {
         if (perPage != null) {
             Validation.validateRange("per_page", perPage, Validation.RangeOpts(max = 50.0))
@@ -57,31 +60,37 @@ object Audiences {
                 "GET",
                 "/audiences",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listAudiences",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the results; each audience
-     * represents a group of contacts that can be targeted by Fin.
+     * Lists audiences configured for the workspace. Use `page` and `per_page` to paginate the
+     * results; each audience represents a group of contacts that can be targeted by Fin.
      *
      * You can fetch a list of all audiences for the workspace.
      *
      * @param page The page of results to fetch. Defaults to first page.
-     * @param perPage The number of results to return per page. Defaults to 50.
-     *   Maximum is 50.
+     * @param perPage The number of results to return per page. Defaults to 50. Maximum is 50.
      */
     fun listAudiencesPaginated(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Audience> =
         sdkItems(listAudiencesPages(clientConfig, page, perPage, intercomVersion, options))
 
@@ -91,28 +100,28 @@ object Audiences {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<AudienceList, Audience>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listAudiences(clientConfig, count, perPage, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<AudienceList, Audience>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = listAudiences(clientConfig, count, perPage, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that define audience
-     * membership and role-based predicates that further filter membership. The response includes the created audience
-     * and its generated identifier.
+     * Creates an audience for targeting contacts. Supply `name` and, optionally, predicates that
+     * define audience membership and role-based predicates that further filter membership. The
+     * response includes the created audience and its generated identifier.
      *
      * You can create a new audience by making a POST request to `api.intercom.io
      *
      * @param name The name of the audience.
-     * @param predicates The predicates that define which contacts belong to the
-     *   audience.
-     * @param rolePredicates Role-based predicates that further filter audience
-     *   membership by contact role.
+     * @param predicates The predicates that define which contacts belong to the audience.
+     * @param rolePredicates Role-based predicates that further filter audience membership by
+     *   contact role.
      */
     suspend fun createAudience(
         clientConfig: ClientConfig,
@@ -120,48 +129,56 @@ object Audiences {
         intercomVersion: IntercomVersion? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return createAudienceWithRawResponse(
-            clientConfig,
-            name,
-            intercomVersion,
-            predicates,
-            rolePredicates,
-            options
-        ).data
+                clientConfig,
+                name,
+                intercomVersion,
+                predicates,
+                rolePredicates,
+                options,
+            )
+            .data
     }
 
-    /** [createAudience], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAudience], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createAudienceWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
         intercomVersion: IntercomVersion? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Audience> {
         return SdkClient.request<Audience>(
             SdkClient.RequestSpec(
                 "POST",
                 "/audiences",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "predicates" to SdkClient.omitIfNull(predicates),
-                    "role_predicates" to SdkClient.omitIfNull(rolePredicates)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "predicates" to SdkClient.omitIfNull(predicates),
+                        "role_predicates" to SdkClient.omitIfNull(rolePredicates),
+                    ),
                 operationId = "createAudience",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a single audience. Use `id` to select the audience and inspect its name, membership
-     * predicates, and timestamps.
+     * Retrieves the details of a single audience. Use `id` to select the audience and inspect its
+     * name, membership predicates, and timestamps.
      *
      * You can fetch the details of a single audience by making a GET request to `api.intercom.io
      *
@@ -171,17 +188,20 @@ object Audiences {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return retrieveAudienceWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [retrieveAudience], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveAudience], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun retrieveAudienceWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Audience> {
         return SdkClient.request<Audience>(
             SdkClient.RequestSpec(
@@ -189,25 +209,28 @@ object Audiences {
                 "/audiences/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "retrieveAudience",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Replaces the supplied details of an existing audience while leaving omitted fields unchanged. Use `id` to select
-     * the audience, and provide any combination of `name`, `predicates`, and `role_predicates` to update.
+     * Replaces the supplied details of an existing audience while leaving omitted fields unchanged.
+     * Use `id` to select the audience, and provide any combination of `name`, `predicates`, and
+     * `role_predicates` to update.
      *
      * You can update the details of a single audience by making a PUT request to `api.intercom.io
      *
      * @param id The unique identifier for the audience.
      * @param name The name of the audience.
-     * @param predicates The predicates that define which contacts belong to the
-     *   audience.
-     * @param rolePredicates Role-based predicates that further filter audience
-     *   membership by contact role.
+     * @param predicates The predicates that define which contacts belong to the audience.
+     * @param rolePredicates Role-based predicates that further filter audience membership by
+     *   contact role.
      */
     suspend fun updateAudience(
         clientConfig: ClientConfig,
@@ -216,20 +239,24 @@ object Audiences {
         name: String? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Audience {
         return updateAudienceWithRawResponse(
-            clientConfig,
-            id,
-            intercomVersion,
-            name,
-            predicates,
-            rolePredicates,
-            options
-        ).data
+                clientConfig,
+                id,
+                intercomVersion,
+                name,
+                predicates,
+                rolePredicates,
+                options,
+            )
+            .data
     }
 
-    /** [updateAudience], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAudience], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateAudienceWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -237,33 +264,38 @@ object Audiences {
         name: String? = null,
         predicates: List<Predicate>? = null,
         rolePredicates: List<Predicate>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Audience> {
         return SdkClient.request<Audience>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/audiences/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "predicates" to SdkClient.omitIfNull(predicates),
-                    "role_predicates" to SdkClient.omitIfNull(rolePredicates)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "predicates" to SdkClient.omitIfNull(predicates),
+                        "role_predicates" to SdkClient.omitIfNull(rolePredicates),
+                    ),
                 operationId = "updateAudience",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a single audience from the workspace. Use `id` to select the audience to remove. The operation does not
-     * return an audience representation.
+     * Deletes a single audience from the workspace. Use `id` to select the audience to remove. The
+     * operation does not return an audience representation.
      *
      * You can delete a single audience by making a DELETE request to `api.intercom.io
      *
@@ -273,17 +305,20 @@ object Audiences {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAudienceWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [deleteAudience], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAudience], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteAudienceWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -292,11 +327,13 @@ object Audiences {
                 config = clientConfig,
                 operationId = "deleteAudience",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
-
 }

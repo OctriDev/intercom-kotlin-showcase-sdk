@@ -8,36 +8,25 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * blocked contact object
- */
+/** blocked contact object */
 data class ContactBlocked(
-    /**
-     * always contact
-     */
+    /** always contact */
     val type: ContactBlockedTypeEnum? = null,
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
-    /**
-     * The unique identifier for the contact which is provided by the Client.
-     */
+    /** The unique identifier for the contact which is provided by the Client. */
     @JsonProperty("external_id") val externalId: String? = null,
-    /**
-     * Always true.
-     */
-    val blocked: Boolean? = null
+    /** Always true. */
+    val blocked: Boolean? = null,
 ) : SdkResource()
 
-/**
- * always contact
- */
-class ContactBlockedTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContactBlockedTypeEnum && value == other.value
+/** always contact */
+class ContactBlockedTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContactBlockedTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,6 +34,7 @@ class ContactBlockedTypeEnum private constructor(
         @JvmField val CONTACT = ContactBlockedTypeEnum("contact")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContactBlockedTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContactBlockedTypeEnum(value)
     }
 }

@@ -14,100 +14,89 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * Payload of the request to assign a conversation
- */
+/** Payload of the request to assign a conversation */
 data class AttachContactToConversationRequest(
-    /**
-     * The `id` of the admin who is adding the new participant.
-     */
+    /** The `id` of the admin who is adding the new participant. */
     @JsonProperty("admin_id") val adminId: String? = null,
-    val customer: AttachContactToConversationRequestCustomer? = null
+    val customer: AttachContactToConversationRequestCustomer? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AttachContactToConversationRequestCustomerIntercomUserID(
-    /**
-     * The identifier for the contact as given by Intercom.
-     */
+    /** The identifier for the contact as given by Intercom. */
     @JsonProperty("intercom_user_id") val intercomUserId: String,
     val customer: CustomerRequest? = null,
     /**
-     * The fields to send as null, such as `AttachContactToConversationRequestCustomerIntercomUserID::customer`. Any
-     * other null is left out.
+     * The fields to send as null, such as
+     * `AttachContactToConversationRequestCustomerIntercomUserID::customer`. Any other null is left
+     * out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerIntercomUserID, Any?>> = emptySet()
+    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerIntercomUserID, Any?>> =
+        emptySet(),
 ) : SdkResource(), AttachContactToConversationRequestCustomer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AttachContactToConversationRequestCustomerUserID(
-    /**
-     * The external_id you have defined for the contact who is being added as a participant.
-     */
+    /** The external_id you have defined for the contact who is being added as a participant. */
     @JsonProperty("user_id") val userId: String,
     val customer: CustomerRequest? = null,
     /**
-     * The fields to send as null, such as `AttachContactToConversationRequestCustomerUserID::customer`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `AttachContactToConversationRequestCustomerUserID::customer`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerUserID, Any?>> = emptySet()
+    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerUserID, Any?>> = emptySet(),
 ) : SdkResource(), AttachContactToConversationRequestCustomer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class AttachContactToConversationRequestCustomerEmail(
-    /**
-     * The email you have defined for the contact who is being added as a participant.
-     */
+    /** The email you have defined for the contact who is being added as a participant. */
     val email: String,
     val customer: CustomerRequest? = null,
     /**
-     * The fields to send as null, such as `AttachContactToConversationRequestCustomerEmail::customer`. Any other null
-     * is left out.
+     * The fields to send as null, such as
+     * `AttachContactToConversationRequestCustomerEmail::customer`. Any other null is left out.
      */
     @get:JsonIgnore
-    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerEmail, Any?>> = emptySet()
+    val clear: Set<KProperty1<AttachContactToConversationRequestCustomerEmail, Any?>> = emptySet(),
 ) : SdkResource(), AttachContactToConversationRequestCustomer {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = AttachContactToConversationRequestCustomerIntercomUserID::class),
     JsonSubTypes.Type(value = AttachContactToConversationRequestCustomerUserID::class),
-    JsonSubTypes.Type(value = AttachContactToConversationRequestCustomerEmail::class)
+    JsonSubTypes.Type(value = AttachContactToConversationRequestCustomerEmail::class),
 )
 sealed interface AttachContactToConversationRequestCustomer
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomerRequestIntercomUserID(
-    /**
-     * The identifier for the contact as given by Intercom.
-     */
+    /** The identifier for the contact as given by Intercom. */
     @JsonProperty("intercom_user_id") val intercomUserId: String
 ) : SdkResource(), CustomerRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomerRequestUserID(
-    /**
-     * The external_id you have defined for the contact who is being added as a participant.
-     */
+    /** The external_id you have defined for the contact who is being added as a participant. */
     @JsonProperty("user_id") val userId: String
 ) : SdkResource(), CustomerRequest
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CustomerRequestEmail(
-    /**
-     * The email you have defined for the contact who is being added as a participant.
-     */
+    /** The email you have defined for the contact who is being added as a participant. */
     val email: String
 ) : SdkResource(), CustomerRequest
 
@@ -115,6 +104,6 @@ data class CustomerRequestEmail(
 @JsonSubTypes(
     JsonSubTypes.Type(value = CustomerRequestIntercomUserID::class),
     JsonSubTypes.Type(value = CustomerRequestUserID::class),
-    JsonSubTypes.Type(value = CustomerRequestEmail::class)
+    JsonSubTypes.Type(value = CustomerRequestEmail::class),
 )
 sealed interface CustomerRequest

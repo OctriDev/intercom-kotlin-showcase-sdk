@@ -22,11 +22,11 @@ import kotlinx.coroutines.flow.Flow
 object DynamicContentMethods {
 
     /**
-     * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
-     * and `per_page` to paginate the results.
+     * Lists dynamic content in the workspace, ordered from most recently updated to least recently
+     * updated. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-     * `read_dynamic_content` scope.
+     * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+     * Requires the `read_dynamic_content` scope.
      *
      * @param page The page of results to fetch.
      * @param perPage The number of results to return per page. Max value of 50.
@@ -36,39 +36,56 @@ object DynamicContentMethods {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContentList {
-        return listDynamicContentsWithRawResponse(clientConfig, page, perPage, intercomVersion, options).data
+        return listDynamicContentsWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listDynamicContents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDynamicContents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listDynamicContentsWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DynamicContentList> {
         return SdkClient.request<DynamicContentList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/dynamic_contents",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listDynamicContents",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists dynamic content in the workspace, ordered from most recently updated to least recently updated. Use `page`
-     * and `per_page` to paginate the results.
+     * Lists dynamic content in the workspace, ordered from most recently updated to least recently
+     * updated. Use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all dynamic content for a workspace, most recently updated first. Requires the
-     * `read_dynamic_content` scope.
+     * You can fetch a list of all dynamic content for a workspace, most recently updated first.
+     * Requires the `read_dynamic_content` scope.
      *
      * @param page The page of results to fetch.
      * @param perPage The number of results to return per page. Max value of 50.
@@ -78,7 +95,7 @@ object DynamicContentMethods {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DynamicContent> =
         sdkItems(listDynamicContentsPages(clientConfig, page, perPage, intercomVersion, options))
 
@@ -88,32 +105,33 @@ object DynamicContentMethods {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<DynamicContentList, DynamicContent>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listDynamicContents(clientConfig, count, perPage, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<DynamicContentList, DynamicContent>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer = listDynamicContents(clientConfig, count, perPage, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? = (count + 1).takeIf { it <= (answer.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates reusable dynamic content that you can insert into Help Center articles. Provide a unique `name`, choose
-     * `inline` or `block` for `content_type`, and include at least one variation with a locale that matches
-     * `default_locale` and applies to all brands.
+     * Creates reusable dynamic content that you can insert into Help Center articles. Provide a
+     * unique `name`, choose `inline` or `block` for `content_type`, and include at least one
+     * variation with a locale that matches `default_locale` and applies to all brands.
      *
      * You can create dynamic content. Requires the `read_write_dynamic_content` scope.
      *
      * @param name The name of the dynamic content. Must be unique in the workspace.
-     * @param contentType Whether the dynamic content is a short inline value
-     *   (`inline`) or one or more blocks of content (`block`). Can't be changed later.
-     * @param defaultLocale The locale whose variation is used when there's no
-     *   variation for the requested locale. `variations` must include a variation for
-     *   this locale that applies to all brands.
-     * @param variations The variations of the dynamic content, one per locale and
-     *   optionally per brand. Set `brand_id` on a variation to override the all-brands
-     *   value for that brand. At least one is required.
+     * @param contentType Whether the dynamic content is a short inline value (`inline`) or one or
+     *   more blocks of content (`block`). Can't be changed later.
+     * @param defaultLocale The locale whose variation is used when there's no variation for the
+     *   requested locale. `variations` must include a variation for this locale that applies to all
+     *   brands.
+     * @param variations The variations of the dynamic content, one per locale and optionally per
+     *   brand. Set `brand_id` on a variation to override the all-brands value for that brand. At
+     *   least one is required.
      */
     suspend fun createDynamicContent(
         clientConfig: ClientConfig,
@@ -122,20 +140,24 @@ object DynamicContentMethods {
         defaultLocale: String,
         variations: List<DynamicContentVariationRequest>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return createDynamicContentWithRawResponse(
-            clientConfig,
-            name,
-            contentType,
-            defaultLocale,
-            variations,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                name,
+                contentType,
+                defaultLocale,
+                variations,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [createDynamicContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createDynamicContent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun createDynamicContentWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -143,7 +165,7 @@ object DynamicContentMethods {
         defaultLocale: String,
         variations: List<DynamicContentVariationRequest>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DynamicContent> {
         Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
 
@@ -154,27 +176,32 @@ object DynamicContentMethods {
                 "POST",
                 "/dynamic_contents",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "content_type" to contentType,
-                    "default_locale" to defaultLocale,
-                    "variations" to variations
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "content_type" to contentType,
+                        "default_locale" to defaultLocale,
+                        "variations" to variations,
+                    ),
                 operationId = "createDynamicContent",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves one dynamic content item by its identifier. Use this operation to inspect its name, content type,
-     * default locale, and locale- and brand-specific variations.
+     * Retrieves one dynamic content item by its identifier. Use this operation to inspect its name,
+     * content type, default locale, and locale- and brand-specific variations.
      *
      * You can fetch a single dynamic content by its id. Requires the `read_dynamic_content` scope.
      *
@@ -184,17 +211,20 @@ object DynamicContentMethods {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return getDynamicContentWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [getDynamicContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getDynamicContent], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getDynamicContentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DynamicContent> {
         return SdkClient.request<DynamicContent>(
             SdkClient.RequestSpec(
@@ -202,33 +232,37 @@ object DynamicContentMethods {
                 "/dynamic_contents/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "getDynamicContent",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Updates an existing dynamic content item; only the fields you provide are changed. Supply `name`,
-     * `default_locale`, or the full set of `variations` to update, noting that omitted existing variations are deleted
-     * when you provide `variations`.
+     * Updates an existing dynamic content item; only the fields you provide are changed. Supply
+     * `name`, `default_locale`, or the full set of `variations` to update, noting that omitted
+     * existing variations are deleted when you provide `variations`.
      *
-     * You can update existing dynamic content. Only the fields you provide are changed. Requires the
-     * `read_write_dynamic_content` scope.
+     * You can update existing dynamic content. Only the fields you provide are changed. Requires
+     * the `read_write_dynamic_content` scope.
      *
      * @param id The unique identifier for the dynamic content.
-     * @param name The name of the dynamic content. Must be unique in the workspace.
-     *   Renaming doesn't change the `key`.
-     * @param defaultLocale The locale whose variation is used when there's no
-     *   variation for the requested locale. The dynamic content must have a variation
-     *   for this locale that applies to all brands.
-     * @param variations The full set of variations. Existing variations that aren't
-     *   included are deleted.
+     * @param name The name of the dynamic content. Must be unique in the workspace. Renaming
+     *   doesn't change the `key`.
+     * @param defaultLocale The locale whose variation is used when there's no variation for the
+     *   requested locale. The dynamic content must have a variation for this locale that applies to
+     *   all brands.
+     * @param variations The full set of variations. Existing variations that aren't included are
+     *   deleted.
      */
     suspend fun updateDynamicContent(
         clientConfig: ClientConfig,
@@ -237,20 +271,24 @@ object DynamicContentMethods {
         name: String? = null,
         defaultLocale: String? = null,
         variations: List<DynamicContentVariationRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DynamicContent {
         return updateDynamicContentWithRawResponse(
-            clientConfig,
-            id,
-            intercomVersion,
-            name,
-            defaultLocale,
-            variations,
-            options
-        ).data
+                clientConfig,
+                id,
+                intercomVersion,
+                name,
+                defaultLocale,
+                variations,
+                options,
+            )
+            .data
     }
 
-    /** [updateDynamicContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateDynamicContent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun updateDynamicContentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
@@ -258,7 +296,7 @@ object DynamicContentMethods {
         name: String? = null,
         defaultLocale: String? = null,
         variations: List<DynamicContentVariationRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DynamicContent> {
         if (name != null) {
             Validation.validateLength("name", name, Validation.LengthOpts(max = 255))
@@ -273,30 +311,35 @@ object DynamicContentMethods {
                 "PUT",
                 "/dynamic_contents/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "default_locale" to SdkClient.omitIfNull(defaultLocale),
-                    "variations" to SdkClient.omitIfNull(variations)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "default_locale" to SdkClient.omitIfNull(defaultLocale),
+                        "variations" to SdkClient.omitIfNull(variations),
+                    ),
                 operationId = "updateDynamicContent",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is still used in an
-     * article, and the operation requires the `read_write_dynamic_content` scope.
+     * Deletes one dynamic content item by its identifier. You cannot delete dynamic content that is
+     * still used in an article, and the operation requires the `read_write_dynamic_content` scope.
      *
-     * You can delete a single dynamic content by its id. Dynamic content that is still used in an article can't be
-     * deleted. Requires the `read_write_dynamic_content` scope.
+     * You can delete a single dynamic content by its id. Dynamic content that is still used in an
+     * article can't be deleted. Requires the `read_write_dynamic_content` scope.
      *
      * @param id The unique identifier for the dynamic content.
      */
@@ -304,17 +347,20 @@ object DynamicContentMethods {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteDynamicContentWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [deleteDynamicContent], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteDynamicContent], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun deleteDynamicContentWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -323,16 +369,19 @@ object DynamicContentMethods {
                 config = clientConfig,
                 operationId = "deleteDynamicContent",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

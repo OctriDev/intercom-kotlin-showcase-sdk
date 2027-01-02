@@ -12,46 +12,39 @@ import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.sdkNulls
 import kotlin.reflect.KProperty1
 
-/**
- * You can add an Content Import Source to your Fin Content Library.
- */
+/** You can add an Content Import Source to your Fin Content Library. */
 data class CreateContentImportSourceRequest(
     /**
      * If you intend to create or update External Pages via the API, this should be set to `api`.
      */
-    @JsonProperty("sync_behavior") val syncBehavior: CreateContentImportSourceRequestSyncBehaviorEnum,
-    /**
-     * The URL of the content import source.
-     */
+    @JsonProperty("sync_behavior")
+    val syncBehavior: CreateContentImportSourceRequestSyncBehaviorEnum,
+    /** The URL of the content import source. */
     val url: String,
-    /**
-     * The status of the content import source.
-     */
+    /** The status of the content import source. */
     val status: CreateContentImportSourceRequestStatusEnum? = null,
     /**
-     * The unique identifiers for the audiences to associate with this content import source. Can be a single integer or
-     * an array of integers.
+     * The unique identifiers for the audiences to associate with this content import source. Can be
+     * a single integer or an array of integers.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
     /**
-     * The fields to send as null, such as `CreateContentImportSourceRequest::audienceIds`. Any other null is left out.
+     * The fields to send as null, such as `CreateContentImportSourceRequest::audienceIds`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateContentImportSourceRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<CreateContentImportSourceRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * If you intend to create or update External Pages via the API, this should be set to `api`.
- */
-class CreateContentImportSourceRequestSyncBehaviorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** If you intend to create or update External Pages via the API, this should be set to `api`. */
+class CreateContentImportSourceRequestSyncBehaviorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateContentImportSourceRequestSyncBehaviorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,19 +52,19 @@ class CreateContentImportSourceRequestSyncBehaviorEnum private constructor(
         @JvmField val API = CreateContentImportSourceRequestSyncBehaviorEnum("api")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContentImportSourceRequestSyncBehaviorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContentImportSourceRequestSyncBehaviorEnum(value)
     }
 }
 
-/**
- * The status of the content import source.
- */
-class CreateContentImportSourceRequestStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the content import source. */
+class CreateContentImportSourceRequestStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateContentImportSourceRequestStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,75 +73,71 @@ class CreateContentImportSourceRequestStatusEnum private constructor(
         @JvmField val DEACTIVATED = CreateContentImportSourceRequestStatusEnum("deactivated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateContentImportSourceRequestStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateContentImportSourceRequestStatusEnum(value)
     }
 }
 
-/**
- * You can add an External Page to your Fin Content Library.
- */
+/** You can add an External Page to your Fin Content Library. */
 data class CreateExternalPageRequest(
-    /**
-     * The title of the external page.
-     */
+    /** The title of the external page. */
     val title: String,
-    /**
-     * The body of the external page in HTML.
-     */
+    /** The body of the external page in HTML. */
     val html: String,
-    /**
-     * Always en
-     */
+    /** Always en */
     val locale: CreateExternalPageRequestLocaleEnum,
     /**
-     * The unique identifier for the source of the external page which was given by Intercom. Every external page must
-     * be associated with a Content Import Source which represents the place it comes from and from which it inherits a
-     * default audience (configured in the UI). For a new source, make a POST request to the Content Import Source
-     * endpoint and an ID for the source will be returned in the response.
+     * The unique identifier for the source of the external page which was given by Intercom. Every
+     * external page must be associated with a Content Import Source which represents the place it
+     * comes from and from which it inherits a default audience (configured in the UI). For a new
+     * source, make a POST request to the Content Import Source endpoint and an ID for the source
+     * will be returned in the response.
      */
     @JsonProperty("source_id") val sourceId: Long,
     /**
-     * The identifier for the external page which was given by the source. Must be unique for the source.
+     * The identifier for the external page which was given by the source. Must be unique for the
+     * source.
      */
     @JsonProperty("external_id") val externalId: String,
     /**
-     * The URL of the external page. This will be used by Fin to link end users to the page it based its answer on. When
-     * a URL is not present, Fin will not reference the source.
+     * The URL of the external page. This will be used by Fin to link end users to the page it based
+     * its answer on. When a URL is not present, Fin will not reference the source.
      */
     val url: String? = null,
     /**
-     * Whether the external page should be used to answer questions by AI Agent. Will not default when updating an
-     * existing external page.
+     * Whether the external page should be used to answer questions by AI Agent. Will not default
+     * when updating an existing external page.
      */
     @JsonProperty("ai_agent_availability") val aiAgentAvailability: Boolean? = null,
     /**
-     * Whether the external page should be used to answer questions by AI Copilot. Will not default when updating an
-     * existing external page.
+     * Whether the external page should be used to answer questions by AI Copilot. Will not default
+     * when updating an existing external page.
      */
     @JsonProperty("ai_copilot_availability") val aiCopilotAvailability: Boolean? = null,
     /**
-     * The list of audience IDs to target this external page to for Fin AI Agent. Omitting the field keeps the default
-     * audience inherited from the source. Pass `[]` to clear all audience memberships, including the inherited ones. If
-     * an external page already exists with the specified source_id and external_id, omitting the field leaves its
-     * audience memberships unchanged. Unknown audience IDs return a `404` error.
+     * The list of audience IDs to target this external page to for Fin AI Agent. Omitting the field
+     * keeps the default audience inherited from the source. Pass `[]` to clear all audience
+     * memberships, including the inherited ones. If an external page already exists with the
+     * specified source_id and external_id, omitting the field leaves its audience memberships
+     * unchanged. Unknown audience IDs return a `404` error.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /** The fields to send as null, such as `CreateExternalPageRequest::audienceIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<CreateExternalPageRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `CreateExternalPageRequest::audienceIds`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<CreateExternalPageRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Always en
- */
-class CreateExternalPageRequestLocaleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateExternalPageRequestLocaleEnum && value == other.value
+/** Always en */
+class CreateExternalPageRequestLocaleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateExternalPageRequestLocaleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -156,57 +145,58 @@ class CreateExternalPageRequestLocaleEnum private constructor(
         @JvmField val EN = CreateExternalPageRequestLocaleEnum("en")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateExternalPageRequestLocaleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateExternalPageRequestLocaleEnum(value)
     }
 }
 
-/**
- * You can modify a Content Import Source of your Fin Content Library.
- */
+/** You can modify a Content Import Source of your Fin Content Library. */
 data class UpdateContentImportSourceRequest(
     /**
-     * If you intend to create or update External Pages via the API, this should be set to `api`. You can not change the
-     * value to or from api.
+     * If you intend to create or update External Pages via the API, this should be set to `api`.
+     * You can not change the value to or from api.
      */
-    @JsonProperty("sync_behavior") val syncBehavior: UpdateContentImportSourceRequestSyncBehaviorEnum,
+    @JsonProperty("sync_behavior")
+    val syncBehavior: UpdateContentImportSourceRequestSyncBehaviorEnum,
     /**
-     * The URL of the content import source. This may only be different from the existing value if the sync behavior is
-     * API.
+     * The URL of the content import source. This may only be different from the existing value if
+     * the sync behavior is API.
      */
     val url: String,
-    /**
-     * The status of the content import source.
-     */
+    /** The status of the content import source. */
     val status: UpdateContentImportSourceRequestStatusEnum? = null,
     /**
-     * The unique identifiers for the audiences to associate with this content import source. Can be a single integer or
-     * an array of integers. Set to null or an empty array to remove all audiences.
+     * The unique identifiers for the audiences to associate with this content import source. Can be
+     * a single integer or an array of integers. Set to null or an empty array to remove all
+     * audiences.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
     /**
-     * When true, the audience will be applied to all existing external pages belonging to this content import source.
+     * When true, the audience will be applied to all existing external pages belonging to this
+     * content import source.
      */
-    @JsonProperty("apply_audience_to_existing_content") val applyAudienceToExistingContent: Boolean? = null,
+    @JsonProperty("apply_audience_to_existing_content")
+    val applyAudienceToExistingContent: Boolean? = null,
     /**
-     * The fields to send as null, such as `UpdateContentImportSourceRequest::audienceIds`. Any other null is left out.
+     * The fields to send as null, such as `UpdateContentImportSourceRequest::audienceIds`. Any
+     * other null is left out.
      */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateContentImportSourceRequest, Any?>> = emptySet()
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateContentImportSourceRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
 /**
- * If you intend to create or update External Pages via the API, this should be set to `api`. You can not change the
- * value to or from api.
+ * If you intend to create or update External Pages via the API, this should be set to `api`. You
+ * can not change the value to or from api.
  */
-class UpdateContentImportSourceRequestSyncBehaviorEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class UpdateContentImportSourceRequestSyncBehaviorEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateContentImportSourceRequestSyncBehaviorEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -216,19 +206,19 @@ class UpdateContentImportSourceRequestSyncBehaviorEnum private constructor(
         @JvmField val MANUAL = UpdateContentImportSourceRequestSyncBehaviorEnum("manual")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateContentImportSourceRequestSyncBehaviorEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateContentImportSourceRequestSyncBehaviorEnum(value)
     }
 }
 
-/**
- * The status of the content import source.
- */
-class UpdateContentImportSourceRequestStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the content import source. */
+class UpdateContentImportSourceRequestStatusEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is UpdateContentImportSourceRequestStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -237,67 +227,62 @@ class UpdateContentImportSourceRequestStatusEnum private constructor(
         @JvmField val DEACTIVATED = UpdateContentImportSourceRequestStatusEnum("deactivated")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateContentImportSourceRequestStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateContentImportSourceRequestStatusEnum(value)
     }
 }
 
-/**
- * You can update an External Page in your Fin Content Library.
- */
+/** You can update an External Page in your Fin Content Library. */
 data class UpdateExternalPageRequest(
-    /**
-     * The title of the external page.
-     */
+    /** The title of the external page. */
     val title: String,
-    /**
-     * The body of the external page in HTML.
-     */
+    /** The body of the external page in HTML. */
     val html: String,
     /**
-     * The URL of the external page. This will be used by Fin to link end users to the page it based its answer on.
+     * The URL of the external page. This will be used by Fin to link end users to the page it based
+     * its answer on.
      */
     val url: String,
-    /**
-     * Always en
-     */
+    /** Always en */
     val locale: UpdateExternalPageRequestLocaleEnum,
     /**
-     * The unique identifier for the source of the external page which was given by Intercom. Every external page must
-     * be associated with a Content Import Source which represents the place it comes from and from which it inherits a
-     * default audience (configured in the UI). For a new source, make a POST request to the Content Import Source
-     * endpoint and an ID for the source will be returned in the response.
+     * The unique identifier for the source of the external page which was given by Intercom. Every
+     * external page must be associated with a Content Import Source which represents the place it
+     * comes from and from which it inherits a default audience (configured in the UI). For a new
+     * source, make a POST request to the Content Import Source endpoint and an ID for the source
+     * will be returned in the response.
      */
     @JsonProperty("source_id") val sourceId: Long,
-    /**
-     * Whether the external page should be used to answer questions by Fin.
-     */
+    /** Whether the external page should be used to answer questions by Fin. */
     @JsonProperty("fin_availability") val finAvailability: Boolean? = null,
     /**
-     * The identifier for the external page which was given by the source. Must be unique for the source.
+     * The identifier for the external page which was given by the source. Must be unique for the
+     * source.
      */
     @JsonProperty("external_id") val externalId: String? = null,
     /**
-     * The list of audience IDs to target this external page to for Fin AI Agent. Replaces all existing audience
-     * memberships. Omitting the field leaves existing audience memberships unchanged. Pass `[]` to clear all audience
-     * memberships. Unknown audience IDs return a `404` error.
+     * The list of audience IDs to target this external page to for Fin AI Agent. Replaces all
+     * existing audience memberships. Omitting the field leaves existing audience memberships
+     * unchanged. Pass `[]` to clear all audience memberships. Unknown audience IDs return a `404`
+     * error.
      */
     @JsonProperty("audience_ids") val audienceIds: List<Long>? = null,
-    /** The fields to send as null, such as `UpdateExternalPageRequest::audienceIds`. Any other null is left out. */
-    @get:JsonIgnore
-    val clear: Set<KProperty1<UpdateExternalPageRequest, Any?>> = emptySet()
+    /**
+     * The fields to send as null, such as `UpdateExternalPageRequest::audienceIds`. Any other null
+     * is left out.
+     */
+    @get:JsonIgnore val clear: Set<KProperty1<UpdateExternalPageRequest, Any?>> = emptySet(),
 ) : SdkResource() {
-    @JsonAnyGetter
-    internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+    @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
 }
 
-/**
- * Always en
- */
-class UpdateExternalPageRequestLocaleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is UpdateExternalPageRequestLocaleEnum && value == other.value
+/** Always en */
+class UpdateExternalPageRequestLocaleEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is UpdateExternalPageRequestLocaleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -305,6 +290,7 @@ class UpdateExternalPageRequestLocaleEnum private constructor(
         @JvmField val EN = UpdateExternalPageRequestLocaleEnum("en")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = UpdateExternalPageRequestLocaleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = UpdateExternalPageRequestLocaleEnum(value)
     }
 }

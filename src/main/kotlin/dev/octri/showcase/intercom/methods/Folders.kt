@@ -29,79 +29,64 @@ object Folders {
     data class ListFoldersResponse(
         val type: ListFoldersResponseTypeEnum? = null,
         val data: List<Folder>? = null,
-        /**
-         * Total number of folders
-         */
+        /** Total number of folders */
         @JsonProperty("total_count") val totalCount: Long? = null,
         /**
-         * The majority of list resources in the API are paginated to allow clients to traverse data over multiple
-         * requests. Their responses are likely to contain a pages object that hosts pagination links which a client can
-         * use to paginate through the data without having to construct a query. The link relations for the pages field
-         * are as follows.
+         * The majority of list resources in the API are paginated to allow clients to traverse data
+         * over multiple requests. Their responses are likely to contain a pages object that hosts
+         * pagination links which a client can use to paginate through the data without having to
+         * construct a query. The link relations for the pages field are as follows.
          */
-        val pages: PagesLink? = null
+        val pages: PagesLink? = null,
     ) : SdkResource()
 
     data class CreateFolderFolder(
-        /**
-         * The name of the folder
-         */
+        /** The name of the folder */
         val name: String,
-        /**
-         * The description of the folder
-         */
+        /** The description of the folder */
         val description: String? = null,
-        /**
-         * An emoji for the folder
-         */
+        /** An emoji for the folder */
         val emoji: String? = null,
-        /**
-         * The ID of the parent folder
-         */
+        /** The ID of the parent folder */
         @JsonProperty("parent_folder_id") val parentFolderId: Long? = null,
-        /** The fields to send as null, such as `CreateFolderFolder::parentFolderId`. Any other null is left out. */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<CreateFolderFolder, Any?>> = emptySet()
+        /**
+         * The fields to send as null, such as `CreateFolderFolder::parentFolderId`. Any other null
+         * is left out.
+         */
+        @get:JsonIgnore val clear: Set<KProperty1<CreateFolderFolder, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     data class UpdateFolderFolder(
-        /**
-         * The name of the folder
-         */
+        /** The name of the folder */
         val name: String? = null,
-        /**
-         * The description of the folder
-         */
+        /** The description of the folder */
         val description: String? = null,
-        /**
-         * An emoji for the folder
-         */
+        /** An emoji for the folder */
         val emoji: String? = null,
-        /**
-         * The ID of the parent folder
-         */
+        /** The ID of the parent folder */
         @JsonProperty("parent_folder_id") val parentFolderId: Long? = null,
-        /** The fields to send as null, such as `UpdateFolderFolder::parentFolderId`. Any other null is left out. */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<UpdateFolderFolder, Any?>> = emptySet()
+        /**
+         * The fields to send as null, such as `UpdateFolderFolder::parentFolderId`. Any other null
+         * is left out.
+         */
+        @get:JsonIgnore val clear: Set<KProperty1<UpdateFolderFolder, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
     /**
-     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-     * folder, and use `page` and `per_page` to paginate the results.
+     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+     * children of a specific folder, and use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+     * You can fetch a list of all folders for organizing content by making a GET request to
+     * `api.intercom.io
      *
      * @param page The page number
      * @param perPage Number of results per page
-     * @param parentFolderId Filter folders by parent folder ID. Use this to list
-     *   only direct children of a specific folder.
+     * @param parentFolderId Filter folders by parent folder ID. Use this to list only direct
+     *   children of a specific folder.
      */
     suspend fun listFolders(
         clientConfig: ClientConfig,
@@ -109,48 +94,64 @@ object Folders {
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFoldersResponse {
-        return listFoldersWithRawResponse(clientConfig, page, perPage, parentFolderId, intercomVersion, options).data
+        return listFoldersWithRawResponse(
+                clientConfig,
+                page,
+                perPage,
+                parentFolderId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listFolders], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFolders], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listFoldersWithRawResponse(
         clientConfig: ClientConfig,
         page: Long? = null,
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFoldersResponse> {
         return SdkClient.request<ListFoldersResponse>(
             SdkClient.RequestSpec(
                 "GET",
                 "/folders",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "parent_folder_id" to SdkClient.queryValue(parentFolderId)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "parent_folder_id" to SdkClient.queryValue(parentFolderId),
+                    ),
                 operationId = "listFolders",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct children of a specific
-     * folder, and use `page` and `per_page` to paginate the results.
+     * Lists folders used to organize content. Use `parent_folder_id` to list only the direct
+     * children of a specific folder, and use `page` and `per_page` to paginate the results.
      *
-     * You can fetch a list of all folders for organizing content by making a GET request to `api.intercom.io
+     * You can fetch a list of all folders for organizing content by making a GET request to
+     * `api.intercom.io
      *
      * @param page The page number
      * @param perPage Number of results per page
-     * @param parentFolderId Filter folders by parent folder ID. Use this to list
-     *   only direct children of a specific folder.
+     * @param parentFolderId Filter folders by parent folder ID. Use this to list only direct
+     *   children of a specific folder.
      */
     fun listFoldersPaginated(
         clientConfig: ClientConfig,
@@ -158,9 +159,11 @@ object Folders {
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Folder> =
-        sdkItems(listFoldersPages(clientConfig, page, perPage, parentFolderId, intercomVersion, options))
+        sdkItems(
+            listFoldersPages(clientConfig, page, perPage, parentFolderId, intercomVersion, options)
+        )
 
     /** The pages of [listFoldersPaginated], each with the answer it came in. */
     fun listFoldersPages(
@@ -169,37 +172,45 @@ object Folders {
         perPage: Long? = null,
         parentFolderId: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ListFoldersResponse, Folder>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listFolders(clientConfig, count, perPage, parentFolderId, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ListFoldersResponse, Folder>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                listFolders(clientConfig, count, perPage, parentFolderId, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 
     /**
-     * Creates a folder for organizing content. Supply a `folder` object with a `name`, and optionally include its
-     * description, emoji, or parent folder ID. The response includes the new folder's identifier and content count.
+     * Creates a folder for organizing content. Supply a `folder` object with a `name`, and
+     * optionally include its description, emoji, or parent folder ID. The response includes the new
+     * folder's identifier and content count.
      *
-     * You can create a new folder for organizing content by making a POST request to `api.intercom.io
+     * You can create a new folder for organizing content by making a POST request to
+     * `api.intercom.io
      */
     suspend fun createFolder(
         clientConfig: ClientConfig,
         folder: CreateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Folder {
         return createFolderWithRawResponse(clientConfig, folder, intercomVersion, options).data
     }
 
-    /** [createFolder], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createFolder], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createFolderWithRawResponse(
         clientConfig: ClientConfig,
         folder: CreateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Folder> {
         return SdkClient.request<Folder>(
             SdkClient.RequestSpec(
@@ -208,16 +219,20 @@ object Folders {
                 config = clientConfig,
                 body = SdkClient.bodyMap("folder" to folder),
                 operationId = "createFolder",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the details of a folder used to organize content. Use the folder's unique `id` to identify the folder.
-     * The response includes its name, description, parent folder, content count, and timestamps.
+     * Retrieves the details of a folder used to organize content. Use the folder's unique `id` to
+     * identify the folder. The response includes its name, description, parent folder, content
+     * count, and timestamps.
      *
      * You can fetch the details of a single folder by making a GET request to `api.intercom.io
      *
@@ -227,17 +242,20 @@ object Folders {
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Folder {
         return retrieveFolderWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [retrieveFolder], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveFolder], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun retrieveFolderWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Folder> {
         return SdkClient.request<Folder>(
             SdkClient.RequestSpec(
@@ -245,16 +263,20 @@ object Folders {
                 "/folders/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "retrieveFolder",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object with the properties you
-     * want to change; `company_id` is not applicable to folders. The response contains the updated folder details.
+     * Updates a folder's name, description, emoji, or parent folder. Supply the `folder` object
+     * with the properties you want to change; `company_id` is not applicable to folders. The
+     * response contains the updated folder details.
      *
      * You can update a folder by making a PUT request to `api.intercom.io
      *
@@ -265,18 +287,21 @@ object Folders {
         id: Long,
         folder: UpdateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Folder {
         return updateFolderWithRawResponse(clientConfig, id, folder, intercomVersion, options).data
     }
 
-    /** [updateFolder], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFolder], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun updateFolderWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
         folder: UpdateFolderFolder,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Folder> {
         return SdkClient.request<Folder>(
             SdkClient.RequestSpec(
@@ -285,22 +310,27 @@ object Folders {
                 config = clientConfig,
                 body = SdkClient.bodyMap("folder" to folder),
                 operationId = "updateFolder",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a folder that contains no content. Use the folder's unique `id` to identify the folder to remove. The
-     * response confirms whether deletion succeeded.
+     * Deletes a folder that contains no content. Use the folder's unique `id` to identify the
+     * folder to remove. The response confirms whether deletion succeeded.
      *
-     * You can delete a folder (if it contains no content) by making a DELETE request to `api.intercom.io
+     * You can delete a folder (if it contains no content) by making a DELETE request to
+     * `api.intercom.io
      *
      * @param id The unique identifier for the folder
      */
@@ -308,17 +338,20 @@ object Folders {
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedFolderObject {
         return deleteFolderWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [deleteFolder], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFolder], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun deleteFolderWithRawResponse(
         clientConfig: ClientConfig,
         id: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedFolderObject> {
         return SdkClient.request<DeletedFolderObject>(
             SdkClient.RequestSpec(
@@ -326,15 +359,18 @@ object Folders {
                 "/folders/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "deleteFolder",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

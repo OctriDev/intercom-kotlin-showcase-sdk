@@ -28,13 +28,15 @@ import kotlinx.coroutines.flow.Flow
 
 class ConversationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-     * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+     * `starting_after` to continue from a cursor; you can also request QA monitor evaluations or
+     * scorecards for each conversation.
      *
-     * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-     * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. See the pagination section for more
-     * details on how to use the `starting_after` param. {% /admonition %}
+     * You can fetch a list of all conversations. You can optionally request the result page size
+     * and the cursor to start after to fetch the result. {% admonition type="warning"
+     * name="Pagination" %} You can use pagination to limit the number of results returned. The
+     * default is `20` results per page. See the pagination section for more details on how to use
+     * the `starting_after` param. {% /admonition %}
      */
     suspend fun list(
         perPage: Long? = null,
@@ -42,7 +44,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationList {
         return dev.octri.showcase.intercom.methods.Conversations.listConversations(
             clientConfig,
@@ -51,18 +53,20 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors,
             includeScorecards,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-     * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+     * `starting_after` to continue from a cursor; you can also request QA monitor evaluations or
+     * scorecards for each conversation.
      *
-     * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-     * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. See the pagination section for more
-     * details on how to use the `starting_after` param. {% /admonition %}
+     * You can fetch a list of all conversations. You can optionally request the result page size
+     * and the cursor to start after to fetch the result. {% admonition type="warning"
+     * name="Pagination" %} You can use pagination to limit the number of results returned. The
+     * default is `20` results per page. See the pagination section for more details on how to use
+     * the `starting_after` param. {% /admonition %}
      */
     fun listPaginated(
         perPage: Long? = null,
@@ -70,7 +74,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConversationListItem> {
         return dev.octri.showcase.intercom.methods.Conversations.listConversationsPaginated(
             clientConfig,
@@ -79,18 +83,20 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors,
             includeScorecards,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-     * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+     * `starting_after` to continue from a cursor; you can also request QA monitor evaluations or
+     * scorecards for each conversation.
      *
-     * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-     * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. See the pagination section for more
-     * details on how to use the `starting_after` param. {% /admonition %}
+     * You can fetch a list of all conversations. You can optionally request the result page size
+     * and the cursor to start after to fetch the result. {% admonition type="warning"
+     * name="Pagination" %} You can use pagination to limit the number of results returned. The
+     * default is `20` results per page. See the pagination section for more details on how to use
+     * the `starting_after` param. {% /admonition %}
      */
     fun listPages(
         perPage: Long? = null,
@@ -98,7 +104,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<ConversationList, ConversationListItem>> {
         return dev.octri.showcase.intercom.methods.Conversations.listConversationsPages(
             clientConfig,
@@ -107,20 +113,21 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors,
             includeScorecards,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and `body`;
-     * the message can be an in-app message, and using a visitor identifier in `from` converts that visitor to a lead
-     * contact.
+     * Creates a conversation initiated by a contact and returns the message created for it. Provide
+     * `from` and `body`; the message can be an in-app message, and using a visitor identifier in
+     * `from` converts that visitor to a lead contact.
      *
-     * You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can be an
-     * in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a
-     * visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of
-     * `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is
-     * created. {% /admonition %} This…
+     * You can create a conversation that has been initiated by a contact (ie. user or lead). The
+     * conversation can be an in-app message only. {% admonition type="info" name="Sending for
+     * visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id`
+     * value in the `from` field, along with a `type` field value of `contact`. This visitor will be
+     * automatically converted to a contact with a lead role once the conversation is created. {%
+     * /admonition %} This…
      */
     suspend fun create(
         from: dev.octri.showcase.intercom.methods.Conversations.CreateConversationRequestFrom,
@@ -130,7 +137,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         attachmentUrls: List<String>? = null,
         createdAt: Long? = null,
         brandId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.intercom.methods.Conversations.CreateConversationResponse {
         return dev.octri.showcase.intercom.methods.Conversations.createConversation(
             clientConfig,
@@ -141,19 +148,21 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             attachmentUrls,
             createdAt,
             brandId,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts; use
-     * the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
+     * Retrieves a conversation and its conversation parts. The response includes at most the 500
+     * most recent parts; use the optional query parameters to request plaintext, translations, QA
+     * monitor evaluations, or scorecards.
      *
-     * You can fetch the details of a single conversation. This will return a single Conversation model with all its
-     * conversation parts. {% admonition type="warning" name="Hard limit of 500 parts" %} The maximum number of
-     * conversation parts that can be returned via the API is 500. If you have more than that we will return the 500
-     * most recent conversation parts. {% /admonition %} For AI agent conversation metadata, please note that you need
-     * to have the agent enabled in your…
+     * You can fetch the details of a single conversation. This will return a single Conversation
+     * model with all its conversation parts. {% admonition type="warning" name="Hard limit of 500
+     * parts" %} The maximum number of conversation parts that can be returned via the API is 500.
+     * If you have more than that we will return the 500 most recent conversation parts. {%
+     * /admonition %} For AI agent conversation metadata, please note that you need to have the
+     * agent enabled in your…
      */
     suspend fun retrieve(
         conversationId: Long,
@@ -162,7 +171,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.retrieveConversation(
             clientConfig,
@@ -172,21 +181,22 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors,
             includeScorecards,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Updates an existing conversation, including its title, read state, company association, and writable custom
-     * attributes. Supply only the fields you want to change; set `company_id` to null to remove the company
-     * association. Use the reply or manage conversation endpoints to send messages or change assignment and
-     * conversation state.
+     * Updates an existing conversation, including its title, read state, company association, and
+     * writable custom attributes. Supply only the fields you want to change; set `company_id` to
+     * null to remove the company association. Use the reply or manage conversation endpoints to
+     * send messages or change assignment and conversation state.
      *
-     * You can update an existing conversation. {% admonition type="info" name="Replying and other actions" %} If you
-     * want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a look at
-     * the reply and manage endpoints. {% /admonition %} {% admonition type="info" %} This endpoint handles both
-     * **conversation updates** and **custom object associations**. See _`update a conversation with an association to a
-     * custom object instance`_ in the…
+     * You can update an existing conversation. {% admonition type="info" name="Replying and other
+     * actions" %} If you want to reply to a coveration or take an action such as assign, unassign,
+     * open, close or snooze, take a look at the reply and manage endpoints. {% /admonition %} {%
+     * admonition type="info" %} This endpoint handles both **conversation updates** and **custom
+     * object associations**. See _`update a conversation with an association to a custom object
+     * instance`_ in the…
      */
     suspend fun update(
         conversationId: Long,
@@ -196,7 +206,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         title: String? = null,
         customAttributes: CustomAttributesRequest? = null,
         companyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.updateConversation(
             clientConfig,
@@ -207,46 +217,50 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             title,
             customAttributes,
             companyId,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
-     * `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth scope;
-     * this also deletes the conversation's associated reporting data.
+     * Deletes a conversation permanently, with reporting-data retention controlled by
+     * `retain_metrics`. When `retain_metrics` is `false`, the authenticated user must have the
+     * `delete_conversations_and_metrics` OAuth scope; this also deletes the conversation's
+     * associated reporting data.
      *
-     * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is permanent and cannot be
-     * reversed. {% /admonition %} You can delete a single conversation. The behavior depends on the `retain_metrics`
-     * parameter: - **With `retain_metrics=true` (default)**: Deletes the conversation while retaining reporting data.
-     * The conversation will still appear in reporting, though some data may be incomplete due to the deletion. - **With
+     * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is
+     * permanent and cannot be reversed. {% /admonition %} You can delete a single conversation. The
+     * behavior depends on the `retain_metrics` parameter: - **With `retain_metrics=true`
+     * (default)**: Deletes the conversation while retaining reporting data. The conversation will
+     * still appear in reporting, though some data may be incomplete due to the deletion. - **With
      * `retain_metrics=false`**:…
      */
     suspend fun delete(
         conversationId: Long,
         retainMetrics: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationDeleted {
         return dev.octri.showcase.intercom.methods.Conversations.deleteConversation(
             clientConfig,
             conversationId,
             retainMetrics,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Searches conversations using filters on searchable conversation attributes. Provide a `query` with a filter or a
-     * group of filters, and use `pagination` to control the result page. You can combine filters with AND and OR
-     * operators, nest up to two filter levels, and include up to 15 filters in each group.
+     * Searches conversations using filters on searchable conversation attributes. Provide a `query`
+     * with a filter or a group of filters, and use `pagination` to control the result page. You can
+     * combine filters with AND and OR operators, nest up to two filter levels, and include up to 15
+     * filters in each group.
      *
-     * You can search for multiple conversations by the value of their attributes in order to fetch exactly which ones
-     * you want. To search for conversations, you need to send a `POST` request to `api.intercom.io This will accept a
-     * query object in the body which will define your filters in order to search for conversations. {% admonition
-     * type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing them can help the
-     * performance of your search. Use…
+     * You can search for multiple conversations by the value of their attributes in order to fetch
+     * exactly which ones you want. To search for conversations, you need to send a `POST` request
+     * to `api.intercom.io This will accept a query object in the body which will define your
+     * filters in order to search for conversations. {% admonition type="warning" name="Optimizing
+     * search queries" %} Search queries can be complex, so optimizing them can help the performance
+     * of your search. Use…
      */
     suspend fun search(
         query: SearchRequestQuery,
@@ -254,7 +268,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationList {
         return dev.octri.showcase.intercom.methods.Conversations.searchConversations(
             clientConfig,
@@ -263,78 +277,82 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeScorecards,
             intercomVersion,
             pagination,
-            options
+            options,
         )
     }
 
     /**
-     * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a contact
-     * identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin reply. Bot
-     * replies to inbound email conversations are not sent to customers by default; contact your accounts team to enable
-     * the email-reply feature.
+     * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin
+     * note. Choose a contact identifier or provide the admin reply fields, including `message_type`
+     * and `admin_id` for an admin reply. Bot replies to inbound email conversations are not sent to
+     * customers by default; contact your accounts team to enable the email-reply feature.
      *
-     * You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for
-     * admins. {% admonition type="warning" name="Bot replies to inbound email" %} By default, bot or Operator replies
-     * to an inbound email conversation aren't sent to your customer. The reply is stored as an unnotifiable bot
-     * comment, and no `seen` receipt is generated until an email is actually delivered. To send these replies as
-     * outbound emails, reach out to your accounts…
+     * You can reply to a conversation with a message from an admin or on behalf of a contact, or
+     * with a note for admins. {% admonition type="warning" name="Bot replies to inbound email" %}
+     * By default, bot or Operator replies to an inbound email conversation aren't sent to your
+     * customer. The reply is stored as an unnotifiable bot comment, and no `seen` receipt is
+     * generated until an email is actually delivered. To send these replies as outbound emails,
+     * reach out to your accounts…
      */
     suspend fun reply(
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ReplyConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.replyConversation(
             clientConfig,
             conversationId,
             intercomVersion,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields,
-     * including `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the reply
-     * endpoint to send a comment, note, or quick reply.
+     * Triggers an action to close, snooze, open, or assign a conversation. Provide the
+     * action-specific fields, including `admin_id` and the appropriate `message_type`; snoozing
+     * also requires `snoozed_until`. Use the reply endpoint to send a comment, note, or quick
+     * reply.
      *
-     * For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date -
-     * Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition
-     * type="info" name="Sending messages" %} To send a comment, note or quick reply, use Reply to a conversation. {%
-     * /admonition %}
+     * For managing conversations you can: - Close a conversation - Snooze a conversation to reopen
+     * on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation
+     * to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a
+     * comment, note or quick reply, use Reply to a conversation. {% /admonition %}
      */
     suspend fun manage(
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ManageConversationBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.manageConversation(
             clientConfig,
             conversationId,
             intercomVersion,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
-     * identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
-     * lead exists, the API creates a lead. The response lists the conversation participants after the change.
+     * Adds a contact as a participant in a conversation on behalf of an admin or another contact.
+     * Provide a contact identifier in `customer` to select the participant; if you identify the
+     * contact by email and no matching user or lead exists, the API creates a lead. The response
+     * lists the conversation participants after the change.
      *
-     * You can add participants who are contacts to a conversation, on behalf of either another contact or an admin. {%
-     * admonition type="warning" name="Contacts without an email" %} If you add a contact via the email parameter and
-     * there is no user/lead found on that workspace with he given email, then we will create a new contact with `role`
-     * set to `lead`. {% /admonition %}
+     * You can add participants who are contacts to a conversation, on behalf of either another
+     * contact or an admin. {% admonition type="warning" name="Contacts without an email" %} If you
+     * add a contact via the email parameter and there is no user/lead found on that workspace with
+     * he given email, then we will create a new contact with `role` set to `lead`. {% /admonition
+     * %}
      */
     suspend fun attachContact(
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
         customer: AttachContactToConversationRequestCustomer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationParticipantsResponse {
         return dev.octri.showcase.intercom.methods.Conversations.attachConversationsContact(
             clientConfig,
@@ -342,25 +360,25 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             adminId,
             customer,
-            options
+            options,
         )
     }
 
     /**
-     * Removes a contact from a group conversation on behalf of an admin. Provide the conversation and contact
-     * identifiers, along with the `admin_id` in the request body. You cannot remove the last remaining contact from a
-     * conversation.
+     * Removes a contact from a group conversation on behalf of an admin. Provide the conversation
+     * and contact identifiers, along with the `admin_id` in the request body. You cannot remove the
+     * last remaining contact from a conversation.
      *
-     * You can remove participants who are contacts from a group conversation, on behalf of an admin. {% admonition
-     * type="warning" name="Removing the last participant" %} You cannot remove the last remaining contact from a
-     * conversation. {% /admonition %}
+     * You can remove participants who are contacts from a group conversation, on behalf of an
+     * admin. {% admonition type="warning" name="Removing the last participant" %} You cannot remove
+     * the last remaining contact from a conversation. {% /admonition %}
      */
     suspend fun detachContact(
         conversationId: String,
         contactId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationParticipantsResponse {
         return dev.octri.showcase.intercom.methods.Conversations.detachConversationsContact(
             clientConfig,
@@ -368,71 +386,74 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             contactId,
             adminId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling it.
-     * Use this operation when you need the handling history for a conversation. Your access token must include the
-     * `read_conversations` OAuth scope.
+     * Lists pause and resume events recorded for a conversation, showing when teammates paused or
+     * resumed handling it. Use this operation when you need the handling history for a
+     * conversation. Your access token must include the `read_conversations` OAuth scope.
      *
-     * List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a
-     * conversation. Requires the `read_conversations` OAuth scope.
+     * List all pause/resume events for a conversation. These events track when teammates paused or
+     * resumed handling a conversation. Requires the `read_conversations` OAuth scope.
      */
     suspend fun listHandlingEvents(
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HandlingEventList {
         return dev.octri.showcase.intercom.methods.Conversations.listHandlingEvents(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use the
-     * event type to interpret the fields in each event's `data`; consultations appear only after they have ended, and
-     * redacting a conversation removes or nulls this event data. Your access token must include the
-     * `read_conversations` OAuth scope, and you must be able to access the conversation.
+     * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest
+     * to newest. Use the event type to interpret the fields in each event's `data`; consultations
+     * appear only after they have ended, and redacting a conversation removes or nulls this event
+     * data. Your access token must include the `read_conversations` OAuth scope, and you must be
+     * able to access the conversation.
      *
-     * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a
-     * teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or takes
-     * over. Each consultation is returned as a series of events, oldest first, across every consultation on the
-     * conversation. Requires the `read_conversations` OAuth scope, and the caller must be able to access the
-     * conversation. Events are only recorded once a…
+     * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer
+     * it can consult a teammate before replying, proposing a draft that the teammate approves,
+     * steers with free-text feedback, or takes over. Each consultation is returned as a series of
+     * events, oldest first, across every consultation on the conversation. Requires the
+     * `read_conversations` OAuth scope, and the caller must be able to access the conversation.
+     * Events are only recorded once a…
      */
     suspend fun listHitlEvents(
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HitlEventList {
         return dev.octri.showcase.intercom.methods.Conversations.listHitlEvents(
             clientConfig,
             id,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the internal side conversations created by teammates within a conversation, including their conversation
-     * parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-     * OAuth scope.
+     * Lists the internal side conversations created by teammates within a conversation, including
+     * their conversation parts. Use `page` and `per_page` to paginate the results. Your access
+     * token must include the `read_conversations` OAuth scope.
      *
-     * List side conversations for a given conversation. Side conversations are internal threads created by teammates
-     * from within a conversation. Each side conversation includes its conversation parts (messages). Results are
-     * paginated. Requires the `read_conversations` OAuth scope.
+     * List side conversations for a given conversation. Side conversations are internal threads
+     * created by teammates from within a conversation. Each side conversation includes its
+     * conversation parts (messages). Results are paginated. Requires the `read_conversations` OAuth
+     * scope.
      */
     suspend fun listSide(
         id: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SideConversationList {
         return dev.octri.showcase.intercom.methods.Conversations.listSideConversations(
             clientConfig,
@@ -440,25 +461,26 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the internal side conversations created by teammates within a conversation, including their conversation
-     * parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-     * OAuth scope.
+     * Lists the internal side conversations created by teammates within a conversation, including
+     * their conversation parts. Use `page` and `per_page` to paginate the results. Your access
+     * token must include the `read_conversations` OAuth scope.
      *
-     * List side conversations for a given conversation. Side conversations are internal threads created by teammates
-     * from within a conversation. Each side conversation includes its conversation parts (messages). Results are
-     * paginated. Requires the `read_conversations` OAuth scope.
+     * List side conversations for a given conversation. Side conversations are internal threads
+     * created by teammates from within a conversation. Each side conversation includes its
+     * conversation parts (messages). Results are paginated. Requires the `read_conversations` OAuth
+     * scope.
      */
     fun listSidePaginated(
         id: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SideConversationSummary> {
         return dev.octri.showcase.intercom.methods.Conversations.listSideConversationsPaginated(
             clientConfig,
@@ -466,25 +488,26 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the internal side conversations created by teammates within a conversation, including their conversation
-     * parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-     * OAuth scope.
+     * Lists the internal side conversations created by teammates within a conversation, including
+     * their conversation parts. Use `page` and `per_page` to paginate the results. Your access
+     * token must include the `read_conversations` OAuth scope.
      *
-     * List side conversations for a given conversation. Side conversations are internal threads created by teammates
-     * from within a conversation. Each side conversation includes its conversation parts (messages). Results are
-     * paginated. Requires the `read_conversations` OAuth scope.
+     * List side conversations for a given conversation. Side conversations are internal threads
+     * created by teammates from within a conversation. Each side conversation includes its
+     * conversation parts (messages). Results are paginated. Requires the `read_conversations` OAuth
+     * scope.
      */
     fun listSidePages(
         id: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<SideConversationList, SideConversationSummary>> {
         return dev.octri.showcase.intercom.methods.Conversations.listSideConversationsPages(
             clientConfig,
@@ -492,62 +515,64 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             page,
             perPage,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and provide
-     * the corresponding conversation and resource identifiers. A conversation part must have a body to be redactable,
-     * and a source message must have been created by a contact.
+     * Redacts a conversation part or the source message of a conversation. Choose the resource with
+     * `type` and provide the corresponding conversation and resource identifiers. A conversation
+     * part must have a body to be redactable, and a source message must have been created by a
+     * contact.
      *
-     * You can redact a conversation part or the source message of a conversation (as seen in the source object). {%
-     * admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it must
-     * have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a
-     * `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
+     * You can redact a conversation part or the source message of a conversation (as seen in the
+     * source object). {% admonition type="info" name="Redacting parts and messages" %} If you are
+     * redacting a conversation part, it must have a `body`. If you are redacting a source message,
+     * it must have been created by a contact. We will return a `conversation_part_not_redactable`
+     * error if these criteria are not met. {% /admonition %}
      */
     suspend fun redact(
         intercomVersion: IntercomVersion? = null,
         body: RedactConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.redactConversation(
             clientConfig,
             intercomVersion,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Merges a secondary conversation into a primary conversation, closing and linking the secondary while the primary
-     * remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary conversation; the
-     * authenticated user needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the secondary
-     * conversation is a ticket.
+     * Merges a secondary conversation into a primary conversation, closing and linking the
+     * secondary while the primary remains the surviving thread. Supply `merge_into_conversation_id`
+     * to identify the primary conversation; the authenticated user needs the `write_conversations`
+     * OAuth scope, and also needs `write_tickets` when the secondary conversation is a ticket.
      *
-     * Merge a secondary (source) conversation into a primary (target) conversation. The secondary conversation is
-     * closed and linked to the primary, which becomes the surviving thread. Returns the primary conversation on
-     * success. Requires `write_conversations` OAuth scope. When the secondary is a ticket, `write_tickets` scope is
-     * also required.
+     * Merge a secondary (source) conversation into a primary (target) conversation. The secondary
+     * conversation is closed and linked to the primary, which becomes the surviving thread. Returns
+     * the primary conversation on success. Requires `write_conversations` OAuth scope. When the
+     * secondary is a ticket, `write_tickets` scope is also required.
      */
     suspend fun merge(
         id: String,
         mergeIntoConversationId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return dev.octri.showcase.intercom.methods.Conversations.mergeConversation(
             clientConfig,
             id,
             mergeIntoConversationId,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally provide
-     * ticket attributes or a ticket state.
+     * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and
+     * optionally provide ticket attributes or a ticket state.
      *
      * You can convert a conversation to a ticket.
      */
@@ -557,7 +582,7 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
         intercomVersion: IntercomVersion? = null,
         ticketStateId: String? = null,
         attributes: TicketRequestCustomAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
         return dev.octri.showcase.intercom.methods.Conversations.convertConversationToTicket(
             clientConfig,
@@ -566,24 +591,25 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             intercomVersion,
             ticketStateId,
             attributes,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-     * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained.
+     * Use `page` and `per_page` to paginate the results; `order` controls the sort direction and
+     * defaults to descending.
      *
-     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
-     * the `page` param. {% /admonition %}
+     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can
+     * use pagination to limit the number of results returned. The default is `20` results per page.
+     * You can navigate to next pages using the `page` param. {% /admonition %}
      */
     suspend fun listDeletedIds(
         page: Long? = null,
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedConversationList {
         return dev.octri.showcase.intercom.methods.Conversations.listDeletedConversationIds(
             clientConfig,
@@ -591,49 +617,52 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             order,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-     * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained.
+     * Use `page` and `per_page` to paginate the results; `order` controls the sort direction and
+     * defaults to descending.
      *
-     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
-     * the `page` param. {% /admonition %}
+     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can
+     * use pagination to limit the number of results returned. The default is `20` results per page.
+     * You can navigate to next pages using the `page` param. {% /admonition %}
      */
     fun listDeletedIdsPaginated(
         page: Long? = null,
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeletedConversationItem> {
-        return dev.octri.showcase.intercom.methods.Conversations.listDeletedConversationIdsPaginated(
-            clientConfig,
-            page,
-            perPage,
-            order,
-            intercomVersion,
-            options
-        )
+        return dev.octri.showcase.intercom.methods.Conversations
+            .listDeletedConversationIdsPaginated(
+                clientConfig,
+                page,
+                perPage,
+                order,
+                intercomVersion,
+                options,
+            )
     }
 
     /**
-     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-     * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained.
+     * Use `page` and `per_page` to paginate the results; `order` controls the sort direction and
+     * defaults to descending.
      *
-     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
-     * the `page` param. {% /admonition %}
+     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can
+     * use pagination to limit the number of results returned. The default is `20` results per page.
+     * You can navigate to next pages using the `page` param. {% /admonition %}
      */
     fun listDeletedIdsPages(
         page: Long? = null,
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SdkPage<DeletedConversationList, DeletedConversationItem>> {
         return dev.octri.showcase.intercom.methods.Conversations.listDeletedConversationIdsPages(
             clientConfig,
@@ -641,23 +670,31 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             perPage,
             order,
             intercomVersion,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConversationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConversationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-         * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+         * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+         * `starting_after` to continue from a cursor; you can also request QA monitor evaluations
+         * or scorecards for each conversation.
          *
-         * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-         * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-         * limit the number of results returned. The default is `20` results per page. See the pagination section for
-         * more details on how to use the `starting_after` param. {% /admonition %}
+         * You can fetch a list of all conversations. You can optionally request the result page
+         * size and the cursor to start after to fetch the result. {% admonition type="warning"
+         * name="Pagination" %} You can use pagination to limit the number of results returned. The
+         * default is `20` results per page. See the pagination section for more details on how to
+         * use the `starting_after` param. {% /admonition %}
          */
         suspend fun list(
             perPage: Long? = null,
@@ -665,28 +702,30 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors: Boolean? = null,
             includeScorecards: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationList> {
-            return dev.octri.showcase.intercom.methods.Conversations.listConversationsWithRawResponse(
-                clientConfig,
-                perPage,
-                startingAfter,
-                includeMonitors,
-                includeScorecards,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .listConversationsWithRawResponse(
+                    clientConfig,
+                    perPage,
+                    startingAfter,
+                    includeMonitors,
+                    includeScorecards,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and
-         * `body`; the message can be an in-app message, and using a visitor identifier in `from` converts that visitor
-         * to a lead contact.
+         * Creates a conversation initiated by a contact and returns the message created for it.
+         * Provide `from` and `body`; the message can be an in-app message, and using a visitor
+         * identifier in `from` converts that visitor to a lead contact.
          *
-         * You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can
-         * be an in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a
-         * message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type`
-         * field value of `contact`. This visitor will be automatically converted to a contact with a lead role once the
+         * You can create a conversation that has been initiated by a contact (ie. user or lead).
+         * The conversation can be an in-app message only. {% admonition type="info" name="Sending
+         * for visitors" %} You can also send a message from a visitor by specifying their `user_id`
+         * or `id` value in the `from` field, along with a `type` field value of `contact`. This
+         * visitor will be automatically converted to a contact with a lead role once the
          * conversation is created. {% /admonition %} This…
          */
         suspend fun create(
@@ -697,30 +736,35 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             attachmentUrls: List<String>? = null,
             createdAt: Long? = null,
             brandId: String? = null,
-            options: RequestOptions? = null
-        ): SdkResponse<dev.octri.showcase.intercom.methods.Conversations.CreateConversationResponse> {
-            return dev.octri.showcase.intercom.methods.Conversations.createConversationWithRawResponse(
-                clientConfig,
-                from,
-                body,
-                intercomVersion,
-                subject,
-                attachmentUrls,
-                createdAt,
-                brandId,
-                options
-            )
+            options: RequestOptions? = null,
+        ): SdkResponse<
+            dev.octri.showcase.intercom.methods.Conversations.CreateConversationResponse
+        > {
+            return dev.octri.showcase.intercom.methods.Conversations
+                .createConversationWithRawResponse(
+                    clientConfig,
+                    from,
+                    body,
+                    intercomVersion,
+                    subject,
+                    attachmentUrls,
+                    createdAt,
+                    brandId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts;
-         * use the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
+         * Retrieves a conversation and its conversation parts. The response includes at most the
+         * 500 most recent parts; use the optional query parameters to request plaintext,
+         * translations, QA monitor evaluations, or scorecards.
          *
-         * You can fetch the details of a single conversation. This will return a single Conversation model with all its
-         * conversation parts. {% admonition type="warning" name="Hard limit of 500 parts" %} The maximum number of
-         * conversation parts that can be returned via the API is 500. If you have more than that we will return the 500
-         * most recent conversation parts. {% /admonition %} For AI agent conversation metadata, please note that you
-         * need to have the agent enabled in your…
+         * You can fetch the details of a single conversation. This will return a single
+         * Conversation model with all its conversation parts. {% admonition type="warning"
+         * name="Hard limit of 500 parts" %} The maximum number of conversation parts that can be
+         * returned via the API is 500. If you have more than that we will return the 500 most
+         * recent conversation parts. {% /admonition %} For AI agent conversation metadata, please
+         * note that you need to have the agent enabled in your…
          */
         suspend fun retrieve(
             conversationId: Long,
@@ -729,30 +773,32 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeMonitors: Boolean? = null,
             includeScorecards: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.retrieveConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                displayAs,
-                includeTranslations,
-                includeMonitors,
-                includeScorecards,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .retrieveConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    displayAs,
+                    includeTranslations,
+                    includeMonitors,
+                    includeScorecards,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Updates an existing conversation, including its title, read state, company association, and writable custom
-         * attributes. Supply only the fields you want to change; set `company_id` to null to remove the company
-         * association. Use the reply or manage conversation endpoints to send messages or change assignment and
-         * conversation state.
+         * Updates an existing conversation, including its title, read state, company association,
+         * and writable custom attributes. Supply only the fields you want to change; set
+         * `company_id` to null to remove the company association. Use the reply or manage
+         * conversation endpoints to send messages or change assignment and conversation state.
          *
-         * You can update an existing conversation. {% admonition type="info" name="Replying and other actions" %} If
-         * you want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a
-         * look at the reply and manage endpoints. {% /admonition %} {% admonition type="info" %} This endpoint handles
-         * both **conversation updates** and **custom object associations**. See _`update a conversation with an
+         * You can update an existing conversation. {% admonition type="info" name="Replying and
+         * other actions" %} If you want to reply to a coveration or take an action such as assign,
+         * unassign, open, close or snooze, take a look at the reply and manage endpoints. {%
+         * /admonition %} {% admonition type="info" %} This endpoint handles both **conversation
+         * updates** and **custom object associations**. See _`update a conversation with an
          * association to a custom object instance`_ in the…
          */
         suspend fun update(
@@ -763,57 +809,63 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             title: String? = null,
             customAttributes: CustomAttributesRequest? = null,
             companyId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.updateConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                displayAs,
-                intercomVersion,
-                read,
-                title,
-                customAttributes,
-                companyId,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .updateConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    displayAs,
+                    intercomVersion,
+                    read,
+                    title,
+                    customAttributes,
+                    companyId,
+                    options,
+                )
         }
 
         /**
-         * Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
-         * `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth
-         * scope; this also deletes the conversation's associated reporting data.
+         * Deletes a conversation permanently, with reporting-data retention controlled by
+         * `retain_metrics`. When `retain_metrics` is `false`, the authenticated user must have the
+         * `delete_conversations_and_metrics` OAuth scope; this also deletes the conversation's
+         * associated reporting data.
          *
-         * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is permanent and cannot
-         * be reversed. {% /admonition %} You can delete a single conversation. The behavior depends on the
-         * `retain_metrics` parameter: - **With `retain_metrics=true` (default)**: Deletes the conversation while
-         * retaining reporting data. The conversation will still appear in reporting, though some data may be incomplete
-         * due to the deletion. - **With `retain_metrics=false`**:…
+         * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is
+         * permanent and cannot be reversed. {% /admonition %} You can delete a single conversation.
+         * The behavior depends on the `retain_metrics` parameter: - **With `retain_metrics=true`
+         * (default)**: Deletes the conversation while retaining reporting data. The conversation
+         * will still appear in reporting, though some data may be incomplete due to the deletion. -
+         * **With `retain_metrics=false`**:…
          */
         suspend fun delete(
             conversationId: Long,
             retainMetrics: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationDeleted> {
-            return dev.octri.showcase.intercom.methods.Conversations.deleteConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                retainMetrics,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .deleteConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    retainMetrics,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Searches conversations using filters on searchable conversation attributes. Provide a `query` with a filter
-         * or a group of filters, and use `pagination` to control the result page. You can combine filters with AND and
-         * OR operators, nest up to two filter levels, and include up to 15 filters in each group.
+         * Searches conversations using filters on searchable conversation attributes. Provide a
+         * `query` with a filter or a group of filters, and use `pagination` to control the result
+         * page. You can combine filters with AND and OR operators, nest up to two filter levels,
+         * and include up to 15 filters in each group.
          *
-         * You can search for multiple conversations by the value of their attributes in order to fetch exactly which
-         * ones you want. To search for conversations, you need to send a `POST` request to `api.intercom.io This will
-         * accept a query object in the body which will define your filters in order to search for conversations. {%
-         * admonition type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing
-         * them can help the performance of your search. Use…
+         * You can search for multiple conversations by the value of their attributes in order to
+         * fetch exactly which ones you want. To search for conversations, you need to send a `POST`
+         * request to `api.intercom.io This will accept a query object in the body which will define
+         * your filters in order to search for conversations. {% admonition type="warning"
+         * name="Optimizing search queries" %} Search queries can be complex, so optimizing them can
+         * help the performance of your search. Use…
          */
         suspend fun search(
             query: SearchRequestQuery,
@@ -821,248 +873,268 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             includeScorecards: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
             pagination: StartingAfterPaging? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationList> {
-            return dev.octri.showcase.intercom.methods.Conversations.searchConversationsWithRawResponse(
-                clientConfig,
-                query,
-                includeMonitors,
-                includeScorecards,
-                intercomVersion,
-                pagination,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .searchConversationsWithRawResponse(
+                    clientConfig,
+                    query,
+                    includeMonitors,
+                    includeScorecards,
+                    intercomVersion,
+                    pagination,
+                    options,
+                )
         }
 
         /**
-         * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a
-         * contact identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin
-         * reply. Bot replies to inbound email conversations are not sent to customers by default; contact your accounts
-         * team to enable the email-reply feature.
+         * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin
+         * note. Choose a contact identifier or provide the admin reply fields, including
+         * `message_type` and `admin_id` for an admin reply. Bot replies to inbound email
+         * conversations are not sent to customers by default; contact your accounts team to enable
+         * the email-reply feature.
          *
-         * You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for
-         * admins. {% admonition type="warning" name="Bot replies to inbound email" %} By default, bot or Operator
-         * replies to an inbound email conversation aren't sent to your customer. The reply is stored as an unnotifiable
-         * bot comment, and no `seen` receipt is generated until an email is actually delivered. To send these replies
-         * as outbound emails, reach out to your accounts…
+         * You can reply to a conversation with a message from an admin or on behalf of a contact,
+         * or with a note for admins. {% admonition type="warning" name="Bot replies to inbound
+         * email" %} By default, bot or Operator replies to an inbound email conversation aren't
+         * sent to your customer. The reply is stored as an unnotifiable bot comment, and no `seen`
+         * receipt is generated until an email is actually delivered. To send these replies as
+         * outbound emails, reach out to your accounts…
          */
         suspend fun reply(
             conversationId: String,
             intercomVersion: IntercomVersion? = null,
             body: ReplyConversationRequest? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.replyConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                intercomVersion,
-                body,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .replyConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    intercomVersion,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields,
-         * including `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the
-         * reply endpoint to send a comment, note, or quick reply.
+         * Triggers an action to close, snooze, open, or assign a conversation. Provide the
+         * action-specific fields, including `admin_id` and the appropriate `message_type`; snoozing
+         * also requires `snoozed_until`. Use the reply endpoint to send a comment, note, or quick
+         * reply.
          *
-         * For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date -
-         * Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {%
-         * admonition type="info" name="Sending messages" %} To send a comment, note or quick reply, use Reply to a
-         * conversation. {% /admonition %}
+         * For managing conversations you can: - Close a conversation - Snooze a conversation to
+         * reopen on a future date - Open a conversation which is `snoozed` or `closed` - Assign a
+         * conversation to an admin and/or team. {% admonition type="info" name="Sending messages"
+         * %} To send a comment, note or quick reply, use Reply to a conversation. {% /admonition %}
          */
         suspend fun manage(
             conversationId: String,
             intercomVersion: IntercomVersion? = null,
             body: ManageConversationBody? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.manageConversationWithRawResponse(
-                clientConfig,
-                conversationId,
-                intercomVersion,
-                body,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .manageConversationWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    intercomVersion,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
-         * identifier in `customer` to select the participant; if you identify the contact by email and no matching user
-         * or lead exists, the API creates a lead. The response lists the conversation participants after the change.
+         * Adds a contact as a participant in a conversation on behalf of an admin or another
+         * contact. Provide a contact identifier in `customer` to select the participant; if you
+         * identify the contact by email and no matching user or lead exists, the API creates a
+         * lead. The response lists the conversation participants after the change.
          *
-         * You can add participants who are contacts to a conversation, on behalf of either another contact or an admin.
-         * {% admonition type="warning" name="Contacts without an email" %} If you add a contact via the email parameter
-         * and there is no user/lead found on that workspace with he given email, then we will create a new contact with
-         * `role` set to `lead`. {% /admonition %}
+         * You can add participants who are contacts to a conversation, on behalf of either another
+         * contact or an admin. {% admonition type="warning" name="Contacts without an email" %} If
+         * you add a contact via the email parameter and there is no user/lead found on that
+         * workspace with he given email, then we will create a new contact with `role` set to
+         * `lead`. {% /admonition %}
          */
         suspend fun attachContact(
             conversationId: String,
             intercomVersion: IntercomVersion? = null,
             adminId: String? = null,
             customer: AttachContactToConversationRequestCustomer? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationParticipantsResponse> {
-            return dev.octri.showcase.intercom.methods.Conversations.attachConversationsContactWithRawResponse(
-                clientConfig,
-                conversationId,
-                intercomVersion,
-                adminId,
-                customer,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .attachConversationsContactWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    intercomVersion,
+                    adminId,
+                    customer,
+                    options,
+                )
         }
 
         /**
-         * Removes a contact from a group conversation on behalf of an admin. Provide the conversation and contact
-         * identifiers, along with the `admin_id` in the request body. You cannot remove the last remaining contact from
-         * a conversation.
+         * Removes a contact from a group conversation on behalf of an admin. Provide the
+         * conversation and contact identifiers, along with the `admin_id` in the request body. You
+         * cannot remove the last remaining contact from a conversation.
          *
-         * You can remove participants who are contacts from a group conversation, on behalf of an admin. {% admonition
-         * type="warning" name="Removing the last participant" %} You cannot remove the last remaining contact from a
-         * conversation. {% /admonition %}
+         * You can remove participants who are contacts from a group conversation, on behalf of an
+         * admin. {% admonition type="warning" name="Removing the last participant" %} You cannot
+         * remove the last remaining contact from a conversation. {% /admonition %}
          */
         suspend fun detachContact(
             conversationId: String,
             contactId: String,
             adminId: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ConversationParticipantsResponse> {
-            return dev.octri.showcase.intercom.methods.Conversations.detachConversationsContactWithRawResponse(
-                clientConfig,
-                conversationId,
-                contactId,
-                adminId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .detachConversationsContactWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    contactId,
+                    adminId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling
-         * it. Use this operation when you need the handling history for a conversation. Your access token must include
-         * the `read_conversations` OAuth scope.
+         * Lists pause and resume events recorded for a conversation, showing when teammates paused
+         * or resumed handling it. Use this operation when you need the handling history for a
+         * conversation. Your access token must include the `read_conversations` OAuth scope.
          *
-         * List all pause/resume events for a conversation. These events track when teammates paused or resumed handling
-         * a conversation. Requires the `read_conversations` OAuth scope.
+         * List all pause/resume events for a conversation. These events track when teammates paused
+         * or resumed handling a conversation. Requires the `read_conversations` OAuth scope.
          */
         suspend fun listHandlingEvents(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HandlingEventList> {
-            return dev.octri.showcase.intercom.methods.Conversations.listHandlingEventsWithRawResponse(
-                clientConfig,
-                id,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .listHandlingEventsWithRawResponse(
+                    clientConfig,
+                    id,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use
-         * the event type to interpret the fields in each event's `data`; consultations appear only after they have
-         * ended, and redacting a conversation removes or nulls this event data. Your access token must include the
-         * `read_conversations` OAuth scope, and you must be able to access the conversation.
+         * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from
+         * oldest to newest. Use the event type to interpret the fields in each event's `data`;
+         * consultations appear only after they have ended, and redacting a conversation removes or
+         * nulls this event data. Your access token must include the `read_conversations` OAuth
+         * scope, and you must be able to access the conversation.
          *
-         * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a
-         * teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or
-         * takes over. Each consultation is returned as a series of events, oldest first, across every consultation on
-         * the conversation. Requires the `read_conversations` OAuth scope, and the caller must be able to access the
+         * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an
+         * answer it can consult a teammate before replying, proposing a draft that the teammate
+         * approves, steers with free-text feedback, or takes over. Each consultation is returned as
+         * a series of events, oldest first, across every consultation on the conversation. Requires
+         * the `read_conversations` OAuth scope, and the caller must be able to access the
          * conversation. Events are only recorded once a…
          */
         suspend fun listHitlEvents(
             id: String,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<HitlEventList> {
             return dev.octri.showcase.intercom.methods.Conversations.listHitlEventsWithRawResponse(
                 clientConfig,
                 id,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the internal side conversations created by teammates within a conversation, including their
-         * conversation parts. Use `page` and `per_page` to paginate the results. Your access token must include the
-         * `read_conversations` OAuth scope.
+         * Lists the internal side conversations created by teammates within a conversation,
+         * including their conversation parts. Use `page` and `per_page` to paginate the results.
+         * Your access token must include the `read_conversations` OAuth scope.
          *
-         * List side conversations for a given conversation. Side conversations are internal threads created by
-         * teammates from within a conversation. Each side conversation includes its conversation parts (messages).
-         * Results are paginated. Requires the `read_conversations` OAuth scope.
+         * List side conversations for a given conversation. Side conversations are internal threads
+         * created by teammates from within a conversation. Each side conversation includes its
+         * conversation parts (messages). Results are paginated. Requires the `read_conversations`
+         * OAuth scope.
          */
         suspend fun listSide(
             id: String,
             page: Long? = null,
             perPage: Long? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SideConversationList> {
-            return dev.octri.showcase.intercom.methods.Conversations.listSideConversationsWithRawResponse(
-                clientConfig,
-                id,
-                page,
-                perPage,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .listSideConversationsWithRawResponse(
+                    clientConfig,
+                    id,
+                    page,
+                    perPage,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and
-         * provide the corresponding conversation and resource identifiers. A conversation part must have a body to be
-         * redactable, and a source message must have been created by a contact.
+         * Redacts a conversation part or the source message of a conversation. Choose the resource
+         * with `type` and provide the corresponding conversation and resource identifiers. A
+         * conversation part must have a body to be redactable, and a source message must have been
+         * created by a contact.
          *
-         * You can redact a conversation part or the source message of a conversation (as seen in the source object). {%
-         * admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it
-         * must have a `body`. If you are redacting a source message, it must have been created by a contact. We will
-         * return a `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
+         * You can redact a conversation part or the source message of a conversation (as seen in
+         * the source object). {% admonition type="info" name="Redacting parts and messages" %} If
+         * you are redacting a conversation part, it must have a `body`. If you are redacting a
+         * source message, it must have been created by a contact. We will return a
+         * `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
          */
         suspend fun redact(
             intercomVersion: IntercomVersion? = null,
             body: RedactConversationRequest? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.redactConversationWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                body,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .redactConversationWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Merges a secondary conversation into a primary conversation, closing and linking the secondary while the
-         * primary remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary
-         * conversation; the authenticated user needs the `write_conversations` OAuth scope, and also needs
-         * `write_tickets` when the secondary conversation is a ticket.
+         * Merges a secondary conversation into a primary conversation, closing and linking the
+         * secondary while the primary remains the surviving thread. Supply
+         * `merge_into_conversation_id` to identify the primary conversation; the authenticated user
+         * needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the
+         * secondary conversation is a ticket.
          *
-         * Merge a secondary (source) conversation into a primary (target) conversation. The secondary conversation is
-         * closed and linked to the primary, which becomes the surviving thread. Returns the primary conversation on
-         * success. Requires `write_conversations` OAuth scope. When the secondary is a ticket, `write_tickets` scope is
-         * also required.
+         * Merge a secondary (source) conversation into a primary (target) conversation. The
+         * secondary conversation is closed and linked to the primary, which becomes the surviving
+         * thread. Returns the primary conversation on success. Requires `write_conversations` OAuth
+         * scope. When the secondary is a ticket, `write_tickets` scope is also required.
          */
         suspend fun merge(
             id: String,
             mergeIntoConversationId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Conversation> {
-            return dev.octri.showcase.intercom.methods.Conversations.mergeConversationWithRawResponse(
-                clientConfig,
-                id,
-                mergeIntoConversationId,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .mergeConversationWithRawResponse(
+                    clientConfig,
+                    id,
+                    mergeIntoConversationId,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally
-         * provide ticket attributes or a ticket state.
+         * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type,
+         * and optionally provide ticket attributes or a ticket state.
          *
          * You can convert a conversation to a ticket.
          */
@@ -1072,43 +1144,45 @@ class ConversationsNamespace(private val clientConfig: ClientConfig) {
             intercomVersion: IntercomVersion? = null,
             ticketStateId: String? = null,
             attributes: TicketRequestCustomAttributes? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Ticket> {
-            return dev.octri.showcase.intercom.methods.Conversations.convertConversationToTicketWithRawResponse(
-                clientConfig,
-                conversationId,
-                ticketTypeId,
-                intercomVersion,
-                ticketStateId,
-                attributes,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .convertConversationToTicketWithRawResponse(
+                    clientConfig,
+                    conversationId,
+                    ticketTypeId,
+                    intercomVersion,
+                    ticketStateId,
+                    attributes,
+                    options,
+                )
         }
 
         /**
-         * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-         * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+         * Lists deleted conversation IDs, with deletion timestamps and whether metrics were
+         * retained. Use `page` and `per_page` to paginate the results; `order` controls the sort
+         * direction and defaults to descending.
          *
-         * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination
-         * to limit the number of results returned. The default is `20` results per page. You can navigate to next pages
-         * using the `page` param. {% /admonition %}
+         * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You
+         * can use pagination to limit the number of results returned. The default is `20` results
+         * per page. You can navigate to next pages using the `page` param. {% /admonition %}
          */
         suspend fun listDeletedIds(
             page: Long? = null,
             perPage: Long? = null,
             order: String? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DeletedConversationList> {
-            return dev.octri.showcase.intercom.methods.Conversations.listDeletedConversationIdsWithRawResponse(
-                clientConfig,
-                page,
-                perPage,
-                order,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Conversations
+                .listDeletedConversationIdsWithRawResponse(
+                    clientConfig,
+                    page,
+                    perPage,
+                    order,
+                    intercomVersion,
+                    options,
+                )
         }
-
     }
 }

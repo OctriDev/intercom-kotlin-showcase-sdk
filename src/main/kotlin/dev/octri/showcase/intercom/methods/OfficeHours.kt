@@ -26,24 +26,23 @@ object OfficeHours {
     data class DeleteOfficeHoursExceptionResponse(
         val id: String? = null,
         @JsonProperty("object") val `object`: String? = null,
-        val deleted: Boolean? = null
+        val deleted: Boolean? = null,
     ) : SdkResource()
 
     data class DeleteOfficeHoursScheduleResponse(
         val id: String? = null,
         @JsonProperty("object") val `object`: String? = null,
-        val deleted: Boolean? = null
+        val deleted: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Retrieves a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and
-     * `id` to identify the schedule and exception. The response includes the exception date, type, and any replacement
-     * time intervals.
+     * Retrieves a specific office hours exception from an office hours schedule. Use
+     * `office_hours_schedule_id` and `id` to identify the schedule and exception. The response
+     * includes the exception date, type, and any replacement time intervals.
      *
      * You can fetch the details of a single office hours exception.
      *
-     * @param officeHoursScheduleId The unique identifier for the office hours
-     *   schedule.
+     * @param officeHoursScheduleId The unique identifier for the office hours schedule.
      * @param id The unique identifier for the office hours exception.
      */
     suspend fun getOfficeHoursException(
@@ -51,26 +50,28 @@ object OfficeHours {
         officeHoursScheduleId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursException {
         return getOfficeHoursExceptionWithRawResponse(
-            clientConfig,
-            officeHoursScheduleId,
-            id,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                officeHoursScheduleId,
+                id,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getOfficeHoursException], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getOfficeHoursException], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getOfficeHoursExceptionWithRawResponse(
         clientConfig: ClientConfig,
         officeHoursScheduleId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursException> {
         return SdkClient.request<OfficeHoursException>(
             SdkClient.RequestSpec(
@@ -80,31 +81,32 @@ object OfficeHours {
                     "/office_hours_exceptions/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "getOfficeHoursException",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates an existing office hours exception for a schedule. Supply only the fields you want to change;
-     * `exception_type` must be `closed` or `custom_hours`, and `time_intervals` is required for `custom_hours` but
-     * omitted for `closed`. Use `exception_date` in `YYYY-MM-DD` format to set the date the exception applies to.
+     * Updates an existing office hours exception for a schedule. Supply only the fields you want to
+     * change; `exception_type` must be `closed` or `custom_hours`, and `time_intervals` is required
+     * for `custom_hours` but omitted for `closed`. Use `exception_date` in `YYYY-MM-DD` format to
+     * set the date the exception applies to.
      *
      * You can update an existing office hours exception.
      *
-     * @param officeHoursScheduleId The unique identifier for the office hours
-     *   schedule.
+     * @param officeHoursScheduleId The unique identifier for the office hours schedule.
      * @param id The unique identifier for the office hours exception.
-     * @param exceptionDate The date the exception applies to, in `YYYY-MM-DD`
-     *   format.
+     * @param exceptionDate The date the exception applies to, in `YYYY-MM-DD` format.
      * @param exceptionType The type of exception.
      * @param name An optional name for the exception.
-     * @param timeIntervals The open intervals for the exception date. Required for
-     *   `custom_hours`; omit for `closed`.
-     * @param recurringAnnually Whether the exception repeats every year on the same
-     *   date.
+     * @param timeIntervals The open intervals for the exception date. Required for `custom_hours`;
+     *   omit for `closed`.
+     * @param recurringAnnually Whether the exception repeats every year on the same date.
      */
     suspend fun updateOfficeHoursException(
         clientConfig: ClientConfig,
@@ -116,24 +118,26 @@ object OfficeHours {
         name: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
         recurringAnnually: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursException {
         return updateOfficeHoursExceptionWithRawResponse(
-            clientConfig,
-            officeHoursScheduleId,
-            id,
-            intercomVersion,
-            exceptionDate,
-            exceptionType,
-            name,
-            timeIntervals,
-            recurringAnnually,
-            options
-        ).data
+                clientConfig,
+                officeHoursScheduleId,
+                id,
+                intercomVersion,
+                exceptionDate,
+                exceptionType,
+                name,
+                timeIntervals,
+                recurringAnnually,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOfficeHoursException], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateOfficeHoursException], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOfficeHoursExceptionWithRawResponse(
         clientConfig: ClientConfig,
@@ -145,7 +149,7 @@ object OfficeHours {
         name: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
         recurringAnnually: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursException> {
         if (exceptionDate != null) {
             Validation.validateDate("exception_date", exceptionDate)
@@ -158,33 +162,38 @@ object OfficeHours {
                     "/${SdkClient.encodePathSegment(officeHoursScheduleId, name = "office_hours_schedule_id")}" +
                     "/office_hours_exceptions/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "exception_date" to SdkClient.omitIfNull(exceptionDate),
-                    "exception_type" to SdkClient.omitIfNull(exceptionType),
-                    "name" to SdkClient.omitIfNull(name),
-                    "time_intervals" to SdkClient.omitIfNull(timeIntervals),
-                    "recurring_annually" to
-                            SdkClient.omitIfNull(recurringAnnually)),
+                body =
+                    SdkClient.bodyMap(
+                        "exception_date" to SdkClient.omitIfNull(exceptionDate),
+                        "exception_type" to SdkClient.omitIfNull(exceptionType),
+                        "name" to SdkClient.omitIfNull(name),
+                        "time_intervals" to SdkClient.omitIfNull(timeIntervals),
+                        "recurring_annually" to SdkClient.omitIfNull(recurringAnnually),
+                    ),
                 operationId = "updateOfficeHoursException",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes a specific office hours exception from an office hours schedule. Use `office_hours_schedule_id` and `id`
-     * to identify the schedule and exception to remove. The response confirms whether the exception was deleted.
+     * Deletes a specific office hours exception from an office hours schedule. Use
+     * `office_hours_schedule_id` and `id` to identify the schedule and exception to remove. The
+     * response confirms whether the exception was deleted.
      *
      * You can delete a single office hours exception.
      *
-     * @param officeHoursScheduleId The unique identifier for the office hours
-     *   schedule.
+     * @param officeHoursScheduleId The unique identifier for the office hours schedule.
      * @param id The unique identifier for the office hours exception.
      */
     suspend fun deleteOfficeHoursException(
@@ -192,26 +201,28 @@ object OfficeHours {
         officeHoursScheduleId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteOfficeHoursExceptionResponse {
         return deleteOfficeHoursExceptionWithRawResponse(
-            clientConfig,
-            officeHoursScheduleId,
-            id,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                officeHoursScheduleId,
+                id,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteOfficeHoursException], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteOfficeHoursException], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOfficeHoursExceptionWithRawResponse(
         clientConfig: ClientConfig,
         officeHoursScheduleId: String,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteOfficeHoursExceptionResponse> {
         return SdkClient.request<DeleteOfficeHoursExceptionResponse>(
             SdkClient.RequestSpec(
@@ -221,44 +232,49 @@ object OfficeHours {
                     "/office_hours_exceptions/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "deleteOfficeHoursException",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the exceptions for an office hours schedule. Use this endpoint to retrieve the dates and exception settings
-     * that override the schedule's regular hours. The response includes the exception records in a `data` array.
+     * Lists the exceptions for an office hours schedule. Use this endpoint to retrieve the dates
+     * and exception settings that override the schedule's regular hours. The response includes the
+     * exception records in a `data` array.
      *
      * You can fetch a list of all exceptions for an office hours schedule.
      *
-     * @param officeHoursScheduleId The unique identifier for the office hours
-     *   schedule.
+     * @param officeHoursScheduleId The unique identifier for the office hours schedule.
      */
     suspend fun listOfficeHoursExceptions(
         clientConfig: ClientConfig,
         officeHoursScheduleId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursExceptionList {
         return listOfficeHoursExceptionsWithRawResponse(
-            clientConfig,
-            officeHoursScheduleId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                officeHoursScheduleId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listOfficeHoursExceptions], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listOfficeHoursExceptions], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOfficeHoursExceptionsWithRawResponse(
         clientConfig: ClientConfig,
         officeHoursScheduleId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursExceptionList> {
         return SdkClient.request<OfficeHoursExceptionList>(
             SdkClient.RequestSpec(
@@ -268,31 +284,32 @@ object OfficeHours {
                     "/office_hours_exceptions",
                 config = clientConfig,
                 operationId = "listOfficeHoursExceptions",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates an exception for an office hours schedule that overrides its regular hours on a specific date. Provide
-     * `exception_date` and choose `closed` or `custom_hours`; supply `time_intervals` for `custom_hours` and omit it
-     * for `closed`. Set `recurring_annually` to repeat the exception on the same date each year.
+     * Creates an exception for an office hours schedule that overrides its regular hours on a
+     * specific date. Provide `exception_date` and choose `closed` or `custom_hours`; supply
+     * `time_intervals` for `custom_hours` and omit it for `closed`. Set `recurring_annually` to
+     * repeat the exception on the same date each year.
      *
-     * You can create an exception for an office hours schedule. Use `closed` to mark the day closed (omit
-     * `time_intervals`) or `custom_hours` to supply replacement intervals.
+     * You can create an exception for an office hours schedule. Use `closed` to mark the day closed
+     * (omit `time_intervals`) or `custom_hours` to supply replacement intervals.
      *
-     * @param officeHoursScheduleId The unique identifier for the office hours
-     *   schedule.
-     * @param exceptionDate The date the exception applies to, in `YYYY-MM-DD`
-     *   format.
+     * @param officeHoursScheduleId The unique identifier for the office hours schedule.
+     * @param exceptionDate The date the exception applies to, in `YYYY-MM-DD` format.
      * @param exceptionType The type of exception.
      * @param name An optional name for the exception.
-     * @param timeIntervals The open intervals for the exception date. Required for
-     *   `custom_hours`; omit for `closed`.
-     * @param recurringAnnually Whether the exception repeats every year on the same
-     *   date.
+     * @param timeIntervals The open intervals for the exception date. Required for `custom_hours`;
+     *   omit for `closed`.
+     * @param recurringAnnually Whether the exception repeats every year on the same date.
      */
     suspend fun createOfficeHoursException(
         clientConfig: ClientConfig,
@@ -303,23 +320,25 @@ object OfficeHours {
         name: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
         recurringAnnually: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursException {
         return createOfficeHoursExceptionWithRawResponse(
-            clientConfig,
-            officeHoursScheduleId,
-            exceptionDate,
-            exceptionType,
-            intercomVersion,
-            name,
-            timeIntervals,
-            recurringAnnually,
-            options
-        ).data
+                clientConfig,
+                officeHoursScheduleId,
+                exceptionDate,
+                exceptionType,
+                intercomVersion,
+                name,
+                timeIntervals,
+                recurringAnnually,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOfficeHoursException], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createOfficeHoursException], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOfficeHoursExceptionWithRawResponse(
         clientConfig: ClientConfig,
@@ -330,7 +349,7 @@ object OfficeHours {
         name: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
         recurringAnnually: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursException> {
         Validation.validateDate("exception_date", exceptionDate)
 
@@ -341,28 +360,34 @@ object OfficeHours {
                     "/${SdkClient.encodePathSegment(officeHoursScheduleId, name = "office_hours_schedule_id")}" +
                     "/office_hours_exceptions",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "exception_date" to exceptionDate,
-                    "exception_type" to exceptionType,
-                    "name" to SdkClient.omitIfNull(name),
-                    "time_intervals" to SdkClient.omitIfNull(timeIntervals),
-                    "recurring_annually" to
-                            SdkClient.omitIfNull(recurringAnnually)),
+                body =
+                    SdkClient.bodyMap(
+                        "exception_date" to exceptionDate,
+                        "exception_type" to exceptionType,
+                        "name" to SdkClient.omitIfNull(name),
+                        "time_intervals" to SdkClient.omitIfNull(timeIntervals),
+                        "recurring_annually" to SdkClient.omitIfNull(recurringAnnually),
+                    ),
                 operationId = "createOfficeHoursException",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves a single office hours schedule and its recurring weekly hours. Use this endpoint to inspect the
-     * schedule's name, time zone, and open intervals. The response also indicates whether the schedule is open 24/7.
+     * Retrieves a single office hours schedule and its recurring weekly hours. Use this endpoint to
+     * inspect the schedule's name, time zone, and open intervals. The response also indicates
+     * whether the schedule is open 24/7.
      *
      * You can fetch the details of a single office hours schedule.
      *
@@ -372,17 +397,21 @@ object OfficeHours {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursSchedule {
-        return getOfficeHoursScheduleWithRawResponse(clientConfig, id, intercomVersion, options).data
+        return getOfficeHoursScheduleWithRawResponse(clientConfig, id, intercomVersion, options)
+            .data
     }
 
-    /** [getOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun getOfficeHoursScheduleWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursSchedule> {
         return SdkClient.request<OfficeHoursSchedule>(
             SdkClient.RequestSpec(
@@ -390,25 +419,28 @@ object OfficeHours {
                 "/office_hours_schedules/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "getOfficeHoursSchedule",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates an existing office hours schedule. Provide only the schedule fields you want to change, such as its name,
-     * time zone, or weekly intervals. For each interval, `start_minute` and `end_minute` must fall on a 15-minute
-     * boundary.
+     * Updates an existing office hours schedule. Provide only the schedule fields you want to
+     * change, such as its name, time zone, or weekly intervals. For each interval, `start_minute`
+     * and `end_minute` must fall on a 15-minute boundary.
      *
      * You can update an existing office hours schedule.
      *
      * @param id The unique identifier for the office hours schedule.
      * @param name The name of the office hours schedule.
      * @param timeZoneName The IANA time zone the schedule's hours are evaluated in.
-     * @param timeIntervals The open intervals for the schedule. `start_minute` and
-     *   `end_minute` must be on a 15-minute boundary.
+     * @param timeIntervals The open intervals for the schedule. `start_minute` and `end_minute`
+     *   must be on a 15-minute boundary.
      */
     suspend fun updateOfficeHoursSchedule(
         clientConfig: ClientConfig,
@@ -417,21 +449,23 @@ object OfficeHours {
         name: String? = null,
         timeZoneName: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursSchedule {
         return updateOfficeHoursScheduleWithRawResponse(
-            clientConfig,
-            id,
-            intercomVersion,
-            name,
-            timeZoneName,
-            timeIntervals,
-            options
-        ).data
+                clientConfig,
+                id,
+                intercomVersion,
+                name,
+                timeZoneName,
+                timeIntervals,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun updateOfficeHoursScheduleWithRawResponse(
         clientConfig: ClientConfig,
@@ -440,33 +474,39 @@ object OfficeHours {
         name: String? = null,
         timeZoneName: String? = null,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursSchedule> {
         return SdkClient.request<OfficeHoursSchedule>(
             SdkClient.RequestSpec(
                 "PUT",
                 "/office_hours_schedules/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "time_zone_name" to SdkClient.omitIfNull(timeZoneName),
-                    "time_intervals" to SdkClient.omitIfNull(timeIntervals)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "time_zone_name" to SdkClient.omitIfNull(timeZoneName),
+                        "time_intervals" to SdkClient.omitIfNull(timeIntervals),
+                    ),
                 operationId = "updateOfficeHoursSchedule",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Deletes an office hours schedule. Use this operation when the schedule is no longer needed for the workspace. The
-     * response indicates whether the schedule was deleted and identifies the deleted object.
+     * Deletes an office hours schedule. Use this operation when the schedule is no longer needed
+     * for the workspace. The response indicates whether the schedule was deleted and identifies the
+     * deleted object.
      *
      * You can delete a single office hours schedule.
      *
@@ -476,19 +516,21 @@ object OfficeHours {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeleteOfficeHoursScheduleResponse {
-        return deleteOfficeHoursScheduleWithRawResponse(clientConfig, id, intercomVersion, options).data
+        return deleteOfficeHoursScheduleWithRawResponse(clientConfig, id, intercomVersion, options)
+            .data
     }
 
     /**
-     * [deleteOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun deleteOfficeHoursScheduleWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeleteOfficeHoursScheduleResponse> {
         return SdkClient.request<DeleteOfficeHoursScheduleResponse>(
             SdkClient.RequestSpec(
@@ -496,34 +538,38 @@ object OfficeHours {
                 "/office_hours_schedules/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "deleteOfficeHoursSchedule",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the office hours schedules configured for the workspace. Use this endpoint to view the recurring schedules
-     * and their weekly hours.
+     * Lists the office hours schedules configured for the workspace. Use this endpoint to view the
+     * recurring schedules and their weekly hours.
      *
      * You can fetch a list of all office hours schedules for the workspace.
      */
     suspend fun listOfficeHoursSchedules(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursScheduleList {
         return listOfficeHoursSchedulesWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
     /**
-     * [listOfficeHoursSchedules], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listOfficeHoursSchedules], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listOfficeHoursSchedulesWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursScheduleList> {
         return SdkClient.request<OfficeHoursScheduleList>(
             SdkClient.RequestSpec(
@@ -531,24 +577,27 @@ object OfficeHours {
                 "/office_hours_schedules",
                 config = clientConfig,
                 operationId = "listOfficeHoursSchedules",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a new office hours schedule for the workspace. Provide its `name`, `time_zone_name`, and weekly
-     * `time_intervals`; interval start and end values must fall on 15-minute boundaries. The response contains the
-     * created schedule and its generated identifier.
+     * Creates a new office hours schedule for the workspace. Provide its `name`, `time_zone_name`,
+     * and weekly `time_intervals`; interval start and end values must fall on 15-minute boundaries.
+     * The response contains the created schedule and its generated identifier.
      *
      * You can create a new office hours schedule for the workspace.
      *
      * @param name The name of the office hours schedule.
      * @param timeZoneName The IANA time zone the schedule's hours are evaluated in.
-     * @param timeIntervals The open intervals for the schedule. `start_minute` and
-     *   `end_minute` must be on a 15-minute boundary.
+     * @param timeIntervals The open intervals for the schedule. `start_minute` and `end_minute`
+     *   must be on a 15-minute boundary.
      */
     suspend fun createOfficeHoursSchedule(
         clientConfig: ClientConfig,
@@ -556,20 +605,22 @@ object OfficeHours {
         timeZoneName: String,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OfficeHoursSchedule {
         return createOfficeHoursScheduleWithRawResponse(
-            clientConfig,
-            name,
-            timeZoneName,
-            timeIntervals,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                name,
+                timeZoneName,
+                timeIntervals,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createOfficeHoursSchedule], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun createOfficeHoursScheduleWithRawResponse(
         clientConfig: ClientConfig,
@@ -577,24 +628,27 @@ object OfficeHours {
         timeZoneName: String,
         timeIntervals: List<OfficeHoursTimeIntervalRequest>,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OfficeHoursSchedule> {
         return SdkClient.request<OfficeHoursSchedule>(
             SdkClient.RequestSpec(
                 "POST",
                 "/office_hours_schedules",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "time_zone_name" to timeZoneName,
-                    "time_intervals" to timeIntervals
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "time_zone_name" to timeZoneName,
+                        "time_intervals" to timeIntervals,
+                    ),
                 operationId = "createOfficeHoursSchedule",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
-
 }

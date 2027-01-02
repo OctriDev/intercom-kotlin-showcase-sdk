@@ -18,26 +18,28 @@ import com.fasterxml.jackson.databind.exc.MismatchedInputException
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.dataattributes.DataAttribute
 
-data class CreateDataAttributeRequestListAttributeOptionsItem(
-    val value: String? = null
-) : SdkResource()
+data class CreateDataAttributeRequestListAttributeOptionsItem(val value: String? = null) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDataAttributeRequestListAttribute(
     /**
-     * Array of objects representing the options of the list, with `value` as the key and the option as the value. At
-     * least two options are required.
+     * Array of objects representing the options of the list, with `value` as the key and the option
+     * as the value. At least two options are required.
      */
     val options: List<CreateDataAttributeRequestListAttributeOptionsItem>,
-    @JsonProperty("data_type") val dataType: CreateDataAttributeRequestListAttributeDataTypeEnum? = null
+    @JsonProperty("data_type")
+    val dataType: CreateDataAttributeRequestListAttributeDataTypeEnum? = null,
 ) : SdkResource(), CreateDataAttributeRequest
 
-class CreateDataAttributeRequestListAttributeDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDataAttributeRequestListAttributeDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDataAttributeRequestListAttributeDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,21 +47,24 @@ class CreateDataAttributeRequestListAttributeDataTypeEnum private constructor(
         @JvmField val OPTIONS = CreateDataAttributeRequestListAttributeDataTypeEnum("options")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataAttributeRequestListAttributeDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataAttributeRequestListAttributeDataTypeEnum(value)
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class CreateDataAttributeRequestOtherType(
     @JsonProperty("data_type") val dataType: CreateDataAttributeRequestOtherTypeDataTypeEnum? = null
 ) : SdkResource(), CreateDataAttributeRequest
 
-class CreateDataAttributeRequestOtherTypeDataTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateDataAttributeRequestOtherTypeDataTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateDataAttributeRequestOtherTypeDataTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -72,7 +77,8 @@ class CreateDataAttributeRequestOtherTypeDataTypeEnum private constructor(
         @JvmField val DATE = CreateDataAttributeRequestOtherTypeDataTypeEnum("date")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataAttributeRequestOtherTypeDataTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataAttributeRequestOtherTypeDataTypeEnum(value)
     }
 }
 
@@ -86,55 +92,56 @@ sealed interface CreateDataAttributeRequest {
         ): CreateDataAttributeRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val ownedType = CreateDataAttributeRequestOwnedTypes.firstOrNull {
-                (keys, _) -> keys.any(node::has)
-            }?.second
-            val objectTypes: List<Class<out CreateDataAttributeRequest>> = listOf(
-                CreateDataAttributeRequestListAttribute::class.java,
-                CreateDataAttributeRequestOtherType::class.java
-            )
-            dev.octri.showcase.intercom.sdkObjectBranch(
-                mapper,
-                node,
-                listOfNotNull(ownedType) + objectTypes
-            )?.let { return it }
+            val ownedType =
+                CreateDataAttributeRequestOwnedTypes.firstOrNull { (keys, _) ->
+                        keys.any(node::has)
+                    }
+                    ?.second
+            val objectTypes: List<Class<out CreateDataAttributeRequest>> =
+                listOf(
+                    CreateDataAttributeRequestListAttribute::class.java,
+                    CreateDataAttributeRequestOtherType::class.java,
+                )
+            dev.octri.showcase.intercom
+                .sdkObjectBranch(
+                    mapper,
+                    node,
+                    listOfNotNull(ownedType) + objectTypes,
+                )
+                ?.let {
+                    return it
+                }
             return when {
-                else -> throw MismatchedInputException.from(
-                    parser,
-                    CreateDataAttributeRequest::class.java,
-                    "no CreateDataAttributeRequest branch accepts this payload")
+                else ->
+                    throw MismatchedInputException.from(
+                        parser,
+                        CreateDataAttributeRequest::class.java,
+                        "no CreateDataAttributeRequest branch accepts this payload",
+                    )
             }
         }
     }
 }
 
-internal val CreateDataAttributeRequestOwnedTypes: List<Pair<List<String>, Class<out CreateDataAttributeRequest>>> =
-    listOf(
-    listOf("options") to CreateDataAttributeRequestListAttribute::class.java,
-)
+internal val CreateDataAttributeRequestOwnedTypes:
+    List<Pair<List<String>, Class<out CreateDataAttributeRequest>>> =
+    listOf(listOf("options") to CreateDataAttributeRequestListAttribute::class.java)
 
-/**
- * A list of all data attributes belonging to a workspace for contacts or companies.
- */
+/** A list of all data attributes belonging to a workspace for contacts or companies. */
 data class DataAttributeList(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: DataAttributeListTypeEnum? = null,
-    /**
-     * A list of data attributes
-     */
-    val data: List<DataAttribute>? = null
+    /** A list of data attributes */
+    val data: List<DataAttribute>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class DataAttributeListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DataAttributeListTypeEnum && value == other.value
+/** The type of the object */
+class DataAttributeListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DataAttributeListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -142,19 +149,20 @@ class DataAttributeListTypeEnum private constructor(
         @JvmField val LIST = DataAttributeListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DataAttributeListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DataAttributeListTypeEnum(value)
     }
 }
 
-data class UpdateDataAttributeRequestListAttributeOptionsItem(
-    val value: String? = null
-) : SdkResource()
+data class UpdateDataAttributeRequestListAttributeOptionsItem(val value: String? = null) :
+    SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class UpdateDataAttributeRequestListAttribute(
     /**
-     * Array of objects representing the options of the list, with `value` as the key and the option as the value. At
-     * least two options are required.
+     * Array of objects representing the options of the list, with `value` as the key and the option
+     * as the value. At least two options are required.
      */
     val options: List<UpdateDataAttributeRequestListAttributeOptionsItem>
 ) : SdkResource(), UpdateDataAttributeRequest
@@ -169,9 +177,8 @@ sealed interface UpdateDataAttributeRequest {
         ): UpdateDataAttributeRequest {
             val mapper = parser.codec as ObjectMapper
             val node: JsonNode = parser.readValueAsTree()
-            val objectTypes: List<Class<out UpdateDataAttributeRequest>> = listOf(
-                UpdateDataAttributeRequestListAttribute::class.java
-            )
+            val objectTypes: List<Class<out UpdateDataAttributeRequest>> =
+                listOf(UpdateDataAttributeRequestListAttribute::class.java)
             for (objectType in objectTypes) {
                 try {
                     return mapper.convertValue(node, objectType)
@@ -185,7 +192,8 @@ sealed interface UpdateDataAttributeRequest {
         }
     }
 
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
     data class Value(@get:JsonValue val value: Any) : UpdateDataAttributeRequest
 
     companion object {

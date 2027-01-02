@@ -6,14 +6,13 @@ package dev.octri.showcase.intercom.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-/**
- * The model that the data attribute belongs to.
- */
-class CreateDataAttributeRequestModelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is CreateDataAttributeRequestModelEnum && value == other.value
+/** The model that the data attribute belongs to. */
+class CreateDataAttributeRequestModelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is CreateDataAttributeRequestModelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -22,34 +21,36 @@ class CreateDataAttributeRequestModelEnum private constructor(
         @JvmField val COMPANY = CreateDataAttributeRequestModelEnum("company")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateDataAttributeRequestModelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateDataAttributeRequestModelEnum(value)
     }
 }
 
-class GetDownloadReportingDataAccept private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GetDownloadReportingDataAccept && value == other.value
+class GetDownloadReportingDataAccept private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GetDownloadReportingDataAccept && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val APPLICATION_OCTET_STREAM = GetDownloadReportingDataAccept("application/octet-stream")
+        @JvmField
+        val APPLICATION_OCTET_STREAM = GetDownloadReportingDataAccept("application/octet-stream")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetDownloadReportingDataAccept(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetDownloadReportingDataAccept(value)
     }
 }
 
-/**
- * Intercom API version. By default, it's equal to the version set in the app package.
- */
-class IntercomVersion private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Intercom API version. By default, it's equal to the version set in the app package. */
+class IntercomVersion private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is IntercomVersion && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -79,15 +80,17 @@ class IntercomVersion private constructor(
         @JvmField val V2_17 = IntercomVersion("2.17")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IntercomVersion(value)
+        @JvmStatic
+        fun fromValue(value: String) = IntercomVersion(value)
     }
 }
 
-class ListContactMergeHistoryOrder private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListContactMergeHistoryOrder && value == other.value
+class ListContactMergeHistoryOrder private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListContactMergeHistoryOrder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,15 +99,17 @@ class ListContactMergeHistoryOrder private constructor(
         @JvmField val DESC = ListContactMergeHistoryOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListContactMergeHistoryOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListContactMergeHistoryOrder(value)
     }
 }
 
-class ListDataAttributesModel private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListDataAttributesModel && value == other.value
+class ListDataAttributesModel private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListDataAttributesModel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -113,52 +118,67 @@ class ListDataAttributesModel private constructor(
         @JvmField val COMPANY = ListDataAttributesModel("company")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDataAttributesModel(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDataAttributesModel(value)
     }
 }
 
-class ListDataConnectorExecutionResultsErrorType private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDataConnectorExecutionResultsErrorType
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListDataConnectorExecutionResultsErrorType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField
-        val REQUEST_CONFIGURATION_ERROR = ListDataConnectorExecutionResultsErrorType("request_configuration_error")
+        val REQUEST_CONFIGURATION_ERROR =
+            ListDataConnectorExecutionResultsErrorType("request_configuration_error")
         @JvmField val FARADAY_ERROR = ListDataConnectorExecutionResultsErrorType("faraday_error")
-        @JvmField val V3RD_PARTY_ERROR = ListDataConnectorExecutionResultsErrorType("3rd_party_error")
-        @JvmField val RESPONSE_MAPPING_ERROR = ListDataConnectorExecutionResultsErrorType("response_mapping_error")
-        @JvmField val TOKEN_REFRESH_ERROR = ListDataConnectorExecutionResultsErrorType("token_refresh_error")
+        @JvmField
+        val V3RD_PARTY_ERROR = ListDataConnectorExecutionResultsErrorType("3rd_party_error")
+        @JvmField
+        val RESPONSE_MAPPING_ERROR =
+            ListDataConnectorExecutionResultsErrorType("response_mapping_error")
+        @JvmField
+        val TOKEN_REFRESH_ERROR = ListDataConnectorExecutionResultsErrorType("token_refresh_error")
         @JvmField
         val FIN_ACTION_RESPONSE_FORMATTING_ERROR =
             ListDataConnectorExecutionResultsErrorType("fin_action_response_formatting_error")
         @JvmField
-        val FIN_ACTION_IDENTITY_VERIFICATION_ERROR = ListDataConnectorExecutionResultsErrorType(
-            "fin_action_identity_verification_error"
-        )
-        @JvmField val EMAIL_VERIFICATION_ERROR = ListDataConnectorExecutionResultsErrorType("email_verification_error")
+        val FIN_ACTION_IDENTITY_VERIFICATION_ERROR =
+            ListDataConnectorExecutionResultsErrorType("fin_action_identity_verification_error")
         @JvmField
-        val NON_FIN_STANDALONE_ACTION_IDENTITY_VERIFICATION_ERROR = ListDataConnectorExecutionResultsErrorType(
-            "non_fin_standalone_action_identity_verification_error"
-        )
-        @JvmField val REQUEST_VALIDATION_ERROR = ListDataConnectorExecutionResultsErrorType("request_validation_error")
-        @JvmField val CLIENT_SIDE_ACTION_ERROR = ListDataConnectorExecutionResultsErrorType("client_side_action_error")
+        val EMAIL_VERIFICATION_ERROR =
+            ListDataConnectorExecutionResultsErrorType("email_verification_error")
+        @JvmField
+        val NON_FIN_STANDALONE_ACTION_IDENTITY_VERIFICATION_ERROR =
+            ListDataConnectorExecutionResultsErrorType(
+                "non_fin_standalone_action_identity_verification_error"
+            )
+        @JvmField
+        val REQUEST_VALIDATION_ERROR =
+            ListDataConnectorExecutionResultsErrorType("request_validation_error")
+        @JvmField
+        val CLIENT_SIDE_ACTION_ERROR =
+            ListDataConnectorExecutionResultsErrorType("client_side_action_error")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDataConnectorExecutionResultsErrorType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDataConnectorExecutionResultsErrorType(value)
     }
 }
 
-class ListDataConnectorExecutionResultsIncludeBodies private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDataConnectorExecutionResultsIncludeBodies
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListDataConnectorExecutionResultsIncludeBodies && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -167,16 +187,18 @@ class ListDataConnectorExecutionResultsIncludeBodies private constructor(
         @JvmField val FALSE = ListDataConnectorExecutionResultsIncludeBodies("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDataConnectorExecutionResultsIncludeBodies(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDataConnectorExecutionResultsIncludeBodies(value)
     }
 }
 
-class ListDataConnectorExecutionResultsSuccess private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListDataConnectorExecutionResultsSuccess
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ListDataConnectorExecutionResultsSuccess && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -185,15 +207,17 @@ class ListDataConnectorExecutionResultsSuccess private constructor(
         @JvmField val FALSE = ListDataConnectorExecutionResultsSuccess("false")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListDataConnectorExecutionResultsSuccess(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListDataConnectorExecutionResultsSuccess(value)
     }
 }
 
-class RetrieveDataConnectorStateVersion private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is RetrieveDataConnectorStateVersion && value == other.value
+class RetrieveDataConnectorStateVersion private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is RetrieveDataConnectorStateVersion && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -202,15 +226,17 @@ class RetrieveDataConnectorStateVersion private constructor(
         @JvmField val LIVE = RetrieveDataConnectorStateVersion("live")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RetrieveDataConnectorStateVersion(value)
+        @JvmStatic
+        fun fromValue(value: String) = RetrieveDataConnectorStateVersion(value)
     }
 }
 
-class SearchContentContentType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentContentType && value == other.value
+class SearchContentContentType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentContentType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -222,15 +248,17 @@ class SearchContentContentType private constructor(
         @JvmField val ARTICLE = SearchContentContentType("article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentContentType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentContentType(value)
     }
 }
 
-class SearchContentCopilotState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentCopilotState && value == other.value
+class SearchContentCopilotState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentCopilotState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -239,15 +267,17 @@ class SearchContentCopilotState private constructor(
         @JvmField val OFF = SearchContentCopilotState("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentCopilotState(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentCopilotState(value)
     }
 }
 
-class SearchContentFinSalesState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentFinSalesState && value == other.value
+class SearchContentFinSalesState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentFinSalesState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -256,15 +286,17 @@ class SearchContentFinSalesState private constructor(
         @JvmField val OFF = SearchContentFinSalesState("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentFinSalesState(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentFinSalesState(value)
     }
 }
 
-class SearchContentFinServiceState private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentFinServiceState && value == other.value
+class SearchContentFinServiceState private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentFinServiceState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -273,15 +305,17 @@ class SearchContentFinServiceState private constructor(
         @JvmField val OFF = SearchContentFinServiceState("off")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentFinServiceState(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentFinServiceState(value)
     }
 }
 
-class SearchContentFolderEntityType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentFolderEntityType && value == other.value
+class SearchContentFolderEntityType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentFolderEntityType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -289,15 +323,16 @@ class SearchContentFolderEntityType private constructor(
         @JvmField val FOLDER = SearchContentFolderEntityType("folder")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentFolderEntityType(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentFolderEntityType(value)
     }
 }
 
-class SearchContentState private constructor(
-    @get:JsonValue val value: String,
-) {
+class SearchContentState private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is SearchContentState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -306,15 +341,17 @@ class SearchContentState private constructor(
         @JvmField val DRAFT = SearchContentState("draft")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentState(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentState(value)
     }
 }
 
-class SearchContentTagOperator private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is SearchContentTagOperator && value == other.value
+class SearchContentTagOperator private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is SearchContentTagOperator && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -323,6 +360,7 @@ class SearchContentTagOperator private constructor(
         @JvmField val NIN = SearchContentTagOperator("NIN")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = SearchContentTagOperator(value)
+        @JvmStatic
+        fun fromValue(value: String) = SearchContentTagOperator(value)
     }
 }

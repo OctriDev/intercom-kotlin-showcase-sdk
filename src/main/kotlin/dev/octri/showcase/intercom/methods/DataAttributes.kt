@@ -17,65 +17,81 @@ import dev.octri.showcase.intercom.models.dataattributes.DataAttribute
 object DataAttributes {
 
     /**
-     * Lists data attributes belonging to the workspace for contacts or companies. Use `model` to select one of those
-     * models and `include_archived` to include archived attributes. Conversation attributes are not returned here;
-     * retrieve them from `GET /conversations/attributes` instead.
+     * Lists data attributes belonging to the workspace for contacts or companies. Use `model` to
+     * select one of those models and `include_archived` to include archived attributes.
+     * Conversation attributes are not returned here; retrieve them from `GET
+     * /conversations/attributes` instead.
      *
-     * You can fetch a list of all data attributes belonging to a workspace for contacts or companies. {% admonition
-     * type="warning" %} Conversation attributes are no longer returned by this endpoint. Calling without a `model`
-     * parameter no longer includes them, and `model=conversation` returns a `422` error. Use `GET
-     * /conversations/attributes` instead. {% /admonition %}
+     * You can fetch a list of all data attributes belonging to a workspace for contacts or
+     * companies. {% admonition type="warning" %} Conversation attributes are no longer returned by
+     * this endpoint. Calling without a `model` parameter no longer includes them, and
+     * `model=conversation` returns a `422` error. Use `GET /conversations/attributes` instead. {%
+     * /admonition %}
      *
-     * @param model Specify the data attribute model to return. For conversation
-     *   attributes, use GET /conversations/attributes instead.
-     * @param includeArchived Include archived attributes in the list. By default we
-     *   return only non archived data attributes.
+     * @param model Specify the data attribute model to return. For conversation attributes, use GET
+     *   /conversations/attributes instead.
+     * @param includeArchived Include archived attributes in the list. By default we return only non
+     *   archived data attributes.
      */
     suspend fun listDataAttributes(
         clientConfig: ClientConfig,
         model: ListDataAttributesModel? = null,
         includeArchived: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttributeList {
-        return listDataAttributesWithRawResponse(clientConfig, model, includeArchived, intercomVersion, options).data
+        return listDataAttributesWithRawResponse(
+                clientConfig,
+                model,
+                includeArchived,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listDataAttributes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listDataAttributes], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listDataAttributesWithRawResponse(
         clientConfig: ClientConfig,
         model: ListDataAttributesModel? = null,
         includeArchived: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataAttributeList> {
         return SdkClient.request<DataAttributeList>(
             SdkClient.RequestSpec(
                 "GET",
                 "/data_attributes",
                 config = clientConfig,
-                query = mapOf(
-                    "model" to SdkClient.queryValue(model),
-                    "include_archived" to SdkClient.queryValue(includeArchived)
-                ),
+                query =
+                    mapOf(
+                        "model" to SdkClient.queryValue(model),
+                        "include_archived" to SdkClient.queryValue(includeArchived),
+                    ),
                 operationId = "listDataAttributes",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "422" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a data attribute for a contact or company model. Supply `name`, `model`, and `data_type`, and include
-     * `options` when creating a list attribute. List attributes require at least two options.
+     * Creates a data attribute for a contact or company model. Supply `name`, `model`, and
+     * `data_type`, and include `options` when creating a list attribute. List attributes require at
+     * least two options.
      *
      * You can create a data attributes for a `contact` or a `company`.
      *
      * @param name The name of the data attribute.
      * @param model The model that the data attribute belongs to.
-     * @param description The readable description you see in the UI for the
-     *   attribute.
+     * @param description The readable description you see in the UI for the attribute.
      * @param messengerWritable Can this attribute be updated by the Messenger
      */
     suspend fun createDataAttribute(
@@ -85,20 +101,24 @@ object DataAttributes {
         intercomVersion: IntercomVersion? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttribute {
         return createDataAttributeWithRawResponse(
-            clientConfig,
-            name,
-            model,
-            intercomVersion,
-            description,
-            messengerWritable,
-            options
-        ).data
+                clientConfig,
+                name,
+                model,
+                intercomVersion,
+                description,
+                messengerWritable,
+                options,
+            )
+            .data
     }
 
-    /** [createDataAttribute], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createDataAttribute], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createDataAttributeWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -106,40 +126,44 @@ object DataAttributes {
         intercomVersion: IntercomVersion? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataAttribute> {
         return SdkClient.request<DataAttribute>(
             SdkClient.RequestSpec(
                 "POST",
                 "/data_attributes",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "model" to model,
-                    "description" to SdkClient.omitIfNull(description),
-                    "messenger_writable" to
-                            SdkClient.omitIfNull(messengerWritable)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "model" to model,
+                        "description" to SdkClient.omitIfNull(description),
+                        "messenger_writable" to SdkClient.omitIfNull(messengerWritable),
+                    ),
                 operationId = "createDataAttribute",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Updates a data attribute's description, archive state, Messenger write access, or list options. Supply only the
-     * properties you want to change; list attributes require at least two options when options are provided. Changing
-     * an attribute's data type through this API is not supported; change it in the UI.
+     * Updates a data attribute's description, archive state, Messenger write access, or list
+     * options. Supply only the properties you want to change; list attributes require at least two
+     * options when options are provided. Changing an attribute's data type through this API is not
+     * supported; change it in the UI.
      *
-     * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is currently a dangerous
-     * action to execute changing a data attribute's type via the API. You will need to update the type via the UI
-     * instead.
+     * You can update a data attribute. > 🚧 Updating the data type is not possible > > It is
+     * currently a dangerous action to execute changing a data attribute's type via the API. You
+     * will need to update the type via the UI instead.
      *
      * @param dataAttributeId The data attribute id
      * @param archived Whether the attribute is to be archived or not.
-     * @param description The readable description you see in the UI for the
-     *   attribute.
+     * @param description The readable description you see in the UI for the attribute.
      * @param messengerWritable Can this attribute be updated by the Messenger
      */
     suspend fun updateDataAttribute(
@@ -149,20 +173,24 @@ object DataAttributes {
         archived: Boolean? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAttribute {
         return updateDataAttributeWithRawResponse(
-            clientConfig,
-            dataAttributeId,
-            intercomVersion,
-            archived,
-            description,
-            messengerWritable,
-            options
-        ).data
+                clientConfig,
+                dataAttributeId,
+                intercomVersion,
+                archived,
+                description,
+                messengerWritable,
+                options,
+            )
+            .data
     }
 
-    /** [updateDataAttribute], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateDataAttribute], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateDataAttributeWithRawResponse(
         clientConfig: ClientConfig,
         dataAttributeId: Long,
@@ -170,7 +198,7 @@ object DataAttributes {
         archived: Boolean? = null,
         description: String? = null,
         messengerWritable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DataAttribute> {
         return SdkClient.request<DataAttribute>(
             SdkClient.RequestSpec(
@@ -178,22 +206,26 @@ object DataAttributes {
                 "/data_attributes" +
                     "/${SdkClient.encodePathSegment(dataAttributeId, name = "data_attribute_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "archived" to SdkClient.omitIfNull(archived),
-                    "description" to SdkClient.omitIfNull(description),
-                    "messenger_writable" to
-                            SdkClient.omitIfNull(messengerWritable)),
+                body =
+                    SdkClient.bodyMap(
+                        "archived" to SdkClient.omitIfNull(archived),
+                        "description" to SdkClient.omitIfNull(description),
+                        "messenger_writable" to SdkClient.omitIfNull(messengerWritable),
+                    ),
                 operationId = "updateDataAttribute",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
-
 }

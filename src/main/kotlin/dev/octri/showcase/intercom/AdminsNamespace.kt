@@ -12,24 +12,33 @@ import dev.octri.showcase.intercom.models.admins.Admin
 
 class AdminsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify the
-     * admin associated with the active API authorization; the response includes `email_verified` for custom sign-in
-     * flows. <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified, because this
-     * can create an impersonation risk.</Callout>
+     * Retrieves details for the authenticated user and the embedded app workspace. Use this
+     * endpoint to identify the admin associated with the active API authorization; the response
+     * includes `email_verified` for custom sign-in flows. <Callout type="warning">Do not accept
+     * sign-ins from admins whose email address is unverified, because this can create an
+     * impersonation risk.</Callout>
      *
-     * You can view the currently authorised admin along with the embedded app object (a "workspace" in legacy
-     * terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with Intercom" flow for your site, and
-     * you call the `/me` endpoint to identify the logged-in user, you should not accept any sign-ins from users with
-     * unverified email addresses as it poses a potential impersonation security risk.
+     * You can view the currently authorised admin along with the embedded app object (a "workspace"
+     * in legacy terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with
+     * Intercom" flow for your site, and you call the `/me` endpoint to identify the logged-in user,
+     * you should not accept any sign-ins from users with unverified email addresses as it poses a
+     * potential impersonation security risk.
      */
-    suspend fun identify(intercomVersion: IntercomVersion? = null, options: RequestOptions? = null): AdminWithApp {
-        return dev.octri.showcase.intercom.methods.Admins.identifyAdmin(clientConfig, intercomVersion, options)
+    suspend fun identify(
+        intercomVersion: IntercomVersion? = null,
+        options: RequestOptions? = null,
+    ): AdminWithApp {
+        return dev.octri.showcase.intercom.methods.Admins.identifyAdmin(
+            clientConfig,
+            intercomVersion,
+            options,
+        )
     }
 
     /**
-     * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control the
-     * admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away status
-     * reason.
+     * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and
+     * `away_mode_reassign` to control the admin's status and how new conversation replies are
+     * handled; `away_status_reason_id` can identify an away status reason.
      *
      * You can set an Admin as away for the Inbox.
      */
@@ -39,7 +48,7 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
         awayModeReassign: Boolean,
         intercomVersion: IntercomVersion? = null,
         awayStatusReasonId: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Admin {
         return dev.octri.showcase.intercom.methods.Admins.setAwayAdmin(
             clientConfig,
@@ -48,13 +57,14 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
             awayModeReassign,
             intercomVersion,
             awayStatusReasonId,
-            options
+            options,
         )
     }
 
     /**
-     * Lists activity logs for admins in the app within a requested time range. Provide `created_at_after` as the start
-     * of the range and optionally use `created_at_before` to set its end. Results are paginated.
+     * Lists activity logs for admins in the app within a requested time range. Provide
+     * `created_at_after` as the start of the range and optionally use `created_at_before` to set
+     * its end. Results are paginated.
      *
      * You can get a log of activities by all admins in an app.
      */
@@ -62,24 +72,26 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
         createdAtAfter: String,
         createdAtBefore: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogList {
         return dev.octri.showcase.intercom.methods.Admins.listActivityLogs(
             clientConfig,
             createdAtAfter,
             createdAtBefore,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
-     * `event_types` to restrict results to selected event types; retrieve valid event types from the activity log event
-     * types endpoint. Use `page` and `per_page` to paginate the results.
+     * Searches admin activity logs by time range and optional event type filters. Supply
+     * `created_at_after` and use `event_types` to restrict results to selected event types;
+     * retrieve valid event types from the activity log event types endpoint. Use `page` and
+     * `per_page` to paginate the results.
      *
-     * Search and filter admin activity logs using a POST request with event type filter in the request body. You can
-     * find more details about the available event types in the List all activity log event types endpoint.
+     * Search and filter admin activity logs using a POST request with event type filter in the
+     * request body. You can find more details about the available event types in the List all
+     * activity log event types endpoint.
      */
     suspend fun searchActivityLogs(
         createdAtAfter: Long,
@@ -88,7 +100,7 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
         eventTypes: List<String>? = null,
         page: Long? = null,
         perPage: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogList {
         return dev.octri.showcase.intercom.methods.Admins.searchActivityLogs(
             clientConfig,
@@ -98,92 +110,105 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
             eventTypes,
             page,
             perPage,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the event type values available for filtering admin activity logs. Use the returned values with the
-     * `event_types` filter when searching activity logs.
+     * Lists the event type values available for filtering admin activity logs. Use the returned
+     * values with the `event_types` filter when searching activity logs.
      *
-     * You can get a list of all activity log event types. This is useful for discovering valid values to use with the
-     * `event_types` filter on the List all activity logs endpoint.
+     * You can get a list of all activity log event types. This is useful for discovering valid
+     * values to use with the `event_types` filter on the List all activity logs endpoint.
      */
     suspend fun listActivityLogEventTypes(
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ActivityLogEventTypeList {
         return dev.octri.showcase.intercom.methods.Admins.listActivityLogEventTypes(
             clientConfig,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar
-     * object and image URL; it defaults to `false` when omitted.
+     * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include
+     * each admin's avatar object and image URL; it defaults to `false` when omitted.
      *
      * You can fetch a list of admins for a given workspace.
      */
     suspend fun list(
         displayAvatar: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AdminList {
         return dev.octri.showcase.intercom.methods.Admins.listAdmins(
             clientConfig,
             displayAvatar,
             intercomVersion,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's contact details, role,
-     * team assignments, and away-mode settings. The response may include role details only when a role is assigned.
+     * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's
+     * contact details, role, team assignments, and away-mode settings. The response may include
+     * role details only when a role is assigned.
      *
      * You can retrieve the details of a single admin.
      */
     suspend fun retrieve(
         adminId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Admin {
-        return dev.octri.showcase.intercom.methods.Admins.retrieveAdmin(clientConfig, adminId, intercomVersion, options)
+        return dev.octri.showcase.intercom.methods.Admins.retrieveAdmin(
+            clientConfig,
+            adminId,
+            intercomVersion,
+            options,
+        )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AdminsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AdminsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves details for the authenticated user and the embedded app workspace. Use this endpoint to identify
-         * the admin associated with the active API authorization; the response includes `email_verified` for custom
-         * sign-in flows. <Callout type="warning">Do not accept sign-ins from admins whose email address is unverified,
-         * because this can create an impersonation risk.</Callout>
+         * Retrieves details for the authenticated user and the embedded app workspace. Use this
+         * endpoint to identify the admin associated with the active API authorization; the response
+         * includes `email_verified` for custom sign-in flows. <Callout type="warning">Do not accept
+         * sign-ins from admins whose email address is unverified, because this can create an
+         * impersonation risk.</Callout>
          *
-         * You can view the currently authorised admin along with the embedded app object (a "workspace" in legacy
-         * terminology). > 🚧 Single Sign On > > If you are building a custom "Log in with Intercom" flow for your site,
-         * and you call the `/me` endpoint to identify the logged-in user, you should not accept any sign-ins from users
-         * with unverified email addresses as it poses a potential impersonation security risk.
+         * You can view the currently authorised admin along with the embedded app object (a
+         * "workspace" in legacy terminology). > 🚧 Single Sign On > > If you are building a custom
+         * "Log in with Intercom" flow for your site, and you call the `/me` endpoint to identify
+         * the logged-in user, you should not accept any sign-ins from users with unverified email
+         * addresses as it poses a potential impersonation security risk.
          */
         suspend fun identify(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AdminWithApp> {
             return dev.octri.showcase.intercom.methods.Admins.identifyAdminWithRawResponse(
                 clientConfig,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and `away_mode_reassign` to control
-         * the admin's status and how new conversation replies are handled; `away_status_reason_id` can identify an away
-         * status reason.
+         * Sets an admin's away status for the Inbox. Provide `away_mode_enabled` and
+         * `away_mode_reassign` to control the admin's status and how new conversation replies are
+         * handled; `away_status_reason_id` can identify an away status reason.
          *
          * You can set an Admin as away for the Inbox.
          */
@@ -193,7 +218,7 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
             awayModeReassign: Boolean,
             intercomVersion: IntercomVersion? = null,
             awayStatusReasonId: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Admin> {
             return dev.octri.showcase.intercom.methods.Admins.setAwayAdminWithRawResponse(
                 clientConfig,
@@ -202,13 +227,14 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
                 awayModeReassign,
                 intercomVersion,
                 awayStatusReasonId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists activity logs for admins in the app within a requested time range. Provide `created_at_after` as the
-         * start of the range and optionally use `created_at_before` to set its end. Results are paginated.
+         * Lists activity logs for admins in the app within a requested time range. Provide
+         * `created_at_after` as the start of the range and optionally use `created_at_before` to
+         * set its end. Results are paginated.
          *
          * You can get a log of activities by all admins in an app.
          */
@@ -216,24 +242,26 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
             createdAtAfter: String,
             createdAtBefore: String? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActivityLogList> {
             return dev.octri.showcase.intercom.methods.Admins.listActivityLogsWithRawResponse(
                 clientConfig,
                 createdAtAfter,
                 createdAtBefore,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Searches admin activity logs by time range and optional event type filters. Supply `created_at_after` and use
-         * `event_types` to restrict results to selected event types; retrieve valid event types from the activity log
-         * event types endpoint. Use `page` and `per_page` to paginate the results.
+         * Searches admin activity logs by time range and optional event type filters. Supply
+         * `created_at_after` and use `event_types` to restrict results to selected event types;
+         * retrieve valid event types from the activity log event types endpoint. Use `page` and
+         * `per_page` to paginate the results.
          *
-         * Search and filter admin activity logs using a POST request with event type filter in the request body. You
-         * can find more details about the available event types in the List all activity log event types endpoint.
+         * Search and filter admin activity logs using a POST request with event type filter in the
+         * request body. You can find more details about the available event types in the List all
+         * activity log event types endpoint.
          */
         suspend fun searchActivityLogs(
             createdAtAfter: Long,
@@ -242,7 +270,7 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
             eventTypes: List<String>? = null,
             page: Long? = null,
             perPage: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActivityLogList> {
             return dev.octri.showcase.intercom.methods.Admins.searchActivityLogsWithRawResponse(
                 clientConfig,
@@ -252,66 +280,66 @@ class AdminsNamespace(private val clientConfig: ClientConfig) {
                 eventTypes,
                 page,
                 perPage,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the event type values available for filtering admin activity logs. Use the returned values with the
-         * `event_types` filter when searching activity logs.
+         * Lists the event type values available for filtering admin activity logs. Use the returned
+         * values with the `event_types` filter when searching activity logs.
          *
-         * You can get a list of all activity log event types. This is useful for discovering valid values to use with
-         * the `event_types` filter on the List all activity logs endpoint.
+         * You can get a list of all activity log event types. This is useful for discovering valid
+         * values to use with the `event_types` filter on the List all activity logs endpoint.
          */
         suspend fun listActivityLogEventTypes(
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ActivityLogEventTypeList> {
-            return dev.octri.showcase.intercom.methods.Admins.listActivityLogEventTypesWithRawResponse(
-                clientConfig,
-                intercomVersion,
-                options
-            )
+            return dev.octri.showcase.intercom.methods.Admins
+                .listActivityLogEventTypesWithRawResponse(
+                    clientConfig,
+                    intercomVersion,
+                    options,
+                )
         }
 
         /**
-         * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include each admin's avatar
-         * object and image URL; it defaults to `false` when omitted.
+         * Lists the admins associated with the workspace. Set `display_avatar` to `true` to include
+         * each admin's avatar object and image URL; it defaults to `false` when omitted.
          *
          * You can fetch a list of admins for a given workspace.
          */
         suspend fun list(
             displayAvatar: Boolean? = null,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<AdminList> {
             return dev.octri.showcase.intercom.methods.Admins.listAdminsWithRawResponse(
                 clientConfig,
                 displayAvatar,
                 intercomVersion,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's contact details,
-         * role, team assignments, and away-mode settings. The response may include role details only when a role is
-         * assigned.
+         * Retrieves the details of a single admin account. Use this endpoint to inspect the admin's
+         * contact details, role, team assignments, and away-mode settings. The response may include
+         * role details only when a role is assigned.
          *
          * You can retrieve the details of a single admin.
          */
         suspend fun retrieve(
             adminId: Long,
             intercomVersion: IntercomVersion? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Admin> {
             return dev.octri.showcase.intercom.methods.Admins.retrieveAdminWithRawResponse(
                 clientConfig,
                 adminId,
                 intercomVersion,
-                options
+                options,
             )
         }
-
     }
 }

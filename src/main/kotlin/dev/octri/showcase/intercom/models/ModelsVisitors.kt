@@ -9,106 +9,70 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 import dev.octri.showcase.intercom.models.companies.Company
 
-/**
- * The unique identifiers retained after converting or merging.
- */
+/** The unique identifiers retained after converting or merging. */
 data class ConvertVisitorRequestUser(
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
     /**
-     * A unique identifier for the contact which is given to Intercom, which will be represented as external_id.
+     * A unique identifier for the contact which is given to Intercom, which will be represented as
+     * external_id.
      */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * The contact's email, retained by default if one is present.
-     */
-    val email: String? = null
+    /** The contact's email, retained by default if one is present. */
+    val email: String? = null,
 ) : SdkResource()
 
-/**
- * The unique identifiers to convert a single Visitor.
- */
+/** The unique identifiers to convert a single Visitor. */
 data class ConvertVisitorRequestVisitor(
-    /**
-     * The unique identifier for the contact which is given by Intercom.
-     */
+    /** The unique identifier for the contact which is given by Intercom. */
     val id: String? = null,
-    /**
-     * A unique identifier for the contact which is given to Intercom.
-     */
+    /** A unique identifier for the contact which is given to Intercom. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * The visitor's email.
-     */
-    val email: String? = null
+    /** The visitor's email. */
+    val email: String? = null,
 ) : SdkResource()
 
-/**
- * You can merge a Visitor to a Contact of role type lead or user.
- */
+/** You can merge a Visitor to a Contact of role type lead or user. */
 data class ConvertVisitorRequest(
-    /**
-     * Represents the role of the Contact model. Accepts `lead` or `user`.
-     */
+    /** Represents the role of the Contact model. Accepts `lead` or `user`. */
     val type: String,
-    /**
-     * The unique identifiers retained after converting or merging.
-     */
+    /** The unique identifiers retained after converting or merging. */
     val user: ConvertVisitorRequestUser,
-    /**
-     * The unique identifiers to convert a single Visitor.
-     */
-    val visitor: ConvertVisitorRequestVisitor
+    /** The unique identifiers to convert a single Visitor. */
+    val visitor: ConvertVisitorRequestVisitor,
 ) : SdkResource()
 
-/**
- * Update an existing visitor.
- */
+/** Update an existing visitor. */
 data class UpdateVisitorRequest(
-    /**
-     * A unique identified for the visitor which is given by Intercom.
-     */
+    /** A unique identified for the visitor which is given by Intercom. */
     val id: String? = null,
-    /**
-     * A unique identified for the visitor which is given by you.
-     */
+    /** A unique identified for the visitor which is given by you. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * The visitor's name.
-     */
+    /** The visitor's name. */
     val name: String? = null,
-    /**
-     * The custom attributes which are set for the visitor.
-     */
-    @JsonProperty("custom_attributes") val customAttributes: Map<String, String>? = null
+    /** The custom attributes which are set for the visitor. */
+    @JsonProperty("custom_attributes") val customAttributes: Map<String, String>? = null,
 ) : SdkResource()
 
 data class VisitorAvatar(
     val type: String? = null,
-    /**
-     * This object represents the avatar associated with the visitor.
-     */
-    @JsonProperty("image_url") val imageUrl: String? = null
+    /** This object represents the avatar associated with the visitor. */
+    @JsonProperty("image_url") val imageUrl: String? = null,
 ) : SdkResource()
 
 data class VisitorCompanies(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: VisitorCompaniesTypeEnum? = null,
-    val companies: List<Company>? = null
+    val companies: List<Company>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class VisitorCompaniesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VisitorCompaniesTypeEnum && value == other.value
+/** The type of the object */
+class VisitorCompaniesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VisitorCompaniesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -116,58 +80,42 @@ class VisitorCompaniesTypeEnum private constructor(
         @JvmField val COMPANY_LIST = VisitorCompaniesTypeEnum("company.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VisitorCompaniesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VisitorCompaniesTypeEnum(value)
     }
 }
 
 data class VisitorLocationData(
     val type: String? = null,
-    /**
-     * The city name of the visitor.
-     */
+    /** The city name of the visitor. */
     @JsonProperty("city_name") val cityName: String? = null,
-    /**
-     * The continent code of the visitor.
-     */
+    /** The continent code of the visitor. */
     @JsonProperty("continent_code") val continentCode: String? = null,
-    /**
-     * The country code of the visitor.
-     */
+    /** The country code of the visitor. */
     @JsonProperty("country_code") val countryCode: String? = null,
-    /**
-     * The country name of the visitor.
-     */
+    /** The country name of the visitor. */
     @JsonProperty("country_name") val countryName: String? = null,
-    /**
-     * The postal code of the visitor.
-     */
+    /** The postal code of the visitor. */
     @JsonProperty("postal_code") val postalCode: String? = null,
-    /**
-     * The region name of the visitor.
-     */
+    /** The region name of the visitor. */
     @JsonProperty("region_name") val regionName: String? = null,
-    /**
-     * The timezone of the visitor.
-     */
-    val timezone: String? = null
+    /** The timezone of the visitor. */
+    val timezone: String? = null,
 ) : SdkResource()
 
 data class VisitorSocialProfiles(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: VisitorSocialProfilesTypeEnum? = null,
-    @JsonProperty("social_profiles") val socialProfiles: List<String>? = null
+    @JsonProperty("social_profiles") val socialProfiles: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class VisitorSocialProfilesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VisitorSocialProfilesTypeEnum && value == other.value
+/** The type of the object */
+class VisitorSocialProfilesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VisitorSocialProfilesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -175,33 +123,27 @@ class VisitorSocialProfilesTypeEnum private constructor(
         @JvmField val SOCIAL_PROFILE_LIST = VisitorSocialProfilesTypeEnum("social_profile.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VisitorSocialProfilesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VisitorSocialProfilesTypeEnum(value)
     }
 }
 
 data class VisitorTagsTagsItem(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: VisitorTagsTagsItemTypeEnum? = null,
-    /**
-     * The id of the tag.
-     */
+    /** The id of the tag. */
     val id: String? = null,
-    /**
-     * The name of the tag.
-     */
-    val name: String? = null
+    /** The name of the tag. */
+    val name: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class VisitorTagsTagsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VisitorTagsTagsItemTypeEnum && value == other.value
+/** The type of the object */
+class VisitorTagsTagsItemTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VisitorTagsTagsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -209,26 +151,23 @@ class VisitorTagsTagsItemTypeEnum private constructor(
         @JvmField val TAG = VisitorTagsTagsItemTypeEnum("tag")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VisitorTagsTagsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VisitorTagsTagsItemTypeEnum(value)
     }
 }
 
 data class VisitorTags(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: VisitorTagsTypeEnum? = null,
-    val tags: List<VisitorTagsTagsItem>? = null
+    val tags: List<VisitorTagsTagsItem>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class VisitorTagsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class VisitorTagsTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is VisitorTagsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -236,26 +175,24 @@ class VisitorTagsTypeEnum private constructor(
         @JvmField val TAG_LIST = VisitorTagsTypeEnum("tag.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VisitorTagsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VisitorTagsTypeEnum(value)
     }
 }
 
 data class VisitorSegments(
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: VisitorSegmentsTypeEnum? = null,
-    val segments: List<String>? = null
+    val segments: List<String>? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class VisitorSegmentsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is VisitorSegmentsTypeEnum && value == other.value
+/** The type of the object */
+class VisitorSegmentsTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is VisitorSegmentsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -263,128 +200,75 @@ class VisitorSegmentsTypeEnum private constructor(
         @JvmField val SEGMENT_LIST = VisitorSegmentsTypeEnum("segment.list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = VisitorSegmentsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = VisitorSegmentsTypeEnum(value)
     }
 }
 
 /**
- * Visitors are useful for representing anonymous people that have not yet been identified. They usually represent
- * website visitors. Visitors are not visible in Intercom platform. The Visitors resource provides methods to fetch,
- * update, convert and delete.
+ * Visitors are useful for representing anonymous people that have not yet been identified. They
+ * usually represent website visitors. Visitors are not visible in Intercom platform. The Visitors
+ * resource provides methods to fetch, update, convert and delete.
  */
 class Visitor(
-    /**
-     * Value is 'visitor'
-     */
+    /** Value is 'visitor' */
     val type: String? = null,
-    /**
-     * The Intercom defined id representing the Visitor.
-     */
+    /** The Intercom defined id representing the Visitor. */
     val id: String? = null,
-    /**
-     * Automatically generated identifier for the Visitor.
-     */
+    /** Automatically generated identifier for the Visitor. */
     @JsonProperty("user_id") val userId: String? = null,
-    /**
-     * Identifies if this visitor is anonymous.
-     */
+    /** Identifies if this visitor is anonymous. */
     val anonymous: Boolean? = null,
-    /**
-     * The email of the visitor.
-     */
+    /** The email of the visitor. */
     val email: String? = null,
-    /**
-     * The phone number of the visitor.
-     */
+    /** The phone number of the visitor. */
     val phone: String? = null,
-    /**
-     * The name of the visitor.
-     */
+    /** The name of the visitor. */
     val name: String? = null,
-    /**
-     * The pseudonym of the visitor.
-     */
+    /** The pseudonym of the visitor. */
     val pseudonym: String? = null,
     val avatar: VisitorAvatar? = null,
-    /**
-     * The id of the app the visitor is associated with.
-     */
+    /** The id of the app the visitor is associated with. */
     @JsonProperty("app_id") val appId: String? = null,
     val companies: VisitorCompanies? = null,
     @JsonProperty("location_data") val locationData: VisitorLocationData? = null,
-    /**
-     * The time the Lead last recorded making a request.
-     */
+    /** The time the Lead last recorded making a request. */
     @JsonProperty("las_request_at") val lasRequestAt: Long? = null,
-    /**
-     * The time the Visitor was added to Intercom.
-     */
+    /** The time the Visitor was added to Intercom. */
     @JsonProperty("created_at") val createdAt: Long? = null,
-    /**
-     * The time the Visitor was added to Intercom.
-     */
+    /** The time the Visitor was added to Intercom. */
     @JsonProperty("remote_created_at") val remoteCreatedAt: Long? = null,
-    /**
-     * The time the Visitor signed up for your product.
-     */
+    /** The time the Visitor signed up for your product. */
     @JsonProperty("signed_up_at") val signedUpAt: Long? = null,
-    /**
-     * The last time the Visitor was updated.
-     */
+    /** The last time the Visitor was updated. */
     @JsonProperty("updated_at") val updatedAt: Long? = null,
-    /**
-     * The number of sessions the Visitor has had.
-     */
+    /** The number of sessions the Visitor has had. */
     @JsonProperty("session_count") val sessionCount: Long? = null,
     @JsonProperty("social_profiles") val socialProfiles: VisitorSocialProfiles? = null,
-    /**
-     * The id of the admin that owns the Visitor.
-     */
+    /** The id of the admin that owns the Visitor. */
     @JsonProperty("owner_id") val ownerId: String? = null,
-    /**
-     * Whether the Visitor is unsubscribed from emails.
-     */
+    /** Whether the Visitor is unsubscribed from emails. */
     @JsonProperty("unsubscribed_from_emails") val unsubscribedFromEmails: Boolean? = null,
-    /**
-     * Identifies if this visitor has marked an email as spam.
-     */
+    /** Identifies if this visitor has marked an email as spam. */
     @JsonProperty("marked_email_as_spam") val markedEmailAsSpam: Boolean? = null,
-    /**
-     * Identifies if this visitor has had a hard bounce.
-     */
+    /** Identifies if this visitor has had a hard bounce. */
     @JsonProperty("has_hard_bounced") val hasHardBounced: Boolean? = null,
     val tags: VisitorTags? = null,
     val segments: VisitorSegments? = null,
-    /**
-     * The custom attributes you have set on the Visitor.
-     */
+    /** The custom attributes you have set on the Visitor. */
     @JsonProperty("custom_attributes") val customAttributes: Map<String, String>? = null,
-    /**
-     * The referer of the visitor.
-     */
+    /** The referer of the visitor. */
     val referrer: String? = null,
-    /**
-     * The utm_campaign of the visitor.
-     */
+    /** The utm_campaign of the visitor. */
     @JsonProperty("utm_campaign") val utmCampaign: String? = null,
-    /**
-     * The utm_content of the visitor.
-     */
+    /** The utm_content of the visitor. */
     @JsonProperty("utm_content") val utmContent: String? = null,
-    /**
-     * The utm_medium of the visitor.
-     */
+    /** The utm_medium of the visitor. */
     @JsonProperty("utm_medium") val utmMedium: String? = null,
-    /**
-     * The utm_source of the visitor.
-     */
+    /** The utm_source of the visitor. */
     @JsonProperty("utm_source") val utmSource: String? = null,
-    /**
-     * The utm_term of the visitor.
-     */
+    /** The utm_term of the visitor. */
     @JsonProperty("utm_term") val utmTerm: String? = null,
-    /**
-     * Identifies if this visitor has do not track enabled.
-     */
-    @JsonProperty("do_not_track") val doNotTrack: Boolean? = null
+    /** Identifies if this visitor has do not track enabled. */
+    @JsonProperty("do_not_track") val doNotTrack: Boolean? = null,
 ) : SdkResource()

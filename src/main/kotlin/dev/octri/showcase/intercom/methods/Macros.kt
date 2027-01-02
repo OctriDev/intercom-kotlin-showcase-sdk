@@ -20,14 +20,16 @@ import kotlinx.coroutines.flow.Flow
 object Macros {
 
     /**
-     * Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to` setting permits access
-     * to the authenticated user, and placeholders in `body` are transformed to an XML-like format.
+     * Retrieves a macro (saved reply) by its ID. The macro is visible only when its `visible_to`
+     * setting permits access to the authenticated user, and placeholders in `body` are transformed
+     * to an XML-like format.
      *
-     * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it is visible to the
-     * authenticated user based on its visibility settings. **Visibility Rules** A macro is returned based on its
-     * `visible_to` setting: - `everyone`: Always visible to all team members - `specific_teams`: Only visible if the
-     * authenticated user belongs to one of the teams specified in `visible_to_team_ids` If a macro exists but is not
-     * visible to the authenticated user, a 404…
+     * You can fetch a single macro (saved reply) by its ID. The macro will only be returned if it
+     * is visible to the authenticated user based on its visibility settings. **Visibility Rules** A
+     * macro is returned based on its `visible_to` setting: - `everyone`: Always visible to all team
+     * members - `specific_teams`: Only visible if the authenticated user belongs to one of the
+     * teams specified in `visible_to_team_ids` If a macro exists but is not visible to the
+     * authenticated user, a 404…
      *
      * @param id The unique identifier of the macro
      */
@@ -35,17 +37,20 @@ object Macros {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Macro {
         return getMacroWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [getMacro], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMacro], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getMacroWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Macro> {
         return SdkClient.request<Macro>(
             SdkClient.RequestSpec(
@@ -53,31 +58,35 @@ object Macros {
                 "/macros/${SdkClient.encodePathSegment(id, name = "id")}",
                 config = clientConfig,
                 operationId = "getMacro",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-     * `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
-     * to filter by update time.
+     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest.
+     * Use `starting_after` with the cursor from the previous page to continue through the results,
+     * and use `updated_since` to filter by update time.
      *
-     * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
-     * are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via the
-     * `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last
-     * item from the previous page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
+     * You can fetch a list of all macros (saved replies) in your workspace for use in automating
+     * responses. The macros are returned in descending order by updated_at. **Pagination** This
+     * endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a
+     * Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous
+     * page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
      * standard XML-like format: -…
      *
      * @param perPage The number of results per page
-     * @param startingAfter Base64-encoded cursor containing \[updated_at, id\] for
-     *   pagination
+     * @param startingAfter Base64-encoded cursor containing \[updated_at, id\] for pagination
      * @param updatedSince Unix timestamp to filter macros updated after this time
      */
     suspend fun listMacros(
@@ -86,29 +95,37 @@ object Macros {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MacroList {
         return listMacrosWithRawResponse(
-            clientConfig,
-            perPage,
-            startingAfter,
-            updatedSince,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                startingAfter,
+                updatedSince,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listMacros], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listMacros], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listMacrosWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MacroList> {
         if (perPage != null) {
-            Validation.validateRange("per_page", perPage, Validation.RangeOpts(min = 1.0, max = 150.0))
+            Validation.validateRange(
+                "per_page",
+                perPage,
+                Validation.RangeOpts(min = 1.0, max = 150.0),
+            )
         }
 
         return SdkClient.request<MacroList>(
@@ -116,37 +133,42 @@ object Macros {
                 "GET",
                 "/macros",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "starting_after" to SdkClient.queryValue(startingAfter),
-                    "updated_since" to SdkClient.queryValue(updatedSince)
-                ),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "starting_after" to SdkClient.queryValue(startingAfter),
+                        "updated_since" to SdkClient.queryValue(updatedSince),
+                    ),
                 operationId = "listMacros",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest. Use
-     * `starting_after` with the cursor from the previous page to continue through the results, and use `updated_since`
-     * to filter by update time.
+     * Lists macros (saved replies) in the workspace, ordered by `updated_at` from newest to oldest.
+     * Use `starting_after` with the cursor from the previous page to continue through the results,
+     * and use `updated_since` to filter by update time.
      *
-     * You can fetch a list of all macros (saved replies) in your workspace for use in automating responses. The macros
-     * are returned in descending order by updated_at. **Pagination** This endpoint uses cursor-based pagination via the
-     * `starting_after` parameter. The cursor is a Base64-encoded JSON array containing `[updated_at, id]` of the last
-     * item from the previous page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
+     * You can fetch a list of all macros (saved replies) in your workspace for use in automating
+     * responses. The macros are returned in descending order by updated_at. **Pagination** This
+     * endpoint uses cursor-based pagination via the `starting_after` parameter. The cursor is a
+     * Base64-encoded JSON array containing `[updated_at, id]` of the last item from the previous
+     * page. **Placeholder Transformation** The API transforms Intercom placeholders to a more
      * standard XML-like format: -…
      *
      * @param perPage The number of results per page
-     * @param startingAfter Base64-encoded cursor containing \[updated_at, id\] for
-     *   pagination
+     * @param startingAfter Base64-encoded cursor containing \[updated_at, id\] for pagination
      * @param updatedSince Unix timestamp to filter macros updated after this time
      */
     fun listMacrosPaginated(
@@ -155,9 +177,18 @@ object Macros {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<Macro?> =
-        sdkItems(listMacrosPages(clientConfig, perPage, startingAfter, updatedSince, intercomVersion, options))
+        sdkItems(
+            listMacrosPages(
+                clientConfig,
+                perPage,
+                startingAfter,
+                updatedSince,
+                intercomVersion,
+                options,
+            )
+        )
 
     /** The pages of [listMacrosPaginated], each with the answer it came in. */
     fun listMacrosPages(
@@ -166,13 +197,14 @@ object Macros {
         startingAfter: String? = null,
         updatedSince: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<MacroList, Macro?>> = sdkPages(startingAfter) { position ->
-        val answer = listMacros(clientConfig, perPage, position, updatedSince, intercomVersion, options)
-        val found = answer.data.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
-
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<MacroList, Macro?>> =
+        sdkPages(startingAfter) { position ->
+            val answer =
+                listMacros(clientConfig, perPage, position, updatedSince, intercomVersion, options)
+            val found = answer.data.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }

@@ -19,28 +19,29 @@ object ReportingDataExport {
         @JsonProperty("job_identifier") val jobIdentifier: String? = null,
         val status: String? = null,
         @JsonProperty("download_url") val downloadUrl: String? = null,
-        @JsonProperty("download_expires_at") val downloadExpiresAt: String? = null
+        @JsonProperty("download_expires_at") val downloadExpiresAt: String? = null,
     ) : SdkResource()
 
     data class GetReportingDataResponse(
         @JsonProperty("job_identifier") val jobIdentifier: String? = null,
         val status: String? = null,
         @JsonProperty("download_url") val downloadUrl: String? = null,
-        @JsonProperty("download_expires_at") val downloadExpiresAt: String? = null
+        @JsonProperty("download_expires_at") val downloadExpiresAt: String? = null,
     ) : SdkResource()
 
     data class ListGetDatasetsResponseDataItemAttributesItem(
         /**
-         * The simple attribute identifier. Note that this may be ambiguous if the same name exists across different
-         * attribute types. Use qualified_id when calling the enqueue endpoint.
+         * The simple attribute identifier. Note that this may be ambiguous if the same name exists
+         * across different attribute types. Use qualified_id when calling the enqueue endpoint.
          */
         val id: String? = null,
         /**
-         * A namespaced identifier that uniquely identifies the attribute across all types. Format is "prefix.name"
-         * (e.g., "people.Brand", "conversation.Brand"). Required when calling the enqueue endpoint.
+         * A namespaced identifier that uniquely identifies the attribute across all types. Format
+         * is "prefix.name" (e.g., "people.Brand", "conversation.Brand"). Required when calling the
+         * enqueue endpoint.
          */
         @JsonProperty("qualified_id") val qualifiedId: String? = null,
-        val name: String? = null
+        val name: String? = null,
     ) : SdkResource()
 
     data class ListGetDatasetsResponseDataItem(
@@ -48,22 +49,23 @@ object ReportingDataExport {
         val name: String? = null,
         val description: String? = null,
         @JsonProperty("default_time_attribute_id") val defaultTimeAttributeId: String? = null,
-        val attributes: List<ListGetDatasetsResponseDataItemAttributesItem>? = null
+        val attributes: List<ListGetDatasetsResponseDataItemAttributesItem>? = null,
     ) : SdkResource()
 
     data class ListGetDatasetsResponse(
         val type: String? = null,
-        val data: List<ListGetDatasetsResponseDataItem>? = null
+        val data: List<ListGetDatasetsResponseDataItem>? = null,
     ) : SdkResource()
 
     /**
-     * Enqueues a reporting data export job for a selected dataset and time range. Supply `dataset_id`, `attribute_ids`,
-     * `start_time`, and `end_time` to define the export. For the conversation dataset, this API version includes
-     * conversations that never received a user reply.
+     * Enqueues a reporting data export job for a selected dataset and time range. Supply
+     * `dataset_id`, `attribute_ids`, `start_time`, and `end_time` to define the export. For the
+     * conversation dataset, this API version includes conversations that never received a user
+     * reply.
      *
-     * For the conversation dataset, from this version onward this export returns all conversations, including those
-     * that never received a user reply. Earlier versions return only conversations that received at least one user
-     * reply. Other datasets are unaffected.
+     * For the conversation dataset, from this version onward this export returns all conversations,
+     * including those that never received a user reply. Earlier versions return only conversations
+     * that received at least one user reply. Other datasets are unaffected.
      */
     suspend fun createEnqueue(
         clientConfig: ClientConfig,
@@ -72,20 +74,24 @@ object ReportingDataExport {
         startTime: Long,
         endTime: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateEnqueueResponse {
         return createEnqueueWithRawResponse(
-            clientConfig,
-            datasetId,
-            attributeIds,
-            startTime,
-            endTime,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                datasetId,
+                attributeIds,
+                startTime,
+                endTime,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [createEnqueue], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createEnqueue], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun createEnqueueWithRawResponse(
         clientConfig: ClientConfig,
         datasetId: String,
@@ -93,38 +99,42 @@ object ReportingDataExport {
         startTime: Long,
         endTime: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateEnqueueResponse> {
         return SdkClient.request<CreateEnqueueResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/export/reporting_data/enqueue",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "dataset_id" to datasetId,
-                    "attribute_ids" to attributeIds,
-                    "start_time" to startTime,
-                    "end_time" to endTime
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "dataset_id" to datasetId,
+                        "attribute_ids" to attributeIds,
+                        "start_time" to startTime,
+                        "end_time" to endTime,
+                    ),
                 operationId = "createEnqueue",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "429" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "429" to ApiError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Retrieves the status and download details for a reporting data export job. Supply `app_id` and `client_id` to
-     * identify the workspace context, and `job_identifier` to select the job.
+     * Retrieves the status and download details for a reporting data export job. Supply `app_id`
+     * and `client_id` to identify the workspace context, and `job_identifier` to select the job.
      *
      * @param jobIdentifier Unique identifier of the job.
-     * @param appId The Intercom defined code of the workspace the company is
-     *   associated to.
+     * @param appId The Intercom defined code of the workspace the company is associated to.
      */
     suspend fun getReportingData(
         clientConfig: ClientConfig,
@@ -132,26 +142,30 @@ object ReportingDataExport {
         appId: String,
         clientId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetReportingDataResponse {
         return getReportingDataWithRawResponse(
-            clientConfig,
-            jobIdentifier,
-            appId,
-            clientId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                jobIdentifier,
+                appId,
+                clientId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [getReportingData], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getReportingData], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun getReportingDataWithRawResponse(
         clientConfig: ClientConfig,
         jobIdentifier: String,
         appId: String,
         clientId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetReportingDataResponse> {
         return SdkClient.request<GetReportingDataResponse>(
             SdkClient.RequestSpec(
@@ -159,32 +173,43 @@ object ReportingDataExport {
                 "/export/reporting_data" +
                     "/${SdkClient.encodePathSegment(jobIdentifier, name = "job_identifier")}",
                 config = clientConfig,
-                query = mapOf("app_id" to SdkClient.queryValue(appId), "client_id" to SdkClient.queryValue(clientId)),
+                query =
+                    mapOf(
+                        "app_id" to SdkClient.queryValue(appId),
+                        "client_id" to SdkClient.queryValue(clientId),
+                    ),
                 operationId = "getReportingData",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the datasets and attributes available for reporting data exports. Use the returned dataset identifiers and
-     * attribute details to determine which data you can include in an export.
+     * Lists the datasets and attributes available for reporting data exports. Use the returned
+     * dataset identifiers and attribute details to determine which data you can include in an
+     * export.
      */
     suspend fun listGetDatasets(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListGetDatasetsResponse {
         return listGetDatasetsWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listGetDatasets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listGetDatasets], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listGetDatasetsWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListGetDatasetsResponse> {
         return SdkClient.request<ListGetDatasetsResponse>(
             SdkClient.RequestSpec(
@@ -192,19 +217,24 @@ object ReportingDataExport {
                 "/export/reporting_data/get_datasets",
                 config = clientConfig,
                 operationId = "listGetDatasets",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
 
     /**
-     * Downloads the data file for a completed reporting data export job. Supply `app_id` and `job_identifier`, and send
-     * the required `Accept` header with the value `application/octet-stream`. Use the job status endpoint to check that
-     * the export is complete before downloading.
+     * Downloads the data file for a completed reporting data export job. Supply `app_id` and
+     * `job_identifier`, and send the required `Accept` header with the value
+     * `application/octet-stream`. Use the job status endpoint to check that the export is complete
+     * before downloading.
      *
-     * Download the data from a completed reporting data export job. > Octet header required > > You will have to
-     * specify the header Accept: `application/octet-stream` when hitting this endpoint.
+     * Download the data from a completed reporting data export job. > Octet header required > > You
+     * will have to specify the header Accept: `application/octet-stream` when hitting this
+     * endpoint.
      *
      * @param accept Required header for downloading the export file
      */
@@ -214,20 +244,22 @@ object ReportingDataExport {
         appId: String,
         accept: GetDownloadReportingDataAccept,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return getDownloadReportingDataWithRawResponse(
-            clientConfig,
-            jobIdentifier,
-            appId,
-            accept,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                jobIdentifier,
+                appId,
+                accept,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getDownloadReportingData], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getDownloadReportingData], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun getDownloadReportingDataWithRawResponse(
         clientConfig: ClientConfig,
@@ -235,7 +267,7 @@ object ReportingDataExport {
         appId: String,
         accept: GetDownloadReportingDataAccept,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -246,14 +278,14 @@ object ReportingDataExport {
                 query = mapOf("app_id" to SdkClient.queryValue(appId)),
                 operationId = "getDownloadReportingData",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
-                extraHeaders = SdkClient.headers(
-                    "Accept" to SdkClient.headerValue(accept, false),
-                    "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
-                ),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Accept" to SdkClient.headerValue(accept, false),
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false),
+                    ),
                 options = options,
-                errors = mapOf("404" to ApiError::class.java)
+                errors = mapOf("404" to ApiError::class.java),
             )
         )
     }
-
 }

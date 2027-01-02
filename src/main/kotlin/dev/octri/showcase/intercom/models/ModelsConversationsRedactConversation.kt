@@ -12,26 +12,21 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.intercom.SdkResource
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RedactConversationRequestRedactConversationPartRequest(
-    /**
-     * The type of resource being redacted.
-     */
+    /** The type of resource being redacted. */
     val type: RedactConversationRequestRedactConversationPartRequestTypeEnum,
-    /**
-     * The id of the conversation.
-     */
+    /** The id of the conversation. */
     @JsonProperty("conversation_id") val conversationId: String,
-    /**
-     * The id of the conversation_part.
-     */
-    @JsonProperty("conversation_part_id") val conversationPartId: String
+    /** The id of the conversation_part. */
+    @JsonProperty("conversation_part_id") val conversationPartId: String,
 ) : SdkResource(), RedactConversationRequest
 
-/**
- * The type of resource being redacted.
- */
-enum class RedactConversationRequestRedactConversationPartRequestTypeEnum(@JsonValue val value: String) {
+/** The type of resource being redacted. */
+enum class RedactConversationRequestRedactConversationPartRequestTypeEnum(
+    @JsonValue val value: String
+) {
     CONVERSATION_PART("conversation_part");
 
     override fun toString() = value
@@ -39,31 +34,27 @@ enum class RedactConversationRequestRedactConversationPartRequestTypeEnum(@JsonV
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class RedactConversationRequestRedactConversationSourceRequest(
-    /**
-     * The type of resource being redacted.
-     */
+    /** The type of resource being redacted. */
     val type: RedactConversationRequestRedactConversationSourceRequestTypeEnum,
-    /**
-     * The id of the conversation.
-     */
+    /** The id of the conversation. */
     @JsonProperty("conversation_id") val conversationId: String,
-    /**
-     * The id of the source.
-     */
-    @JsonProperty("source_id") val sourceId: String
+    /** The id of the source. */
+    @JsonProperty("source_id") val sourceId: String,
 ) : SdkResource(), RedactConversationRequest
 
-/**
- * The type of resource being redacted.
- */
-enum class RedactConversationRequestRedactConversationSourceRequestTypeEnum(@JsonValue val value: String) {
+/** The type of resource being redacted. */
+enum class RedactConversationRequestRedactConversationSourceRequestTypeEnum(
+    @JsonValue val value: String
+) {
     SOURCE("source");
 
     override fun toString() = value
@@ -71,8 +62,9 @@ enum class RedactConversationRequestRedactConversationSourceRequestTypeEnum(@Jso
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
@@ -80,8 +72,11 @@ enum class RedactConversationRequestRedactConversationSourceRequestTypeEnum(@Jso
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = RedactConversationRequestRedactConversationPartRequest::class,
-        name = "conversation_part"
+        name = "conversation_part",
     ),
-    JsonSubTypes.Type(value = RedactConversationRequestRedactConversationSourceRequest::class, name = "source")
+    JsonSubTypes.Type(
+        value = RedactConversationRequestRedactConversationSourceRequest::class,
+        name = "source",
+    ),
 )
 sealed interface RedactConversationRequest

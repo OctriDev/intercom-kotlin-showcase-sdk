@@ -15,128 +15,119 @@ import dev.octri.showcase.intercom.SdkResource
 
 data class ContentBulkActionRequestContentIdsItem(
     val type: ContentBulkActionRequestContentIdsItemTypeEnum,
-    val id: String
+    val id: String,
 ) : SdkResource()
 
-class ContentBulkActionRequestContentIdsItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class ContentBulkActionRequestContentIdsItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ContentBulkActionRequestContentIdsItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ARTICLE = ContentBulkActionRequestContentIdsItemTypeEnum("article")
-        @JvmField val ARTICLE_CONTENT = ContentBulkActionRequestContentIdsItemTypeEnum("article_content")
-        @JvmField val CONTENT_SNIPPET = ContentBulkActionRequestContentIdsItemTypeEnum("content_snippet")
-        @JvmField val EXTERNAL_CONTENT = ContentBulkActionRequestContentIdsItemTypeEnum("external_content")
-        @JvmField val FILE_SOURCE_CONTENT = ContentBulkActionRequestContentIdsItemTypeEnum("file_source_content")
-        @JvmField val INTERNAL_ARTICLE = ContentBulkActionRequestContentIdsItemTypeEnum("internal_article")
+        @JvmField
+        val ARTICLE_CONTENT = ContentBulkActionRequestContentIdsItemTypeEnum("article_content")
+        @JvmField
+        val CONTENT_SNIPPET = ContentBulkActionRequestContentIdsItemTypeEnum("content_snippet")
+        @JvmField
+        val EXTERNAL_CONTENT = ContentBulkActionRequestContentIdsItemTypeEnum("external_content")
+        @JvmField
+        val FILE_SOURCE_CONTENT =
+            ContentBulkActionRequestContentIdsItemTypeEnum("file_source_content")
+        @JvmField
+        val INTERNAL_ARTICLE = ContentBulkActionRequestContentIdsItemTypeEnum("internal_article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentBulkActionRequestContentIdsItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentBulkActionRequestContentIdsItemTypeEnum(value)
     }
 }
 
 /**
- * Required when `action` is `set_availability`. Each field is optional — only the properties present in the request are
- * toggled.
+ * Required when `action` is `set_availability`. Each field is optional — only the properties
+ * present in the request are toggled.
  */
 data class ContentBulkActionRequestAvailability(
-    /**
-     * Toggle Fin AI Agent availability.
-     */
+    /** Toggle Fin AI Agent availability. */
     @JsonProperty("ai_agent") val aiAgent: Boolean? = null,
-    /**
-     * Toggle Copilot availability.
-     */
+    /** Toggle Copilot availability. */
     val copilot: Boolean? = null,
-    /**
-     * Toggle Sales Agent availability.
-     */
-    @JsonProperty("sales_agent") val salesAgent: Boolean? = null
+    /** Toggle Sales Agent availability. */
+    @JsonProperty("sales_agent") val salesAgent: Boolean? = null,
 ) : SdkResource()
 
-/**
- * Required when `action` is `set_audience`. Manages segment membership.
- */
+/** Required when `action` is `set_audience`. Manages segment membership. */
 data class ContentBulkActionRequestAudience(
-    /**
-     * Segment IDs to assign to the selected content.
-     */
+    /** Segment IDs to assign to the selected content. */
     @JsonProperty("add_segment_ids") val addSegmentIds: List<Long>? = null,
-    /**
-     * Segment IDs to remove from the selected content.
-     */
+    /** Segment IDs to remove from the selected content. */
     @JsonProperty("remove_segment_ids") val removeSegmentIds: List<Long>? = null,
-    /**
-     * When `true`, removes all segments from the selected content.
-     */
-    @JsonProperty("remove_all") val removeAll: Boolean? = null
+    /** When `true`, removes all segments from the selected content. */
+    @JsonProperty("remove_all") val removeAll: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Required when `action` is `update_tags`. Applies and/or removes existing tags. Supply at least one of `add_tag_ids` /
- * `remove_tag_ids`. At most 100 distinct tag IDs may be supplied across `add_tag_ids` and `remove_tag_ids` combined.
- * Tag IDs must reference existing, non-archived tags; exceeding the limit or referencing unknown or archived IDs is
- * rejected with `parameter_invalid` (HTTP 422).
+ * Required when `action` is `update_tags`. Applies and/or removes existing tags. Supply at least
+ * one of `add_tag_ids` / `remove_tag_ids`. At most 100 distinct tag IDs may be supplied across
+ * `add_tag_ids` and `remove_tag_ids` combined. Tag IDs must reference existing, non-archived tags;
+ * exceeding the limit or referencing unknown or archived IDs is rejected with `parameter_invalid`
+ * (HTTP 422).
  */
 data class ContentBulkActionRequestTags(
-    /**
-     * Tag IDs to apply to the selected content.
-     */
+    /** Tag IDs to apply to the selected content. */
     @JsonProperty("add_tag_ids") val addTagIds: List<Long>? = null,
-    /**
-     * Tag IDs to remove from the selected content.
-     */
-    @JsonProperty("remove_tag_ids") val removeTagIds: List<Long>? = null
+    /** Tag IDs to remove from the selected content. */
+    @JsonProperty("remove_tag_ids") val removeTagIds: List<Long>? = null,
 ) : SdkResource()
 
 data class ContentBulkActionRequest(
     /**
-     * The bulk action to perform. Allowed `content_ids[].type` values vary per action: * `publish`, `unpublish`:
-     * `article_content` * `delete`: `article_content`, `content_snippet`, `file_source_content`, `internal_article` *
-     * `set_availability`, `set_audience`: `article_content`, `content_snippet`, `external_content`,
-     * `file_source_content`, `internal_article` * `update_tags`: `article` (the parent Article id, not
-     * `article_content`), `content_snippet`, `external_content`,…
+     * The bulk action to perform. Allowed `content_ids[].type` values vary per action: * `publish`,
+     * `unpublish`: `article_content` * `delete`: `article_content`, `content_snippet`,
+     * `file_source_content`, `internal_article` * `set_availability`, `set_audience`:
+     * `article_content`, `content_snippet`, `external_content`, `file_source_content`,
+     * `internal_article` * `update_tags`: `article` (the parent Article id, not `article_content`),
+     * `content_snippet`, `external_content`,…
      */
     val action: ContentBulkActionRequestActionEnum,
-    /**
-     * Up to 1,000 content items to apply the action to.
-     */
+    /** Up to 1,000 content items to apply the action to. */
     @JsonProperty("content_ids") val contentIds: List<ContentBulkActionRequestContentIdsItem>,
     /**
-     * Required when `action` is `set_availability`. Each field is optional — only the properties present in the request
-     * are toggled.
+     * Required when `action` is `set_availability`. Each field is optional — only the properties
+     * present in the request are toggled.
      */
     val availability: ContentBulkActionRequestAvailability? = null,
-    /**
-     * Required when `action` is `set_audience`. Manages segment membership.
-     */
+    /** Required when `action` is `set_audience`. Manages segment membership. */
     val audience: ContentBulkActionRequestAudience? = null,
     /**
-     * Required when `action` is `update_tags`. Applies and/or removes existing tags. Supply at least one of
-     * `add_tag_ids` / `remove_tag_ids`. At most 100 distinct tag IDs may be supplied across `add_tag_ids` and
-     * `remove_tag_ids` combined. Tag IDs must reference existing, non-archived tags; exceeding the limit or referencing
-     * unknown or archived IDs is rejected with `parameter_invalid` (HTTP 422).
+     * Required when `action` is `update_tags`. Applies and/or removes existing tags. Supply at
+     * least one of `add_tag_ids` / `remove_tag_ids`. At most 100 distinct tag IDs may be supplied
+     * across `add_tag_ids` and `remove_tag_ids` combined. Tag IDs must reference existing,
+     * non-archived tags; exceeding the limit or referencing unknown or archived IDs is rejected
+     * with `parameter_invalid` (HTTP 422).
      */
-    val tags: ContentBulkActionRequestTags? = null
+    val tags: ContentBulkActionRequestTags? = null,
 ) : SdkResource()
 
 /**
- * The bulk action to perform. Allowed `content_ids[].type` values vary per action: * `publish`, `unpublish`:
- * `article_content` * `delete`: `article_content`, `content_snippet`, `file_source_content`, `internal_article` *
- * `set_availability`, `set_audience`: `article_content`, `content_snippet`, `external_content`, `file_source_content`,
- * `internal_article` * `update_tags`: `article` (the parent Article id, not `article_content`), `content_snippet`,
- * `external_content`,…
+ * The bulk action to perform. Allowed `content_ids[].type` values vary per action: * `publish`,
+ * `unpublish`: `article_content` * `delete`: `article_content`, `content_snippet`,
+ * `file_source_content`, `internal_article` * `set_availability`, `set_audience`:
+ * `article_content`, `content_snippet`, `external_content`, `file_source_content`,
+ * `internal_article` * `update_tags`: `article` (the parent Article id, not `article_content`),
+ * `content_snippet`, `external_content`,…
  */
-class ContentBulkActionRequestActionEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentBulkActionRequestActionEnum && value == other.value
+class ContentBulkActionRequestActionEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentBulkActionRequestActionEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,49 +140,41 @@ class ContentBulkActionRequestActionEnum private constructor(
         @JvmField val UPDATE_TAGS = ContentBulkActionRequestActionEnum("update_tags")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentBulkActionRequestActionEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentBulkActionRequestActionEnum(value)
     }
 }
 
 /**
- * Phase 1 envelope returned immediately after the request is enqueued. A future Preview release will replace this with
- * a polling-friendly job resource that surfaces progress and per-item results (updated, unchanged, skipped, failed).
+ * Phase 1 envelope returned immediately after the request is enqueued. A future Preview release
+ * will replace this with a polling-friendly job resource that surfaces progress and per-item
+ * results (updated, unchanged, skipped, failed).
  */
 data class ContentBulkActionResponse(
     val type: String? = null,
-    val status: String? = null
+    val status: String? = null,
 ) : SdkResource()
 
-/**
- * A single locale variant of a help center article returned from Knowledge Hub search.
- */
+/** A single locale variant of a help center article returned from Knowledge Hub search. */
 data class ContentSearchArticleContentItem(
-    /**
-     * Always `article_content`.
-     */
+    /** Always `article_content`. */
     val type: ContentSearchArticleContentItemTypeEnum? = null,
-    /**
-     * The unique identifier of the article content.
-     */
+    /** The unique identifier of the article content. */
     val id: String? = null,
-    /**
-     * The localized title of the article.
-     */
+    /** The localized title of the article. */
     val title: String? = null,
-    /**
-     * The locale of this article content.
-     */
-    val locale: String? = null
+    /** The locale of this article content. */
+    val locale: String? = null,
 ) : SdkResource()
 
-/**
- * Always `article_content`.
- */
-class ContentSearchArticleContentItemTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentSearchArticleContentItemTypeEnum && value == other.value
+/** Always `article_content`. */
+class ContentSearchArticleContentItemTypeEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentSearchArticleContentItemTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -199,36 +182,29 @@ class ContentSearchArticleContentItemTypeEnum private constructor(
         @JvmField val ARTICLE_CONTENT = ContentSearchArticleContentItemTypeEnum("article_content")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentSearchArticleContentItemTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentSearchArticleContentItemTypeEnum(value)
     }
 }
 
 /**
- * A help center article result from Knowledge Hub search, with one nested `article_content` entry per locale.
+ * A help center article result from Knowledge Hub search, with one nested `article_content` entry
+ * per locale.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentSearchArticleItem(
-    /**
-     * Always `article`.
-     */
+    /** Always `article`. */
     val type: ContentSearchArticleItemTypeEnum,
-    /**
-     * The unique identifier of the article.
-     */
+    /** The unique identifier of the article. */
     val id: String? = null,
-    /**
-     * The article's canonical title.
-     */
+    /** The article's canonical title. */
     val title: String? = null,
-    /**
-     * One entry per locale of the article.
-     */
-    val contents: List<ContentSearchArticleContentItem>? = null
+    /** One entry per locale of the article. */
+    val contents: List<ContentSearchArticleContentItem>? = null,
 ) : SdkResource(), ContentSearchResult
 
-/**
- * Always `article`.
- */
+/** Always `article`. */
 enum class ContentSearchArticleItemTypeEnum(@JsonValue val value: String) {
     ARTICLE("article");
 
@@ -237,34 +213,28 @@ enum class ContentSearchArticleItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
 /**
- * The flat result shape returned from Knowledge Hub search for content snippets, external pages, uploaded files, and
- * internal articles.
+ * The flat result shape returned from Knowledge Hub search for content snippets, external pages,
+ * uploaded files, and internal articles.
  */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class ContentSearchDefaultItem(
-    /**
-     * The kind of content item.
-     */
+    /** The kind of content item. */
     val type: ContentSearchDefaultItemTypeEnum,
-    /**
-     * The unique identifier of the content item.
-     */
+    /** The unique identifier of the content item. */
     val id: String? = null,
-    /**
-     * The display title of the content item.
-     */
-    val title: String? = null
+    /** The display title of the content item. */
+    val title: String? = null,
 ) : SdkResource(), ContentSearchResult
 
-/**
- * The kind of content item.
- */
+/** The kind of content item. */
 enum class ContentSearchDefaultItemTypeEnum(@JsonValue val value: String) {
     CONTENT_SNIPPET("content_snippet"),
     EXTERNAL_CONTENT("external_content"),
@@ -276,43 +246,33 @@ enum class ContentSearchDefaultItemTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-/**
- * Pagination metadata, including links to neighbouring pages.
- */
+/** Pagination metadata, including links to neighbouring pages. */
 data class ContentSearchResponsePages(
     val type: ContentSearchResponsePagesTypeEnum? = null,
-    /**
-     * The current page number.
-     */
+    /** The current page number. */
     val page: Long? = null,
-    /**
-     * Number of results per page.
-     */
+    /** Number of results per page. */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Total number of pages of results.
-     */
+    /** Total number of pages of results. */
     @JsonProperty("total_pages") val totalPages: Long? = null,
-    /**
-     * A link to the next page of results, or null when on the last page.
-     */
+    /** A link to the next page of results, or null when on the last page. */
     val next: String? = null,
-    /**
-     * A link to the previous page of results, or null when on the first page.
-     */
-    val prev: String? = null
+    /** A link to the previous page of results, or null when on the first page. */
+    val prev: String? = null,
 ) : SdkResource()
 
-class ContentSearchResponsePagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentSearchResponsePagesTypeEnum && value == other.value
+class ContentSearchResponsePagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentSearchResponsePagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -320,40 +280,30 @@ class ContentSearchResponsePagesTypeEnum private constructor(
         @JvmField val PAGES = ContentSearchResponsePagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentSearchResponsePagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentSearchResponsePagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of Knowledge Hub content results matching a search query.
- */
+/** A paginated list of Knowledge Hub content results matching a search query. */
 data class ContentSearchResponse(
-    /**
-     * Always `list`.
-     */
+    /** Always `list`. */
     val type: ContentSearchResponseTypeEnum? = null,
-    /**
-     * Total number of results matching the query.
-     */
+    /** Total number of results matching the query. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * Pagination metadata, including links to neighbouring pages.
-     */
+    /** Pagination metadata, including links to neighbouring pages. */
     val pages: ContentSearchResponsePages? = null,
-    /**
-     * The list of matched content items. Each item's `type` field determines its shape.
-     */
-    val data: List<ContentSearchResult>? = null
+    /** The list of matched content items. Each item's `type` field determines its shape. */
+    val data: List<ContentSearchResult>? = null,
 ) : SdkResource()
 
-/**
- * Always `list`.
- */
-class ContentSearchResponseTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ContentSearchResponseTypeEnum && value == other.value
+/** Always `list`. */
+class ContentSearchResponseTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ContentSearchResponseTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -361,34 +311,37 @@ class ContentSearchResponseTypeEnum private constructor(
         @JvmField val LIST = ContentSearchResponseTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ContentSearchResponseTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ContentSearchResponseTypeEnum(value)
     }
 }
 
 /**
- * A single search result. The `type` field discriminates between the flat shape used for snippets, external pages,
- * files, and internal articles, and the nested shape used for help center articles.
+ * A single search result. The `type` field discriminates between the flat shape used for snippets,
+ * external pages, files, and internal articles, and the nested shape used for help center articles.
  */
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = ContentSearchResult.Unknown::class
+    defaultImpl = ContentSearchResult.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(
         value = ContentSearchDefaultItem::class,
-        names = ["content_snippet", "external_content", "file_source_content", "internal_article"]
+        names = ["content_snippet", "external_content", "file_source_content", "internal_article"],
     ),
-    JsonSubTypes.Type(value = ContentSearchArticleItem::class, name = "article")
+    JsonSubTypes.Type(value = ContentSearchArticleItem::class, name = "article"),
 )
 sealed interface ContentSearchResult {
     /** A [ContentSearchResult] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : ContentSearchResult {
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : ContentSearchResult {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }

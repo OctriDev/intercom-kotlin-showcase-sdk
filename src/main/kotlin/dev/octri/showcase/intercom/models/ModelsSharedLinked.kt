@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * A linked conversation or ticket.
- */
+/** A linked conversation or ticket. */
 data class LinkedObject(
-    /**
-     * ticket or conversation
-     */
+    /** ticket or conversation */
     val type: LinkedObjectTypeEnum? = null,
-    /**
-     * The ID of the linked object
-     */
+    /** The ID of the linked object */
     val id: String? = null,
-    /**
-     * Category of the Linked Ticket Object.
-     */
-    val category: LinkedObjectCategoryEnum? = null
+    /** Category of the Linked Ticket Object. */
+    val category: LinkedObjectCategoryEnum? = null,
 ) : SdkResource()
 
-/**
- * ticket or conversation
- */
-class LinkedObjectTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LinkedObjectTypeEnum && value == other.value
+/** ticket or conversation */
+class LinkedObjectTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LinkedObjectTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -42,18 +33,18 @@ class LinkedObjectTypeEnum private constructor(
         @JvmField val CONVERSATION = LinkedObjectTypeEnum("conversation")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LinkedObjectTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LinkedObjectTypeEnum(value)
     }
 }
 
-/**
- * Category of the Linked Ticket Object.
- */
-class LinkedObjectCategoryEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LinkedObjectCategoryEnum && value == other.value
+/** Category of the Linked Ticket Object. */
+class LinkedObjectCategoryEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LinkedObjectCategoryEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,40 +54,33 @@ class LinkedObjectCategoryEnum private constructor(
         @JvmField val TRACKER = LinkedObjectCategoryEnum("Tracker")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LinkedObjectCategoryEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LinkedObjectCategoryEnum(value)
     }
 }
 
 /**
- * An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
+ * An object containing metadata about linked conversations and linked tickets. Up to 1000 can be
+ * returned.
  */
 data class LinkedObjectList(
-    /**
-     * Always list.
-     */
+    /** Always list. */
     val type: LinkedObjectListTypeEnum? = null,
-    /**
-     * The total number of linked objects.
-     */
+    /** The total number of linked objects. */
     @JsonProperty("total_count") val totalCount: Long? = null,
-    /**
-     * Whether or not there are more linked objects than returned.
-     */
+    /** Whether or not there are more linked objects than returned. */
     @JsonProperty("has_more") val hasMore: Boolean? = null,
-    /**
-     * An array containing the linked conversations and linked tickets.
-     */
-    val data: List<LinkedObject>? = null
+    /** An array containing the linked conversations and linked tickets. */
+    val data: List<LinkedObject>? = null,
 ) : SdkResource()
 
-/**
- * Always list.
- */
-class LinkedObjectListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is LinkedObjectListTypeEnum && value == other.value
+/** Always list. */
+class LinkedObjectListTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is LinkedObjectListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -104,6 +88,7 @@ class LinkedObjectListTypeEnum private constructor(
         @JvmField val LIST = LinkedObjectListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = LinkedObjectListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = LinkedObjectListTypeEnum(value)
     }
 }

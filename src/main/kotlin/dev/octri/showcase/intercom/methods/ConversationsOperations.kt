@@ -37,21 +37,22 @@ import kotlinx.coroutines.flow.Flow
 
 internal object ConversationsListConversationsOperation {
     /**
-     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-     * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+     * `starting_after` to continue from a cursor; you can also request QA monitor evaluations or
+     * scorecards for each conversation.
      *
-     * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-     * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. See the pagination section for more
-     * details on how to use the `starting_after` param. {% /admonition %}
+     * You can fetch a list of all conversations. You can optionally request the result page size
+     * and the cursor to start after to fetch the result. {% admonition type="warning"
+     * name="Pagination" %} You can use pagination to limit the number of results returned. The
+     * default is `20` results per page. See the pagination section for more details on how to use
+     * the `starting_after` param. {% /admonition %}
      *
      * @param perPage How many results per page
      * @param startingAfter String used to get the next page of conversations.
-     * @param includeMonitors If set to true, the response will include a
-     *   `monitor_evaluations` array on each conversation with any QA monitor results
-     *   that flagged it.
-     * @param includeScorecards If set to true, the response will include a
-     *   `scorecards` array on each conversation with any QA scorecard results.
+     * @param includeMonitors If set to true, the response will include a `monitor_evaluations`
+     *   array on each conversation with any QA monitor results that flagged it.
+     * @param includeScorecards If set to true, the response will include a `scorecards` array on
+     *   each conversation with any QA scorecard results.
      */
     suspend fun listConversations(
         clientConfig: ClientConfig,
@@ -60,20 +61,24 @@ internal object ConversationsListConversationsOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationList {
         return listConversationsWithRawResponse(
-            clientConfig,
-            perPage,
-            startingAfter,
-            includeMonitors,
-            includeScorecards,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                perPage,
+                startingAfter,
+                includeMonitors,
+                includeScorecards,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listConversations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listConversations], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listConversationsWithRawResponse(
         clientConfig: ClientConfig,
         perPage: Long? = null,
@@ -81,7 +86,7 @@ internal object ConversationsListConversationsOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationList> {
         if (perPage != null) {
             Validation.validateRange("per_page", perPage, Validation.RangeOpts(max = 150.0))
@@ -92,36 +97,41 @@ internal object ConversationsListConversationsOperation {
                 "GET",
                 "/conversations",
                 config = clientConfig,
-                query = mapOf(
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "starting_after" to SdkClient.queryValue(startingAfter),
-                    "include_monitors" to SdkClient.queryValue(includeMonitors),
-                    "include_scorecards" to
-                            SdkClient.queryValue(includeScorecards)),
+                query =
+                    mapOf(
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "starting_after" to SdkClient.queryValue(startingAfter),
+                        "include_monitors" to SdkClient.queryValue(includeMonitors),
+                        "include_scorecards" to SdkClient.queryValue(includeScorecards),
+                    ),
                 operationId = "listConversations",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and `starting_after` to
-     * continue from a cursor; you can also request QA monitor evaluations or scorecards for each conversation.
+     * Lists conversations with cursor-based pagination. Use `per_page` to set the page size and
+     * `starting_after` to continue from a cursor; you can also request QA monitor evaluations or
+     * scorecards for each conversation.
      *
-     * You can fetch a list of all conversations. You can optionally request the result page size and the cursor to
-     * start after to fetch the result. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. See the pagination section for more
-     * details on how to use the `starting_after` param. {% /admonition %}
+     * You can fetch a list of all conversations. You can optionally request the result page size
+     * and the cursor to start after to fetch the result. {% admonition type="warning"
+     * name="Pagination" %} You can use pagination to limit the number of results returned. The
+     * default is `20` results per page. See the pagination section for more details on how to use
+     * the `starting_after` param. {% /admonition %}
      *
      * @param perPage How many results per page
      * @param startingAfter String used to get the next page of conversations.
-     * @param includeMonitors If set to true, the response will include a
-     *   `monitor_evaluations` array on each conversation with any QA monitor results
-     *   that flagged it.
-     * @param includeScorecards If set to true, the response will include a
-     *   `scorecards` array on each conversation with any QA scorecard results.
+     * @param includeMonitors If set to true, the response will include a `monitor_evaluations`
+     *   array on each conversation with any QA monitor results that flagged it.
+     * @param includeScorecards If set to true, the response will include a `scorecards` array on
+     *   each conversation with any QA scorecard results.
      */
     fun listConversationsPaginated(
         clientConfig: ClientConfig,
@@ -130,7 +140,7 @@ internal object ConversationsListConversationsOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<ConversationListItem> =
         sdkItems(
             listConversationsPages(
@@ -140,7 +150,7 @@ internal object ConversationsListConversationsOperation {
                 includeMonitors,
                 includeScorecards,
                 intercomVersion,
-                options
+                options,
             )
         )
 
@@ -152,47 +162,47 @@ internal object ConversationsListConversationsOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<ConversationList, ConversationListItem>> = sdkPages(startingAfter) { position ->
-        val answer = listConversations(
-            clientConfig,
-            perPage,
-            position,
-            includeMonitors,
-            includeScorecards,
-            intercomVersion,
-            options
-        )
-        val found = answer.conversations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<ConversationList, ConversationListItem>> =
+        sdkPages(startingAfter) { position ->
+            val answer =
+                listConversations(
+                    clientConfig,
+                    perPage,
+                    position,
+                    includeMonitors,
+                    includeScorecards,
+                    intercomVersion,
+                    options,
+                )
+            val found = answer.conversations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next = answer.pages?.next?.startingAfter?.takeIf { it.isNotEmpty() }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ConversationsCreateConversationOperation {
     /**
-     * Creates a conversation initiated by a contact and returns the message created for it. Provide `from` and `body`;
-     * the message can be an in-app message, and using a visitor identifier in `from` converts that visitor to a lead
-     * contact.
+     * Creates a conversation initiated by a contact and returns the message created for it. Provide
+     * `from` and `body`; the message can be an in-app message, and using a visitor identifier in
+     * `from` converts that visitor to a lead contact.
      *
-     * You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can be an
-     * in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a
-     * visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of
-     * `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is
-     * created. {% /admonition %} This…
+     * You can create a conversation that has been initiated by a contact (ie. user or lead). The
+     * conversation can be an in-app message only. {% admonition type="info" name="Sending for
+     * visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id`
+     * value in the `from` field, along with a `type` field value of `contact`. This visitor will be
+     * automatically converted to a contact with a lead role once the conversation is created. {%
+     * /admonition %} This…
      *
      * @param body The content of the message. HTML is not supported.
-     * @param subject The title of the email. Only applicable if the message type is
-     *   email.
-     * @param attachmentUrls A list of image URLs that will be added as attachments.
-     *   You can include up to 10 URLs.
-     * @param createdAt The time the conversation was created as a UTC Unix
-     *   timestamp. If not provided, the current time will be used. This field is only
-     *   recommneded for migrating past conversations from another source into
-     *   Intercom.
-     * @param brandId The unique identifier of the brand to associate with this
-     *   conversation.
+     * @param subject The title of the email. Only applicable if the message type is email.
+     * @param attachmentUrls A list of image URLs that will be added as attachments. You can include
+     *   up to 10 URLs.
+     * @param createdAt The time the conversation was created as a UTC Unix timestamp. If not
+     *   provided, the current time will be used. This field is only recommneded for migrating past
+     *   conversations from another source into Intercom.
+     * @param brandId The unique identifier of the brand to associate with this conversation.
      */
     suspend fun createConversation(
         clientConfig: ClientConfig,
@@ -203,22 +213,26 @@ internal object ConversationsCreateConversationOperation {
         attachmentUrls: List<String>? = null,
         createdAt: Long? = null,
         brandId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversations.CreateConversationResponse {
         return createConversationWithRawResponse(
-            clientConfig,
-            from,
-            body,
-            intercomVersion,
-            subject,
-            attachmentUrls,
-            createdAt,
-            brandId,
-            options
-        ).data
+                clientConfig,
+                from,
+                body,
+                intercomVersion,
+                subject,
+                attachmentUrls,
+                createdAt,
+                brandId,
+                options,
+            )
+            .data
     }
 
-    /** [createConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createConversationWithRawResponse(
         clientConfig: ClientConfig,
         from: Conversations.CreateConversationRequestFrom,
@@ -228,10 +242,14 @@ internal object ConversationsCreateConversationOperation {
         attachmentUrls: List<String>? = null,
         createdAt: Long? = null,
         brandId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversations.CreateConversationResponse> {
         if (attachmentUrls != null) {
-            Validation.validateItems("attachment_urls", attachmentUrls, Validation.LengthOpts(max = 10))
+            Validation.validateItems(
+                "attachment_urls",
+                attachmentUrls,
+                Validation.LengthOpts(max = 10),
+            )
         }
 
         return SdkClient.request<Conversations.CreateConversationResponse>(
@@ -239,22 +257,27 @@ internal object ConversationsCreateConversationOperation {
                 "POST",
                 "/conversations",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "from" to from,
-                    "body" to body,
-                    "subject" to SdkClient.omitIfNull(subject),
-                    "attachment_urls" to SdkClient.omitIfNull(attachmentUrls),
-                    "created_at" to SdkClient.omitIfNull(createdAt),
-                    "brand_id" to SdkClient.omitIfNull(brandId)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "from" to from,
+                        "body" to body,
+                        "subject" to SdkClient.omitIfNull(subject),
+                        "attachment_urls" to SdkClient.omitIfNull(attachmentUrls),
+                        "created_at" to SdkClient.omitIfNull(createdAt),
+                        "brand_id" to SdkClient.omitIfNull(brandId),
+                    ),
                 operationId = "createConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -262,26 +285,27 @@ internal object ConversationsCreateConversationOperation {
 
 internal object ConversationsRetrieveConversationOperation {
     /**
-     * Retrieves a conversation and its conversation parts. The response includes at most the 500 most recent parts; use
-     * the optional query parameters to request plaintext, translations, QA monitor evaluations, or scorecards.
+     * Retrieves a conversation and its conversation parts. The response includes at most the 500
+     * most recent parts; use the optional query parameters to request plaintext, translations, QA
+     * monitor evaluations, or scorecards.
      *
-     * You can fetch the details of a single conversation. This will return a single Conversation model with all its
-     * conversation parts. {% admonition type="warning" name="Hard limit of 500 parts" %} The maximum number of
-     * conversation parts that can be returned via the API is 500. If you have more than that we will return the 500
-     * most recent conversation parts. {% /admonition %} For AI agent conversation metadata, please note that you need
-     * to have the agent enabled in your…
+     * You can fetch the details of a single conversation. This will return a single Conversation
+     * model with all its conversation parts. {% admonition type="warning" name="Hard limit of 500
+     * parts" %} The maximum number of conversation parts that can be returned via the API is 500.
+     * If you have more than that we will return the 500 most recent conversation parts. {%
+     * /admonition %} For AI agent conversation metadata, please note that you need to have the
+     * agent enabled in your…
      *
      * @param conversationId The id of the conversation to target
-     * @param displayAs Set to plaintext to retrieve conversation messages in plain
-     *   text. This affects both the body and subject fields. Inline links are rendered
-     *   as `label (url)`, preserving the link URL alongside the visible text.
-     * @param includeTranslations If set to true, conversation parts will be
-     *   translated to the detected language of the conversation.
-     * @param includeMonitors If set to true, the response will include a
-     *   `monitor_evaluations` array with any QA monitor results that flagged this
-     *   conversation.
-     * @param includeScorecards If set to true, the response will include a
-     *   `scorecards` array with any QA scorecard results for this conversation.
+     * @param displayAs Set to plaintext to retrieve conversation messages in plain text. This
+     *   affects both the body and subject fields. Inline links are rendered as `label (url)`,
+     *   preserving the link URL alongside the visible text.
+     * @param includeTranslations If set to true, conversation parts will be translated to the
+     *   detected language of the conversation.
+     * @param includeMonitors If set to true, the response will include a `monitor_evaluations`
+     *   array with any QA monitor results that flagged this conversation.
+     * @param includeScorecards If set to true, the response will include a `scorecards` array with
+     *   any QA scorecard results for this conversation.
      */
     suspend fun retrieveConversation(
         clientConfig: ClientConfig,
@@ -291,21 +315,25 @@ internal object ConversationsRetrieveConversationOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return retrieveConversationWithRawResponse(
-            clientConfig,
-            conversationId,
-            displayAs,
-            includeTranslations,
-            includeMonitors,
-            includeScorecards,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                displayAs,
+                includeTranslations,
+                includeMonitors,
+                includeScorecards,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [retrieveConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [retrieveConversation], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun retrieveConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: Long,
@@ -314,7 +342,7 @@ internal object ConversationsRetrieveConversationOperation {
         includeMonitors: Boolean? = null,
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -322,19 +350,25 @@ internal object ConversationsRetrieveConversationOperation {
                 "/conversations" +
                     "/${SdkClient.encodePathSegment(conversationId, name = "conversation_id")}",
                 config = clientConfig,
-                query = mapOf("display_as" to SdkClient.queryValue(displayAs), "include_translations" to
-                        SdkClient.queryValue(includeTranslations),
+                query =
+                    mapOf(
+                        "display_as" to SdkClient.queryValue(displayAs),
+                        "include_translations" to SdkClient.queryValue(includeTranslations),
                         "include_monitors" to SdkClient.queryValue(includeMonitors),
-                        "include_scorecards" to
-                        SdkClient.queryValue(includeScorecards)),
+                        "include_scorecards" to SdkClient.queryValue(includeScorecards),
+                    ),
                 operationId = "retrieveConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -342,30 +376,30 @@ internal object ConversationsRetrieveConversationOperation {
 
 internal object ConversationsUpdateConversationOperation {
     /**
-     * Updates an existing conversation, including its title, read state, company association, and writable custom
-     * attributes. Supply only the fields you want to change; set `company_id` to null to remove the company
-     * association. Use the reply or manage conversation endpoints to send messages or change assignment and
-     * conversation state.
+     * Updates an existing conversation, including its title, read state, company association, and
+     * writable custom attributes. Supply only the fields you want to change; set `company_id` to
+     * null to remove the company association. Use the reply or manage conversation endpoints to
+     * send messages or change assignment and conversation state.
      *
-     * You can update an existing conversation. {% admonition type="info" name="Replying and other actions" %} If you
-     * want to reply to a coveration or take an action such as assign, unassign, open, close or snooze, take a look at
-     * the reply and manage endpoints. {% /admonition %} {% admonition type="info" %} This endpoint handles both
-     * **conversation updates** and **custom object associations**. See _`update a conversation with an association to a
-     * custom object instance`_ in the…
+     * You can update an existing conversation. {% admonition type="info" name="Replying and other
+     * actions" %} If you want to reply to a coveration or take an action such as assign, unassign,
+     * open, close or snooze, take a look at the reply and manage endpoints. {% /admonition %} {%
+     * admonition type="info" %} This endpoint handles both **conversation updates** and **custom
+     * object associations**. See _`update a conversation with an association to a custom object
+     * instance`_ in the…
      *
      * @param conversationId The id of the conversation to target
-     * @param displayAs Set to plaintext to retrieve conversation messages in plain
-     *   text. This affects both the body and subject fields. Inline links are rendered
-     *   as `label (url)`, preserving the link URL alongside the visible text.
+     * @param displayAs Set to plaintext to retrieve conversation messages in plain text. This
+     *   affects both the body and subject fields. Inline links are rendered as `label (url)`,
+     *   preserving the link URL alongside the visible text.
      * @param read Mark a conversation as read within Intercom.
      * @param title The title given to the conversation
-     * @param customAttributes The custom attributes which are set on this object, as
-     *   key-value pairs. For relationship attributes the value should be a list of
-     *   custom object instance models. Only attributes a caller may set are accepted
-     *   here — attributes Intercom generates are returned in responses only.
-     * @param companyId The ID of the company that the conversation is associated
-     *   with. The unique identifier for the company which is given by Intercom. Set to
-     *   nil to remove company.
+     * @param customAttributes The custom attributes which are set on this object, as key-value
+     *   pairs. For relationship attributes the value should be a list of custom object instance
+     *   models. Only attributes a caller may set are accepted here — attributes Intercom generates
+     *   are returned in responses only.
+     * @param companyId The ID of the company that the conversation is associated with. The unique
+     *   identifier for the company which is given by Intercom. Set to nil to remove company.
      */
     suspend fun updateConversation(
         clientConfig: ClientConfig,
@@ -376,22 +410,26 @@ internal object ConversationsUpdateConversationOperation {
         title: String? = null,
         customAttributes: CustomAttributesRequest? = null,
         companyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return updateConversationWithRawResponse(
-            clientConfig,
-            conversationId,
-            displayAs,
-            intercomVersion,
-            read,
-            title,
-            customAttributes,
-            companyId,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                displayAs,
+                intercomVersion,
+                read,
+                title,
+                customAttributes,
+                companyId,
+                options,
+            )
+            .data
     }
 
-    /** [updateConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: Long,
@@ -401,7 +439,7 @@ internal object ConversationsUpdateConversationOperation {
         title: String? = null,
         customAttributes: CustomAttributesRequest? = null,
         companyId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -410,19 +448,25 @@ internal object ConversationsUpdateConversationOperation {
                     "/${SdkClient.encodePathSegment(conversationId, name = "conversation_id")}",
                 config = clientConfig,
                 query = mapOf("display_as" to SdkClient.queryValue(displayAs)),
-                body = SdkClient.bodyMap(
-                    "read" to SdkClient.omitIfNull(read),
-                    "title" to SdkClient.omitIfNull(title),
-                    "custom_attributes" to
-                            SdkClient.omitIfNull(customAttributes), "company_id" to SdkClient.omitIfNull(companyId)),
+                body =
+                    SdkClient.bodyMap(
+                        "read" to SdkClient.omitIfNull(read),
+                        "title" to SdkClient.omitIfNull(title),
+                        "custom_attributes" to SdkClient.omitIfNull(customAttributes),
+                        "company_id" to SdkClient.omitIfNull(companyId),
+                    ),
                 operationId = "updateConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -430,45 +474,50 @@ internal object ConversationsUpdateConversationOperation {
 
 internal object ConversationsDeleteConversationOperation {
     /**
-     * Deletes a conversation permanently, with reporting-data retention controlled by `retain_metrics`. When
-     * `retain_metrics` is `false`, the authenticated user must have the `delete_conversations_and_metrics` OAuth scope;
-     * this also deletes the conversation's associated reporting data.
+     * Deletes a conversation permanently, with reporting-data retention controlled by
+     * `retain_metrics`. When `retain_metrics` is `false`, the authenticated user must have the
+     * `delete_conversations_and_metrics` OAuth scope; this also deletes the conversation's
+     * associated reporting data.
      *
-     * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is permanent and cannot be
-     * reversed. {% /admonition %} You can delete a single conversation. The behavior depends on the `retain_metrics`
-     * parameter: - **With `retain_metrics=true` (default)**: Deletes the conversation while retaining reporting data.
-     * The conversation will still appear in reporting, though some data may be incomplete due to the deletion. - **With
+     * {% admonition type="warning" name="Irreversible operation" %} Deleting a conversation is
+     * permanent and cannot be reversed. {% /admonition %} You can delete a single conversation. The
+     * behavior depends on the `retain_metrics` parameter: - **With `retain_metrics=true`
+     * (default)**: Deletes the conversation while retaining reporting data. The conversation will
+     * still appear in reporting, though some data may be incomplete due to the deletion. - **With
      * `retain_metrics=false`**:…
      *
      * @param conversationId id
-     * @param retainMetrics If true (default), deletes the conversation while
-     *   retaining reporting data. If false, deletes the conversation and all
-     *   associated reporting data. Setting to false requires the
-     *   `delete_conversations_and_metrics` OAuth scope.
+     * @param retainMetrics If true (default), deletes the conversation while retaining reporting
+     *   data. If false, deletes the conversation and all associated reporting data. Setting to
+     *   false requires the `delete_conversations_and_metrics` OAuth scope.
      */
     suspend fun deleteConversation(
         clientConfig: ClientConfig,
         conversationId: Long,
         retainMetrics: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationDeleted {
         return deleteConversationWithRawResponse(
-            clientConfig,
-            conversationId,
-            retainMetrics,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                retainMetrics,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [deleteConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun deleteConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: Long,
         retainMetrics: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationDeleted> {
         return SdkClient.request<ConversationDeleted>(
             SdkClient.RequestSpec(
@@ -478,9 +527,12 @@ internal object ConversationsDeleteConversationOperation {
                 config = clientConfig,
                 query = mapOf("retain_metrics" to SdkClient.queryValue(retainMetrics)),
                 operationId = "deleteConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "403" to ApiError::class.java),
             )
         )
     }
@@ -488,21 +540,22 @@ internal object ConversationsDeleteConversationOperation {
 
 internal object ConversationsSearchConversationsOperation {
     /**
-     * Searches conversations using filters on searchable conversation attributes. Provide a `query` with a filter or a
-     * group of filters, and use `pagination` to control the result page. You can combine filters with AND and OR
-     * operators, nest up to two filter levels, and include up to 15 filters in each group.
+     * Searches conversations using filters on searchable conversation attributes. Provide a `query`
+     * with a filter or a group of filters, and use `pagination` to control the result page. You can
+     * combine filters with AND and OR operators, nest up to two filter levels, and include up to 15
+     * filters in each group.
      *
-     * You can search for multiple conversations by the value of their attributes in order to fetch exactly which ones
-     * you want. To search for conversations, you need to send a `POST` request to `api.intercom.io This will accept a
-     * query object in the body which will define your filters in order to search for conversations. {% admonition
-     * type="warning" name="Optimizing search queries" %} Search queries can be complex, so optimizing them can help the
-     * performance of your search. Use…
+     * You can search for multiple conversations by the value of their attributes in order to fetch
+     * exactly which ones you want. To search for conversations, you need to send a `POST` request
+     * to `api.intercom.io This will accept a query object in the body which will define your
+     * filters in order to search for conversations. {% admonition type="warning" name="Optimizing
+     * search queries" %} Search queries can be complex, so optimizing them can help the performance
+     * of your search. Use…
      *
-     * @param includeMonitors If set to true, the response will include a
-     *   `monitor_evaluations` array on each conversation with any QA monitor results
-     *   that flagged it.
-     * @param includeScorecards If set to true, the response will include a
-     *   `scorecards` array on each conversation with any QA scorecard results.
+     * @param includeMonitors If set to true, the response will include a `monitor_evaluations`
+     *   array on each conversation with any QA monitor results that flagged it.
+     * @param includeScorecards If set to true, the response will include a `scorecards` array on
+     *   each conversation with any QA scorecard results.
      */
     suspend fun searchConversations(
         clientConfig: ClientConfig,
@@ -511,20 +564,24 @@ internal object ConversationsSearchConversationsOperation {
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationList {
         return searchConversationsWithRawResponse(
-            clientConfig,
-            query,
-            includeMonitors,
-            includeScorecards,
-            intercomVersion,
-            pagination,
-            options
-        ).data
+                clientConfig,
+                query,
+                includeMonitors,
+                includeScorecards,
+                intercomVersion,
+                pagination,
+                options,
+            )
+            .data
     }
 
-    /** [searchConversations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [searchConversations], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun searchConversationsWithRawResponse(
         clientConfig: ClientConfig,
         query: SearchRequestQuery,
@@ -532,19 +589,29 @@ internal object ConversationsSearchConversationsOperation {
         includeScorecards: Boolean? = null,
         intercomVersion: IntercomVersion? = null,
         pagination: StartingAfterPaging? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationList> {
         return SdkClient.request<ConversationList>(
             SdkClient.RequestSpec(
                 "POST",
                 "/conversations/search",
                 config = clientConfig,
-                query = mapOf("include_monitors" to SdkClient.queryValue(includeMonitors), "include_scorecards" to
-                        SdkClient.queryValue(includeScorecards)),
-                body = SdkClient.bodyMap("query" to query, "pagination" to SdkClient.omitIfNull(pagination)),
+                query =
+                    mapOf(
+                        "include_monitors" to SdkClient.queryValue(includeMonitors),
+                        "include_scorecards" to SdkClient.queryValue(includeScorecards),
+                    ),
+                body =
+                    SdkClient.bodyMap(
+                        "query" to query,
+                        "pagination" to SdkClient.omitIfNull(pagination),
+                    ),
                 operationId = "searchConversations",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
-                options = options
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
+                options = options,
             )
         )
     }
@@ -552,37 +619,48 @@ internal object ConversationsSearchConversationsOperation {
 
 internal object ConversationsReplyConversationOperation {
     /**
-     * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin note. Choose a contact
-     * identifier or provide the admin reply fields, including `message_type` and `admin_id` for an admin reply. Bot
-     * replies to inbound email conversations are not sent to customers by default; contact your accounts team to enable
-     * the email-reply feature.
+     * Submits a reply to a conversation as an admin or on behalf of a contact, or adds an admin
+     * note. Choose a contact identifier or provide the admin reply fields, including `message_type`
+     * and `admin_id` for an admin reply. Bot replies to inbound email conversations are not sent to
+     * customers by default; contact your accounts team to enable the email-reply feature.
      *
-     * You can reply to a conversation with a message from an admin or on behalf of a contact, or with a note for
-     * admins. {% admonition type="warning" name="Bot replies to inbound email" %} By default, bot or Operator replies
-     * to an inbound email conversation aren't sent to your customer. The reply is stored as an unnotifiable bot
-     * comment, and no `seen` receipt is generated until an email is actually delivered. To send these replies as
-     * outbound emails, reach out to your accounts…
+     * You can reply to a conversation with a message from an admin or on behalf of a contact, or
+     * with a note for admins. {% admonition type="warning" name="Bot replies to inbound email" %}
+     * By default, bot or Operator replies to an inbound email conversation aren't sent to your
+     * customer. The reply is stored as an unnotifiable bot comment, and no `seen` receipt is
+     * generated until an email is actually delivered. To send these replies as outbound emails,
+     * reach out to your accounts…
      *
-     * @param conversationId The Intercom provisioned identifier for the conversation
-     *   or the string "last" to reply to the last part of the conversation
+     * @param conversationId The Intercom provisioned identifier for the conversation or the string
+     *   "last" to reply to the last part of the conversation
      */
     suspend fun replyConversation(
         clientConfig: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ReplyConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
-        return replyConversationWithRawResponse(clientConfig, conversationId, intercomVersion, body, options).data
+        return replyConversationWithRawResponse(
+                clientConfig,
+                conversationId,
+                intercomVersion,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [replyConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [replyConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun replyConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ReplyConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -592,13 +670,17 @@ internal object ConversationsReplyConversationOperation {
                 config = clientConfig,
                 body = body,
                 operationId = "replyConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -606,35 +688,45 @@ internal object ConversationsReplyConversationOperation {
 
 internal object ConversationsManageConversationOperation {
     /**
-     * Triggers an action to close, snooze, open, or assign a conversation. Provide the action-specific fields,
-     * including `admin_id` and the appropriate `message_type`; snoozing also requires `snoozed_until`. Use the reply
-     * endpoint to send a comment, note, or quick reply.
+     * Triggers an action to close, snooze, open, or assign a conversation. Provide the
+     * action-specific fields, including `admin_id` and the appropriate `message_type`; snoozing
+     * also requires `snoozed_until`. Use the reply endpoint to send a comment, note, or quick
+     * reply.
      *
-     * For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date -
-     * Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition
-     * type="info" name="Sending messages" %} To send a comment, note or quick reply, use Reply to a conversation. {%
-     * /admonition %}
+     * For managing conversations you can: - Close a conversation - Snooze a conversation to reopen
+     * on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation
+     * to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a
+     * comment, note or quick reply, use Reply to a conversation. {% /admonition %}
      *
-     * @param conversationId The identifier for the conversation as given by
-     *   Intercom.
+     * @param conversationId The identifier for the conversation as given by Intercom.
      */
     suspend fun manageConversation(
         clientConfig: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ManageConversationBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
-        return manageConversationWithRawResponse(clientConfig, conversationId, intercomVersion, body, options).data
+        return manageConversationWithRawResponse(
+                clientConfig,
+                conversationId,
+                intercomVersion,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [manageConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [manageConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun manageConversationWithRawResponse(
         clientConfig: ClientConfig,
         conversationId: String,
         intercomVersion: IntercomVersion? = null,
         body: ManageConversationBody? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -644,13 +736,17 @@ internal object ConversationsManageConversationOperation {
                 config = clientConfig,
                 body = body,
                 operationId = "manageConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -658,17 +754,18 @@ internal object ConversationsManageConversationOperation {
 
 internal object ConversationsAttachConversationsContactOperation {
     /**
-     * Adds a contact as a participant in a conversation on behalf of an admin or another contact. Provide a contact
-     * identifier in `customer` to select the participant; if you identify the contact by email and no matching user or
-     * lead exists, the API creates a lead. The response lists the conversation participants after the change.
+     * Adds a contact as a participant in a conversation on behalf of an admin or another contact.
+     * Provide a contact identifier in `customer` to select the participant; if you identify the
+     * contact by email and no matching user or lead exists, the API creates a lead. The response
+     * lists the conversation participants after the change.
      *
-     * You can add participants who are contacts to a conversation, on behalf of either another contact or an admin. {%
-     * admonition type="warning" name="Contacts without an email" %} If you add a contact via the email parameter and
-     * there is no user/lead found on that workspace with he given email, then we will create a new contact with `role`
-     * set to `lead`. {% /admonition %}
+     * You can add participants who are contacts to a conversation, on behalf of either another
+     * contact or an admin. {% admonition type="warning" name="Contacts without an email" %} If you
+     * add a contact via the email parameter and there is no user/lead found on that workspace with
+     * he given email, then we will create a new contact with `role` set to `lead`. {% /admonition
+     * %}
      *
-     * @param conversationId The identifier for the conversation as given by
-     *   Intercom.
+     * @param conversationId The identifier for the conversation as given by Intercom.
      * @param adminId The `id` of the admin who is adding the new participant.
      */
     suspend fun attachConversationsContact(
@@ -677,20 +774,22 @@ internal object ConversationsAttachConversationsContactOperation {
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
         customer: AttachContactToConversationRequestCustomer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationParticipantsResponse {
         return attachConversationsContactWithRawResponse(
-            clientConfig,
-            conversationId,
-            intercomVersion,
-            adminId,
-            customer,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                intercomVersion,
+                adminId,
+                customer,
+                options,
+            )
+            .data
     }
 
     /**
-     * [attachConversationsContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [attachConversationsContact], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun attachConversationsContactWithRawResponse(
         clientConfig: ClientConfig,
@@ -698,7 +797,7 @@ internal object ConversationsAttachConversationsContactOperation {
         intercomVersion: IntercomVersion? = null,
         adminId: String? = null,
         customer: AttachContactToConversationRequestCustomer? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationParticipantsResponse> {
         return SdkClient.request<ConversationParticipantsResponse>(
             SdkClient.RequestSpec(
@@ -707,18 +806,23 @@ internal object ConversationsAttachConversationsContactOperation {
                     "/${SdkClient.encodePathSegment(conversationId, name = "conversation_id")}" +
                     "/customers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "admin_id" to SdkClient.omitIfNull(adminId),
-                    "customer" to SdkClient.omitIfNull(customer)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "admin_id" to SdkClient.omitIfNull(adminId),
+                        "customer" to SdkClient.omitIfNull(customer),
+                    ),
                 operationId = "attachConversationsContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -726,16 +830,15 @@ internal object ConversationsAttachConversationsContactOperation {
 
 internal object ConversationsDetachConversationsContactOperation {
     /**
-     * Removes a contact from a group conversation on behalf of an admin. Provide the conversation and contact
-     * identifiers, along with the `admin_id` in the request body. You cannot remove the last remaining contact from a
-     * conversation.
+     * Removes a contact from a group conversation on behalf of an admin. Provide the conversation
+     * and contact identifiers, along with the `admin_id` in the request body. You cannot remove the
+     * last remaining contact from a conversation.
      *
-     * You can remove participants who are contacts from a group conversation, on behalf of an admin. {% admonition
-     * type="warning" name="Removing the last participant" %} You cannot remove the last remaining contact from a
-     * conversation. {% /admonition %}
+     * You can remove participants who are contacts from a group conversation, on behalf of an
+     * admin. {% admonition type="warning" name="Removing the last participant" %} You cannot remove
+     * the last remaining contact from a conversation. {% /admonition %}
      *
-     * @param conversationId The identifier for the conversation as given by
-     *   Intercom.
+     * @param conversationId The identifier for the conversation as given by Intercom.
      * @param contactId The identifier for the contact as given by Intercom.
      * @param adminId The `id` of the admin who is performing the action.
      */
@@ -745,20 +848,22 @@ internal object ConversationsDetachConversationsContactOperation {
         contactId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConversationParticipantsResponse {
         return detachConversationsContactWithRawResponse(
-            clientConfig,
-            conversationId,
-            contactId,
-            adminId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                contactId,
+                adminId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [detachConversationsContact], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [detachConversationsContact], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun detachConversationsContactWithRawResponse(
         clientConfig: ClientConfig,
@@ -766,7 +871,7 @@ internal object ConversationsDetachConversationsContactOperation {
         contactId: String,
         adminId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConversationParticipantsResponse> {
         return SdkClient.request<ConversationParticipantsResponse>(
             SdkClient.RequestSpec(
@@ -777,14 +882,18 @@ internal object ConversationsDetachConversationsContactOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("admin_id" to adminId),
                 operationId = "detachConversationsContact",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "404" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "404" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -792,12 +901,12 @@ internal object ConversationsDetachConversationsContactOperation {
 
 internal object ConversationsListHandlingEventsOperation {
     /**
-     * Lists pause and resume events recorded for a conversation, showing when teammates paused or resumed handling it.
-     * Use this operation when you need the handling history for a conversation. Your access token must include the
-     * `read_conversations` OAuth scope.
+     * Lists pause and resume events recorded for a conversation, showing when teammates paused or
+     * resumed handling it. Use this operation when you need the handling history for a
+     * conversation. Your access token must include the `read_conversations` OAuth scope.
      *
-     * List all pause/resume events for a conversation. These events track when teammates paused or resumed handling a
-     * conversation. Requires the `read_conversations` OAuth scope.
+     * List all pause/resume events for a conversation. These events track when teammates paused or
+     * resumed handling a conversation. Requires the `read_conversations` OAuth scope.
      *
      * @param id The identifier for the conversation as given by Intercom.
      */
@@ -805,17 +914,20 @@ internal object ConversationsListHandlingEventsOperation {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HandlingEventList {
         return listHandlingEventsWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [listHandlingEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listHandlingEvents], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun listHandlingEventsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HandlingEventList> {
         return SdkClient.request<HandlingEventList>(
             SdkClient.RequestSpec(
@@ -823,9 +935,12 @@ internal object ConversationsListHandlingEventsOperation {
                 "/conversations/${SdkClient.encodePathSegment(id, name = "id")}/handling_events",
                 config = clientConfig,
                 operationId = "listHandlingEvents",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -833,16 +948,18 @@ internal object ConversationsListHandlingEventsOperation {
 
 internal object ConversationsListHitlEventsOperation {
     /**
-     * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest to newest. Use the
-     * event type to interpret the fields in each event's `data`; consultations appear only after they have ended, and
-     * redacting a conversation removes or nulls this event data. Your access token must include the
-     * `read_conversations` OAuth scope, and you must be able to access the conversation.
+     * Lists human-in-the-loop events from Fin consultations on a conversation, ordered from oldest
+     * to newest. Use the event type to interpret the fields in each event's `data`; consultations
+     * appear only after they have ended, and redacting a conversation removes or nulls this event
+     * data. Your access token must include the `read_conversations` OAuth scope, and you must be
+     * able to access the conversation.
      *
-     * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer it can consult a
-     * teammate before replying, proposing a draft that the teammate approves, steers with free-text feedback, or takes
-     * over. Each consultation is returned as a series of events, oldest first, across every consultation on the
-     * conversation. Requires the `read_conversations` OAuth scope, and the caller must be able to access the
-     * conversation. Events are only recorded once a…
+     * List the human-in-the-loop (HITL) events for a conversation. When Fin is unsure of an answer
+     * it can consult a teammate before replying, proposing a draft that the teammate approves,
+     * steers with free-text feedback, or takes over. Each consultation is returned as a series of
+     * events, oldest first, across every consultation on the conversation. Requires the
+     * `read_conversations` OAuth scope, and the caller must be able to access the conversation.
+     * Events are only recorded once a…
      *
      * @param id The identifier for the conversation as given by Intercom.
      */
@@ -850,17 +967,20 @@ internal object ConversationsListHitlEventsOperation {
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): HitlEventList {
         return listHitlEventsWithRawResponse(clientConfig, id, intercomVersion, options).data
     }
 
-    /** [listHitlEvents], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listHitlEvents], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listHitlEventsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<HitlEventList> {
         return SdkClient.request<HitlEventList>(
             SdkClient.RequestSpec(
@@ -868,9 +988,12 @@ internal object ConversationsListHitlEventsOperation {
                 "/conversations/${SdkClient.encodePathSegment(id, name = "id")}/hitl_events",
                 config = clientConfig,
                 operationId = "listHitlEvents",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -878,13 +1001,14 @@ internal object ConversationsListHitlEventsOperation {
 
 internal object ConversationsListSideConversationsOperation {
     /**
-     * Lists the internal side conversations created by teammates within a conversation, including their conversation
-     * parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-     * OAuth scope.
+     * Lists the internal side conversations created by teammates within a conversation, including
+     * their conversation parts. Use `page` and `per_page` to paginate the results. Your access
+     * token must include the `read_conversations` OAuth scope.
      *
-     * List side conversations for a given conversation. Side conversations are internal threads created by teammates
-     * from within a conversation. Each side conversation includes its conversation parts (messages). Results are
-     * paginated. Requires the `read_conversations` OAuth scope.
+     * List side conversations for a given conversation. Side conversations are internal threads
+     * created by teammates from within a conversation. Each side conversation includes its
+     * conversation parts (messages). Results are paginated. Requires the `read_conversations` OAuth
+     * scope.
      *
      * @param id The identifier for the conversation as given by Intercom.
      * @param page The page number of results to return (starting from 1).
@@ -896,19 +1020,30 @@ internal object ConversationsListSideConversationsOperation {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SideConversationList {
-        return listSideConversationsWithRawResponse(clientConfig, id, page, perPage, intercomVersion, options).data
+        return listSideConversationsWithRawResponse(
+                clientConfig,
+                id,
+                page,
+                perPage,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [listSideConversations], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSideConversations], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     suspend fun listSideConversationsWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SideConversationList> {
         if (perPage != null) {
             Validation.validateRange("per_page", perPage, Validation.RangeOpts(max = 50.0))
@@ -920,23 +1055,31 @@ internal object ConversationsListSideConversationsOperation {
                 "/conversations/${SdkClient.encodePathSegment(id, name = "id")}" +
                     "/side_conversations",
                 config = clientConfig,
-                query = mapOf("page" to SdkClient.queryValue(page), "per_page" to SdkClient.queryValue(perPage)),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                    ),
                 operationId = "listSideConversations",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists the internal side conversations created by teammates within a conversation, including their conversation
-     * parts. Use `page` and `per_page` to paginate the results. Your access token must include the `read_conversations`
-     * OAuth scope.
+     * Lists the internal side conversations created by teammates within a conversation, including
+     * their conversation parts. Use `page` and `per_page` to paginate the results. Your access
+     * token must include the `read_conversations` OAuth scope.
      *
-     * List side conversations for a given conversation. Side conversations are internal threads created by teammates
-     * from within a conversation. Each side conversation includes its conversation parts (messages). Results are
-     * paginated. Requires the `read_conversations` OAuth scope.
+     * List side conversations for a given conversation. Side conversations are internal threads
+     * created by teammates from within a conversation. Each side conversation includes its
+     * conversation parts (messages). Results are paginated. Requires the `read_conversations` OAuth
+     * scope.
      *
      * @param id The identifier for the conversation as given by Intercom.
      * @param page The page number of results to return (starting from 1).
@@ -948,9 +1091,11 @@ internal object ConversationsListSideConversationsOperation {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<SideConversationSummary> =
-        sdkItems(listSideConversationsPages(clientConfig, id, page, perPage, intercomVersion, options))
+        sdkItems(
+            listSideConversationsPages(clientConfig, id, page, perPage, intercomVersion, options)
+        )
 
     /** The pages of [listSideConversationsPaginated], each with the answer it came in. */
     fun listSideConversationsPages(
@@ -959,43 +1104,51 @@ internal object ConversationsListSideConversationsOperation {
         page: Long? = null,
         perPage: Long? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<SideConversationList, SideConversationSummary>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listSideConversations(clientConfig, id, count, perPage, intercomVersion, options)
-        val found = answer.sideConversations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<SideConversationList, SideConversationSummary>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                listSideConversations(clientConfig, id, count, perPage, intercomVersion, options)
+            val found = answer.sideConversations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }
 
 internal object ConversationsRedactConversationOperation {
     /**
-     * Redacts a conversation part or the source message of a conversation. Choose the resource with `type` and provide
-     * the corresponding conversation and resource identifiers. A conversation part must have a body to be redactable,
-     * and a source message must have been created by a contact.
+     * Redacts a conversation part or the source message of a conversation. Choose the resource with
+     * `type` and provide the corresponding conversation and resource identifiers. A conversation
+     * part must have a body to be redactable, and a source message must have been created by a
+     * contact.
      *
-     * You can redact a conversation part or the source message of a conversation (as seen in the source object). {%
-     * admonition type="info" name="Redacting parts and messages" %} If you are redacting a conversation part, it must
-     * have a `body`. If you are redacting a source message, it must have been created by a contact. We will return a
-     * `conversation_part_not_redactable` error if these criteria are not met. {% /admonition %}
+     * You can redact a conversation part or the source message of a conversation (as seen in the
+     * source object). {% admonition type="info" name="Redacting parts and messages" %} If you are
+     * redacting a conversation part, it must have a `body`. If you are redacting a source message,
+     * it must have been created by a contact. We will return a `conversation_part_not_redactable`
+     * error if these criteria are not met. {% /admonition %}
      */
     suspend fun redactConversation(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
         body: RedactConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return redactConversationWithRawResponse(clientConfig, intercomVersion, body, options).data
     }
 
-    /** [redactConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [redactConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun redactConversationWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
         body: RedactConversationRequest? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -1004,9 +1157,12 @@ internal object ConversationsRedactConversationOperation {
                 config = clientConfig,
                 body = body,
                 operationId = "redactConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java, "404" to ApiError::class.java),
             )
         )
     }
@@ -1014,44 +1170,46 @@ internal object ConversationsRedactConversationOperation {
 
 internal object ConversationsMergeConversationOperation {
     /**
-     * Merges a secondary conversation into a primary conversation, closing and linking the secondary while the primary
-     * remains the surviving thread. Supply `merge_into_conversation_id` to identify the primary conversation; the
-     * authenticated user needs the `write_conversations` OAuth scope, and also needs `write_tickets` when the secondary
-     * conversation is a ticket.
+     * Merges a secondary conversation into a primary conversation, closing and linking the
+     * secondary while the primary remains the surviving thread. Supply `merge_into_conversation_id`
+     * to identify the primary conversation; the authenticated user needs the `write_conversations`
+     * OAuth scope, and also needs `write_tickets` when the secondary conversation is a ticket.
      *
-     * Merge a secondary (source) conversation into a primary (target) conversation. The secondary conversation is
-     * closed and linked to the primary, which becomes the surviving thread. Returns the primary conversation on
-     * success. Requires `write_conversations` OAuth scope. When the secondary is a ticket, `write_tickets` scope is
-     * also required.
+     * Merge a secondary (source) conversation into a primary (target) conversation. The secondary
+     * conversation is closed and linked to the primary, which becomes the surviving thread. Returns
+     * the primary conversation on success. Requires `write_conversations` OAuth scope. When the
+     * secondary is a ticket, `write_tickets` scope is also required.
      *
-     * @param id The identifier for the secondary (source) conversation to merge
-     *   away.
-     * @param mergeIntoConversationId The ID of the primary (target) conversation to
-     *   merge into.
+     * @param id The identifier for the secondary (source) conversation to merge away.
+     * @param mergeIntoConversationId The ID of the primary (target) conversation to merge into.
      */
     suspend fun mergeConversation(
         clientConfig: ClientConfig,
         id: String,
         mergeIntoConversationId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Conversation {
         return mergeConversationWithRawResponse(
-            clientConfig,
-            id,
-            mergeIntoConversationId,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                id,
+                mergeIntoConversationId,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
-    /** [mergeConversation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [mergeConversation], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun mergeConversationWithRawResponse(
         clientConfig: ClientConfig,
         id: String,
         mergeIntoConversationId: Long,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Conversation> {
         return SdkClient.request<Conversation>(
             SdkClient.RequestSpec(
@@ -1060,14 +1218,18 @@ internal object ConversationsMergeConversationOperation {
                 config = clientConfig,
                 body = SdkClient.bodyMap("merge_into_conversation_id" to mergeIntoConversationId),
                 operationId = "mergeConversation",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf(
-                    "400" to ApiError::class.java,
-                    "401" to ApiError::class.java,
-                    "403" to ApiError::class.java,
-                    "422" to ApiError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ApiError::class.java,
+                        "401" to ApiError::class.java,
+                        "403" to ApiError::class.java,
+                        "422" to ApiError::class.java,
+                    ),
             )
         )
     }
@@ -1075,23 +1237,20 @@ internal object ConversationsMergeConversationOperation {
 
 internal object ConversationsConvertConversationToTicketOperation {
     /**
-     * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and optionally provide
-     * ticket attributes or a ticket state.
+     * Converts a conversation into a ticket. Supply `ticket_type_id` to select the ticket type, and
+     * optionally provide ticket attributes or a ticket state.
      *
      * You can convert a conversation to a ticket.
      *
      * @param conversationId The id of the conversation to target
-     * @param ticketTypeId The ID of the type of ticket you want to convert the
-     *   conversation to
-     * @param ticketStateId The ID of the ticket state associated with the ticket
-     *   type.
-     * @param attributes The attributes set on the ticket. When setting the default
-     *   title and description attributes, the attribute keys that should be used are
-     *   `_default_title_` and `_default_description_`. When setting ticket type
-     *   attributes of the list attribute type, the key should be the attribute name
-     *   and the value of the attribute should be the list item id, obtainable by
-     *   \[listing the ticket type\](ref:get_ticket-types). For example, if the ticket
-     *   type has an attribute called `priority` of…
+     * @param ticketTypeId The ID of the type of ticket you want to convert the conversation to
+     * @param ticketStateId The ID of the ticket state associated with the ticket type.
+     * @param attributes The attributes set on the ticket. When setting the default title and
+     *   description attributes, the attribute keys that should be used are `_default_title_` and
+     *   `_default_description_`. When setting ticket type attributes of the list attribute type,
+     *   the key should be the attribute name and the value of the attribute should be the list item
+     *   id, obtainable by \[listing the ticket type\](ref:get_ticket-types). For example, if the
+     *   ticket type has an attribute called `priority` of…
      */
     suspend fun convertConversationToTicket(
         clientConfig: ClientConfig,
@@ -1100,22 +1259,23 @@ internal object ConversationsConvertConversationToTicketOperation {
         intercomVersion: IntercomVersion? = null,
         ticketStateId: String? = null,
         attributes: TicketRequestCustomAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Ticket {
         return convertConversationToTicketWithRawResponse(
-            clientConfig,
-            conversationId,
-            ticketTypeId,
-            intercomVersion,
-            ticketStateId,
-            attributes,
-            options
-        ).data
+                clientConfig,
+                conversationId,
+                ticketTypeId,
+                intercomVersion,
+                ticketStateId,
+                attributes,
+                options,
+            )
+            .data
     }
 
     /**
-     * [convertConversationToTicket], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [convertConversationToTicket], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun convertConversationToTicketWithRawResponse(
         clientConfig: ClientConfig,
@@ -1124,7 +1284,7 @@ internal object ConversationsConvertConversationToTicketOperation {
         intercomVersion: IntercomVersion? = null,
         ticketStateId: String? = null,
         attributes: TicketRequestCustomAttributes? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Ticket> {
         return SdkClient.request<Ticket>(
             SdkClient.RequestSpec(
@@ -1133,15 +1293,19 @@ internal object ConversationsConvertConversationToTicketOperation {
                     "/${SdkClient.encodePathSegment(conversationId, name = "conversation_id")}" +
                     "/convert",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "ticket_type_id" to ticketTypeId,
-                    "ticket_state_id" to SdkClient.omitIfNull(ticketStateId),
-                    "attributes" to SdkClient.omitIfNull(attributes)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "ticket_type_id" to ticketTypeId,
+                        "ticket_state_id" to SdkClient.omitIfNull(ticketStateId),
+                        "attributes" to SdkClient.omitIfNull(attributes),
+                    ),
                 operationId = "convertConversationToTicket",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java),
             )
         )
     }
@@ -1149,17 +1313,18 @@ internal object ConversationsConvertConversationToTicketOperation {
 
 internal object ConversationsListDeletedConversationIdsOperation {
     /**
-     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-     * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained.
+     * Use `page` and `per_page` to paginate the results; `order` controls the sort direction and
+     * defaults to descending.
      *
-     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
-     * the `page` param. {% /admonition %}
+     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can
+     * use pagination to limit the number of results returned. The default is `20` results per page.
+     * You can navigate to next pages using the `page` param. {% /admonition %}
      *
      * @param page The page of results to fetch. Defaults to first page
      * @param perPage How many results per page
-     * @param order `asc` or `desc`. Returns the conversation IDs in ascending or
-     *   descending order. Defaults to desc
+     * @param order `asc` or `desc`. Returns the conversation IDs in ascending or descending order.
+     *   Defaults to desc
      */
     suspend fun listDeletedConversationIds(
         clientConfig: ClientConfig,
@@ -1167,20 +1332,22 @@ internal object ConversationsListDeletedConversationIdsOperation {
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DeletedConversationList {
         return listDeletedConversationIdsWithRawResponse(
-            clientConfig,
-            page,
-            perPage,
-            order,
-            intercomVersion,
-            options
-        ).data
+                clientConfig,
+                page,
+                perPage,
+                order,
+                intercomVersion,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listDeletedConversationIds], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listDeletedConversationIds], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     suspend fun listDeletedConversationIdsWithRawResponse(
         clientConfig: ClientConfig,
@@ -1188,7 +1355,7 @@ internal object ConversationsListDeletedConversationIdsOperation {
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DeletedConversationList> {
         if (perPage != null) {
             Validation.validateRange("per_page", perPage, Validation.RangeOpts(max = 60.0))
@@ -1199,31 +1366,36 @@ internal object ConversationsListDeletedConversationIdsOperation {
                 "GET",
                 "/conversations/deleted",
                 config = clientConfig,
-                query = mapOf(
-                    "page" to SdkClient.queryValue(page),
-                    "per_page" to SdkClient.queryValue(perPage),
-                    "order" to SdkClient.queryValue(order)
-                ),
+                query =
+                    mapOf(
+                        "page" to SdkClient.queryValue(page),
+                        "per_page" to SdkClient.queryValue(perPage),
+                        "order" to SdkClient.queryValue(order),
+                    ),
                 operationId = "listDeletedConversationIds",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java)
+                errors = mapOf("400" to ApiError::class.java, "401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained. Use `page` and
-     * `per_page` to paginate the results; `order` controls the sort direction and defaults to descending.
+     * Lists deleted conversation IDs, with deletion timestamps and whether metrics were retained.
+     * Use `page` and `per_page` to paginate the results; `order` controls the sort direction and
+     * defaults to descending.
      *
-     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can use pagination to
-     * limit the number of results returned. The default is `20` results per page. You can navigate to next pages using
-     * the `page` param. {% /admonition %}
+     * List all deleted conversation IDs. {% admonition type="warning" name="Pagination" %} You can
+     * use pagination to limit the number of results returned. The default is `20` results per page.
+     * You can navigate to next pages using the `page` param. {% /admonition %}
      *
      * @param page The page of results to fetch. Defaults to first page
      * @param perPage How many results per page
-     * @param order `asc` or `desc`. Returns the conversation IDs in ascending or
-     *   descending order. Defaults to desc
+     * @param order `asc` or `desc`. Returns the conversation IDs in ascending or descending order.
+     *   Defaults to desc
      */
     fun listDeletedConversationIdsPaginated(
         clientConfig: ClientConfig,
@@ -1231,9 +1403,18 @@ internal object ConversationsListDeletedConversationIdsOperation {
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Flow<DeletedConversationItem> =
-        sdkItems(listDeletedConversationIdsPages(clientConfig, page, perPage, order, intercomVersion, options))
+        sdkItems(
+            listDeletedConversationIdsPages(
+                clientConfig,
+                page,
+                perPage,
+                order,
+                intercomVersion,
+                options,
+            )
+        )
 
     /** The pages of [listDeletedConversationIdsPaginated], each with the answer it came in. */
     fun listDeletedConversationIdsPages(
@@ -1242,13 +1423,23 @@ internal object ConversationsListDeletedConversationIdsOperation {
         perPage: Long? = null,
         order: String? = null,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
-    ): Flow<SdkPage<DeletedConversationList, DeletedConversationItem>> = sdkPages(page) { position ->
-        val count = position ?: 1L
-        val answer = listDeletedConversationIds(clientConfig, count, perPage, order, intercomVersion, options)
-        val found = answer.conversations.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next: Long? = (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Flow<SdkPage<DeletedConversationList, DeletedConversationItem>> =
+        sdkPages(page) { position ->
+            val count = position ?: 1L
+            val answer =
+                listDeletedConversationIds(
+                    clientConfig,
+                    count,
+                    perPage,
+                    order,
+                    intercomVersion,
+                    options,
+                )
+            val found = answer.conversations.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next: Long? =
+                (count + 1).takeIf { it <= (answer.pages?.totalPages ?: Long.MAX_VALUE) }
+            Triple(answer, found, next)
+        }
 }

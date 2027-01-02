@@ -12,58 +12,52 @@ import com.fasterxml.jackson.databind.JsonDeserializer
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Returned when the merge is allowed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when the merge is allowed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MergePreviewAllowed(
-    /**
-     * Always true. The merge is allowed.
-     */
+    /** Always true. The merge is allowed. */
     val allowed: Boolean? = null,
-    /**
-     * A summary of the changes the merge would make to the surviving contact.
-     */
-    val summary: MergePreviewSummary? = null
+    /** A summary of the changes the merge would make to the surviving contact. */
+    val summary: MergePreviewSummary? = null,
 ) : SdkResource(), MergePreviewResponse
 
-/**
- * A single attribute change on the surviving contact.
- */
+/** A single attribute change on the surviving contact. */
 data class MergePreviewAttributeChange(
-    /**
-     * The contact field that would change.
-     */
+    /** The contact field that would change. */
     @JsonProperty("field") val `field`: String? = null,
     /**
-     * How the value is resolved. adopted = the source's value is taken; discarded = the source's value is dropped and
-     * the target's kept; merged = the two values are combined.
+     * How the value is resolved. adopted = the source's value is taken; discarded = the source's
+     * value is dropped and the target's kept; merged = the two values are combined.
      */
     val outcome: MergePreviewAttributeChangeOutcomeEnum? = null,
     /**
-     * The source contact's value. Omitted when null. May be a string, array, or object depending on the field.
+     * The source contact's value. Omitted when null. May be a string, array, or object depending on
+     * the field.
      */
     @JsonProperty("from_value") val fromValue: Any? = null,
     /**
-     * The target contact's value. Omitted when null. May be a string, array, or object depending on the field.
+     * The target contact's value. Omitted when null. May be a string, array, or object depending on
+     * the field.
      */
     @JsonProperty("into_value") val intoValue: Any? = null,
     /**
-     * The resulting value on the surviving contact. Always present; may be null. May be a string, array, or object
-     * depending on the field.
+     * The resulting value on the surviving contact. Always present; may be null. May be a string,
+     * array, or object depending on the field.
      */
-    @JsonProperty("new_into_value") val newIntoValue: Any? = null
+    @JsonProperty("new_into_value") val newIntoValue: Any? = null,
 ) : SdkResource()
 
 /**
- * How the value is resolved. adopted = the source's value is taken; discarded = the source's value is dropped and the
- * target's kept; merged = the two values are combined.
+ * How the value is resolved. adopted = the source's value is taken; discarded = the source's value
+ * is dropped and the target's kept; merged = the two values are combined.
  */
-class MergePreviewAttributeChangeOutcomeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MergePreviewAttributeChangeOutcomeEnum && value == other.value
+class MergePreviewAttributeChangeOutcomeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MergePreviewAttributeChangeOutcomeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -73,230 +67,195 @@ class MergePreviewAttributeChangeOutcomeEnum private constructor(
         @JvmField val MERGED = MergePreviewAttributeChangeOutcomeEnum("merged")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MergePreviewAttributeChangeOutcomeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MergePreviewAttributeChangeOutcomeEnum(value)
     }
 }
 
-/**
- * The attribute changes the merge would make to the surviving contact.
- */
+/** The attribute changes the merge would make to the surviving contact. */
 data class MergePreviewAttributeChanges(
     /**
-     * The individual attribute changes. Capped at 50 items; total_count reflects the full number of changes.
+     * The individual attribute changes. Capped at 50 items; total_count reflects the full number of
+     * changes.
      */
     val attributes: List<MergePreviewAttributeChange>? = null,
     /**
-     * The total number of attribute changes detected, which may exceed the number of items in attributes.
+     * The total number of attribute changes detected, which may exceed the number of items in
+     * attributes.
      */
-    @JsonProperty("total_count") val totalCount: Long? = null
+    @JsonProperty("total_count") val totalCount: Long? = null,
 ) : SdkResource()
 
-/**
- * Returned when the merge is not allowed.
- */
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+/** Returned when the merge is not allowed. */
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class MergePreviewBlocked(
-    /**
-     * Always false. The merge is not allowed.
-     */
+    /** Always false. The merge is not allowed. */
     val allowed: Boolean? = null,
-    /**
-     * One or more reasons the merge is not allowed.
-     */
-    val reasons: List<MergePreviewReason>? = null
+    /** One or more reasons the merge is not allowed. */
+    val reasons: List<MergePreviewReason>? = null,
 ) : SdkResource(), MergePreviewResponse
 
-/**
- * A reason a merge is not allowed.
- */
+/** A reason a merge is not allowed. */
 data class MergePreviewReason(
-    /**
-     * A stable code identifying the reason. Branch on this value.
-     */
+    /** A stable code identifying the reason. Branch on this value. */
     val code: MergePreviewReasonCodeEnum? = null,
     /**
-     * A human-readable explanation. Display this to people; do not match on it, as the wording may change.
+     * A human-readable explanation. Display this to people; do not match on it, as the wording may
+     * change.
      */
-    val message: String? = null
+    val message: String? = null,
 ) : SdkResource()
 
-/**
- * A stable code identifying the reason. Branch on this value.
- */
-class MergePreviewReasonCodeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MergePreviewReasonCodeEnum && value == other.value
+/** A stable code identifying the reason. Branch on this value. */
+class MergePreviewReasonCodeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MergePreviewReasonCodeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val SOURCE_SAME_AS_TARGET = MergePreviewReasonCodeEnum("source_same_as_target")
-        @JvmField val INVALID_MERGE_ROLE_PAIR = MergePreviewReasonCodeEnum("invalid_merge_role_pair")
+        @JvmField
+        val INVALID_MERGE_ROLE_PAIR = MergePreviewReasonCodeEnum("invalid_merge_role_pair")
         @JvmField val NO_SHARED_IDENTIFIER = MergePreviewReasonCodeEnum("no_shared_identifier")
         @JvmField val FACEBOOK_USER = MergePreviewReasonCodeEnum("facebook_user")
         @JvmField
-        val EXTERNAL_LEAD_CHANNEL_NOT_ALLOWED = MergePreviewReasonCodeEnum("external_lead_channel_not_allowed")
+        val EXTERNAL_LEAD_CHANNEL_NOT_ALLOWED =
+            MergePreviewReasonCodeEnum("external_lead_channel_not_allowed")
         @JvmField val MAILING_LIST = MergePreviewReasonCodeEnum("mailing_list")
-        @JvmField val WHATSAPP_DATA_CANNOT_BE_MERGED = MergePreviewReasonCodeEnum("whatsapp_data_cannot_be_merged")
-        @JvmField val TELEGRAM_DATA_CANNOT_BE_MERGED = MergePreviewReasonCodeEnum("telegram_data_cannot_be_merged")
-        @JvmField val MS_TEAMS_DATA_CANNOT_BE_MERGED = MergePreviewReasonCodeEnum("ms_teams_data_cannot_be_merged")
-        @JvmField val PHONE_DATA_CANNOT_BE_MERGED = MergePreviewReasonCodeEnum("phone_data_cannot_be_merged")
+        @JvmField
+        val WHATSAPP_DATA_CANNOT_BE_MERGED =
+            MergePreviewReasonCodeEnum("whatsapp_data_cannot_be_merged")
+        @JvmField
+        val TELEGRAM_DATA_CANNOT_BE_MERGED =
+            MergePreviewReasonCodeEnum("telegram_data_cannot_be_merged")
+        @JvmField
+        val MS_TEAMS_DATA_CANNOT_BE_MERGED =
+            MergePreviewReasonCodeEnum("ms_teams_data_cannot_be_merged")
+        @JvmField
+        val PHONE_DATA_CANNOT_BE_MERGED = MergePreviewReasonCodeEnum("phone_data_cannot_be_merged")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MergePreviewReasonCodeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MergePreviewReasonCodeEnum(value)
     }
 }
 
 /**
- * Distinct non-ticket conversations, counting both conversations the contact owns and conversations it participates in.
- * Tickets are excluded here and reported separately under `tickets`.
+ * Distinct non-ticket conversations, counting both conversations the contact owns and conversations
+ * it participates in. Tickets are excluded here and reported separately under `tickets`.
  */
 data class MergePreviewReassignmentsConversations(
     /**
-     * The number of non-ticket conversations on the lead that would be reassigned to the surviving contact.
+     * The number of non-ticket conversations on the lead that would be reassigned to the surviving
+     * contact.
      */
     val from: Long,
-    /**
-     * The number of non-ticket conversations the surviving contact already has.
-     */
-    val into: Long
+    /** The number of non-ticket conversations the surviving contact already has. */
+    val into: Long,
 ) : SdkResource()
 
 /**
- * Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a single conversation
- * is never counted twice.
+ * Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a
+ * single conversation is never counted twice.
  */
 data class MergePreviewReassignmentsTickets(
-    /**
-     * The number of tickets on the lead that would be reassigned to the surviving contact.
-     */
+    /** The number of tickets on the lead that would be reassigned to the surviving contact. */
     val from: Long,
-    /**
-     * The number of tickets the surviving contact already has.
-     */
-    val into: Long
+    /** The number of tickets the surviving contact already has. */
+    val into: Long,
 ) : SdkResource()
 
-/**
- * Phone calls. Present only for phone-lead merges.
- */
+/** Phone calls. Present only for phone-lead merges. */
 data class MergePreviewReassignmentsPhoneCalls(
-    /**
-     * The number of phone calls on the lead that would be reassigned to the surviving contact.
-     */
+    /** The number of phone calls on the lead that would be reassigned to the surviving contact. */
     val from: Long,
-    /**
-     * The number of phone calls the surviving contact already has.
-     */
-    val into: Long
+    /** The number of phone calls the surviving contact already has. */
+    val into: Long,
 ) : SdkResource()
 
-/**
- * Tags. `from` counts only tags the surviving contact does not already have.
- */
+/** Tags. `from` counts only tags the surviving contact does not already have. */
 data class MergePreviewReassignmentsTags(
-    /**
-     * The number of tags on the lead that would be added to the surviving contact.
-     */
+    /** The number of tags on the lead that would be added to the surviving contact. */
     val from: Long,
-    /**
-     * The number of tags the surviving contact already has.
-     */
-    val into: Long
+    /** The number of tags the surviving contact already has. */
+    val into: Long,
 ) : SdkResource()
 
-/**
- * Notes attached to the contact.
- */
+/** Notes attached to the contact. */
 data class MergePreviewReassignmentsNotes(
-    /**
-     * The number of notes on the lead that would be reassigned to the surviving contact.
-     */
+    /** The number of notes on the lead that would be reassigned to the surviving contact. */
     val from: Long,
-    /**
-     * The number of notes the surviving contact already has.
-     */
-    val into: Long
+    /** The number of notes the surviving contact already has. */
+    val into: Long,
 ) : SdkResource()
 
 /**
- * Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and `into`,
- * how many the surviving contact already has. Only types with reassignments are included, and both counts are always
- * present on a type that is included.
+ * Two counts per object type — `from`, how many are on the lead and would move to the surviving
+ * contact, and `into`, how many the surviving contact already has. Only types with reassignments
+ * are included, and both counts are always present on a type that is included.
  */
 data class MergePreviewReassignments(
     /**
-     * Distinct non-ticket conversations, counting both conversations the contact owns and conversations it participates
-     * in. Tickets are excluded here and reported separately under `tickets`.
+     * Distinct non-ticket conversations, counting both conversations the contact owns and
+     * conversations it participates in. Tickets are excluded here and reported separately under
+     * `tickets`.
      */
     val conversations: MergePreviewReassignmentsConversations? = null,
     /**
-     * Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so a single
-     * conversation is never counted twice.
+     * Tickets, meaning conversations of any ticket type. Counted separately from `conversations` so
+     * a single conversation is never counted twice.
      */
     val tickets: MergePreviewReassignmentsTickets? = null,
-    /**
-     * Phone calls. Present only for phone-lead merges.
-     */
+    /** Phone calls. Present only for phone-lead merges. */
     @JsonProperty("phone_calls") val phoneCalls: MergePreviewReassignmentsPhoneCalls? = null,
-    /**
-     * Tags. `from` counts only tags the surviving contact does not already have.
-     */
+    /** Tags. `from` counts only tags the surviving contact does not already have. */
     val tags: MergePreviewReassignmentsTags? = null,
-    /**
-     * Notes attached to the contact.
-     */
-    val notes: MergePreviewReassignmentsNotes? = null
+    /** Notes attached to the contact. */
+    val notes: MergePreviewReassignmentsNotes? = null,
 ) : SdkResource()
 
-/**
- * Preview a contact merge.
- */
+/** Preview a contact merge. */
 data class MergePreviewRequest(
-    /**
-     * The unique identifier for the contact to merge away from (the source contact).
-     */
+    /** The unique identifier for the contact to merge away from (the source contact). */
     val from: String,
     /**
-     * The unique identifier for the contact to merge into (the destination contact). Must have a `role` of `user`.
+     * The unique identifier for the contact to merge into (the destination contact). Must have a
+     * `role` of `user`.
      */
     val into: String,
     /**
-     * When `true`, previews the merge even if the contacts don't share a common identifier. Must be a JSON boolean; the
-     * string `"true"` does not bypass the check. Defaults to false.
+     * When `true`, previews the merge even if the contacts don't share a common identifier. Must be
+     * a JSON boolean; the string `"true"` does not bypass the check. Defaults to false.
      */
     @JsonProperty("skip_duplicate_validation") val skipDuplicateValidation: Boolean? = null,
-    /**
-     * Custom attribute names to include in the previewed attribute changes.
-     */
-    @JsonProperty("custom_attribute_names") val customAttributeNames: List<String>? = null
+    /** Custom attribute names to include in the previewed attribute changes. */
+    @JsonProperty("custom_attribute_names") val customAttributeNames: List<String>? = null,
 ) : SdkResource()
 
 /**
- * The result of a merge preview. Either the merge is allowed (with a summary of the changes) or it is not (with
- * reasons).
+ * The result of a merge preview. Either the merge is allowed (with a summary of the changes) or it
+ * is not (with reasons).
  */
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION)
 @JsonSubTypes(
     JsonSubTypes.Type(value = MergePreviewAllowed::class),
-    JsonSubTypes.Type(value = MergePreviewBlocked::class)
+    JsonSubTypes.Type(value = MergePreviewBlocked::class),
 )
 sealed interface MergePreviewResponse
 
-/**
- * A summary of the changes the merge would make to the surviving contact.
- */
+/** A summary of the changes the merge would make to the surviving contact. */
 data class MergePreviewSummary(
-    /**
-     * The attribute changes the merge would make to the surviving contact.
-     */
+    /** The attribute changes the merge would make to the surviving contact. */
     @JsonProperty("attribute_changes") val attributeChanges: MergePreviewAttributeChanges? = null,
     /**
-     * Two counts per object type — `from`, how many are on the lead and would move to the surviving contact, and
-     * `into`, how many the surviving contact already has. Only types with reassignments are included, and both counts
-     * are always present on a type that is included.
+     * Two counts per object type — `from`, how many are on the lead and would move to the surviving
+     * contact, and `into`, how many the surviving contact already has. Only types with
+     * reassignments are included, and both counts are always present on a type that is included.
      */
-    val reassignments: MergePreviewReassignments? = null
+    val reassignments: MergePreviewReassignments? = null,
 ) : SdkResource()

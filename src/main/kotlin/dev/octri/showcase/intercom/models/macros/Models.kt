@@ -10,59 +10,38 @@ import dev.octri.showcase.intercom.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * A macro is a pre-defined response template (saved reply) that can be used to quickly reply to conversations.
+ * A macro is a pre-defined response template (saved reply) that can be used to quickly reply to
+ * conversations.
  */
 data class Macro(
-    /**
-     * String representing the object's type. Always has the value `macro`.
-     */
+    /** String representing the object's type. Always has the value `macro`. */
     val type: MacroTypeEnum? = null,
-    /**
-     * The unique identifier for the macro.
-     */
+    /** The unique identifier for the macro. */
     val id: String? = null,
-    /**
-     * The name of the macro.
-     */
+    /** The name of the macro. */
     val name: String? = null,
-    /**
-     * The body of the macro in HTML format with placeholders transformed to XML-like format.
-     */
+    /** The body of the macro in HTML format with placeholders transformed to XML-like format. */
     val body: String? = null,
-    /**
-     * The plain text version of the macro body with original Intercom placeholder format.
-     */
+    /** The plain text version of the macro body with original Intercom placeholder format. */
     @JsonProperty("body_text") val bodyText: String? = null,
-    /**
-     * The time the macro was created in ISO 8601 format.
-     */
+    /** The time the macro was created in ISO 8601 format. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The time the macro was last updated in ISO 8601 format.
-     */
+    /** The time the macro was last updated in ISO 8601 format. */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
-    /**
-     * Who can view this macro.
-     */
+    /** Who can view this macro. */
     @JsonProperty("visible_to") val visibleTo: MacroVisibleToEnum? = null,
-    /**
-     * The team IDs that can view this macro when visible_to is set to specific_teams.
-     */
+    /** The team IDs that can view this macro when visible_to is set to specific_teams. */
     @JsonProperty("visible_to_team_ids") val visibleToTeamIds: List<String>? = null,
-    /**
-     * Where the macro is available for use.
-     */
-    @JsonProperty("available_on") val availableOn: List<MacroAvailableOnItemEnum>? = null
+    /** Where the macro is available for use. */
+    @JsonProperty("available_on") val availableOn: List<MacroAvailableOnItemEnum>? = null,
 ) : SdkResource()
 
-/**
- * String representing the object's type. Always has the value `macro`.
- */
-class MacroTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** String representing the object's type. Always has the value `macro`. */
+class MacroTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MacroTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -70,18 +49,17 @@ class MacroTypeEnum private constructor(
         @JvmField val MACRO = MacroTypeEnum("macro")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MacroTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MacroTypeEnum(value)
     }
 }
 
-/**
- * Who can view this macro.
- */
-class MacroVisibleToEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Who can view this macro. */
+class MacroVisibleToEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MacroVisibleToEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -90,15 +68,17 @@ class MacroVisibleToEnum private constructor(
         @JvmField val SPECIFIC_TEAMS = MacroVisibleToEnum("specific_teams")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MacroVisibleToEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MacroVisibleToEnum(value)
     }
 }
 
-class MacroAvailableOnItemEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MacroAvailableOnItemEnum && value == other.value
+class MacroAvailableOnItemEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MacroAvailableOnItemEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -107,46 +87,34 @@ class MacroAvailableOnItemEnum private constructor(
         @JvmField val MESSENGER = MacroAvailableOnItemEnum("messenger")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MacroAvailableOnItemEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MacroAvailableOnItemEnum(value)
     }
 }
 
-/**
- * Cursor for the next page
- */
+/** Cursor for the next page */
 data class MacroListPagesNext(
-    /**
-     * Base64-encoded cursor containing \[updated_at, id\] for pagination
-     */
+    /** Base64-encoded cursor containing \[updated_at, id\] for pagination */
     @JsonProperty("starting_after") val startingAfter: String? = null
 ) : SdkResource()
 
-/**
- * Pagination information
- */
+/** Pagination information */
 data class MacroListPages(
-    /**
-     * The type of pagination
-     */
+    /** The type of pagination */
     val type: MacroListPagesTypeEnum? = null,
-    /**
-     * Number of results per page
-     */
+    /** Number of results per page */
     @JsonProperty("per_page") val perPage: Long? = null,
-    /**
-     * Cursor for the next page
-     */
-    val next: MacroListPagesNext? = null
+    /** Cursor for the next page */
+    val next: MacroListPagesNext? = null,
 ) : SdkResource()
 
-/**
- * The type of pagination
- */
-class MacroListPagesTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is MacroListPagesTypeEnum && value == other.value
+/** The type of pagination */
+class MacroListPagesTypeEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is MacroListPagesTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -154,36 +122,27 @@ class MacroListPagesTypeEnum private constructor(
         @JvmField val PAGES = MacroListPagesTypeEnum("pages")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MacroListPagesTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MacroListPagesTypeEnum(value)
     }
 }
 
-/**
- * A paginated list of macros (saved replies) in the workspace.
- */
+/** A paginated list of macros (saved replies) in the workspace. */
 data class MacroList(
-    /**
-     * Always list
-     */
+    /** Always list */
     val type: MacroListTypeEnum? = null,
-    /**
-     * The list of macro objects
-     */
+    /** The list of macro objects */
     val data: List<Macro?>? = null,
-    /**
-     * Pagination information
-     */
-    val pages: MacroListPages? = null
+    /** Pagination information */
+    val pages: MacroListPages? = null,
 ) : SdkResource()
 
-/**
- * Always list
- */
-class MacroListTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Always list */
+class MacroListTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is MacroListTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -191,6 +150,7 @@ class MacroListTypeEnum private constructor(
         @JvmField val LIST = MacroListTypeEnum("list")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = MacroListTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = MacroListTypeEnum(value)
     }
 }

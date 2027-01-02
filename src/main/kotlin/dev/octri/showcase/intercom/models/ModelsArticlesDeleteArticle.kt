@@ -8,32 +8,23 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
-/**
- * Response returned when an object is deleted
- */
+/** Response returned when an object is deleted */
 data class DeletedArticleObject(
-    /**
-     * The unique identifier for the article which you provided in the URL.
-     */
+    /** The unique identifier for the article which you provided in the URL. */
     val id: String? = null,
-    /**
-     * The type of object which was deleted. - article
-     */
+    /** The type of object which was deleted. - article */
     @JsonProperty("object") val `object`: DeletedArticleObjectObjectEnum? = null,
-    /**
-     * Whether the article was deleted successfully or not.
-     */
-    val deleted: Boolean? = null
+    /** Whether the article was deleted successfully or not. */
+    val deleted: Boolean? = null,
 ) : SdkResource()
 
-/**
- * The type of object which was deleted. - article
- */
-class DeletedArticleObjectObjectEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is DeletedArticleObjectObjectEnum && value == other.value
+/** The type of object which was deleted. - article */
+class DeletedArticleObjectObjectEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is DeletedArticleObjectObjectEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -41,6 +32,7 @@ class DeletedArticleObjectObjectEnum private constructor(
         @JvmField val ARTICLE = DeletedArticleObjectObjectEnum("article")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = DeletedArticleObjectObjectEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = DeletedArticleObjectObjectEnum(value)
     }
 }

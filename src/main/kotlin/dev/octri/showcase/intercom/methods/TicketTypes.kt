@@ -17,24 +17,27 @@ import dev.octri.showcase.intercom.models.tickets.TicketType
 object TicketTypes {
 
     /**
-     * Lists the ticket types associated with the workspace. Use the returned ticket type details to review their
-     * attributes, states, and archive status.
+     * Lists the ticket types associated with the workspace. Use the returned ticket type details to
+     * review their attributes, states, and archive status.
      *
      * You can get a list of all ticket types for a workspace.
      */
     suspend fun listTicketTypes(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketTypeList {
         return listTicketTypesWithRawResponse(clientConfig, intercomVersion, options).data
     }
 
-    /** [listTicketTypes], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listTicketTypes], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun listTicketTypesWithRawResponse(
         clientConfig: ClientConfig,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TicketTypeList> {
         return SdkClient.request<TicketTypeList>(
             SdkClient.RequestSpec(
@@ -42,29 +45,32 @@ object TicketTypes {
                 "/ticket_types",
                 config = clientConfig,
                 operationId = "listTicketTypes",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Creates a new ticket type with its name, description, category, icon, and internal-use setting. Supply `name`;
-     * `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values default to 🎟️
-     * and false. The created ticket type includes the default `_default_title_` and `_default_description_` attributes.
+     * Creates a new ticket type with its name, description, category, icon, and internal-use
+     * setting. Supply `name`; `category` accepts Customer, Back-office, or Tracker, and omitted
+     * `icon` and `is_internal` values default to 🎟️ and false. The created ticket type includes
+     * the default `_default_title_` and `_default_description_` attributes.
      *
-     * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be created with two
-     * default attributes: _default_title_ and _default_description_. > For the `icon` propery, use an emoji from
-     * Twemoji Cheatsheet
+     * You can create a new ticket type. > 📘 Creating ticket types. > > Every ticket type will be
+     * created with two default attributes: _default_title_ and _default_description_. > For the
+     * `icon` propery, use an emoji from Twemoji Cheatsheet
      *
      * @param name The name of the ticket type.
      * @param description The description of the ticket type.
      * @param category Category of the Ticket Type.
      * @param icon The icon of the ticket type.
-     * @param isInternal Whether the tickets associated with this ticket type are
-     *   intended for internal use only or will be shared with customers. This is
-     *   currently a limited attribute.
+     * @param isInternal Whether the tickets associated with this ticket type are intended for
+     *   internal use only or will be shared with customers. This is currently a limited attribute.
      */
     suspend fun createTicketType(
         clientConfig: ClientConfig,
@@ -74,21 +80,25 @@ object TicketTypes {
         category: CreateTicketTypeRequestCategoryEnum? = null,
         icon: String? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
         return createTicketTypeWithRawResponse(
-            clientConfig,
-            name,
-            intercomVersion,
-            description,
-            category,
-            icon,
-            isInternal,
-            options
-        ).data
+                clientConfig,
+                name,
+                intercomVersion,
+                description,
+                category,
+                icon,
+                isInternal,
+                options,
+            )
+            .data
     }
 
-    /** [createTicketType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createTicketType], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun createTicketTypeWithRawResponse(
         clientConfig: ClientConfig,
         name: String,
@@ -97,52 +107,59 @@ object TicketTypes {
         category: CreateTicketTypeRequestCategoryEnum? = null,
         icon: String? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TicketType> {
         return SdkClient.request<TicketType>(
             SdkClient.RequestSpec(
                 "POST",
                 "/ticket_types",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "description" to SdkClient.omitIfNull(description),
-                    "category" to SdkClient.omitIfNull(category),
-                    "icon" to SdkClient.omitIfNull(icon),
-                    "is_internal" to SdkClient.omitIfNull(isInternal)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "description" to SdkClient.omitIfNull(description),
+                        "category" to SdkClient.omitIfNull(category),
+                        "icon" to SdkClient.omitIfNull(icon),
+                        "is_internal" to SdkClient.omitIfNull(isInternal),
+                    ),
                 operationId = "createTicketType",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the ticket type and an API
-     * version if you need to override the default version.
+     * Retrieves a ticket type by its unique identifier. Supply `ticket_type_id` to identify the
+     * ticket type and an API version if you need to override the default version.
      *
      * You can fetch the details of a single ticket type.
      *
-     * @param ticketTypeId The unique identifier for the ticket type which is given
-     *   by Intercom.
+     * @param ticketTypeId The unique identifier for the ticket type which is given by Intercom.
      */
     suspend fun getTicketType(
         clientConfig: ClientConfig,
         ticketTypeId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
-        return getTicketTypeWithRawResponse(clientConfig, ticketTypeId, intercomVersion, options).data
+        return getTicketTypeWithRawResponse(clientConfig, ticketTypeId, intercomVersion, options)
+            .data
     }
 
-    /** [getTicketType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getTicketType], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     suspend fun getTicketTypeWithRawResponse(
         clientConfig: ClientConfig,
         ticketTypeId: String,
         intercomVersion: IntercomVersion? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TicketType> {
         return SdkClient.request<TicketType>(
             SdkClient.RequestSpec(
@@ -151,31 +168,33 @@ object TicketTypes {
                     "/${SdkClient.encodePathSegment(ticketTypeId, name = "ticket_type_id")}",
                 config = clientConfig,
                 operationId = "getTicketType",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
 
     /**
-     * Replaces the configurable details of an existing ticket type. Supply only the fields you want to change;
-     * `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and `is_internal` values use their
-     * defined defaults when provided. The updated response includes the ticket type's current details.
+     * Replaces the configurable details of an existing ticket type. Supply only the fields you want
+     * to change; `category` accepts Customer, Back-office, or Tracker, and omitted `icon` and
+     * `is_internal` values use their defined defaults when provided. The updated response includes
+     * the ticket type's current details.
      *
-     * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an emoji from Twemoji
-     * Cheatsheet
+     * You can update a ticket type. > 📘 Updating a ticket type. > > For the `icon` propery, use an
+     * emoji from Twemoji Cheatsheet
      *
-     * @param ticketTypeId The unique identifier for the ticket type which is given
-     *   by Intercom.
+     * @param ticketTypeId The unique identifier for the ticket type which is given by Intercom.
      * @param name The name of the ticket type.
      * @param description The description of the ticket type.
      * @param category Category of the Ticket Type.
      * @param icon The icon of the ticket type.
      * @param archived The archived status of the ticket type.
-     * @param isInternal Whether the tickets associated with this ticket type are
-     *   intended for internal use only or will be shared with customers. This is
-     *   currently a limited attribute.
+     * @param isInternal Whether the tickets associated with this ticket type are intended for
+     *   internal use only or will be shared with customers. This is currently a limited attribute.
      */
     suspend fun updateTicketType(
         clientConfig: ClientConfig,
@@ -187,23 +206,27 @@ object TicketTypes {
         icon: String? = null,
         archived: Boolean? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TicketType {
         return updateTicketTypeWithRawResponse(
-            clientConfig,
-            ticketTypeId,
-            intercomVersion,
-            name,
-            description,
-            category,
-            icon,
-            archived,
-            isInternal,
-            options
-        ).data
+                clientConfig,
+                ticketTypeId,
+                intercomVersion,
+                name,
+                description,
+                category,
+                icon,
+                archived,
+                isInternal,
+                options,
+            )
+            .data
     }
 
-    /** [updateTicketType], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateTicketType], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     suspend fun updateTicketTypeWithRawResponse(
         clientConfig: ClientConfig,
         ticketTypeId: String,
@@ -214,7 +237,7 @@ object TicketTypes {
         icon: String? = null,
         archived: Boolean? = null,
         isInternal: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TicketType> {
         return SdkClient.request<TicketType>(
             SdkClient.RequestSpec(
@@ -222,20 +245,23 @@ object TicketTypes {
                 "/ticket_types" +
                     "/${SdkClient.encodePathSegment(ticketTypeId, name = "ticket_type_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "description" to SdkClient.omitIfNull(description),
-                    "category" to SdkClient.omitIfNull(category),
-                    "icon" to SdkClient.omitIfNull(icon),
-                    "archived" to SdkClient.omitIfNull(archived),
-                    "is_internal" to SdkClient.omitIfNull(isInternal)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "description" to SdkClient.omitIfNull(description),
+                        "category" to SdkClient.omitIfNull(category),
+                        "icon" to SdkClient.omitIfNull(icon),
+                        "archived" to SdkClient.omitIfNull(archived),
+                        "is_internal" to SdkClient.omitIfNull(isInternal),
+                    ),
                 operationId = "updateTicketType",
-                extraHeaders = SdkClient.headers("Intercom-Version" to SdkClient.headerValue(intercomVersion, false)),
+                extraHeaders =
+                    SdkClient.headers(
+                        "Intercom-Version" to SdkClient.headerValue(intercomVersion, false)
+                    ),
                 options = options,
-                errors = mapOf("401" to ApiError::class.java)
+                errors = mapOf("401" to ApiError::class.java),
             )
         )
     }
-
 }

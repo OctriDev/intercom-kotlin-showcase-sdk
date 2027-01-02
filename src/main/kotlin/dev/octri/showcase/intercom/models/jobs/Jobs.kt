@@ -9,49 +9,34 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.intercom.SdkResource
 
 /**
- * Jobs are tasks that are processed asynchronously by the Intercom system after being enqueued via the API. This allows
- * for efficient handling of operations that may take time to complete, such as data imports or exports. You can check
- * the status of your jobs to monitor their progress and ensure they are completed successfully.
+ * Jobs are tasks that are processed asynchronously by the Intercom system after being enqueued via
+ * the API. This allows for efficient handling of operations that may take time to complete, such as
+ * data imports or exports. You can check the status of your jobs to monitor their progress and
+ * ensure they are completed successfully.
  */
 data class Jobs(
-    /**
-     * The id of the job that's currently being processed or has completed.
-     */
+    /** The id of the job that's currently being processed or has completed. */
     val id: String,
-    /**
-     * The type of the object
-     */
+    /** The type of the object */
     val type: JobsTypeEnum? = null,
-    /**
-     * API endpoint URL to check the job status.
-     */
+    /** API endpoint URL to check the job status. */
     val url: String? = null,
-    /**
-     * The status of the job execution.
-     */
+    /** The status of the job execution. */
     val status: JobsStatusEnum? = null,
-    /**
-     * The type of resource created during job execution.
-     */
+    /** The type of resource created during job execution. */
     @JsonProperty("resource_type") val resourceType: String? = null,
-    /**
-     * The id of the resource created during job execution (e.g. ticket id)
-     */
+    /** The id of the resource created during job execution (e.g. ticket id) */
     @JsonProperty("resource_id") val resourceId: String? = null,
-    /**
-     * The url of the resource created during job exeuction. Use this url to fetch the resource.
-     */
-    @JsonProperty("resource_url") val resourceUrl: String? = null
+    /** The url of the resource created during job exeuction. Use this url to fetch the resource. */
+    @JsonProperty("resource_url") val resourceUrl: String? = null,
 ) : SdkResource()
 
-/**
- * The type of the object
- */
-class JobsTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The type of the object */
+class JobsTypeEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is JobsTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -59,18 +44,17 @@ class JobsTypeEnum private constructor(
         @JvmField val JOB = JobsTypeEnum("job")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JobsTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JobsTypeEnum(value)
     }
 }
 
-/**
- * The status of the job execution.
- */
-class JobsStatusEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The status of the job execution. */
+class JobsStatusEnum private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is JobsStatusEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -80,6 +64,7 @@ class JobsStatusEnum private constructor(
         @JvmField val FAILED = JobsStatusEnum("failed")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = JobsStatusEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = JobsStatusEnum(value)
     }
 }
